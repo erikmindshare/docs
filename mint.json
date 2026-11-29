@@ -66,7 +66,8 @@
         "concepts/validation",
         "concepts/conditional-visibility",
         "concepts/piping",
-        "concepts/matrix-programs"
+        "concepts/matrix-programs",
+        "concepts/logic-tools"
       ]
     },
     {
@@ -81,7 +82,8 @@
       "group": "Distribution",
       "pages": [
         "workflows/send-a-survey",
-        "admin/campaign-distribution"
+        "admin/campaign-distribution",
+        "workflows/schedule-a-campaign-send"
       ]
     },
     {
@@ -89,6 +91,7 @@
       "pages": [
         "concepts/results-and-responses",
         "concepts/data-and-reporting",
+        "concepts/cx-analytics",
         "api/overview"
       ]
     },
@@ -100,7 +103,17 @@
         "admin/scoring-and-alerts",
         "admin/installation-and-permissions",
         "admin/objects-permissions-layouts",
-        "admin/security-and-privacy"
+        "admin/security-and-privacy",
+        "admin/respondent-self-service",
+        "admin/capacity-rules",
+        "admin/whatsapp",
+        "admin/email-bounces",
+        "admin/feature-guest-access",
+        "admin/erase-respondent-email",
+        "admin/encrypted-email",
+        "admin/accessibility-checks",
+        "admin/brand-tools",
+        "admin/ai-pictures"
       ]
     },
     {
@@ -152,7 +165,9 @@
         "support/troubleshooting",
         "support/error-reference",
         "support/faq",
-        "support/release-notes"
+        "support/release-notes",
+        "support/upgrade-to-2-3",
+        "support/words-that-changed"
       ]
     }
   ],
