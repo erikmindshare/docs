@@ -1,0 +1,61 @@
+---
+title: "AI pictures"
+description: "Turn AI image generation on or off, add a picture to the submitted page, and change the text that the images are based on."
+---
+
+# AI pictures
+
+AutoSurvey can make pictures for a survey with AI. Release 2.3 gives you more control over this.
+
+## Turn AI image generation on or off
+
+1. Open AutoSurvey **Setup Home**.
+2. Open **AI Models & Tiers**.
+3. Find **Allow AI image generation**.
+
+The setting is On by default while **AI features** is On. An admin can turn it off. The setting needs no permission set.
+
+<Note>
+The old switch **AI images** moved to this setting. The org keeps the value that it stored. If **AI features** is Off, the org has no AI images.
+</Note>
+
+The permission set AutoSurvey_AI_Images is deprecated. You do not need it. The upgrade does not remove it.
+
+## Add a picture to the submitted page
+
+1. Open the **Design** page of the survey.
+2. Open **Brand images**.
+3. Find the **Submitted page picture**.
+4. Upload a picture, or make one with AI.
+
+The picture shows above the thank-you text. It does not show for a screen-out. A screen-out page takes its picture from an Image row.
+
+## Change what the images are based on
+
+The panel **What these images will be based on** shows three things:
+
+- the survey description
+- the audience
+- the style
+
+The author can change the text for one batch. If AI image generation is off, the panel says why and opens the setting.
+
+## Limits
+
+- The picture is made with AI credits. {/* CHECK: credit use for images is not confirmed in the code; the notes do not say it. */}
+- On an upgraded org, the picklist **Purpose of AI Image** has no value `SUBMITTED`. An upgrade does not add it. Add the value, or upload the picture.
+- Without the value, AI makes the other pictures. It says that the submitted-page picture is not available. An uploaded picture is not affected.
+- The fix for this failure is on the development branch. The notes say that it is not measured on an upgraded org. {/* CHECK: confirm in a 2.2-to-2.3 upgraded org. */}
+
+## Troubleshooting
+
+| What you see | Cause and action |
+| --- | --- |
+| The AI images switch is gone | It moved. Use **Allow AI image generation** in **AI Models & Tiers**. |
+| The submitted-page picture is not available | The picklist value `SUBMITTED` is missing. Add it, or upload a picture. |
+| The panel says that AI images are off | Turn on **Allow AI image generation**. |
+
+## Related
+
+- [Design and themes](/concepts/themes-and-design)
+- [Upgrade to 2.3](/support/upgrade-to-2-3)

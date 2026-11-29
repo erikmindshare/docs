@@ -1,0 +1,48 @@
+---
+title: "Email bounces: what AutoSurvey shows and what it holds"
+description: How AutoSurvey uses the Salesforce bounce mark, why a bounced address gets no survey email, and how to clear the hold.
+---
+
+# Email bounces: what AutoSurvey shows and what it holds
+
+AutoSurvey reads the bounce mark that Salesforce puts on a Contact or a Lead. A bounced address gets no new survey email until you fix the mark.
+
+## Before you begin
+
+Make sure that the Salesforce setting **Activate bounce management** is on. Open **Setup**, **Email**, **Deliverability**. {/* CHECK: exact Salesforce path; the outline gives it. */}
+
+## What you see
+
+| Where | What it shows |
+| --- | --- |
+| **Sends** tab | The column and the filter **Bounce reported**. The filter **Address marked as bounced**. |
+| Drawer of one person | The reason, the code and the time. |
+| Send readiness list | The line **Bounce data**, with the time of the last check. |
+
+The drawer shows the name of the person only if you have Raw Response Access.
+
+## What a bounce means
+
+- A bounce is a Salesforce mark that came in the 60 minutes after the email. It does not prove that this email failed.
+- Salesforce reports a bounce only when the mail server says that the address does not exist.
+- **Accepted** means that Salesforce took the email for sending. It does not prove delivery.
+- AutoSurvey knows a bounce only for an address on a Contact or a Lead.
+- With encrypted Email fields, Salesforce reports no bounce. See [Shield Platform Encryption](/admin/encrypted-email).
+
+## What AutoSurvey holds
+
+AutoSurvey does not send a survey email to a marked address. This also applies to a mark from before the upgrade. A reminder is held when the newest email of the invitation has a bounce report.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| "Not sent: the address is marked as bounced." | Correct the address of the Contact or Lead. Or clear the mark in Salesforce. |
+| Your Flow gets `EMAIL_BOUNCED` | Same cause. The Flow action **Send Survey Invitation** gives this reason for a marked address. |
+| A reminder did not go | The newest email of the invitation has a bounce report. |
+| No name in the drawer | You have no Raw Response Access. |
+
+## Related
+
+- [Send a survey](/workflows/send-a-survey)
+- [Campaign survey distribution](/admin/campaign-distribution)

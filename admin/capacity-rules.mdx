@@ -1,0 +1,85 @@
+---
+title: Capacity rules
+description: Close a survey at a number of responses, open it at a set time, allow one response for each person, and limit each answer option.
+---
+
+# Capacity rules
+
+Capacity rules limit who can answer a survey. Use them for an event, a sign-up or a quota survey.
+
+You can set four rules:
+
+- A **response limit**. The survey closes when it reaches the number.
+- An **open time**. Before that time, the survey link does not accept answers.
+- **One response per** person. A person cannot answer a second time.
+- A **limit for each answer option**. A full option cannot be chosen.
+
+## Turn on Capacity rules
+
+1. Open the AutoSurvey **Setup** tab.
+2. Find **Capacity rules** and turn it on.
+
+The switch assigns the permission set **AutoSurvey_Capacity_Rules**. Do not assign the set by hand. The switch is Off by default. With the switch Off, no capacity rule runs.
+
+## Set the rules for a survey
+
+| Rule | Where you set it | Notes |
+| --- | --- | --- |
+| Response limit | The **Response Limit** field of the survey record | Leave it blank for no limit. {/* CHECK: no screen in the survey workspace sets the response limit in the code that I read. The field Suite__c.Response_Limit__c has help text. Confirm where the author sets it. */} |
+| Open time | **Settings** tab, card **Responses**, **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
+| One response per | **Settings** tab, card **Responses**, **One response per** | Choices: **No limit**, **Email address question**, **Link value**. |
+| Option limits | The option limits panel, **Limit each option** | Set a number for each option. Leave a box blank for no limit. |
+
+The open time and the one-response rule each have their own **Save** button.
+
+### One response per
+
+- **Email address question**: pick the Email address question of the survey. If the survey has none, add one first.
+- **Link value**: type the name of a value in the survey link. A person who opens a link with the same value cannot answer twice.
+
+AutoSurvey stores a hash of the key. It does not store the address in the rule.
+
+### Option limits
+
+Set **Full option** to choose what a respondent sees when an option is full: the option shows as **Full**, or the option is hidden. {/* CHECK: the radio group has the label Full option and the choice Hide. The label of the other choice was not read. */}
+
+If a respondent picks an option that fills up while the respondent answers, the survey says: "This choice just filled up. Please pick another."
+
+## What counts as a response
+
+A response counts toward a limit when it:
+
+- is submitted,
+- is not a test,
+- is not marked ignored, and
+- is not held by Fraud & Quality Shield.
+
+Drafts, abandoned responses, invalid responses and screened-out responses do not count.
+
+## Notices
+
+The survey owner gets one notice and one email at 80 % of a limit, and one at 100 %. Each level sends only once.
+
+If the owner is not an active user, the active AutoSurvey Admins get the notices.
+
+## Limits
+
+- The one-response rule does not check responses from before you set the rule (gh#6451). {/* CHECK: taken from the release gap list; the code comment was not read. */}
+- A sheet re-populate and a new release keep the option limits.
+- The count on the survey can be lower than the number of rows. Test, ignored and held responses are not counted.
+
+## Troubleshooting
+
+| What you see | Cause |
+| --- | --- |
+| A respondent sees "This survey opens on …" | The open time is not reached. |
+| A respondent sees "You already responded to this survey." | The one-response rule found an earlier response. |
+| A respondent is refused and the survey is closed | The response limit is reached. |
+| The survey closed on its own | The response limit is reached. |
+| No notice arrived | Each level sends only one notice. Check the owner. |
+
+## Related
+
+- [Close date](/close-date) — close a survey on a date.
+- [Time slots](/time-slots) — a limit on each booking slot.
+- [Setup Home Guide](/admin/setup)

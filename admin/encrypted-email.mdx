@@ -1,0 +1,39 @@
+---
+title: "Use AutoSurvey with encrypted Email fields"
+description: "How AutoSurvey works when Contact and Lead Email fields use Shield Platform Encryption."
+---
+
+# Use AutoSurvey with encrypted Email fields
+
+An org can encrypt the Email fields of Contact and Lead with Shield Platform Encryption. AutoSurvey reads these fields with dynamic queries. It does not stop the encryption. No setting is needed in AutoSurvey.
+
+## What you see
+
+The recipient picker searches by name. It also searches by a whole address.
+
+| Encryption type | How AutoSurvey matches an email |
+| --- | --- |
+| Deterministic | By the exact value of the address. |
+| Probabilistic | Through the Salesforce search index. |
+
+## Limits
+
+- **Probabilistic encryption.** A record that you saved in the last 35 seconds can be missing from the search. The result says so.
+- **Partial address.** A search by part of an address finds nothing. Type the whole address.
+- **Opt-outs.** With encrypted Email, AutoSurvey reads each opted-out person before it sends to a list. If it cannot read all of them, it stops the send. The limit is 20,000 people for an object.
+- **Bounces.** Salesforce reports no bounce for an encrypted Email field. So the bounce hold does not apply. See [Email bounces](/admin/email-bounces).
+
+## Troubleshooting
+
+| What you see | Cause and action |
+| --- | --- |
+| A search by part of an address finds nothing | Type the whole address. |
+| A new person is not in the picker | Wait 35 seconds. This applies to probabilistic encryption. |
+| The list send stopped | AutoSurvey could not read all opted-out people. The org has too many. |
+
+{/* CHECK: the exact message text of the stopped send is not confirmed. */}
+
+## Related
+
+- [Security & Privacy](/admin/security-and-privacy)
+- [Send a survey](/workflows/send-a-survey)

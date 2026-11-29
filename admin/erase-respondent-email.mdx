@@ -1,0 +1,51 @@
+---
+title: "Flow action: Erase Respondent Email"
+description: Remove a respondent email address from AutoSurvey data with a Flow, and read the outputs.
+---
+
+# Flow action: Erase Respondent Email
+
+The Flow action **AutoSurvey: Erase Respondent Email** removes an email address from AutoSurvey registrations, invitations and submissions. It deletes the text rows and document requests of the address. Use it to answer a privacy request.
+
+## Set up
+
+1. Add the action to a Flow.
+2. Give the running user the **Delete Submission** custom permission. The user must be an internal user. A site guest, a community user or an automated process is refused.
+
+## Input
+
+| Input | Meaning |
+| --- | --- |
+| **Email** | The address of the respondent. Case and spaces at the ends do not matter. |
+
+## What stays
+
+- The email opt-out. AutoSurvey never emails the address again.
+- The answers. Only the "who" is removed.
+- The Lead or Contact record. Its survey consent fields are removed.
+
+The person can answer a one-response survey again.
+
+## Outputs
+
+For each address, the action returns **Outcome** (`ERASED`, `BAD_EMAIL`, `REFUSED` or `FAILED`), **Message**, and counts: **Registrations Scrubbed**, **Invitations Scrubbed**, **Submissions Scrubbed**, **Contacts Scrubbed**, **Leads Scrubbed**, **Bookings Released**, **Text Rows Deleted**, **Text Rows Deferred**, **Document Requests Erased**, **Rewards Deferred**. It also returns **Complete** and **Note**. No output holds the erased address.
+
+## Limits
+
+- One run takes at most 5 addresses. It takes fewer if an address has many rows. The action names the addresses that need another run.
+- A failed address rolls back only its own erasure.
+- A text row or reward with a send in flight is deferred. Run the action again later.
+- **Complete** is false for every erased address, because AutoSurvey cannot search every reward by email. Do not put a Flow decision on **Complete**. Read **Note** and check those places by hand.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **Complete** is always false | This is correct. Read **Note**. |
+| **Note** starts with `QUEUED` | Queued jobs still erase more rows. If a job fails, Apex Jobs shows it. Then run the action again. |
+| **Note** starts with `RUN AGAIN` | Rows remain and no job was queued. Run the action again for the address. |
+| `REFUSED` | The user is not internal, or lacks **Delete Submission**. |
+
+## Related
+
+- [Security and privacy](/admin/security-and-privacy)

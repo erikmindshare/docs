@@ -1,0 +1,49 @@
+---
+title: Schedule a campaign survey email
+description: Send a survey email to a campaign on a date and time that you choose, and learn the limits of a scheduled send.
+---
+
+# Schedule a campaign survey email
+
+You can set a campaign survey email to go out later. The send runs on the date that you choose.
+
+## Who can schedule
+
+You need deploy access, the permission to send invitations, the licence for campaign sends, and read access to the campaign. {/* CHECK: the exact permission names. The code gives the checks in AsaScheduledSendService and SurveySendAuthorizationService. */}
+
+## Steps
+
+1. Open the campaign page, **Send** step.
+2. Select **Send later**.
+3. Set the date and time.
+4. Select **Schedule send**.
+
+A banner shows the schedule and the name of the admin who set it. Select **Cancel scheduled send** to stop it. A send that already ran cannot be canceled.
+
+## Limits
+
+- Email only. Campaign only.
+- One open schedule for each campaign. A new schedule cancels the old one.
+- The time must be in the future, and at most 365 days ahead.
+- The send starts up to about 1 hour after the time. An hourly AutoSurvey job starts it.
+- The send runs as the owner of that hourly job. The audit row names the admin who set the schedule.
+- A failed send is not sent again.
+- The email subject and body are required. The campaign must be linked to a form and have delivery enabled.
+- A survey link of the campaign must not expire before the send. {/* CHECK: the exact rule in the code is about a link expiry date. */}
+
+## When the send runs
+
+The checks run on the day of the send: opt-outs, the email opt-out list, the daily limit and the licence. If the person who set the schedule lost the right to send, or is not active, the send fails.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| The email went late | Up to 1 hour is normal. |
+| The send failed | Read the banner. Or select **Send** to see the reason. Then schedule again. |
+| You cannot schedule | Check the four rights above. |
+
+## Related
+
+- [Campaign survey distribution](/admin/campaign-distribution)
+- [Send a survey](/workflows/send-a-survey)

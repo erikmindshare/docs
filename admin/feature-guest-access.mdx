@@ -1,0 +1,41 @@
+---
+title: Guest access for text replies and the Participant Request Center
+description: Give the site guest user the permission sets that Twilio replies and participant links need, and upgrade to 2.3 before 2.4.
+---
+
+# Guest access for text replies and the Participant Request Center
+
+Two features have their own guest permission set:
+
+| Permission set | Used for |
+| --- | --- |
+| AutoSurvey Guest Text Webhook | Twilio delivery reports and replies, such as STOP. |
+| AutoSurvey Guest Request Center | The Participant Request Center and participant links. |
+
+Only the guest user of an active site that holds AutoSurvey Guest Access gets these sets.
+
+## Check and fix
+
+After the upgrade, open Setup Home. Find the **Feature Guest Access** row. The row shows while a feature needs a guest set. It fails when a site guest user lacks a set. If it fails, select **Give guest access**. A page open changes nothing: only your click does.
+
+## What changes in 2.3 and 2.4
+
+In 2.3, AutoSurvey Guest Access keeps the old access too, so an upgrade has no gap. Version 2.4 removes it.
+
+<Warning>
+Upgrade to 2.3 before 2.4. A direct upgrade from 2.2 to 2.4 takes the access away before the alignment job ends. Twilio replies and participant links then stop.
+</Warning>
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| STOP replies or participant links stopped | The row fails. Select **Give guest access**. |
+| Twilio posts get an error {/* CHECK: 403 was measured in a failed upgrade, see AsaGuestFeatureAccess */} | The guest set is missing. Select **Give guest access**. |
+
+If you turn a feature off, AutoSurvey removes its set from the survey guest users only. A set that you gave by hand to another user stays. Once Twilio was configured, the text set stays after you turn the sender off, so a STOP reply is not lost.
+
+## Related
+
+- [Setup Home guide](/admin/setup)
+- [Installation and permissions](/admin/installation-and-permissions)

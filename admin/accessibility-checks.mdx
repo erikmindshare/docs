@@ -1,0 +1,54 @@
+---
+title: Accessibility checks
+description: Check a survey for colour contrast and image alt text, and optionally stop a release that fails.
+---
+
+# Accessibility checks
+
+Accessibility checks look at the colour contrast and the image alt text of each survey. They show the result on the Design page and in the release dialog.
+
+## Turn on the checks
+
+1. Open the AutoSurvey **Setup** tab.
+2. Find **Accessibility checks** and turn it on.
+
+The switch is Off by default. It assigns no permission set.
+
+Two options are under the switch:
+
+| Option | What it does |
+| --- | --- |
+| **Stop a release that fails the accessibility check** | The release dialog stops the release when a problem is open. With the option off, the dialog only warns. |
+| **Images need alt text** | An image with no alt text counts as a problem. |
+
+## What the author sees
+
+- The Design page refuses a text colour below the contrast ratio of 4.5 to 1. It offers the nearest colour that passes.
+- A badge counts the open problems.
+- The release dialog lists the problems. It warns, or stops the release if the stop option is on.
+- A note under **Display type** for ranking, matrix, slider and picture choice. {/* CHECK: the note text and the display types were not read in the screen code. */}
+
+## Alt text
+
+There is no screen control for alt text or for the mark Decorative. Set them in the **Display Properties** cell of the Google Sheet row:
+
+| Key | Use |
+| --- | --- |
+| `altText` | The alt text of the image. |
+| `decorative` | Set it to true when the image is only decoration. The check skips it. |
+
+If the design cannot be read, the check fails.
+
+## Troubleshooting
+
+| What you see | Cause and fix |
+| --- | --- |
+| My release stopped | Open the list in the release dialog. Fix each item, or turn off the stop option. |
+| Where do I type alt text | In the Display Properties cell of the Sheet. |
+| The browser no longer offers to translate the survey | This is correct. It applies in each org. {/* CHECK: from the gap list. */} |
+
+## Related
+
+- [Themes and design](/concepts/themes-and-design)
+- [Display properties](/concepts/display-properties)
+- [Deploy and verify](/workflows/deploy-and-verify)

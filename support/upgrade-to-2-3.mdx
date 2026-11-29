@@ -1,0 +1,55 @@
+---
+title: "Upgrade to 2.3"
+description: "What changes in an org when it upgrades to release 2.3, and what an admin must do."
+---
+
+# Upgrade to 2.3
+
+These changes apply to an upgraded org with no switch. Read each row. Do the action in the second column.
+
+## Do these first
+
+| Change | What you do |
+| --- | --- |
+| The AI review of Fraud & Quality Shield stops until **AI reads answers** is On. | Turn on **AI reads answers** in Setup Home. Queued events then go. No screen forces this step. |
+| A survey email to a bounced address is not sent. This includes a bounce from before the upgrade. | See [Email bounces](/admin/email-bounces). |
+| Change with AI: only holders of AutoSurvey_Admin get AutoSurvey_AI_Refine. | In Setup, **Features**, select **Apply access**. See [Interview Mode](/interview-mode). |
+| The Results tab and CX Analytics change. | See [CX Analytics](/concepts/cx-analytics) and [Results and responses](/concepts/results-and-responses). |
+| Guest access has 2 more permission sets. | Upgrade to 2.3 **before** 2.4. See [Feature Guest Access](/admin/feature-guest-access). |
+
+## Other changes
+
+| Change | What you do |
+| --- | --- |
+| An answer from an email link is final after 5 seconds. If a mail scanner opens 2 or more links in less than 60 seconds, no answer counts. | Nothing. Use this when a customer asks about a missing email answer. |
+| An email with the first question shows the question text and the end labels of a 0 to 10 scale. | Check email bodies that hold `%%EMBED_Q1%%`. |
+| A question with real answers cannot be removed. | Keep the question, or make a new survey. |
+| The value `Embed` can be missing in **Source** of Survey Submission. | Add the value `Embed`. 2.3 starts the survey without it. |
+| `OptOutUnmatched` and `OptOutScope` are inactive values of **Review Kind**. | Add the 2 values in Object Manager. Set the labels. Do not change the API names. |
+| The value `SUBMITTED` is missing in **Purpose of AI Image**. | Add the value, or upload the picture. See [AI pictures](/admin/ai-pictures). |
+| The survey header has no workspace line. | Nothing. The name is on the counts line. |
+| A new Platform Cache partition, QuestionEditor, is added. | Nothing. The editor works with no cache space. |
+| Words on the admin screens changed. | See [Words that changed](/support/words-that-changed). |
+
+## New features that you can turn on
+
+- [WhatsApp](/admin/whatsapp)
+- [Capacity rules](/admin/capacity-rules)
+- [Schedule a campaign send](/workflows/schedule-a-campaign-send)
+
+## The One question editor is not available in 2.3
+
+Setup Home has no switch for the One question editor. The Questions tab shows no card for it. A new 2.3 customer cannot turn on the editor. Fast question entry and Picture choice in the editor are also not available. Only an org that had the editor on before the upgrade keeps it.
+
+<Note>
+The 2.3 release notes say that an admin turns on the editor in Setup Home. This is wrong for 2.3.
+</Note>
+
+## Interview Mode does not turn reminders on
+
+When you create a survey with the interview, it saves a reminder schedule. It does **not** turn the schedule on. Turn it on in the **Send** tab. See [Reminders](/reminders).
+
+## Limits
+
+{/* CHECK: the Embed, Review Kind and SUBMITTED picklist rows come from the release notes. They were not tested on an upgraded org. */}
+{/* CHECK: the "after the 5 seconds" rule for email answers (gh#5378) was read from the notes only. */}

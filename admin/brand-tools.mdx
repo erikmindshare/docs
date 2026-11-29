@@ -1,0 +1,77 @@
+---
+title: Brand tools and design settings
+description: Save a design as the brand kit, lock colours, fonts or logo, match a logo, and set button colour, progress colour and the dark look.
+---
+
+# Brand tools and design settings
+
+Brand tools let one admin own the brand look of all surveys. This page also lists the new design settings that every author has.
+
+## Design settings
+
+Open the **Design** page of a survey. These fields are new in 2.3, and they need no switch:
+
+| Setting | What it does |
+| --- | --- |
+| **Button colour** | The colour of the buttons. |
+| **Progress colour** | The colour of the progress bar. {/* CHECK: the label Progress colour was not found in the Design page code that I read. */} |
+| **Appearance** | **Light**, **Dark** or **Auto**. Auto follows the device setting of each respondent. |
+
+The Design page also lists colour pairs with their contrast ratios, in the page and in the release dialog. A button can use the nearest darker colour that passes.
+
+Limits:
+
+- The default Appearance is Light.
+- A release keeps its dark look.
+- A design above 123,072 characters is not saved.
+- The design of a release cannot change, also through the API. To change a live survey, release again.
+
+| What you see | Cause |
+| --- | --- |
+| Save is refused | The design is over the limit. |
+| I cannot change the design of a live survey | Release again. |
+| The survey is dark on some phones | Appearance is Auto. |
+
+## Turn on Brand tools
+
+1. Open the AutoSurvey **Setup** tab.
+2. Find **Brand tools** and turn it on.
+
+The switch assigns the permission set **AutoSurvey_Brand_Tools**. It holds the custom permission **Manage Brand Tools**. Do not assign the set by hand. The switch is Off by default. While it is Off, surveys, emails and PDFs keep the colours they have.
+
+## Brand kit and lock
+
+The **Brand kit** panel shows on the Design page when the switch is On and you hold Manage Brand Tools.
+
+1. Set the design that you want.
+2. Select **Use this design as the brand kit**.
+3. Under **Lock**, tick the groups to lock. {/* CHECK: the groups are colours, fonts and logo, from the gap list. The labels were not read. */}
+4. Select **Save the lock**.
+
+A locked group cannot change on any survey. It keeps the kit value. A lock applies to the Design page, the importer and the API.
+
+## Match my logo
+
+1. In **Match my logo**, choose a logo file (PNG or JPEG), or type one colour in hex.
+2. AutoSurvey proposes up to 2 looks.
+3. Select **Use this look** for the one that you want. Then save the design as usual.
+
+The browser reads the colours. No file goes to a server.
+
+## Where the brand shows
+
+- The logo and the button colour in the survey email.
+- The logo in the signed PDF. {/* CHECK: from the gap list. */}
+
+## Troubleshooting
+
+| What you see | Cause |
+| --- | --- |
+| An author cannot change a colour | The group is locked. |
+| The PDF shows the organization name | The logo could not be read. |
+
+## Related
+
+- [Themes and design](/concepts/themes-and-design)
+- [Design topic of Interview Mode](/design)
+- [Accessibility checks](/admin/accessibility-checks)
