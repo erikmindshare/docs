@@ -9,7 +9,11 @@ You can set a campaign survey email to go out later. The send runs on the date t
 
 ## Who can schedule
 
-You need deploy access, the permission to send invitations, the licence for campaign sends, and read access to the campaign. {/* CHECK: the exact permission names. The code gives the checks in AsaScheduledSendService and SurveySendAuthorizationService. */}
+You need these rights:
+
+- The custom permission **Deploy Surveys**. It also gives the right of the custom permission **Send Invitations**.
+- An active AutoSurvey subscription.
+- Read access to the campaign.
 
 ## Steps
 
@@ -29,7 +33,7 @@ A banner shows the schedule and the name of the admin who set it. Select **Cance
 - The send runs as the owner of that hourly job. The audit row names the admin who set the schedule.
 - A failed send is not sent again.
 - The email subject and body are required. The campaign must be linked to a form and have delivery enabled.
-- A survey link of the campaign must not expire before the send. {/* CHECK: the exact rule in the code is about a link expiry date. */}
+- The send time must be before the first expiry of a survey link of the campaign. A link lasts 14 days after AutoSurvey makes it. A later time is refused with "A survey link of this campaign expires on …".
 
 ## When the send runs
 
@@ -41,7 +45,7 @@ The checks run on the day of the send: opt-outs, the email opt-out list, the dai
 | --- | --- |
 | The email went late | Up to 1 hour is normal. |
 | The send failed | Read the banner. Or select **Send** to see the reason. Then schedule again. |
-| You cannot schedule | Check the four rights above. |
+| You cannot schedule | Check the rights above. |
 
 ## Related
 

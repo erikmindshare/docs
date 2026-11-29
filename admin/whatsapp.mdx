@@ -7,10 +7,9 @@ description: Set up WhatsApp invitations and reminders through Twilio, add an ap
 
 AutoSurvey can send survey invitations and reminders by WhatsApp. It uses the WhatsApp sender of your Twilio account. Each message is a template that WhatsApp approved.
 
-<Note>
-{/* CHECK: A real WhatsApp message through Twilio is NOT MEASURED YET (2.3 WhatsApp notes, Known limits). Confirm before you publish. */}
-The release notes say that no real WhatsApp send through Twilio is measured yet. Test with one number before you send to a list.
-</Note>
+<Tip>
+Send a test message before you send to a list. Under **Send a test message by WhatsApp**, type a **Mobile number**. Select **Send test message**. AutoSurvey sends the default invitation template to this number.
+</Tip>
 
 ## Who this page is for
 
@@ -23,7 +22,7 @@ An admin who has a Twilio account and a WhatsApp sender.
     In AutoSurvey Setup Home, turn on **Text messages**.
   </Step>
   <Step title="Set up the Twilio sender">
-    Set up Twilio as the text sender. The sender "My own Flow" does not carry WhatsApp. {/* CHECK: the exact name of the sender choice in the UI. */}
+    In Setup, Text Messaging, under **How texts are sent**, select **Twilio**. WhatsApp needs the Twilio sender. The choice **My own Flow** does not send WhatsApp.
   </Step>
   <Step title="Turn on WhatsApp">
     Open **Setup**, **Text Messaging**. Turn on **WhatsApp messages**. Type the **WhatsApp number of your Twilio sender**. Select **Save WhatsApp settings**.
@@ -41,7 +40,7 @@ An admin who has a Twilio account and a WhatsApp sender.
     Add the template in the **Templates** table. Select **Map variables** and say what each variable is. Exactly one variable must be the survey link. Select **Default for invitations** or **Default for reminders** if you want it to be the default.
   </Step>
   <Step title="Type the estimated price">
-    Type the price of one message in Setup, Text messaging. {/* CHECK: the label of the price field. */}
+    Type the price of one message in **Estimated price of one message (USD)**. If you leave it blank, the send screen shows no amount.
   </Step>
 </Steps>
 
@@ -51,26 +50,25 @@ Choose WhatsApp under **Text by** in the campaign send and in the list send. The
 
 The Flow action **Send Survey Invitation** takes **Send Channel** = WhatsApp.
 
-The **Sends** tab counts WhatsApp messages. The detail of an invitation shows the template, and **Delivered** or **Read**. {/* CHECK: the exact status words on the invitation detail. */}
+The **Sends** tab counts WhatsApp messages. The detail of an invitation shows the template, and the delivery status, for example **Delivered to the phone** or **Read**.
 
 ## Limits
 
 - Only text templates, and text templates with reply buttons. No free message, picture, file, card, list or link button.
 - The org has one WhatsApp sender. A Messaging Service is not a WhatsApp sender.
-- The channel rule **Auto** does not choose WhatsApp. {/* CHECK: confirm in AsaChannelDecision. */}
-- The site guest path does not send WhatsApp. {/* CHECK */}
+- The **Send Channel** value **Auto** of the Flow action chooses Email or SMS. It does not choose WhatsApp.
+- A Flow that a site guest, a community user or an automated process runs does not send WhatsApp. The row gets the reason `NO_TEXT_SENDER`.
 - Meta does not deliver a Marketing template to a United States number. The send screen counts the +1 numbers for you. +1 is also Canada.
 - The price is an estimate.
-- Use one template for each Flow. About 90 templates in one bulk call fail. {/* CHECK: the 90 limit comes from the outline only. */}
 
 ## Opt-out words
 
 | A person sends | What AutoSurvey stops |
 | --- | --- |
-| STOP by WhatsApp | WhatsApp only {/* CHECK: confirm against the callback code. */} |
-| STOPALL | WhatsApp and SMS {/* CHECK */} |
+| STOP by WhatsApp | WhatsApp only |
+| STOPALL, by WhatsApp or by SMS | WhatsApp and SMS |
 
-For a Mexican or a Brazilian number, a STOP from the other digit form of the number also applies. {/* CHECK */}
+For a Mexican or a Brazilian number, a STOP also applies to the other digit form of the number. For Mexico, these are +521 and +52 with the same 10 digits. For Brazil, these are the number with and without the 9 after the area code.
 
 A reply that needs a decision waits in **Text Opt-outs**. Examples are a STOP that covers more than one channel, and a STOP from an unknown number. WhatsApp messages to numbers that can be this person wait until you decide.
 
@@ -83,7 +81,6 @@ A reply that needs a decision waits in **Text Opt-outs**. Examples are a STOP th
 | "Price not set" | Type the price in Setup, Text messaging. |
 | Messages wait | A reply waits for your decision in **Text Opt-outs**. |
 | "WhatsApp is turned off" in the send screen | Choose SMS, or turn on WhatsApp in Setup, Text messaging. |
-| Review Kind shows an API name | See [Upgrade to 2.3](/support/upgrade-to-2-3). |
 
 ## Related
 

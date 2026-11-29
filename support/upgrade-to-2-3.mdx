@@ -21,12 +21,11 @@ These changes apply to an upgraded org with no switch. Read each row. Do the act
 
 | Change | What you do |
 | --- | --- |
-| An answer from an email link is final after 5 seconds. If a mail scanner opens 2 or more links in less than 60 seconds, no answer counts. | Nothing. Use this when a customer asks about a missing email answer. |
+| An answer from an email link is final 5 seconds after the click. If 2 or more links with different answers open less than 60 seconds apart, no answer counts. A mail scanner can do this. | Nothing. Use this when a customer asks about a missing email answer. |
 | An email with the first question shows the question text and the end labels of a 0 to 10 scale. | Check email bodies that hold `%%EMBED_Q1%%`. |
 | A question with real answers cannot be removed. | Keep the question, or make a new survey. |
 | The value `Embed` can be missing in **Source** of Survey Submission. | Add the value `Embed`. 2.3 starts the survey without it. |
-| `OptOutUnmatched` and `OptOutScope` are inactive values of **Review Kind**. | Add the 2 values in Object Manager. Set the labels. Do not change the API names. |
-| The value `SUBMITTED` is missing in **Purpose of AI Image**. | Add the value, or upload the picture. See [AI pictures](/admin/ai-pictures). |
+| The value `SUBMITTED` is missing in the picklist **Purpose** of **AI Image**. | Add the value, or upload the picture. See [AI pictures](/admin/ai-pictures). |
 | The survey header has no workspace line. | Nothing. The name is on the counts line. |
 | A new Platform Cache partition, QuestionEditor, is added. | Nothing. The editor works with no cache space. |
 | Words on the admin screens changed. | See [Words that changed](/support/words-that-changed). |
@@ -48,8 +47,3 @@ The 2.3 release notes say that an admin turns on the editor in Setup Home. This 
 ## Interview Mode does not turn reminders on
 
 When you create a survey with the interview, it saves a reminder schedule. It does **not** turn the schedule on. Turn it on in the **Send** tab. See [Reminders](/reminders).
-
-## Limits
-
-{/* CHECK: the Embed, Review Kind and SUBMITTED picklist rows come from the release notes. They were not tested on an upgraded org. */}
-{/* CHECK: the "after the 5 seconds" rule for email answers (gh#5378) was read from the notes only. */}

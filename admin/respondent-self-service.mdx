@@ -18,7 +18,7 @@ For the rules about who can stop and come back, see [Save and come back](/save-r
 1. Open the AutoSurvey **Setup** tab.
 2. Find **Respondent self-service**.
 
-The feature is **On** by default, after an install and after an upgrade. {/* CHECK: the release gap list says "turn on". The code (gh#6977) sets the default to On. Confirm with the product owner. */} The switch assigns no permission set.
+The feature is **On** by default, after an install and after an upgrade. The switch assigns no permission set.
 
 Each survey can turn it off on its **Settings** tab.
 
@@ -30,7 +30,7 @@ The emails use the same live-sending setting as reminders. If live sending is of
 
 | Part | What the respondent sees | When |
 | --- | --- | --- |
-| Finish later | A **Finish later** button | The survey has 4 or more screens. {/* CHECK: the number 4 comes from the gap list. The runner code was not read for it. */} |
+| Finish later | A **Finish later** button | The survey has 4 or more screens. |
 | Copy of answers | **Email me a copy of my answers** | After a submit, when the person opened the survey from an invitation. |
 | Response PDF | Nothing. Staff with Raw Response Access hold the private file. | A response that has an invitation. |
 
@@ -42,9 +42,8 @@ The emails use the same live-sending setting as reminders. If live sending is of
 - An open link gives Finish later on the same device only. It sends no email and makes no PDF.
 - A Finish later email can delay the next reminder by up to 24 hours.
 - A Masked Text answer shows the mask. A signature reads "Signature captured".
-- No screen offers the download of the PDF. A user does not find the file in Files or on the record. {/* CHECK: confirm that 2.3 has no screen for the PDF. */}
+- No screen offers the download of the PDF. A user does not find the file in Files or on the record.
 - A response from the time when the switch was off gets no PDF. An internal user gets none.
-- The translations had no review by a native reader. {/* CHECK: the source is the gap list only. */}
 - An uninstall keeps the PDF files.
 
 <Warning>
@@ -58,7 +57,7 @@ On a shared device, the next person who opens the same survey link sees the save
 | No email came | Live sending is off, or the limit is reached. |
 | The next reminder is late | A Finish later email can delay it by up to 24 hours. |
 | Another person saw my answers | A shared device with an open link. |
-| Where is the PDF | There is no screen for it in 2.3. |
+| Where is the PDF | No screen shows the PDF. |
 
 ## Related
 

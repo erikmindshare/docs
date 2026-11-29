@@ -25,7 +25,7 @@ The switch assigns the permission set **AutoSurvey_Capacity_Rules**. Do not assi
 
 | Rule | Where you set it | Notes |
 | --- | --- | --- |
-| Response limit | The **Response Limit** field of the survey record | Leave it blank for no limit. {/* CHECK: no screen in the survey workspace sets the response limit in the code that I read. The field Suite__c.Response_Limit__c has help text. Confirm where the author sets it. */} |
+| Response limit | The dialog **Stop accepting responses?**. Select **Schedule close**, then type the number in **or after this many responses**. | The field shows only while Capacity rules is on. You need the permission to close a survey. Leave it blank for no limit. |
 | Open time | **Settings** tab, card **Responses**, **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
 | One response per | **Settings** tab, card **Responses**, **One response per** | Choices: **No limit**, **Email address question**, **Link value**. |
 | Option limits | The option limits panel, **Limit each option** | Set a number for each option. Leave a box blank for no limit. |
@@ -41,7 +41,7 @@ AutoSurvey stores a hash of the key. It does not store the address in the rule.
 
 ### Option limits
 
-Set **Full option** to choose what a respondent sees when an option is full: the option shows as **Full**, or the option is hidden. {/* CHECK: the radio group has the label Full option and the choice Hide. The label of the other choice was not read. */}
+Set **Full option** to choose what a respondent sees when an option is full: **Show as full** or **Hide**.
 
 If a respondent picks an option that fills up while the respondent answers, the survey says: "This choice just filled up. Please pick another."
 
@@ -64,7 +64,7 @@ If the owner is not an active user, the active AutoSurvey Admins get the notices
 
 ## Limits
 
-- The one-response rule does not check responses from before you set the rule (gh#6451). {/* CHECK: taken from the release gap list; the code comment was not read. */}
+- The one-response rule does not check responses from before you set the rule.
 - A sheet re-populate and a new release keep the option limits.
 - The count on the survey can be lower than the number of rows. Test, ignored and held responses are not counted.
 

@@ -13,7 +13,7 @@ The tools are:
 - The **Logic map**.
 - **What if…**
 - **Test all paths**.
-- **After this screen, go to**. {/* CHECK: the label After this screen, go to was not found in the screens that I read. It comes from the gap list. */}
+- **After this screen, go to…** on a single-select question. It does not show on the last screen.
 
 ## Turn on Logic tools
 
@@ -32,7 +32,7 @@ Open the **List** view of a survey and select the logic map.
 
 - Each box is a screen.
 - Each arrow is a step that the survey can take, with the rule that decides it.
-- A red arrow is a route with no ending. {/* CHECK: the red arrow is from the gap list. The map code was read only in part. */}
+- A red arrow goes to the default completion page. The respondent sees that page when no ending rule matches.
 - Select an arrow to edit its rule.
 
 The map reads the rules as text. It does not run the survey.
@@ -47,8 +47,7 @@ Select **Test all paths** to try each set of answers that the rules read. Above 
 
 ## Limits
 
-- The logic tools do not show in the One question editor. {/* CHECK: the editor is hidden in 2.3 (gh#6886). */}
-- A Show If rule on a section hides each question of its screen in "one question on each screen" mode (gh#6394). {/* CHECK: from the gap list. */}
+- With **One per screen**, or with **Adapt to device** on a phone, each question shows on its own screen. A Show If rule on a section or on a screen still applies to each question of that screen.
 - You can rename an option and the rule still works. The import stores the option, not its label.
 
 ## The route of a response
