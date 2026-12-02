@@ -32,7 +32,7 @@ You can use the interview only on a draft that you own.
 
 ## The interview screens
 
-Each screen asks about one topic, or asks a question from your brief. A screen shows the question, the choices, **What it does**, **Why we ask** and, when a page exists, **Learn more**. The recommended choice has the **Recommended** badge. Some topics have no pre-selection, so you must click a choice.
+Each screen asks about one topic, or asks a question that the AI wrote from your brief. A screen shows the question, the choices, **What it does**, **Why we ask** and, when a page exists, **Learn more**. The recommended choice has the **Recommended** badge. Some topics have no pre-selection, so you must click a choice.
 
 On each screen you can also:
 
@@ -40,50 +40,56 @@ On each screen you can also:
 - Click **Don't ask me about this again**. The interview does not ask you about that topic again.
 - Click **Build it with what I told you**. AutoSurvey keeps the answer on this screen and goes to **We have enough**.
 
-The step list beside the screens shows the topics. You can click an answered topic to change the answer. **Not planned** lists the topics that the interview did not plan, and **Ask me about this** adds one. **Go to the end →** opens the last screen.
+The step list beside the screens shows the topics. You can click an answered topic to change the answer. See [The list of steps](#the-list-of-steps).
 
 If a topic needs a feature that is turned off in your org, the screen says so. If you can turn features on, a button opens AutoSurvey Setup in a new tab. If you cannot, **Copy a message to your admin** copies a message for your admin. **Continue without it for now** goes on.
 
 ## Questions from your brief
 
-Before the interview builds the survey, the AI reads your brief. It can ask a few questions about what the brief says. These are the **questions from your brief**. They are not topic settings. Each answer changes the plan that the AI uses to build the survey.
-
-Example: your brief says "reach the nurse manager". The AI can ask who gets a low score.
+The AI reads your brief and the draft. It can ask its own questions about them. The screen says: "The AI read your brief and the draft, and it asks this question. You can skip any question."
 
 A question from your brief has:
 
-- The question, and the words from your brief that caused it.
-- The choices that the AI wrote. Some questions let you pick more than one choice.
-- **No, I do not want this**, always last. Pick it if you do not want the feature in the survey. The AI then does not add it. You can type a reason in the box.
-- **Skip**. Skip decides later. The AI does not use the question now, and it does not remove the feature.
+- The question, and the choices that the AI wrote. Some questions say "You can select more than one."
+- **Why we ask**, when your brief has words about the question. Open **Show the wording from your brief** to read them.
+- **Do not add this to the survey**, after the choices of the AI. Pick it if you do not want the feature in the survey. When the AI wrote its own "no" choice, the screen does not add this choice.
+- **Something else**, as the last choice on some questions. Type your own answer in its box.
+- **Add a detail**, a box for your own words.
+- **Skip**. Skip decides later. The AI does not use the question now.
 
-Some questions from your brief ask for a fact, for example the address of an event. A fact question has no **No, I do not want this** choice. Leave it empty or click **Skip**.
+Most answers change no setting. They help the AI pick the questions and plan the survey.
 
-To change an answer, click the question in the list of steps.
+Some questions ask for a fact, for example an address. A fact question has no **Do not add this to the survey** choice. You type the fact in the box.
 
 ## The list of steps
 
-The list beside the screens shows each step of the interview. A tick shows an answered step. Click an answered step to change the answer.
+The list beside the screens shows each step of the interview. Click an answered step to change the answer.
 
 | Item | What it does |
 | --- | --- |
-| **N answers wait** and **Update now** | The AI has not used these answers yet. **Update now** sends them in one AI call. The AI then changes the next questions. If you do not click it, the AI uses the answers when it builds. |
+| **N answers wait** and **Update now** | The AI has not used these answers yet. **Update now** sends them in one AI call. |
 | **Build it with what I told you** | Stops the questions. The AI builds the survey from your answers so far. |
-| **Not planned** | The topics that the interview did not plan. **Ask me about this** adds one. |
 | **Go to the end →** | Opens the last screen. |
+| **Not planned** | The topics that the interview did not plan. Click **+ Add** on a topic to add it to the interview. |
 
 ## Ask more questions
 
-If the AI rates your survey complex, the interview can offer more questions. The panel says why the AI rated the survey complex, for example many audiences or many follow-up actions.
+If the AI rates your survey complex, the interview can offer more questions. The panel says why the AI rated the survey complex.
 
 - **Yes, ask more**. The AI asks up to 3 more questions now. This is one AI call. Your answers give the AI a better plan for the survey.
 - **No, keep it as it is**. The interview goes on with the questions it has. The AI builds the survey from your answers.
 
-You can also click **Ask me more** at the end of the interview.
+At the end of the interview, you can still click **Ask me more**.
 
 ## Premium for this survey
 
-If the AI rates your survey complex and your org is not on the Premium tier, the interview can offer Premium for this one survey. The panel says why the AI rated the survey complex. When AutoSurvey has a cost estimate, the panel shows the cost of each AI run on the Premium tier and on your current tier.
+The interview can offer the Premium tier for this one survey. It does this when all of these are true:
+
+- The AI rates your survey complex.
+- Your AI tier is not Premium.
+- The Premium tier is active in your org.
+
+The panel says why the AI rated the survey complex. When AutoSurvey has a cost estimate, the panel shows the cost of each AI run on the Premium tier and on your current tier.
 
 - **Yes, use Premium**. A stronger AI model makes the interview plan, the changes and any rebuild of this survey. Only this survey uses it.
 - **No, keep my tier**. The interview goes on with the AI model of your current tier. The survey can be simpler.
@@ -127,12 +133,13 @@ The interview screen has no **Undo** button after **Apply**.
 
 Some choices need work that the interview cannot do. After Create, the survey builder shows a **Set up next** list. Each card has:
 
-- A title, and one sentence that says what to do and why.
-- Who does it: **You, or an admin** or **An admin**.
-- A link to the page where you do it. Some pages open with the survey. Other pages tell you which survey to pick.
-- The example flows of the package, when there are some.
-- A state: **Done**, **Needs setup** or **Feature is off**. AutoSurvey reads the real setting to find **Done**.
-- **Dismiss** and **Don't suggest this again**. **Don't suggest this again** applies to this survey only.
+- A state, a title, and what to do and why.
+- Who does it: **You, or an admin**, **An admin** or **AutoSurvey**.
+- The steps, and a button that opens the page where you do the step.
+- **How to do it**, a link to the help page of the topic.
+- **Dismiss** and **Don't suggest this again**.
+
+For each card and its steps, see [Set up next](/set-up-next).
 
 ## Survey basics
 
@@ -140,7 +147,7 @@ The interview can also ask four basic questions about the survey.
 
 **Survey type.** The type picks the question style and the default report. If you type a type that AutoSurvey does not know, the AI uses the general survey guidance.
 
-**Who answers it.** The people who answer decide how the AI words the questions. For example, a question for staff can be more direct than a question for customers. The "what decision" question is now a goal question that the AI writes for your brief.
+**Who answers it.** The people who answer decide how the AI words the questions. For example, a question for staff can be more direct than a question for customers.
 
 **Length.** A shorter survey gets more answers. A longer survey gets more detail. The AI changes the questions to fit the length that you pick.
 
@@ -150,6 +157,7 @@ The interview can also ask four basic questions about the survey.
 
 - [Rounds](/rounds)
 - [Audiences](/audiences)
+- [Lead capture](/lead-capture)
 - [Low-score alerts](/alerts/low-score)
 - [Bot check](/bot-check)
 - [Rewards](/rewards)
