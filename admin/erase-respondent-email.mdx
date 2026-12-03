@@ -1,0 +1,135 @@
+---
+title: Erase Respondent Email
+description: The Flow action "AutoSurvey: Erase Respondent Email" removes an email address from AutoSurvey data. Who can run it, its inputs and outputs, its limits, and what it keeps.
+---
+
+# Erase Respondent Email
+
+Use the Flow action **AutoSurvey: Erase Respondent Email** when a person asks you to erase their data. The action removes one email address from the AutoSurvey records of your org.
+
+In Flow Builder, the action is in the **AutoSurvey** category. Its label is **AutoSurvey: Erase Respondent Email**.
+
+<Note>
+This action is in AutoSurvey 2.3.
+</Note>
+
+## What the action does
+
+For each email address, the action does these steps:
+
+- It removes the email from survey registrations.
+- It removes the respondent email from survey invitations.
+- It removes the respondent identity from survey submissions. The answers stay.
+- It removes the survey consent fields from each Contact and Lead with that email. The Contact or Lead stays.
+- It cancels the booking places that the person holds.
+- It deletes the text messages and text attempts of the address.
+- It deletes the document requests of the person, with their items and files.
+- It removes the email from the reminder log rows of the erased invitations. The log rows stay.
+
+After the action, the person can answer a one-response survey again.
+
+The action does not match on case or on spaces at the start or end. `Ana@Example.com ` and `ana@example.com` are the same address.
+
+## Who can run the action
+
+The action checks the user who runs the Flow. The user must meet both of these conditions:
+
+1. The user is an internal Salesforce user (user type Standard).
+2. The user has the **Delete Submission** custom permission.
+
+The action refuses all other users. For example, it refuses a site guest user, an Experience Cloud (community) user, the Automated Process user and a scheduled job. A refused address gets the outcome `REFUSED`.
+
+The **AutoSurvey Support Permissions** permission set (API name `Super_User`) includes the **Delete Submission** custom permission. You can also add the custom permission to your own permission set.
+
+<Warning>
+The action deletes and removes personal data. You cannot undo it. Give the **Delete Submission** permission only to the users who handle erasure requests.
+</Warning>
+
+## Input
+
+| Label | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| Email | Text | Yes | The email address of the respondent. Case and spaces at the start or end do not matter. |
+
+## Outputs
+
+The action gives one result for each input, in the same order as the inputs.
+
+| Label | Type | Meaning |
+| --- | --- | --- |
+| Outcome | Text | `ERASED`, `BAD_EMAIL`, `REFUSED` or `FAILED`. See [Outcomes](#outcomes). |
+| Message | Text | Why the action did not erase the address. It is empty when the outcome is `ERASED`. |
+| Registrations Scrubbed | Number | The number of registrations whose email the action removed. |
+| Invitations Scrubbed | Number | The number of invitations whose respondent email the action removed. |
+| Submissions Scrubbed | Number | The number of submissions whose respondent identity the action removed. The answers stay. |
+| Contacts Scrubbed | Number | The number of Contacts whose survey consent fields the action removed. The Contact stays. |
+| Leads Scrubbed | Number | The number of Leads whose survey consent fields the action removed. The Lead stays. |
+| Bookings Released | Number | The number of held booking places that the action cancelled. |
+| Text Rows Deleted | Number | The number of text messages and text attempts that the action deleted. |
+| Text Rows Deferred | Number | The number of text rows that the action did not delete, because a send is in progress or a reply waits for review. Run the action again later. |
+| Document Requests Erased | Number | The number of document requests that the action deleted, with their items and files. |
+| Rewards Deferred | Number | The number of rewards that the action did not change, because a send is in progress. Run the action again later. |
+| Note | Text | What an admin must examine. It is empty when there is nothing to examine. See [The Note output](#the-note-output). |
+
+The count outputs have a value only when the outcome is `ERASED`.
+
+### Outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| `ERASED` | The action erased the address. Read the **Note** output too. |
+| `BAD_EMAIL` | The input is not a valid email address. The action changed nothing. |
+| `REFUSED` | The action did not erase the address. The **Message** output gives the reason: the user cannot erase data, or this run reached its limit. |
+| `FAILED` | The erasure did not complete. The action changed nothing for this address. The **Message** output gives the error type. |
+
+A failure on one address does not stop the other addresses. The action rolls back only the address that failed.
+
+### The Note output
+
+The **Note** output can contain one or more sentences:
+
+- A sentence about rewards. It tells you when the action could not complete the reward step.
+- A sentence about the match of the email on Contacts and Leads. It tells you when the action could not do a full match.
+- A sentence that starts with `QUEUED`. It tells you that the address has many invitations. The action erased only the first 1,000 invitations, and the counts are for those 1,000 only. Queued Apex jobs erase the remaining invitations.
+
+If you see a `QUEUED` sentence, look for a failed job on the **Apex Jobs** page in Setup. Also look for a warning row `ERASURE_WINDOW_NOT_QUEUED` in Log History. If you find one of these, run the action again for the same address.
+
+<Warning>
+Do not read `ERASED` as "all done". Always read the **Note** output and the deferred counts.
+</Warning>
+
+## Limits
+
+- One run erases a maximum of 5 addresses. The action refuses the other addresses with the outcome `REFUSED`. Run the action again for those addresses.
+- Before each address after the first, the action makes sure that enough queries and DML statements are left in the transaction. If not, it refuses the remaining addresses with the outcome `REFUSED`. Run the action again for those addresses.
+- An email address can have a maximum of 254 characters.
+
+When Salesforce runs many Flow interviews together, it can send their inputs to the action in one run. The limit of 5 addresses applies to that run.
+
+## What the action does not erase
+
+- **The email opt-out.** The action keeps the email suppression row (`Survey_Email_Suppression__c`). AutoSurvey never sends email to an address that opted out. The action also does not add an opt-out.
+- **The survey answers.** The submission and its answers stay. The action removes only the identity of the respondent.
+- **The Contact or Lead record.** The record and its Email field stay. The action removes only the AutoSurvey survey consent fields.
+- **Phone data.** The action does not change `Survey_Phone__c` or its consent history.
+- **Rows that wait.** A text row with a send in progress or a reply that waits for review stays. A reward with a send in progress stays. The **Text Rows Deferred** and **Rewards Deferred** outputs count them. Run the action again later.
+
+## Example: a Screen Flow for an erasure request
+
+This Flow lets an admin type one email address and see the result.
+
+1. In Setup, open **Flows** and click **New Flow**. Select **Screen Flow**.
+2. Add a **Screen** element. Add a **Text** input with the label `Email address`.
+3. Add an **Action** element. Search for **AutoSurvey: Erase Respondent Email**.
+4. Set the **Email** input to the `Email address` value from the screen.
+5. Add a **Screen** element after the action. Add a **Display Text** component.
+6. In the Display Text, show the **Outcome**, **Message** and **Note** outputs of the action. Also show the counts that you need, for example **Submissions Scrubbed** and **Text Rows Deferred**.
+7. Save and activate the Flow.
+8. Give the Flow only to users who have the **Delete Submission** permission.
+
+To erase from a record-triggered or autolaunched Flow, use the same action. The Flow must run as an internal user with the **Delete Submission** permission. The action refuses the Automated Process user and a scheduled job.
+
+## Related pages
+
+- [Security & Privacy](/admin/security-and-privacy)
+- [Document Request Security & Privacy](/document-request/security-and-privacy)

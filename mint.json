@@ -100,7 +100,8 @@
         "admin/scoring-and-alerts",
         "admin/installation-and-permissions",
         "admin/objects-permissions-layouts",
-        "admin/security-and-privacy"
+        "admin/security-and-privacy",
+        "admin/erase-respondent-email"
       ]
     },
     {
