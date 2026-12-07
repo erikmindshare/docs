@@ -36,9 +36,12 @@ that, a release only ever **adds** fields. Each survey can turn its reporting ob
 
 ## If I delete a question, does its data go away?
 
-**No — and this catches people out.** Because a release only adds, removing a question from your
-survey leaves its reporting field and every answer already collected exactly where they are. If you
-must remove collected data, that's an ordinary Salesforce admin task. See
+**No.** On a released survey, AutoSurvey does not let you remove a question that has answers. The
+change does not save, and the message says *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from **Try it** do not count as answers.
+
+You can remove a question from a survey that was never released, or a question that has no answers.
+A release only adds, so a reporting field that the question already has stays. If you must remove
+collected data, that's an ordinary Salesforce admin task. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts).
 
 ## Can I change a survey that's already collecting responses?

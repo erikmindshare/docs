@@ -38,7 +38,7 @@ This is the part worth being precise about, because it decides whether your repo
 | --- | --- |
 | You added a question | Adds a reporting field |
 | A question is unchanged | Leaves its field exactly as it is |
-| You deleted a question | **Nothing.** The field stays, with its data |
+| You removed a question | **Nothing.** The field stays. (A released survey does not let you remove a question that has answers.) |
 | You reworded a question | The field keeps its API name |
 
 <Note>
@@ -48,10 +48,10 @@ This is the part worth being precise about, because it decides whether your repo
 </Note>
 
 <Warning>
-  The consequence is the honest one: **deleting a question does not delete its column or its data.**
-  If a question was collecting something you must not keep, removing it from the sheet is not
-  enough — the field and the answers already collected are still there, and removing them is an
-  ordinary Salesforce admin task.
+  **On a released survey, you cannot remove a question that has answers.** AutoSurvey refuses the
+  change and says *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from **Try it** do not count as answers. If a question was
+  collecting something you must not keep, removing the answers already collected is an ordinary
+  Salesforce admin task.
 </Warning>
 
 <Warning>
