@@ -58,9 +58,11 @@ AutoSurvey signs in to your org as the user who releases a survey, to add the re
 the survey.
 
 1. The user holds **Self Org Access**. The Full Admin, Operator and Support groups contain it.
-2. The user clicks **Authorize AutoSurvey** one time on the **AutoSurvey Sign-In** row of Setup Home,
-   then clicks **Allow**. Until then, the first release fails. See
-   [Setup Home](/admin/setup#self-org-sign-in).
+2. The user clicks **Authorize AutoSurvey** one time on the **AutoSurvey Sign-In** row, then clicks
+   **Allow**. Until then, the first release fails. The row is in two places:
+   - A Full Admin uses the row on Setup Home. See [Setup Home](/admin/setup#self-org-sign-in).
+   - An Operator or a Support user cannot open Setup. The release dialog shows the same row when the
+     sign-in check fails. Click **Release** in the survey header to open the dialog.
 
 You do not need to assign **Self Org JWT Access**. It is deprecated and gives no access.
 
