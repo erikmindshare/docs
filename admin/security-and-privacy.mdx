@@ -167,7 +167,7 @@ instructions. The legal pack below states our commitments in full.
 - **Survey responses stay in your own Salesforce org.** They are stored in AutoSurvey's managed
   objects (and an optional customer-owned reporting object, which each survey can turn off). Responses are **not** sent to
   Mindshare Studio and are **not** stored on the AutoSurvey server. By default, no response goes to an
-  AI service. Three optional features send answer text to an AI model; see [AI features](#ai-features).
+  AI service. Four optional features send answer text to an AI model; see [AI features](#ai-features).
 - **Survey design content** (the questions you author, whether via AI generation in Salesforce or
   the Google Sheets add-on) is processed in your org and, where the Sheets add-on is used, hosted in
   our managed Google Workspace.
@@ -181,7 +181,7 @@ The AI features that build a survey (question generation, design and images) sen
 **survey design content you author** to an AI provider (OpenAI or Anthropic, depending on the model
 selected). They send no respondent answer.
 
-Three optional features send the **text of respondent answers** to an AI model. Each is off until an
+Four optional features send the **text of respondent answers** to an AI model. Each is off until an
 admin turns it on. Each of them uses only a Salesforce Einstein model in your org, never OpenAI or
 Anthropic:
 
@@ -189,9 +189,10 @@ Anthropic:
 | --- | --- | --- |
 | **AI reads answers** (translation of text answers) | Only while the switch **AI reads answers** is on. The default is off. AutoSurvey reads the switch again at each send. | The text answers to translate. |
 | **AI follow-up questions** | Only while **AI follow-up questions** and **AI reads answers** are both on. The default is off. | The survey question, the answer of the person, and the goal that the survey owner wrote. |
+| **AI themes** | Only while **AI reads answers** is on for the org and for the survey. Both are off by default. A person starts it for one written question on the **Results** tab. If that person turns on the hourly update, AutoSurvey also sends new answers each hour. It does not run on an Anonymous survey. | The survey question, a sample of its written answers and the names of its current themes. AutoSurvey replaces the email addresses and phone numbers that it finds. Other personal details that a person typed are sent. Masked Text answers are not sent. |
 | **Fraud & Quality Shield** AI review | Only when a Shield policy has AI review on. The default is off. An hourly job sends the reviews. | The open-text answers of a response that the Shield reviews. |
 
-Analytics ("Insights") and export run inside your org with no AI. In
+Export and all other analytics ("Insights") run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey
 uses our managed key and meters token usage through the AutoSurvey server.
 
