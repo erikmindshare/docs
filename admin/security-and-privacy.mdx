@@ -193,6 +193,12 @@ too. Each of the four uses only a Salesforce Einstein model in your org, never O
 | **AI themes** | A person starts it for one written question on the **Results** tab. If that person turns on the hourly update, AutoSurvey also sends the same data for new answers each hour. It does not run on an Anonymous survey. | The survey question, a sample of its written answers, the score group of each of those responses (negative, middle, positive or none), and the names and descriptions of its current themes. AutoSurvey replaces the email addresses and phone numbers that it finds. Other personal details that a person typed are sent. Masked Text answers are not sent. |
 | **Fraud & Quality Shield** AI review | Only when a Shield policy has AI review on and **AI reads answers** is on. The default is off. An hourly job sends the reviews. | The open-text answers of a response that the Shield reviews. |
 
+If a question collects personal data, turn on **Collects personal data** for that question. All four
+features then leave out the answers to it. A mark on any version of the question counts for all its
+versions, and also for answers that people gave before you set the mark. The mark does not remove
+what Einstein received before that, or themes that are already saved. A person can also type personal
+data in the answer to a question with no mark, and that answer can be sent.
+
 Export and all other analytics ("Insights") run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey
 uses our managed key and meters token usage through the AutoSurvey server.
