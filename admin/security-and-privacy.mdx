@@ -193,6 +193,14 @@ Anthropic:
 | **AI themes** | A person starts it for one written question on the **Results** tab. If that person turns on the hourly update, AutoSurvey also sends the same data for new answers each hour. It does not run on an Anonymous survey. | The survey question, a sample of its written answers, the score group of each of those responses (negative, middle, positive or none), and the names and descriptions of its current themes. AutoSurvey replaces the email addresses and phone numbers that it finds. Other personal details that a person typed are sent. Masked Text answers are not sent. |
 | **Fraud & Quality Shield** AI review | Only when a Shield policy has AI review on and **AI reads answers** is on. The default is off. An hourly job sends the reviews. | The open-text answers of a response that the Shield reviews. |
 
+One optional feature reads a **photo of an identity document**, not survey answers. **AI checks
+documents** is off by default, and it also needs **AI reads answers** on for the org. After the person
+who uploads the document agrees, your org sends one photo of it to the model that the admin chose:
+Salesforce Einstein, or a model in your own OpenAI or Anthropic account. AutoSurvey never uses its
+hosted AI for a document. Your org does not store the name, the document number or the birth date from
+the photo. AutoSurvey deletes what the check read 90 days after staff accept or reject the document, or
+after 180 days with no decision. The AI service can keep a copy under its agreement with you.
+
 Export and all other analytics ("Insights") run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey
 uses our managed key and meters token usage through the AutoSurvey server.
