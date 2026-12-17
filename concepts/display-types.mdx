@@ -6,7 +6,7 @@ description: "The Display Type column picks the input control for each question 
 
 Every row in the **Questions** sheet has a **Display Type** — the kind of control the respondent
 sees and the kind of value it collects. You pick it from the dropdown in the `Display Type` column
-(the allowed values live on the **DisplayTypes** tab).
+(the allowed values live on the **Display Types** tab).
 
 In the AutoSurvey question editor, open a question and go to **Answer & options**. The
 **Display type** control is a grid of icon tiles in groups: Text, Number, Date & time, Choice,
@@ -39,7 +39,7 @@ both are kept as written.
 
 <Warning>
   `Masked Text` masks the input in the survey, but the answer is stored as plain text unless the
-  mapped reporting field is itself an encrypted Salesforce field. Don't use it to collect regulated
+  answer field is itself an encrypted Salesforce field. Don't use it to collect regulated
   secrets expecting encryption at rest. See [Security & Privacy](/admin/security-and-privacy).
 </Warning>
 
@@ -126,19 +126,18 @@ See [Display Properties](/concepts/display-properties).
 Tune uploads with `multiple`, `maxSizeMb` and `accept` in Display Properties:
 
 ```json
-{"multiple": true, "maxSizeMb": 10, "accept": ".pdf,.png"}
+{"multiple": true, "maxSizeMb": 3, "maxFiles": 4, "accept": ".pdf,.png"}
 ```
 
 <Warning>
-  **A `maxFiles` property is accepted, but not currently enforced.** Setting it is not an error —
-  it just doesn't limit anything yet: neither the upload control nor the save rejects extra files.
-  The only file-count limit that is enforced is a fixed cap of **25 files per submission**. If a
-  particular count matters to you, say so in the question's help text. `multiple`, `maxSizeMb` and
-  `accept` all work as described.
+  **One file can be 3.5 MB at most.** A higher `maxSizeMb` does not raise that limit. `maxFiles` limits
+  the files for one question, and it applies only when `multiple` is on. All upload questions together
+  take up to **25 files per submission**. With no `accept`, a question takes standard images and
+  documents. Program, script and web page files are always blocked.
 </Warning>
 
 <Note>
-  The reporting field for a `FileUpload` question holds a **filename summary**, not the file. The
+  The answer field for a `FileUpload` question holds a **filename summary**, not the file. The
   files themselves are attached to the submission record like any other Salesforce file, and follow
   your org's sharing and storage rules. A `Signature` is stored as an image in the answer itself.
 </Note>
@@ -197,9 +196,8 @@ same rule syntax as any other row. That is how you screen someone out:
 <Tip>
   You don't have to write this JSON by hand. In the AutoSurvey editor, open the screen and set
   **Screen kind** to **Ending — completes the survey** or **Ending — screens out (disqualifies)**.
-  In Google Sheets, the **Display Properties Builder** in the sidebar offers an **"Ends the survey
-  as"** choice on Terminal Screen rows — pick **Completed** or **Screened out** and it writes the
-  value for you.
+  In Google Sheets, type the value yourself: the **Display Properties Builder** in the sidebar does
+  not cover Terminal Screen rows.
 </Tip>
 
 <Warning>
@@ -229,11 +227,11 @@ moments** — and they are not checking the same list:
 
 | Where | Code | What it checks |
 | --- | --- | --- |
-| The **sidebar** in Google Sheets | `INVALID_DISPLAY_TYPE` | Whether the value appears **exactly** on **your sheet's Display Types tab** — alias spellings don't pass |
+| The **sidebar** in Google Sheets | `INVALID_DISPLAY_TYPE` | Whether the value, or the type it is an alias of, is on **your sheet's Display Types tab** |
 | **Import into Salesforce** | `UNKNOWN_DISPLAY_TYPE` | Whether **AutoSurvey can actually draw a control** for it |
 
 Both stop the import. They agree on an untouched sheet — but they are different lists, so if you
-edit the **DisplayTypes** tab they can disagree in either direction: a row you added there passes
+edit the **Display Types** tab they can disagree in either direction: a row you added there passes
 the sidebar and fails the import, and a name you deleted fails the sidebar even though the import
 would have accepted it.
 
@@ -242,11 +240,9 @@ creates anything. It lists each refused row, and **Create** stays off until you 
 row.
 
 <Note>
-  The two checks also treat a recognized-but-non-canonical spelling differently. The **import**
-  normalizes it and moves on. The **sidebar** blocks it: an alias spelling isn't exactly on the
-  Display Types tab, so it draws a blocking `INVALID_DISPLAY_TYPE` — alongside an auto-fixable
-  `NON_CANONICAL_DISPLAY_TYPE` hint that offers to rewrite it to the canonical name. Accept the fix
-  and both go away: `Long Text` becomes `LongText`.
+  Neither check blocks an alias spelling. The **import** changes it to the standard name. The
+  **sidebar** shows a `NON_CANONICAL_DISPLAY_TYPE` hint that offers to rewrite it: `Long Text` becomes
+  `LongText`. The hint does not stop anything.
 </Note>
 
 <Warning>

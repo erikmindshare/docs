@@ -1,17 +1,18 @@
 ---
 title: "Sheets to Survey"
-description: "Sheet sync, the advanced option: write your survey in Google Sheets, validate it in the sidebar, and import it into Salesforce — the bulk-editing path."
+description: "The Google Sheet, the advanced option: write your survey in Google Sheets, validate it in the sidebar, and import it into Salesforce — the bulk-editing path."
 ---
 
 
-The **Questions** tab of a survey is the main place to write and change questions. **Sheet sync**
-is an advanced option beside it: a **Google Sheet** that holds the same survey, one row per
+The **Questions** tab of a survey is the main place to write and change questions. A **Google
+Sheet** is an advanced option beside it. It can hold a copy of the same survey, one row per
 question, per section heading, per page break. The sheet is the fastest way to build something
 long, to change fifty questions at once, and to see the whole survey on one screen.
 
 ## Where the sheet comes from
 
-* **Create survey** makes a questions sheet for the new survey.
+* **Create survey** makes a questions sheet for the new survey when AutoSurvey can get one. If it
+  cannot, the survey is created with no sheet, and you can connect one later.
 * The start way **Bulk start in Google Sheet (advanced)** in **New Survey** creates the survey
   first, with a blank sheet. You name the Google accounts that can open it, comma-separated. Click
   **Create with a blank sheet**, then click **Open the sheet**.
@@ -19,8 +20,9 @@ long, to change fifty questions at once, and to see the whole survey on one scre
   sheet. Questions are edited on the Questions tab.* Click **Connect a sheet…** to paste a
   **Google Sheet URL or ID**, or click **Get New Sheet** for a new one.
 
-The **Sheet sync** button in the survey header opens the sheet. When the survey has no sheet, it
-starts the steps to connect one. The **Sheet sync** group of the **⋯** menu holds the sheet actions: **Import from sheet**, **Borrow questions from a sheet…**, **Change sheet…** and
+The **Sheet** button in the survey header opens the sheet. When the survey has no sheet, it
+starts the steps to connect one. The **Sheet** group of the **⋯** menu holds the sheet actions:
+**Update from sheet…**, **Copy to sheet…**, **Borrow questions from a sheet…**, **Change sheet…** and
 **Disconnect sheet**. The **Settings** tab card **The questions sheet** shows the sheet, with
 **See who has access** and **Share the sheet…**.
 
@@ -30,17 +32,25 @@ starts the steps to connect one. The **Sheet sync** group of the **⋯** menu ho
   comma-separated. Each account can edit the survey's questions in the sheet.
 </Note>
 
+<Warning>
+  **The sheet and the survey do not change each other by themselves.** An edit in the sheet reaches
+  the survey only with **Update from sheet…**. An edit in the app reaches the sheet only with **Copy to
+  sheet…**. Copy to sheet writes over the sheet. If the sheet has changes, it asks first, and you can
+  choose **Update from sheet first**.
+</Warning>
+
 ## The tabs
 
-AutoSurvey reads five tabs:
+AutoSurvey reads six tabs:
 
 | Tab | What it holds |
 | --- | --- |
 | **Questions** | The survey itself — one row per question or structural row. [Full column reference](/concepts/questions-sheet) |
 | **Option Sets** | Reusable choice lists. [Option Sets](/concepts/option-sets) |
-| **Display Types** | The controls the `Display Type` dropdown offers, and their type-level defaults. A fresh workbook starts with a common subset of the [full list](/concepts/display-types) |
-| **Config** | Suite-level settings |
-| **Audience Round Matrix** | Optional. Which audiences get which waves. [Matrix programs](/concepts/matrix-programs) |
+| **Display Types** | The controls the `Display Type` dropdown offers, and their type-level defaults. See the [full list](/concepts/display-types) |
+| **Config** | Settings of the whole survey |
+| **Audience Round Matrix** | Optional. Which audiences answer in which rounds. [Audiences and rounds](/concepts/matrix-programs) |
+| **Translations** | Optional. The translated texts of the survey. **Copy to sheet…** writes it |
 
 <Note>
   AutoSurvey reads only these tabs. It ignores any other tab in the workbook.
@@ -63,7 +73,7 @@ A few keys are yours:
 | --- | --- |
 | `Survey Title` | The survey's name |
 | `Response Object Api Name` | The Salesforce object responses are stored on |
-| `Has Audiences` / `Has Rounds` | Whether this suite runs as a [matrix program](/concepts/matrix-programs) |
+| `Has Audiences` / `Has Rounds` | Whether this survey has [audiences and rounds](/concepts/matrix-programs). **Update from sheet…** does not change these two. Use **Manage audiences and rounds…** in the survey menu |
 | `Auto Fix Validation` | Whether the sidebar may apply its own fixes |
 
 ## The loop
@@ -81,10 +91,12 @@ Building a survey in the sheet is a three-step loop you'll run many times:
     names, display types that aren't on your Display Types tab, option sets that don't resolve.
     Some findings are auto-fixable and the sidebar offers to apply them.
   </Step>
-  <Step title="Import">
-    In the survey, open **⋯** → **Sheet sync** → **Import from sheet**. The confirm dialog tells you
-    that the questions, option sets and settings in the sheet replace the draft of the survey, and
-    that a question that is not in the sheet leaves the draft. Released versions do not change.
+  <Step title="Update from sheet">
+    In the survey, open **⋯** → **Sheet** → **Update from sheet…**. A review shows each change in the
+    sheet. Tick the changes to bring into the survey, then click **Apply**. Apply changes the draft.
+    When the survey and the sheet both changed the same thing, you choose which one to keep. A
+    question that is not in the sheet stays in the survey unless you tick it. Released versions do
+    not change.
     This is the stricter check — it sees the whole survey, not just the workbook, and it's where
     problems like an unreachable page or a rule pointing forward in time are caught.
   </Step>
@@ -95,6 +107,12 @@ Building a survey in the sheet is a three-step loop you'll run many times:
   things and share only a handful of errors between them. Always import before you consider a survey
   validated — see [Troubleshooting](/support/troubleshooting).
 </Warning>
+
+## Limits
+
+* A survey can have up to **400** questions and **6,000** question placements. A question on 3 forms
+  is 3 placements.
+* One **Apply** takes up to **1,000** translations. Tick fewer, then apply the rest.
 
 ## Importing never goes live
 
@@ -114,13 +132,6 @@ An import always lands as **Draft changes**. Nothing reaches a respondent until 
 Two `Screen` values make two pages. `Sessions__c` appears only for people who attended — and because
 a rule may depend on any earlier answer, that would still work if the two questions were on
 different pages.
-
-<Note>
-  A fresh workbook's **Display Types** tab starts with a subset of the full list, and `NPS` isn't
-  on it yet — so **Run Validation** may flag the `Recommend__c` row. The import accepts `NPS`
-  regardless, so you can import anyway; to keep the sidebar clean, add an `NPS` row to your
-  Display Types tab, or use a type the tab already lists.
-</Note>
 
 ## When the sheet is the wrong tool
 

@@ -35,7 +35,8 @@ What it constrains depends on the question's [Display Type](/concepts/display-ty
 | Question type | `3..200` means |
 | --- | --- |
 | Number, Currency, Percent | The **value** must be between 3 and 200 |
-| Anything else | The **length** must be between 3 and 200 characters |
+| Text, Text Area, Email, Phone, URL | The **length** must be between 3 and 200 characters |
+| Anything else, for example a choice, a date, NPS, Star or Slider | Not allowed. The import stops with `LENGTH_ON_INCOMPATIBLE_TYPE` |
 
 Leave either side off to set only one bound:
 
@@ -73,7 +74,9 @@ A cell that is neither a range nor labelled is treated as a regular expression:
 ```
 
 <Warning>
-  **Only digits work either side of `..`.** `a..z` is not a range — it contains letters, so it falls
+  **Only whole numbers work either side of a bare `..`.** For a decimal or a negative number, write
+  the label: `range: 0.5..2.5` or `range: -10..40`. Without the label, AutoSurvey reads the cell as a
+  regular expression. `a..z` is not a range — it contains letters, so it falls
   through and is treated as a **regular expression** instead. If you meant a letter range, write it
   as one: `regex: ^[a-z]$`.
 </Warning>
@@ -112,7 +115,7 @@ questions. A respondent's run is always validated, whatever the switch says.
 | --- | --- |
 | The cell doesn't parse — unknown label, non-numeric bound, malformed interval | `INVALID_VALIDATION_SYNTAX` |
 | The regular expression doesn't compile | `INVALID_VALIDATION_REGEX` |
-| A length rule on a numeric question | `LENGTH_ON_INCOMPATIBLE_TYPE` |
+| A length rule on a question that does not take typed text | `LENGTH_ON_INCOMPATIBLE_TYPE` |
 | A numeric range on a text question | `NUMBER_RANGE_ON_INCOMPATIBLE_TYPE` |
 | The minimum is above the maximum | `INVERTED_LENGTH_RANGE` / `INVERTED_NUMBER_RANGE` |
 
