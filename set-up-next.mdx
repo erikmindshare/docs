@@ -27,13 +27,13 @@ Each card shows:
 | **Marked done** | You clicked **Mark as done**. AutoSurvey cannot check this step. |
 | **Feature is off** | The step needs a feature that is turned off in your org. |
 
-When a card shows **Feature is off**, an admin turns the feature on in AutoSurvey Setup, on the **Features** tab. If you cannot turn on features, the card gives you a message to copy for your admin.
+When a card shows **Feature is off**, an admin opens the **Setup** tab, opens **Features** and turns the feature on. If you cannot turn on features, the card gives you a message to copy for your admin.
 
 The sections below are in the order of the cards.
 
 ## Low-score alert
 
-**Who:** AutoSurvey. You, or an admin, do the steps.
+**Who:** An admin
 
 **Why:** A low score makes a follow-up task for a person, so nobody misses an unhappy answer. AutoSurvey marks the response. A Flow makes the task.
 
@@ -47,7 +47,7 @@ The sections below are in the order of the cards.
 6. In Flow Builder, click the arrow next to Save As New Version, then click Save As New Flow. Then click Activate on the copy.
 
 - The card shows **Done** when **Mark negative responses** is on.
-- The Flow makes a Task only for a response about a Case. For a response with no Case, use the recovery Flow in [Follow-up email after a complaint](#follow-up-email-after-a-complaint).
+- The Flow makes a Task only for a response about a Case. For a response with no Case, use the recovery Flow in [Recovery case after a complaint](#follow-up-email-after-a-complaint).
 - The Task goes to the owner of the Case. If a queue owns the Case, the Task goes to the person who made the Case.
 
 <Frame><img src="/images/set-up-next/low-score-alert.png" alt="The survey Settings tab, Scoring & alerts. Mark negative responses is selected, and The main score is in its lowest band is ticked. Templates you can start from lists two templates." /></Frame>
@@ -89,11 +89,10 @@ The sections below are in the order of the cards.
 2. Set Object to Case, trigger A record is updated, condition Status Equals Closed.
 3. Choose Only when a record is updated to meet the condition requirements, and Actions and Related Records.
 4. Add an Action element and select Send AutoSurvey Invitation.
-5. Set Form Code, Recipient Type Contact, Recipient Record Id {!$Record.ContactId}, Related Record Id {!$Record.Id}.
+5. Set Form Code, Respondent Type Contact, Respondent Record Id {!$Record.ContactId}, Related Record Id {!$Record.Id}.
 6. Set Related Object API Name Case and Send Channel Email, then click Save and Activate.
 
 - AutoSurvey has no ready Flow for this. You make a new record-triggered Flow. The Flow calls the AutoSurvey action **Send AutoSurvey Invitation** (category **AutoSurvey**).
-- In Flow Builder, the two fields of step 5 have the names **Respondent Type** and **Respondent Record Id**.
 - **Form Code** is the code of the form to send. To find it, open the survey **Send** tab and click **Copy link**. The code is the text after `formCode=` in the link. The response viewer also shows it as **Form Code**.
 - Leave **Respondent Email** empty. The action reads the email from the Contact.
 - For a ticket or an order, use that object and its contact field in place of Case and ContactId.
@@ -103,11 +102,13 @@ The sections below are in the order of the cards.
 
 **More:** [Scoring and Alerts](/admin/scoring-and-alerts)
 
-## Follow-up email after a complaint
+<a id="follow-up-email-after-a-complaint"></a>
+
+## Recovery case after a complaint
 
 **Who:** An admin
 
-**Why:** A low score or a complaint can open a recovery case. Then the person hears from you fast.
+**Why:** A low score or a complaint can open a recovery case for the person who answered. The owner of the contact gets a notification in Salesforce. The flow sends no email.
 
 **Steps:**
 
@@ -143,7 +144,7 @@ The sections below are in the order of the cards.
 6. As the sending user, click Activate sending, then click Send test text.
 
 - The sending user needs the **AutoSurvey Text Sending** permission set. Only the sending user can click **Activate sending**.
-- The **Text messages** switch on the **Features** tab of AutoSurvey Setup must be on before you activate sending.
+- On the **Setup** tab, in **Features**, the card **Text messages** must be on before you activate sending.
 - With **My own Flow**, AutoSurvey makes the link and the message. Your text tool sends it. Start from **AutoSurvey: Text an Invitation (Template)** and **AutoSurvey: Text Sender (Template)**.
 - The card shows **Ready in the org** when the org has a text sender and sending is not paused.
 
@@ -200,7 +201,7 @@ The sections below are in the order of the cards.
 
 **Who:** You, or an admin
 
-**Why:** The survey does not ask for a name or email. A personal invitation still links each answer to the person. Share only summary results, so nobody can find who gave an answer.
+**Why:** The survey does not ask for a name or email. Until **Answers** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. Share only summary results, so nobody can find who gave an answer.
 
 **Steps:**
 
@@ -264,11 +265,11 @@ The sections below are in the order of the cards.
 **Steps:**
 
 1. Click Open the Send tab.
-2. Send the survey. The Follow-up reminders line shows after the first send.
-3. On the Follow-up reminders line, click Turn on.
-4. Click Edit schedule… to open Reminder settings.
-5. Set First reminder after (days), Repeat every (days) and Max reminders per person, and tick Email.
-6. Click Save.
+2. Find Follow-up reminders. If there is no saved schedule, release the survey and send a personal invitation first.
+3. To change a saved schedule, click Edit schedule… to open Reminder settings.
+4. Set First reminder after (days), Repeat every (days) and Max reminders per person, and tick Email.
+5. Click Save after you change the schedule.
+6. When you are ready, click Turn on.
 
 - When you chose one or two reminders, **Create** saves the reminder schedule. It does not turn the schedule on. To send the reminders, turn it on in the **Send** tab.
 - The card shows **Done** when the reminder schedule of the survey is on.
@@ -323,7 +324,7 @@ The sections below are in the order of the cards.
 
 **Who:** You, or an admin
 
-**Why:** You selected rounds, but no round has a name, so the survey has no rounds. To add them, connect a Google Sheet to the survey, then name each round.
+**Why:** You selected rounds, but no round has a name, so the survey has no rounds yet. To add them, connect a Google Sheet to the survey. Then, on the Questions tab, open the ⋯ menu and click Manage audiences and rounds. If the menu does not have it, ask your admin.
 
 **Steps:**
 

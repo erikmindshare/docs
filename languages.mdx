@@ -12,7 +12,7 @@ translation before you release it.
 
 ## Before you start
 
-- An admin turns on the feature. Open the **Setup** tab, open **Optional Capabilities**, and turn on
+- An admin turns on the feature. Open the **Setup** tab, open **Features**, and turn on
   the card **Multi-language surveys**. The feature is off until an admin turns it on.
 - The switch gives the permission set **AutoSurvey Multi-language** to the AutoSurvey admins.
 - AI is set up for the org. See [Setup Home](/admin/setup#ai-models).
@@ -57,17 +57,15 @@ To review the translations:
 
 ## Edit translations in a sheet or a file
 
-- A survey with a Google Sheet shows **Sync now**. The **Translations** tab of the sheet has each text
-  of the survey. Change a translation there. **Sync now** imports your changes and writes new text to
-  the tab.
-- A survey with no Google Sheet shows **Export CSV** and **Import CSV**. Export the texts, change a
+- In the card **Languages**, **Edit the translations** has **Export CSV** and **Import CSV**. Export the texts, change a
   translation in the file, then import the file. AutoSurvey does not import a row that has a problem.
+- The **Translations** tab of a Google Sheet is a copy. In the survey menu, **Copy to sheet** writes each text to the tab. **Update from sheet** reads your changes from the tab.
 
 ## Translate text answers
 
 Two switches must be on:
 
-1. An admin turns on the card **AI reads answers** in **Setup**, **Optional Capabilities**. It is off by
+1. An admin turns on the card **AI reads answers** in **Features** on the **Setup** tab. It is off by
    default. While it is off, AutoSurvey translates no answer.
 2. On the card **Languages**, turn on **Translate text answers**. It is off by default.
 
@@ -76,8 +74,7 @@ model in your org for translation.
 
 - AutoSurvey translates new answers one time each hour. An answer can wait up to 60 minutes.
 - Only an AutoSurvey admin or a support user can change this setting.
-- **Put translations in the reporting record** writes each translation to the reporting record of
-  the survey, in place of the original text.
+- **Put translations in the response record** writes each translation to the response record, in place of the original text.
 - **Translate the earlier answers** sends the answers that came in before you turned the setting on.
 
 ## Related

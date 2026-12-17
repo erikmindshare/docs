@@ -11,20 +11,20 @@ survey changes nothing** — you can create surveys, write questions, and import
 without a single schema change.
 
 **Release** is the step that touches your schema. The one other step is turning a survey's
-reporting object on (see below): on a released survey, that runs the same reporting setup at once.
+response object on (see below): on a released survey, that runs the same reporting setup at once.
 
 ## What the first release creates
 
-When the survey's reporting object is on, the first release creates:
+When the survey's response object is on, the first release creates:
 
 | | |
 | --- | --- |
-| **A reporting object** | A custom object holding one record per completed survey |
-| **A reporting field per question** | So every answer is reportable directly, with no unpacking |
+| **A response object** | A custom object holding one record per completed survey |
+| **A field per question** | So every answer is reportable directly, with no unpacking |
 | **A page layout** | So those records are readable as soon as they arrive |
 
 <Note>
-  The generated reporting object is created **in your org, unprefixed** — it arrives as
+  The generated response object is created **in your org, unprefixed** — it arrives as
   `Your_Object__c`, yours to use, report on and extend like any object you built yourself. Only
   AutoSurvey's own packaged objects carry the `atsv__` namespace prefix. Worth knowing when you go
   looking for it in Setup.
@@ -36,7 +36,7 @@ This is the part worth being precise about, because it decides whether your repo
 
 | Change | What a release does |
 | --- | --- |
-| You added a question | Adds a reporting field |
+| You added a question | Adds a field |
 | A question is unchanged | Leaves its field exactly as it is |
 | You removed a question | **Nothing.** The field stays. (A released survey does not let you remove a question that has answers.) |
 | You reworded a question | The field keeps its API name |
@@ -55,14 +55,14 @@ This is the part worth being precise about, because it decides whether your repo
 </Warning>
 
 <Warning>
-  **The reporting object's name is set when the survey is created and cannot change**, so responses
+  **The response object's name is set when the survey is created and cannot change**, so responses
   already copied can't be orphaned by pointing the survey somewhere else.
 </Warning>
 
-### Turning the reporting object off
+### Turning the response object off
 
-Each survey can turn its reporting object off, on the **Data** card of the survey's **Settings**
-tab. Answers are always saved in AutoSurvey and show on the Results tab; the reporting object is
+Each survey can turn its response object off, on the **Data** card of the survey's **Settings**
+tab. Answers are always saved in AutoSurvey and show on the Results tab; the response object is
 an extra copy for Salesforce reports. While it is off, new responses are not copied, a release does
 not create or update the object, and nothing is deleted. When you turn it on again, new responses
 are copied; responses saved while it was off are not. See [Survey Settings](/admin/survey-settings).
@@ -75,10 +75,10 @@ A completed survey writes to up to three places at once, and each is good at som
 | --- | --- | --- |
 | **Survey Submission** | One record per response — who, when, which release, what state | Operational reporting, completion rates |
 | **Survey Answer** | One record per answer | Analysis across changing question sets, and drop-off |
-| **Your reporting object** | One record per response, one field per question | Ordinary reports, dashboards and roll-ups |
+| **Your response object** | One record per response, one field per question | Ordinary reports, dashboards and roll-ups |
 
 Every submission produces a Survey Submission and its Survey Answers. It is also copied to the
-reporting object while that object is on for the survey. See
+response object while that object is on for the survey. See
 [Data & Reporting](/concepts/data-and-reporting).
 
 ## The objects the package installs
@@ -103,12 +103,12 @@ works:
 | Record | Shows |
 | --- | --- |
 | **Contact** and **Lead** | That person's survey history — what they were sent, and what they answered |
-| **Case** | A **Customer feedback** card with the newest survey answer about that Case: the score, what the customer said, and earlier answers. **View full response** opens the response. The **AutoSurvey Case Record Page** carries the card |
+| **Case** | A **Survey feedback** card with the newest survey answer about that Case: the score, what the customer said, and earlier answers. **View full response** opens the response. The **AutoSurvey Case Record Page** carries the card |
 | **Campaign** | Distribution and response rollups for the campaign. See [Campaign Survey Distribution](/admin/campaign-distribution) |
 
 <Warning>
   **These are Lightning record pages, and a record page does nothing until it is assigned.** If your
-  Contacts show no survey history, a Case has no Customer feedback card, or a Campaign is missing its AutoSurvey panel, it is almost always
+  Contacts show no survey history, a Case has no Survey feedback card, or a Campaign is missing its AutoSurvey panel, it is almost always
   this — the page ships, but assigning it as the record page for that object is a manual step in
   Setup → Object Manager. Nothing warns you, because as far as the app is concerned everything
   installed correctly.
@@ -117,7 +117,7 @@ works:
 ## Permissions
 
 Permission sets come with the package at install. The reporting setup also creates or updates the
-permission sets for a survey's reporting object. See
+permission sets for a survey's response object. See
 [Installation & Permissions](/admin/installation-and-permissions).
 
 ## Related

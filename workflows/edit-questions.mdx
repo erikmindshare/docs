@@ -6,7 +6,7 @@ description: "Add, change, move and remove questions on the survey's Questions t
 
 The **Questions** tab of a survey is the main place to edit its questions. You add, change, move and
 remove questions there, and each change saves by itself as a draft. Respondents see nothing new until
-you **Release** the survey. Google Sheet sync is an advanced option for bulk edits — see
+you **Release** the survey. The Google Sheet is an advanced option for bulk edits — see
 [Sheets to Survey](/workflows/sheets-to-flow).
 
 ## List and Preview
@@ -14,13 +14,14 @@ you **Release** the survey. Google Sheet sync is an advanced option for bulk edi
 The tab has one toolbar line. It shows:
 
 * **List** and **Preview** — two ways to show the questions.
-* **Imported from the sheet …** and a time, if the survey was imported from a sheet.
-* **Revert all changes… (N)**, when the draft has changes that are not released.
-* **Replace all questions…**
+* **Version saved** and a time, when the survey has one.
+* **Revert all changes… (N)**, when the draft differs from the live version.
 * **Add question**.
+* A **⋯** menu with **Start over with new questions…**. It shows for a survey that has a Google
+  Sheet and no release yet.
 
-When the window is narrow, the toolbar stays on one line. **Replace all questions…** and the import
-note then go into the **⋯** menu at the end of the line.
+When the window is narrow, the toolbar stays on one line. The **Version saved** note then goes into
+the **⋯** menu at the end of the line.
 
 **List** shows each screen as a group that you can expand or collapse. Each question is a card with
 its display type and chips such as **Conditional**, **Validated**, the option set name or the
@@ -48,7 +49,7 @@ are not saved. Each question has a pencil that opens its editor, and each screen
 
 A new question starts as **New question**, with the type **Text**, and its editor opens. Pick the
 type in **Display type**. The picker shows the types as tiles in groups: **Text**, **Number**,
-**Date & time**, **Choice**, **Rating & scale**, **Rich input**, **Content & structure** and
+**Date and time**, **Choice**, **Rating and scale**, **Rich input**, **Content and structure** and
 **Other**. Put the pointer on a tile, or move the focus to it, to read what the type does. For each
 type, see [Display Types](/concepts/display-types).
 
@@ -67,7 +68,7 @@ The editor has these groups. **Content** and **Answer & options** are open first
 | **Logic** | **Add show-if condition**, **Add answer validation** and **Error message** |
 | **Storage & defaults** | The **Field API name** (read-only), **Default value**, and the scale bounds and anchor text for a scale |
 | **Scoring** | **Metric type**, **Primary metric** and **Inverse score**. Shows only for users who can change survey settings |
-| **Advanced** | **Active** (turn it off to keep the question but hide it from respondents), **Sheet row** and **Order** |
+| **Advanced** | **Active** (turn it off to keep the question but hide it from respondents) and **Order** |
 
 For the details, see:
 
@@ -102,7 +103,7 @@ The editor changes with the kind of row:
 ### Duplicate a question
 
 At the bottom of the editor of a question, click **Duplicate this question**. Give the copy a
-**New API name**, then click **Create question**. The copy gets its own reporting field. Screens,
+**New API name**, then click **Create question**. The copy gets its own answer field. Screens,
 info text, images and sections do not have this action.
 
 ## Move questions and screens
@@ -141,7 +142,7 @@ The status line at the top of the list tells you what happened to your last chan
 | Status | Meaning |
 | --- | --- |
 | **Saving…** | A save is in progress |
-| **Draft saved · Release to publish** | The change is in the draft. The live survey does not change |
+| **Draft saved · Release to make it live** | The change is in the draft. The live survey does not change |
 | **Not saved —** and a reason | The save failed. Your change is still on the screen |
 
 On a survey that is live, the line also says, for example,
@@ -160,11 +161,14 @@ question, and the card shows **Fix needed**.
 
 ## Replace or import all questions
 
-* **Replace all questions…** on the toolbar, or **Populate questions…** / **Change questions…** in
-  the survey's **⋯** menu, opens the ways to write the questions again: describe them, paste them,
-  import CSV/JSON and more. See [Prompt to Survey](/workflows/prompt-to-flow).
-* **Import from sheet**, in the **⋯** menu, replaces the draft with the questions in the connected
-  Google Sheet. It asks first. See [Sheets to Survey](/workflows/sheets-to-flow).
+* **Start over with new questions…** in the **⋯** menu of the toolbar (or **Replace all questions…**
+  when the Questions tab shows one editor), or **Populate questions…** /
+  **Change questions…** in the survey's **⋯** menu, opens the ways to write the questions again:
+  describe them, paste them, import CSV/JSON and more. These items show for a survey that has a
+  Google Sheet. See [Prompt to Survey](/workflows/prompt-to-flow).
+* **Update from sheet…**, in the **Sheet** group of the survey's **⋯** menu, shows what changed in
+  the sheet. Tick the changes, then click **Apply**. See
+  [Sheets to Survey](/workflows/sheets-to-flow).
 
 ## Validate, try and release
 

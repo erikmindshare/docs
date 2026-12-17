@@ -38,7 +38,7 @@ Each row is one choice in a set.
 | `Agreement5` | Agree | 4 | 4 | 4 |
 | `Agreement5` | Strongly agree | 5 | 5 | 5 |
 
-The `Key` is what gets stored in the question's reporting column, so a numeric reporting column
+The `Key` is what gets stored in the question's answer field, so a numeric answer field
 receives 1–5 while respondents read the labels. The `Score` gives the same numbers to scoring.
 
 Then on the Questions sheet, set `Option Set` = `Agreement5` for any question that uses it.
@@ -113,7 +113,7 @@ they did.
   import with `MISSING_OPTION_SET_DEFINITION` — usually a rename or a trailing space.
 
 <Warning>
-  **A `Key` (or, with no `Key`, a Label) that isn't a number, on a question whose reporting column
+  **A `Key` (or, with no `Key`, a Label) that isn't a number, on a question whose answer field
   is numeric, loses the answer.** The suite imports, the survey runs, every respondent can answer — and the value is
   written **empty** to that column while the write still reports success. AutoSurvey warns about
   this at import (`NON_NUMERIC_OPTION_VALUE_FOR_NUMERIC_COLUMN`), and that warning is the only

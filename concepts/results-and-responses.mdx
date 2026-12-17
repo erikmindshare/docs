@@ -11,48 +11,51 @@ Viewer** shows one response, answer by answer.
 
 In the **Surveys** tab, open a survey and click **Results**. It is the tab after **Send**.
 
-### Responses
+<a id="responses"></a>
+### The top of the tab
 
-The **Responses** section starts with the count of finished responses, for example "214 responses",
-across all releases. Click **Refresh** to read the numbers again. A second click on the **Results**
-tab does the same.
+The top of the tab has a short summary line, a period list and **Refresh**. The period list offers
+**Last 30 days**, **Last 90 days**, months and **All time**. Click **Refresh** to read the numbers
+again. A second click on the **Results** tab does the same.
 
-Below the count:
+The card **The numbers** shows **Finished**, **Low scores** and **Last response**.
+The list **The low scores** shows the low-scoring responses of the period, with **Respondent**, **Score** and
+**Response**. It has a **Follow-up settings** link.
 
-* **Sends** — how many sends produced these responses, and the latest ones. **See sends** opens the
-  **Send** tab. With no sends, the line says "No email or campaign sends yet" and the link is **Go to Send**.
-* **Accepting since** or **Closed since** — when collection started or stopped. **Stop accepting responses…** and
-  **Reopen collection…** are here too, for a person who can manage the survey.
+<a id="answers-so-far"></a>
+### The lower tabs
 
-### Answers so far
+Below the numbers are three tabs:
 
-**Answers so far** lists every question in survey order, with how many responses answered it and a
-short summary:
+* **Questions** lists every question in survey order, with how many responses answered it and a
+  short summary. NPS shows **Promoters**, **Passives** and **Detractors**. A question that was
+  removed shows **Not in the survey now**.
+* **All responses** lists the responses. The filters are **Channel** and **Order** (**Newest first**,
+  **Oldest first** or **Lowest score first**). Use **Back** and **Next** to page.
+* **Trends** shows the trend view.
 
-| Question kind | Summary |
-| --- | --- |
-| NPS | The score and its parts, for example "NPS +40 · 12 promoters · 5 passives · 3 detractors" |
-| Choice | The top four options by count, then "and N more". A scored option set also shows its score |
-| Checkbox | **Yes** and **No** by count |
-| Number, Rating, Percent, Currency | The average and the range. A Percent answer shows "%" and a Currency answer shows its currency |
-| Date and time | The earliest and the latest answer, in your Salesforce time zone |
-| Text | The two newest answers. **Read all N** opens all answers in place; **Show less** closes them |
+A masked answer shows "••••••", never its value. You need raw response access to read text answers
+here.
 
-A masked answer shows "••••••", never its value. A rich-text answer shows its formatting. You need
-raw response access to read text answers here. **View full results ›** opens the full list.
+### Sends and collection
 
-### Digest
+* The sends line says "No message sends yet", or "N sends". **See sends** opens the **Send** tab.
+  The line shows only when the survey has a send. It can also say "In-app access for N people".
+* The since line, for example "Accepting since …", says when collection started. **Stop accepting
+  responses…** and **Reopen collection…** are here too, for a person who can manage the survey.
 
-Below the answers, the digest shows:
+<a id="digest"></a>
+### All time, by channel and release
+
+Below the sends line, a band shows **All time, by channel and release**:
 
 * **finished**, **started**, and the percentage "of those who started finished".
 * **Primary score**, with "n = N" beside it. This shows only when the survey has a primary score
   question. **Combined score** shows when a combined score exists.
-* "last response 2h ago", and a bar chart of recent days. **Show 30 days** widens it.
-* **Channel results** — how many responses each channel started.
+* **Channel results** — how many responses each channel started. **Show 30 days** widens the chart.
+  **Show 14 days** narrows it.
 
-Use **Releases** to see one release only. The default is **All releases**. The live release says
-"(live)". With one release chosen, a line says "Showing v2 · 214 responses".
+Use the releases list to see one release only. The default is **All releases**.
 
 ### Links to more detail
 
@@ -60,22 +63,20 @@ Use **Releases** to see one release only. The default is **All releases**. The l
 * **Analyze:** **Insights** opens the same page with Insights open. **Export** opens it with finished,
   real responses chosen, so the file matches the number you saw. **CX Analytics** opens the CX
   Analytics page, filtered to this survey.
-* **Reports ▾** opens the **Submissions** and **Answers** reports for this survey. It shows only for a
-  person with raw response access, and only when the reports are installed.
+* **Reports:** **Submissions** and **Answers** open the reports for this survey.
 
 ### When there are no responses
 
-Until the first response, the tab says "No responses yet. A response appears here when someone
-finishes the survey. Use Send to share it."
+Until the first response, the tab says "The first response shows here." It shows **Release…** or
+**Send it…**, and **See your test answer**.
 
 <Note>
-  Test runs are not counted. The count says "N test runs shown below, not counted", and the
-  **Test runs** line at the bottom has a **See test runs** link.
+  Test runs are not counted. The **Test runs** line at the bottom has a **See test runs** link.
 </Note>
 
-If some responses are not in the reporting object, the tab also shows a **Missing from Salesforce
-reports** card with a **Retry** button per response. See
-[Data & Reporting](/concepts/data-and-reporting#the-reporting-object-is-a-copy).
+If some responses have no record on the response object, the tab shows the item "Responses have no
+record on the response object". It has **Add the N response records**, **Details** and **Retry**. See
+[Data & Reporting](/concepts/data-and-reporting#the-response-object-is-a-copy).
 
 ## The Responses page
 
@@ -85,7 +86,7 @@ reports** card with a **Retry** button per response. See
 * **Filters** — **Status** (**All**, **Draft**, **Submitted**, **Invalid**), **Data Quality**
   (**All**, **Live**, **Excluded**, **Test**, **Ignored**, **AI Flagged**, with counts),
   **Activity** (**All**, **Today**, **7d**, **30d**, **90d**) and **Search** by name or code.
-  **More filters** adds **Form**, **Audience**, **Wave**, **Release**, **Responder Type**,
+  **More filters** adds **Form**, **Audience**, **Round**, **Release**, **Responder Type**,
   **Latest responses only** and **Show empty drafts**.
 * **Chips** — each active filter shows as a chip, for example "Release: v2". Click its **×** to
   remove it. **Reset** clears all filters.
@@ -110,10 +111,10 @@ Test/Ignored responses**. Click **Download**.
 The menu at the end of each row has:
 
 * **Open Response Viewer** — opens the response.
-* **Open Flat Response** — opens the copy in the reporting object, when one exists.
+* **Open response record** — opens the response record, when one exists.
 * **Mark as Test**, **Mark as Ignored**, **Restore (clear data quality)** — needs the **Mark Data
   Quality** permission.
-* **Delete** — needs the **Delete Submission** permission. It also deletes the reporting copy, and
+* **Delete** — needs the **Delete Submission** permission. It also deletes its response record, if one exists, and
   it cannot be undone.
 
 ## The Response Viewer

@@ -15,26 +15,28 @@ You can set up records with no interview. Open the survey **Settings** tab, card
 
 ## Before you start
 
-This topic belongs to the feature **Record writes**. An admin turns it on in AutoSurvey Setup. When the feature is off, the interview shows the topic as turned off, and the Set up next card shows the state **Feature is off**.
+This topic belongs to the feature **Record writes**. An admin turns it on in **Features** on the **Setup** tab. The topic about a new record belongs to the feature **Intake to Record**. When the feature is off, the interview shows the topic as turned off, and the Set up next card shows the state **Feature is off**.
 
 ## When the interview asks
 
 The interview asks this question when your brief says to create a case, or when the survey is an application or a request.
 
-The question is: **Make a Salesforce record from each response?** The screen selects the recommended choice first. You can click a different choice.
+The question is: **Write the answers to a Salesforce record?** The screen has no choice selected at the start. Click a choice.
 
 ## The choices
 
 | Choice | What you see | What AutoSurvey changes |
 | --- | --- | --- |
-| **Yes, make a record** (recommended) | A Set up next card opens the record map for this survey. | No setting changes. After Create, the card **Map the answers to records** shows. |
+| **Yes, write to the linked record** (recommended) | After Create, a card opens the survey settings. There you select a field of the record for each answer. An AutoSurvey admin saves the list that tells which answer goes to which field. | No setting changes. After Create, the card **Map the answers to records** shows. |
 | **No** | Answers stay in AutoSurvey. | Nothing. |
+
+A second topic has the question **Make a new Salesforce record from each response?** It is for a survey with no linked record, for example a public form. Its choices are **Yes, make a new record from each response** and **No**. After Create, open the survey **Settings** tab, card **Data**. There you select the object, for example Lead or Case, and map each answer to a field.
 
 ## The Set up next card
 
 | Card part | Value |
 | --- | --- |
-| **What and why** | You chose to save answers on Salesforce records. In the survey settings, map each answer to a field. |
+| Text on the card | You chose to save answers on Salesforce records. In the survey settings, map each answer to a field. |
 | **Who** | You, or an admin |
 | **Link** | **Open the survey settings**. It opens the survey workspace with this survey. |
 | **Done** | When the survey has an answer-to-field map. |

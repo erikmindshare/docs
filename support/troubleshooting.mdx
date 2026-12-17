@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Why an import was refused, why a question renders nothing, why a Show If never fires — and why passing the sheet sidebar is not the same as passing the import."
+description: "Why an update from the sheet was refused, why a question renders nothing, why a Show If never fires — and why passing the sheet sidebar is not the same as passing Update from sheet."
 ---
 
 
@@ -11,22 +11,22 @@ AutoSurvey checks your survey **twice**, in two places, and they are not two run
 | Check | Where you see it | What it knows about |
 | --- | --- | --- |
 | **Sheet sidebar** | The AutoSurvey sidebar in Google Sheets, when you run **Run Validation** | Your workbook — its columns, its tabs, its own Display Types list |
-| **Import** | Salesforce, when you import the survey from the sheet | The whole survey: how screens flow, what the runner can render, how answers map to reporting columns |
+| **Update from sheet** | Salesforce, when you click **Update from sheet** on the survey | The whole survey: how screens flow, what the runner can render, how answers map to answer fields |
 
 <Warning>
-  **A green sidebar is not a promise the import will succeed — and a sidebar error does not always
-  mean the import would refuse.** Of the errors AutoSurvey can raise, 22 come only from the sidebar,
-  39 come only from the import, and just 5 are raised by both. The import sees things the sidebar
+  **A green sidebar is not a promise that Update from sheet will succeed — and a sidebar error does not always
+  mean that Update from sheet would refuse.** Of the errors AutoSurvey can raise, 22 come only from the sidebar,
+  39 come only from Update from sheet, and just 5 are raised by both. Update from sheet sees things the sidebar
   structurally cannot, like whether a screen is reachable or whether a Show If points forward in
-  time. Always run the import before you consider a survey validated.
+  time. Always run **Update from sheet** before you consider a survey validated.
 </Warning>
 
 Every error carries a severity:
 
 | Severity | What it does |
 | --- | --- |
-| **Blocking** | Stops the import until you fix it |
-| **Advisory** | Lets the import through, and warns you something will not behave as you intended |
+| **Blocking** | Stops the update until you fix it |
+| **Advisory** | Lets the update through, and warns you something will not behave as you intended |
 | **Info** | A suggestion. The sidebar can usually apply it for you |
 
 <Tip>
@@ -37,7 +37,7 @@ Every error carries a severity:
 
 ## A question shows a label but no answer box
 
-The Display Type isn't one AutoSurvey can draw. The import blocks this
+The Display Type isn't one AutoSurvey can draw. **Update from sheet** blocks this
 (`UNKNOWN_DISPLAY_TYPE`) precisely because of what happens if it doesn't: the question renders its
 label and its required asterisk, no control, and — if it's Required — the respondent can never
 finish. The error names your value and lists every accepted Display Type.
@@ -143,9 +143,10 @@ Metric errors are the ones most likely to import cleanly and produce wrong numbe
 The complete list — all 66 errors, what each means, and which check raises it — is the
 [Error Reference](/support/error-reference).
 
-In Salesforce, the import shows each error's full message and the row it is about. For a known
-error it also shows "how to fix" steps. When the sheet is linked, **Open in Sheet →** takes you to
-it. The import does not show the error codes on this page, so match the message text instead.
+In Salesforce, **Update from sheet** lists each error with its message, the tab, the row and the
+column, for example *Questions tab, row 5, column Display Type*. Each error has an **Error** pill and
+an **Open the sheet** link that takes you to it. **Apply** stays off until you fix the errors in the
+sheet. Then click **Read the sheet again**.
 
 If you're still stuck, [support@autosurvey.app](mailto:support@autosurvey.app). Send the error text
 itself, with the row it names.

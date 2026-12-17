@@ -9,8 +9,8 @@ If you have an AutoSurvey trial, your org is already set up and it already holds
 This page starts there. It takes about fifteen minutes.
 
 <Note>
-  **No trial?** If you installed AutoSurvey in your own org, finish **Setup Home** first and then go
-  to [Build a survey in your own org](#build-a-survey-in-your-own-org) below.
+  **No trial?** If you installed AutoSurvey in your own org, finish the checks on the **Setup** tab
+  first and then go to [Build a survey in your own org](#build-a-survey-in-your-own-org) below.
 </Note>
 
 ## 1. Open your login email
@@ -42,33 +42,29 @@ Click **Customer Satisfaction (demo)** in the list on the left.
 </Frame>
 
 The survey opens with its name, **v1 · Accepting responses**, and **Public link active** in the
-header. Below the header are five tabs: **Questions**, **Design**, **Send**, **Results** and
-**Settings**.
+header. Below the header are six tabs: **Questions**, **Design**, **Send**, **Results**,
+**Settings** and **History**.
 
 ## 3. Preview it and find its link
 
 Open the **Questions** tab and click **Preview**. You see each screen as a respondent sees it. Use
 the **Screen** numbers to move between screens.
 
-The Questions tab also shows this banner: "This survey is not bound to a Google Sheet, so this
-panel cannot edit its questions." The sample has no sheet, so you cannot edit its questions here.
-To edit questions, build your own survey (step 6).
+The Questions tab can also show this note: "This survey is not bound to a Google Sheet. Your edits
+save to its questions in Salesforce." The sample has no Google Sheet. You edit its questions in the
+app.
 
 <Frame caption="Questions tab, Preview. This is what a respondent sees.">
   <img src="/images/quickstart/03-preview.png" alt="The Questions tab in Preview, showing screen 1 of 4 of Customer Satisfaction (demo) with five answer choices." />
 </Frame>
 
-Then open the **Send** tab and click **All channels**. The **Public link** row shows **ACTIVE**.
-Anyone with this link can answer, with no sign-in. Click **Copy link** to copy it, or open **QR ▾**
-for a QR code.
-
-<Frame caption="Send tab, All channels. The public link is active as soon as the survey is released.">
-  <img src="/images/quickstart/03-share-link.png" alt="The Send tab with All channels selected. The Public link row shows ACTIVE with Copy link and QR buttons. In-app, Site members and Email rows are below it." />
-</Frame>
+Then open the **Send** tab. In **Share a link**, the **Public link** row shows **Active**.
+Anyone with this link can answer, with no sign-in. Click **Copy link** to copy it, or click
+**QR code** for a QR code.
 
 <Note>
-  In a trial org, **Email** shows **NOT SET UP**. That does not stop the public link. Send email
-  invitations later, after you set up email.
+  In a trial org, **Email** shows **Not set up** under **Invite people**. That does not stop the
+  public link. Send email invitations later, after you set up email.
 </Note>
 
 ## 4. Answer it
@@ -80,10 +76,6 @@ Click **Try it** in the survey header. It offers two ways:
 
 Test runs from **Try it** are not counted in results.
 
-<Frame caption="Try it runs the survey without adding a response to your results.">
-  <img src="/images/quickstart/04-try-it.png" alt="The Try it menu open, with As yourself and As a guest on your site." />
-</Frame>
-
 To add a real response, paste the public link from step 3 into a **private browser window** and
 answer the survey there. You are signed in to Salesforce in your normal window, so a private window
 is the only way to see exactly what a respondent sees.
@@ -94,15 +86,11 @@ is the only way to see exactly what a respondent sees.
 
 ## 5. Find the response
 
-Open the survey's **Results** tab. The **RESPONSES** panel counts finished responses. Click
-**Refresh** after you submit. Before anyone answers, it says that no responses are there yet.
-
-<Frame caption="The Results tab before the first response. A response shows here when someone finishes the survey.">
-  <img src="/images/quickstart/05-results.png" alt="The Results tab with a RESPONSES panel that reads Accepting responses, 0 responses, and No responses yet." />
-</Frame>
+Open the survey's **Results** tab. Before anyone answers, the tab says **The first response shows
+here.** Click **Refresh** after you submit. The tab then shows the numbers and the answers.
 
 The **Responses** tab of the app lists every response from every survey. AutoSurvey also copies
-each response to the survey's reporting object, with a field for each question. That is ordinary
+each response to the survey's response object, with a field for each question. That is ordinary
 Salesforce data: you can report on it, chart it and automate against it.
 
 ## 6. Build your own survey
@@ -111,14 +99,10 @@ Go back to the **Surveys** tab and click **New Survey**. If AutoSurvey asks
 **Create in which workspace?**, pick a workspace and click **Continue**. A workspace is a folder for
 surveys. It does not change who can answer a survey.
 
-**Choose how to start** offers six ways. The fastest is **Start from a sample**. The samples are in
-groups by topic, for example *Customer experience* and *Onboarding and adoption*. Type in
-**Filter samples** to find one. Open a sample to see **What it asks**, then click
-**Use this sample**.
-
-<Frame caption="New Survey, Start from a sample. Open a sample to see what it asks.">
-  <img src="/images/quickstart/06-start-from-a-sample.png" alt="The New survey dialog on Choose how to start, with Start from a sample selected and the Net Promoter Score (NPS) sample open." />
-</Frame>
+The dialog opens on **What do you want to learn?** The fastest way to start is **start from a
+sample**, a link under the box. The samples are in groups by topic, for example *Customer
+experience* and *Onboarding and adoption*. Type in **Filter samples** to find one. Open a sample to
+see **What it asks**, then click **Use this sample**.
 
 **Review your survey** shows the questions before anything is created. Check the **Title**, the
 **Workspace** and the **Survey ID**, then click **Create survey**.
@@ -137,8 +121,8 @@ This is the full loop for an org where you installed AutoSurvey yourself: **star
 release → send → collect**.
 
 <Note>
-  You need AutoSurvey installed and setup finished first. If the **Setup Home** page shows
-  outstanding checks, clear those before starting — see [Setup Home](/admin/setup).
+  You need AutoSurvey installed and setup finished first. If the **Setup** tab shows
+  outstanding checks, clear those before starting — see [Setup Home Guide](/admin/setup).
 </Note>
 
 ### Start a new survey
@@ -149,24 +133,22 @@ If AutoSurvey asks **Create in which workspace?**, pick a workspace and click **
 workspace is a folder for surveys. It does not change who can answer a survey.
 
 <Note>
-  If an admin turned on **Show survey suites** on Setup Home, the app says *suite* where this guide
-  says *survey* — for example **New Suite** and **Create suite**. A suite is a survey with more than
-  one form. Most orgs never need it.
+  If an admin turned on **Audiences and rounds** on the **Setup** tab, in **Features**, a survey can
+  have more than one form. Most orgs never need it.
 </Note>
 
 ### Start from a sample
 
-On **Choose how to start**, select **Start from a sample**. The sample library groups its surveys
-by topic, for example *Customer experience* and *Onboarding and adoption*, and you can type in
-**Filter samples** to find one. Open a sample to see **What it asks**, then click
-**Use this sample**.
+In the dialog, under the box **What do you want to learn?**, click **start from a sample**. The
+sample library groups its surveys by topic, for example *Customer experience* and *Onboarding and
+adoption*, and you can type in **Filter samples** to find one. Open a sample to see **What it
+asks**, then click **Use this sample**.
 
 <Tip>
-  Want to look before you build? On the empty Surveys page, **Explore a sample survey** opens
-  **Example surveys**. **Try a ready-made sample** creates a complete survey you can open and run
-  straight away. **Display-Type Gallery** has one question of every display type — the fastest way
-  to see what each control looks like. **Customer Satisfaction (demo)** is a complete CSAT survey.
-  Demos start with no responses, so their results open empty.
+  Want to look before you build? On the empty Surveys page, click **Explore a sample survey**. It
+  opens the list of samples. **Display-Type Gallery** has one question of every display type — the
+  fastest way to see what each control looks like. **Customer Satisfaction (CSAT)** is a complete
+  CSAT survey. A new survey from a sample starts with no responses, so its results open empty.
 </Tip>
 
 ### Review and create
@@ -182,25 +164,25 @@ Check three fields at the top:
 | **Workspace** | Where the survey goes. You can move it later. |
 | **Survey ID** | Part of the public link — the hint shows how your link ends. It cannot change after you create the survey. |
 
-Below them, **Look** lets you pick a theme and a palette. It is optional, and you can change it any
-time on the **Design** tab. **Advanced** holds the description and where answers are stored; both
-have defaults.
+Below them, **Look** names the theme and the palette that AutoSurvey chose. Click **Change** to pick
+others. You can change the look any time on the **Design** tab. The description and the response
+object have defaults. You can change them later on the **Settings** tab.
 
-Click **Create survey**. The survey opens on its **Questions** tab, in **Preview**.
+Click **Create survey**. The survey opens on its **Questions** tab.
 
 ### Change one thing, and try it
 
 Change something small so you can see the loop work. In **Preview**, click the pencil on a question
 to open its editor. Reword the question, or turn on **Required**, then click **Close**. The status
-line reads **Draft saved · Release to publish**.
+line reads **Draft saved · Release to make it live**.
 
 Click **Try it** in the survey header to run the survey yourself. If your org has a public site,
 **Try it** offers **As yourself** and **As a guest on your site**. Test runs are not counted in
 results.
 
 <Note>
-  You edit questions in the app. Google Sheet sync is an advanced option for bulk edits — the
-  **Sheet sync** button in the header opens it. See [Sheets to Flow](/workflows/sheets-to-flow).
+  You edit questions in the app. The Google Sheet is an advanced option for bulk edits — the
+  **Sheet** button in the header opens it. See [Sheets to Survey](/workflows/sheets-to-flow).
 </Note>
 
 ### Release
@@ -209,20 +191,20 @@ Nothing you change is live until you release it. In the survey header, click **R
 later version the button counts your changes, for example **Release 3 changes**.
 
 The **Release version 1** dialog shows what changes for respondents, in the survey, and in
-Salesforce — including the reporting fields this release adds. Click **Release version 1**. The
+Salesforce — including the answer fields this release adds. Click **Release version 1**. The
 survey is live immediately, and its public link goes live with it. The dialog then shows
 **Version 1 is released**, with **Go to Send** to share it.
 
 <Note>
-  Reporting setup runs in the background just after go-live. If the dialog says *Reporting setup
-  failed. Version 1 is released.*, the survey is still live and AutoSurvey still saves every
-  response. Click **Repair reporting** when convenient.
+  The response object setup runs in the background just after go-live. If the dialog says *The
+  response object setup failed. Version 1 is released.*, the survey is still live and AutoSurvey
+  still saves every response. Click **Repair response object** when convenient.
 </Note>
 
 ### Answer your own survey
 
-Open the **Send** tab and click **All channels**. The **Public link** row has a **Copy link** button and a QR
-code (under **QR ▾**). If the row says the link needs setup, click **Set up…** and follow the steps.
+Open the **Send** tab. In **Share a link**, the **Public link** row has a **Copy link** button and
+a **QR code** button. If the row says **Not set up**, click **Set up…** and follow the steps.
 
 <Warning>
   **Open it in a private window.** A link from inside Salesforce (In-app, or **Try it ▾ → As
@@ -236,7 +218,7 @@ Fill it in and submit.
 ### Find your response
 
 Open the survey's **Results** tab. Your response is there. The **Responses** tab in the app lists
-every response, and AutoSurvey copies each one to the survey's reporting object, with a field per
+every response, and AutoSurvey copies each one to the survey's response object, with a field per
 question — ordinary Salesforce data you can report on, chart, and automate against.
 
 That's the whole loop: **start → edit → try → release → send → collect**.
@@ -245,10 +227,10 @@ That's the whole loop: **start → edit → try → release → send → collect
 
 <CardGroup cols={2}>
   <Card title="Edit in bulk" href="/workflows/sheets-to-flow">
-    Google Sheet sync (advanced) — screens, sections, and the three columns that are actually required.
+    The Google Sheet (advanced) — screens, sections, and the three columns that are actually required.
   </Card>
   <Card title="Start from a prompt" href="/workflows/prompt-to-flow">
-    Describe a survey and have the questions drafted for you.
+    Write a brief and have the questions drafted for you.
   </Card>
   <Card title="Show and hide questions" href="/concepts/conditional-visibility">
     Make a question appear only when an earlier answer calls for it.

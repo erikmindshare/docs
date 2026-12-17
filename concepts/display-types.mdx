@@ -9,8 +9,8 @@ sees and the kind of value it collects. You pick it from the dropdown in the `Di
 (the allowed values live on the **DisplayTypes** tab).
 
 In the AutoSurvey question editor, open a question and go to **Answer & options**. The
-**Display type** control is a grid of icon tiles in groups: Text, Number, Date & time, Choice,
-Rating & scale, Rich input, and Content & structure. Hover over a tile, or move keyboard focus to
+**Display type** control is a grid of icon tiles in groups: Text, Number, Date and time, Choice,
+Rating and scale, Rich input, and Content and structure. Hover over a tile, or move keyboard focus to
 it, to see one sentence about what the type does. Some tiles show a friendly name: **Yes / No** is
 `YesNo`, **Checkboxes** is `Checkbox` with an Option Set, and **Ending** is `Terminal Screen`. The
 stored value does not change. You make a new screen with **+ Add screen**, not with a tile, and a
@@ -39,7 +39,7 @@ both are kept as written.
 
 <Warning>
   `Masked Text` masks the input in the survey, but the answer is stored as plain text unless the
-  mapped reporting field is itself an encrypted Salesforce field. Don't use it to collect regulated
+  mapped answer field is itself an encrypted Salesforce field. Don't use it to collect regulated
   secrets expecting encryption at rest. See [Security & Privacy](/admin/security-and-privacy).
 </Warning>
 
@@ -131,14 +131,14 @@ Tune uploads with `multiple`, `maxSizeMb` and `accept` in Display Properties:
 
 <Warning>
   **A `maxFiles` property is accepted, but not currently enforced.** Setting it is not an error —
-  it just doesn't limit anything yet: neither the upload control nor the save rejects extra files.
+  but it does not limit the number of files: neither the upload control nor the save rejects extra files.
   The only file-count limit that is enforced is a fixed cap of **25 files per submission**. If a
   particular count matters to you, say so in the question's help text. `multiple`, `maxSizeMb` and
   `accept` all work as described.
 </Warning>
 
 <Note>
-  The reporting field for a `FileUpload` question holds a **filename summary**, not the file. The
+  The answer field for a `FileUpload` question holds a **filename summary**, not the file. The
   files themselves are attached to the submission record like any other Salesforce file, and follow
   your org's sharing and storage rules. A `Signature` is stored as an image in the answer itself.
 </Note>

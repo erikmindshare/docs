@@ -38,7 +38,7 @@ A request is Private. The holder of **Participant Requests User** sees the reque
 
 ## Templates
 
-A template is a reusable list of items. Create templates on the **Document Request Templates** tab, in the app **AutoSurvey - Document Requests**, or use the seed. Add the items from the **Document Request Template Items** related list on the template record page. For a walk-through, see [Quick Start](/document-request/quick-start).
+A template is a reusable list of items. Create templates on the **Template Builder** tab, in the app **AutoSurvey - Document Requests**. Click **New template**. Choose **Start from an example**, **Start blank** or **Copy one of my templates**. Add the items in the builder with **Add an item**. For a walk-through, see [Quick Start](/document-request/quick-start).
 
 ### Template fields
 
@@ -46,31 +46,28 @@ A template is a reusable list of items. Create templates on the **Document Reque
 | --- | --- |
 | Name, Code | The name and a short code. |
 | Status | Draft, Active or Retired. **Only Active templates can be sent.** |
-| Intro Message | Text at the top of the client page. |
-| Default Due Days | Days from today to the default due date. The staff panel uses 14 if this is empty. |
-| Expiry Days | Days the client link works. The default is 30. |
-| Reminder First Delay, Repeat, Max | When reminders start, how often they repeat, and the most reminders. The service defaults are every 3 days and at most 5. |
-| Channel Email, Channel SMS | The channels. AutoSurvey sends email. It does not send text messages for Document Request. |
-| Allow Staff Device | Lets staff hand the request to a client on the same device. Off by default. |
-| Parent Object API Names | The objects the template can attach to. The seed uses `Contact`. |
-| Suite | The linked suite, if any. |
+| Message to the client | Text at the top of the client page. |
+| Due after (days) | Days from today to the default due date. The staff panel uses 14 if this is empty. |
+| Reminder First Delay Days, Reminder Repeat Days, Reminder Max | When reminders start, how often they repeat, and the most reminders. The service defaults are every 3 days and at most 5. |
+| Staff can complete it on a staff device | Lets staff hand the request to a client on the same device. Off by default. |
+
+AutoSurvey sends Document Request messages by email. It does not send text messages for Document Request.
 
 ### Template item fields
 
 | Field | Meaning |
 | --- | --- |
-| Label, Sort Order, Instructions | What the client sees, and in what order. |
-| Item Kind | File Upload, Acknowledgment, Short Form, Scored Instrument or Signed Document. |
-| Is Required | A required item must be accepted or waived (with the right permission). |
-| Review Rule | Staff review or Auto-accept. |
-| Form | The form for a Short Form or Scored Instrument item. |
-| Accept Extensions, Max File MB, Max Files | File limits. Max File MB sets the size limit for a File Upload item. The limit is never above 3.5 MB: a larger value or an empty value gives 3.5 MB. The accepted types are JPG, PNG and PDF only. |
-| Auto Check Profile | None, Document photo, Card photo, Any image or PDF. A check on the client device gives advice only. |
-| Attach To | Parent record, Request only or Both. |
-| Agreement Text | The text of a Signed Document item. |
-| Document Code, Document Version | Printed on the signed document. |
-| Allow Proxy Signer | Lets a person sign for someone else. See the [Client Guide](/document-request/client-guide#sign-for-someone-else). |
-| Expires After Days | The renewal offset for an annual renewal. |
+| Label the client sees, Instructions | What the client sees. Use **Move up** and **Move down** to change the order of the items. |
+| Kind of item | File upload, Acknowledgment, Short form, Scored instrument or Signed document. |
+| Required | A required item must be accepted or waived (with the right permission). |
+| Review | Staff review or Accept without review. |
+| Form | The form for a Short form or Scored instrument item. |
+| Largest file (MB) | The size limit for a File upload item. The service limit still applies when it is smaller. |
+| Check preset, Photo check, When the check fails | The device check of a File upload item. **Photo check** is No photo check, Document photo, Card photo or Any image. A check on the client device gives advice only. |
+| Agreement text | The text of a Signed document item. |
+| Document code, Document version | Printed on the signed document. |
+| Allow a person to sign for someone else | Lets a person sign for someone else. See the [Client Guide](/document-request/client-guide#sign-for-someone-else). |
+| Expires after (days from signing) | The renewal offset for an annual renewal. |
 
 ### Agreement text
 
@@ -87,7 +84,7 @@ The seed adds five templates: Intake, Annual Renewal, Insurance Update, Program 
 
 ## The Experience site page
 
-The client page is the `/documents` page of the AutoSurvey Experience site. The link looks like `/documents?t=<token>`.
+The client page is a page of the AutoSurvey Experience site. One link opens all the requests of a person.
 
 For the link to work in a message:
 
@@ -100,9 +97,9 @@ For the link to work in a message:
   </Step>
 </Steps>
 
-If no site link exists, staff see: "The client page has no site link. Ask your admin to publish the AutoSurvey site, then try again." A relative link never goes out in a reminder.
+If no site link exists, staff see: "The participant site is not set up, so no link can be made. Ask your Salesforce admin to set up the site."
 
-The guest user of the site has no object access to the Document Request objects. The link token lets the page read one request. See [Security & Privacy](/document-request/security-and-privacy).
+The guest user of the site has no object access to the Document Request objects. The page shows a request only after the person enters the code from the email. See [Security & Privacy](/document-request/security-and-privacy).
 
 ## Reminders
 

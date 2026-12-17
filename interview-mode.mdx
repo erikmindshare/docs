@@ -1,13 +1,11 @@
 ---
 title: Interview Mode
-description: Interview Mode asks a few questions about a survey draft, then shows the changes as cards. You keep the cards that you want and click Apply.
+description: Interview Mode asks a few questions about a survey draft, then changes the survey from your answers. Each change has an Undo button.
 ---
 
 # Interview Mode
 
-The survey type picks the guidance that shapes the questions. AutoSurvey guesses the type from your brief. Change it if the guess is wrong.
-
-Interview Mode asks you a few questions about a survey draft. It reads your brief and the draft, and it asks only about the topics that your survey needs. At **Finish**, it shows the changes as cards. You keep the cards that you want and click **Apply**.
+Interview Mode asks you a few questions about a survey draft. It reads your brief and the draft, and it asks only about the topics that your survey needs. At the end, you click the **Update the survey** button. AutoSurvey changes the survey at once, and each change has an **Undo** button.
 
 <Note>
 You can also make and change a survey with no interview. To make a survey from a description, see [Prompt to Survey](/workflows/prompt-to-flow). On the **Review** step of a new survey, the feature **Change with AI** proposes changes to the questions that you mark. To change a survey yourself, see [Edit questions](/workflows/edit-questions).
@@ -19,7 +17,7 @@ The interview shows only for a user who has all of these:
 
 - Author access and edit access to surveys.
 - The **Change with AI** feature turned on in the org.
-- The **AutoSurvey_AI_Refine** permission set.
+- The permission set **AutoSurvey Change with AI**.
 
 You can use the interview only on a draft that you own.
 
@@ -27,18 +25,18 @@ You can use the interview only on a draft that you own.
 
 | Place | What you see |
 | --- | --- |
-| **Review** step of a new survey, before Create | A card: **Would you like help refining this survey?** It has **Answer a few questions** (Recommended), **Describe changes in my own words** and **No, it looks good**. |
-| The survey builder, after Create | A **Refine this survey** panel above the question list. |
+| **Review** step of a new survey, before Create | A card: **Would you like help refining this survey?** It has **Answer a few questions** (Recommended), **Overall instructions** and **Start over**. After an update, the card reads **Refine again?** |
+| The survey builder, after Create | A **Refine this survey** panel above the question list. After an update, the panel reads **Refine again**. |
 
 ## The interview screens
 
-Each screen asks about one topic, or asks a question that the AI wrote from your brief. A screen shows the question, the choices, **What it does**, **Why we ask** and, when a page exists, **Learn more**. The recommended choice has the **Recommended** badge. Some topics have no pre-selection, so you must click a choice.
+Each screen asks about one topic, or asks a question that the AI wrote from your brief. A screen shows the name of the topic, the question, the choices, a short text about what the feature does, **Why we ask** and, when a page exists, the links **See how it works** and **Full documentation**. The recommended choice has the **Recommended** badge. Some topics have no pre-selection, so you must click a choice.
 
 On each screen you can also:
 
 - Click **Skip** to go to the next topic.
-- Click **Don't ask me about this again**. The interview does not ask you about that topic again.
-- Click **Build it with what I told you**. AutoSurvey keeps the answer on this screen and goes to **We have enough**.
+- Click **Don't ask me about … again in this survey**. The name of the topic is in place of the dots. The interview does not ask you about that topic again.
+- Click **Build it with what I told you**. AutoSurvey keeps the answer on this screen and goes to the last screen.
 
 The step list beside the screens shows the topics. You can click an answered topic to change the answer. See [The list of steps](#the-list-of-steps).
 
@@ -52,14 +50,14 @@ A question from your brief has:
 
 - The question, and the choices that the AI wrote. Some questions say "You can select more than one."
 - **Why we ask**, when your brief has words about the question. Open **Show the wording from your brief** to read them.
-- **Do not add this to the survey**, after the choices of the AI. Pick it if you do not want the feature in the survey. When the AI wrote its own "no" choice, the screen does not add this choice.
+- **None of these**, after the choices of the AI. Pick it if you do not want the feature in the survey. When the AI wrote its own "no" choice, the screen does not add this choice.
 - **Something else**, as the last choice on some questions. Type your own answer in its box.
 - **Add a detail**, a box for your own words.
 - **Skip**. Skip decides later. The AI does not use the question now.
 
 Most answers change no setting. They help the AI pick the questions and plan the survey.
 
-Some questions ask for a fact, for example an address. A fact question has no **Do not add this to the survey** choice. You type the fact in the box.
+Some questions ask for a fact, for example an address. A fact question has no **None of these** choice. You type the fact in the box.
 
 ## The list of steps
 
@@ -68,9 +66,10 @@ The list beside the screens shows each step of the interview. Click an answered 
 | Item | What it does |
 | --- | --- |
 | **N answers wait** and **Update now** | The AI has not used these answers yet. **Update now** sends them in one AI call. |
+| **Return to where I stopped** | Goes back to the screen that you left. |
 | **Build it with what I told you** | Stops the questions. The AI builds the survey from your answers so far. |
 | **Go to the end →** | Opens the last screen. |
-| **Not planned** | The topics that the interview did not plan. Click **+ Add** on a topic to add it to the interview. |
+| **Not in this survey** | The topics that the interview did not plan. Click **+ Add** on a topic to add it to the interview. |
 
 ## Ask more questions
 
@@ -96,38 +95,33 @@ The panel says why the AI rated the survey complex. When AutoSurvey has a cost e
 
 ## We have enough
 
-The last screen is **We have enough**. It says: "AutoSurvey makes the changes from your answers. You choose which to keep."
+The last screen has the heading **We have enough**. When you saw every topic, the heading reads **You answered every topic**. The screen says: "AutoSurvey makes the changes from your answers. Other questions stay as they are."
 
 | Control | What it does |
 | --- | --- |
-| **Anything else to change? (optional)** | A text box. Type more changes in your own words. |
-| **Finish** | AutoSurvey makes the change cards from your answers and your text. |
-| **Explore all options** | Shows all the other topics, in six groups: Who answers, How it looks, How people get it, What happens to the answers, Quality and safety, and AI. It also lists the **Set up next** items and the **Not built** topics. **Back to We have enough** returns. |
-| **Rebuild the whole survey with everything I told you** | Makes a new survey from your description, every answer you gave and the text above. |
+| **Overall instructions (optional)** | A text box. Type more changes in your own words. |
+| **Use the recommendations for the rest** | A box. AutoSurvey uses the recommended choice for each topic that you did not answer. |
+| **Update the survey** | AutoSurvey changes the survey at once from your answers and your text. The button names the number of waiting answers, for example **Update the survey with 3 answers**. |
+| **Explore all options** | Opens **All options**. It shows all the other topics, in six groups: Who answers, How it looks, How people get it, What happens to the answers, Quality and safety, and AI. It also lists the **Set up next** items and **Other ways to do these**. **Back to the summary** returns. |
+| **Start over** | Makes a new survey from your description, with or without your answers. |
 
-The screen also lists the questions that you did not see yet, and the topics that you muted. **Ask me about this again** unmutes a topic.
+The screen also lists the questions that you did not see yet, and the topics that you asked not to see again. **Ask me about this again** shows a topic again.
 
-To leave the interview, click **Stop and go back to my survey**.
+To leave the interview, click **Stop and go to Review**. In the survey builder, click the ✕ button.
 
-## Change cards and Apply
+## The changes and Undo
 
-After **Finish**, the screen **The changes from your answers** shows one card for each change. Each card has a title, a reason and a **Keep** box. The screen also shows warnings, for example a change that AutoSurvey could not make.
+After **Update the survey**, the screen shows a line such as **The survey update made 2 changes**. Each change is a row with an **Undo** button. The screen also shows warnings, for example a change that AutoSurvey could not make. Under **Not applied:**, a **Choose** button opens the topic.
 
-- Clear **Keep** on a card that you do not want.
-- Click **Apply 1 change** or **Apply N changes**. AutoSurvey makes only the kept changes. The button is off when no card is kept.
-- Click **← Back to We have enough** to go back without a change.
+- Click **Undo** on a change that you do not want. **Redo** brings it back.
+- Click **Undo all** to undo every change.
+- Click **Dismiss** to close the list of changes.
 
 A change that needs a feature that is off does not change the survey. It goes to the **Set up next** list.
 
-**Before Create**, **Apply** changes the draft. A survey setting waits on the draft, and Create writes it to the survey. After an Apply on the Review step, the card reads **Refine again?** and has one change box.
-
-**After Create**, **Apply** changes the survey.
-
-The interview screen has no **Undo** button after **Apply**.
-
 ## Describe changes in your own words
 
-**Describe changes in my own words** opens **Describe the changes**. Type what to change, for example "Add a question about price." Click **Propose changes**. The screen **The changes from your words** shows the change cards. You keep the cards that you want and click **Apply**, as above.
+**Overall instructions** opens a text box. Type what to change, for example "Add a question about price." Click **Update the survey**. The survey changes at once, and each change has an **Undo** button.
 
 ## Set up next
 

@@ -1,88 +1,87 @@
 ---
-title: "Audiences and Waves (Matrix Programs)"
-sidebarTitle: "Audiences and Waves"
+title: "Audiences and Rounds (Matrix Programs)"
+sidebarTitle: "Audiences and Rounds"
 description: "Ask the same survey of several groups, or ask it again later, and keep it as one survey with one bank of questions."
 ---
 
 
 Many survey programs have the same shape. One bank of questions goes to several groups, and it goes
 to them several times. **Interns** and **supervisors**. **Baseline**, **month three**, **month
-twelve**. Without audiences and waves, that is six or twelve copies of nearly the same survey.
+twelve**. Without audiences and rounds, that is six or twelve copies of nearly the same survey.
 
 Copies are where survey programs go wrong. A wording fix goes into nine of the twelve copies, and by
-the third wave you cannot compare the answers.
+the third round you cannot compare the answers.
 
-With audiences and waves, you keep **one survey** with **one bank of questions**. You mark which
-questions go to which audience in which wave. AutoSurvey builds one form for each combination.
+With audiences and rounds, you keep **one survey** with **one bank of questions**. You mark which
+questions go to which audience in which round. AutoSurvey builds one form for each combination.
 
 ## The words
 
 | Word | Meaning | Example |
 | --- | --- | --- |
 | **Audience** | A group that answers. | Interns and supervisors. Customers and staff. |
-| **Wave** | A point in time when you ask. The Google Sheet calls a wave a **round**. | W1, W2 and W3. Before and after. |
-| **Form** | One audience at one wave. Each form has its own link, its own questions and its own results. | The Supervisor form for W2. |
-| **Grid** (or matrix) | All audiences against all waves. Each cell is one possible form. A cell can have no form. | 2 audiences × 3 waves = 6 cells. |
-| **Survey suite** | A survey that holds several forms. | The Internship Program, with 5 forms. |
+| **Round** | A point in time when you ask. | W1, W2 and W3. Before and after. |
+| **Form** | One audience at one round. Each form has its own link, its own questions and its own results. | The Supervisor form for W2. |
+| **Grid** (or matrix) | All audiences against all rounds. Each cell is one possible form. A cell can have no form. | 2 audiences × 3 rounds = 6 cells. |
+| **Several forms** | A survey that holds several forms. | The Internship Program, with 5 forms. |
 
-A plain survey is a survey with one form. When you add an audience or a wave to it, it becomes a
-suite.
+A plain survey is a survey with one form. When you add an audience or a round to it, it becomes a
+survey with several forms.
 
-## Turn on survey suites
+<a id="turn-on-survey-suites"></a>
+## Turn on audiences and rounds
 
-Audiences and waves are off in a new org. An AutoSurvey admin turns them on for the whole org. An
-admin is a user who can open **Setup Home**.
+Audiences and rounds are off in a new org. An AutoSurvey admin turns them on for the whole org. An
+admin is a user who can open the **Setup** tab.
 
 There are two ways to turn them on:
 
-* **Setup Home.** Open **Setup Home**, expand **Optional Capabilities**, and turn on **Show survey
-  suites**.
+* **The Setup tab.** Open the **Setup** tab, open **Features**, and turn on the card **Audiences and
+  rounds**.
 * **The note on the Surveys tab.** When you have two live surveys, and your first survey is at least
   three days old, the **Surveys** tab shows the note "Running the same survey for another group?" one
   time. Click **Tell me more** to open the explainer. An admin sees **Turn on for this org**. Other
   users see where an admin turns it on, and a link to this page.
 
-When suites are on:
+When audiences and rounds are on:
 
-* The app says **suite** for a survey that holds several forms.
-* The survey's ⋯ menu gets **Manage audiences & waves…**.
-* The samples that use audiences and waves become available in **New Survey**.
+* The survey's ⋯ menu gets **Manage audiences and rounds…**.
+* The samples that use audiences and rounds become available in **New Survey**.
 
-When suites are on, these do **not** change:
+When audiences and rounds are on, these do **not** change:
 
 * Your existing surveys, their links and their results.
-* A survey gets forms only when you add an audience or a wave to it.
+* A survey gets forms only when you add an audience or a round to it.
 
-Open tabs show the new words after a reload. To turn suites off, turn off **Show survey suites** on
-Setup Home. A survey that already has several forms keeps its forms and its **Manage audiences &
-waves…** menu item.
+Open tabs show the change after a reload. To turn them off, turn off **Audiences and rounds** in
+**Features** on the **Setup** tab. A survey that already has several forms keeps its forms and its
+**Manage audiences and rounds…** menu item.
 
 ## Try the Internship Program sample
 
-The fastest way to learn audiences and waves is to build the sample and look at it.
+The fastest way to learn audiences and rounds is to build the sample and look at it.
 
 <Steps>
-  <Step title="Turn on survey suites">
-    Do this once for the org. See [Turn on survey suites](#turn-on-survey-suites).
+  <Step title="Turn on audiences and rounds">
+    Do this once for the org. See [Turn on audiences and rounds](#turn-on-survey-suites).
   </Step>
   <Step title="Open the sample">
-    On the **Surveys** tab, click **New Suite** (the button reads **New Survey** while suites are
-    off), then **Start from a sample**. In the **How AutoSurvey
-    works** group, pick **Internship Program**.
+    On the **Surveys** tab, click **New Survey**, then click **start from a sample**. In the **How
+    AutoSurvey works** group, pick **Internship Program**.
   </Step>
   <Step title="Create it">
-    Review the survey, then click **Create suite**. AutoSurvey builds the questions and the five forms.
+    Review the survey, then click **Create survey**. AutoSurvey builds the questions and the five forms.
   </Step>
   <Step title="Look at the forms">
-    Open the survey. Use the ⋯ menu, **Manage audiences & waves…**, to see the grid and which
+    Open the survey. Use the ⋯ menu, **Manage audiences and rounds…**, to see the grid and which
     questions each form asks.
   </Step>
 </Steps>
 
-The sample is an internship program at a coffee roaster. Interns answer in all three waves.
-Supervisors answer from the second wave, when they know their intern:
+The sample is an internship program at a coffee roaster. Interns answer in all three rounds.
+Supervisors answer from the second round, when they know their intern:
 
-| Audience \ Wave | W1 | W2 | W3 |
+| Audience \ Round | W1 | W2 | W3 |
 | --- | --- | --- | --- |
 | **Intern** | Form | Form | Form |
 | **Supervisor** | *No form* | Form | Form |
@@ -119,20 +118,21 @@ Look for these things in the sample:
 * **A pair of questions, one for each audience.** Interns rate their own readiness. Supervisors rate
   their intern's readiness. These are two questions, because the words are different. Put them side
   by side in a report to see where interns and supervisors disagree.
-* **A question for one wave only.** The goal question is asked only at W1. The recommend and
+* **A question for one round only.** The goal question is asked only at W1. The recommend and
   continue questions are asked only at W3, at the end of the program.
 * **A cell with no form.** Supervisor W1 has no form, because a supervisor does not know the intern
   yet. A cell with no form has no link and no results.
 
-## Manage audiences and waves in the app
+## Manage audiences and rounds in the app
 
-Open the survey, then the ⋯ menu, then **Manage audiences & waves…**. The window has two views.
+Open the survey, then the ⋯ menu, then **Manage audiences and rounds…**. The window has two views: **Audiences and rounds** and **Questions & forms**.
 
-### The Audiences & waves view
+<a id="the-audiences--rounds-view"></a>
+### The Audiences and rounds view
 
-This view shows the audiences, the waves and the grid.
+This view shows the audiences, the rounds and the grid.
 
-* **Add, rename and remove** audiences and waves.
+* **Add, rename and remove** audiences and rounds.
 * **Create** a form in an empty cell. The new form starts with the questions of an existing form.
   Then change its questions in the other view. **Create all** creates a form in every empty cell.
 * **Disable** a form to stop its public link. Its responses stay, and **Restore** starts the link
@@ -156,26 +156,25 @@ click **Apply** (the button shows the number of changes). **Revert** discards th
 
 ### Limits
 
-* The survey needs a connected Google Sheet. The window writes the grid and the question choices to
-  the sheet. Without a sheet, the window tells you to connect one first.
-* A grid can have up to **25** cells, for example 5 audiences × 5 waves. Above **9** cells, the
+* When the survey has a Google Sheet, the window shows **Open the Sheet ↗**.
+* A grid can have up to **25** cells, for example 5 audiences × 5 rounds. Above **9** cells, the
   window shows a warning, because each cell is a separate form to publish and analyze.
-* You cannot split a survey into audiences and waves after it starts to collect responses. To run
-  different audiences or waves, create a new suite and set them up there.
+* You cannot split a survey into audiences and rounds after it starts to collect responses. To run
+  different audiences or rounds, create a new survey and set them up there.
 
-## Audiences and waves in the Google Sheet
+## Audiences and rounds in the Google Sheet
 
-The window above writes to the survey's Google Sheet. You can also edit the sheet directly. Two tabs
+You can also edit the audiences and rounds in the survey's Google Sheet. Use **Copy to sheet** first, then **Update from sheet**. Two tabs
 work together, after the [Config tab](/workflows/sheets-to-flow#the-config-tab) turns on matrix
 mode.
 
 On the **Config** tab, set `Has Audiences` or `Has Rounds` to `TRUE`. Sheets that AutoSurvey exports
 set these keys for you. In a workbook that you build by hand, you must add them yourself. Without
-them, the import ignores the matrix and builds a single form from the `Active` column.
+them, **Update from sheet** ignores the matrix and builds a single form from the `Active` column.
 
 ### 1. The Audience Round Matrix tab
 
-Rows are your audiences. Columns are your waves (rounds). Each cell says whether that combination
+Rows are your audiences. Columns are your rounds. Each cell says whether that combination
 has a form:
 
 | Audience \ Round | W1 | W2 | W3 |
@@ -200,45 +199,45 @@ Every `TRUE` cell above gives you one extra column on the **Questions** tab, nam
 
 <Note>
   Underscores work too. `Intern_W2` and `Intern W2` are the same column. Audience and round names
-  with spaces in them (`Wave 1`) are fine.
+  with spaces in them (`Round 1`) are fine.
 </Note>
 
-## Compare audiences and waves in reports
+## Compare audiences and rounds in reports
 
-Each response records its audience and its wave. The **Survey Submission** record has an
+Each response records its audience and its round. The **Survey Submission** record has an
 **Audience** field and a **Wave** field, so you can group or filter any report by them.
 
-* **Compare waves.** A question that several forms ask has one API Name, so all its answers go into
+* **Compare rounds.** A question that several forms ask has one API Name, so all its answers go into
   one field. Group that field by **Wave** to see the trend from W1 to W3.
 * **Compare audiences.** Put a pair of questions, such as the two readiness questions, side by side,
   and group by **Audience**.
-* **Questions that change between waves.** Use the **Survey Answer** object. It has one row per
-  answer, so a question set that changes between waves does not change the shape of the data. See
+* **Questions that change between rounds.** Use the **Survey Answer** object. It has one row per
+  answer, so a question set that changes between rounds does not change the shape of the data. See
   [Data & Reporting](/concepts/data-and-reporting).
 
 ## Why this is better than separate surveys
 
 * **One place to fix a question.** Change the words of a question once, and every form that asks it
   changes together.
-* **The same field in every wave.** One question has one API Name, so a trend across three waves is
+* **The same field in every round.** One question has one API Name, so a trend across three rounds is
   a report and not a data project.
-* **A new wave is a column.** You do not build a new survey and keep it in step with the others.
+* **A new round is a column.** You do not build a new survey and keep it in step with the others.
 
 ## Naming
 
 The combination column header must match the audience and round names in the matrix exactly. Two
 more rules help:
 
-* **Name a wave for what it is, not for when it is.** `W1`, `Baseline` and `Month3` stay correct.
+* **Name a round for what it is, not for when it is.** `W1`, `Baseline` and `Month3` stay correct.
   `Jan2026` becomes wrong when the program moves.
 * **Keep audience names short.** They are part of every combination column header, and a wide
   Questions tab is hard to read.
 
 ## Getting started
 
-1. Turn on survey suites. See [Turn on survey suites](#turn-on-survey-suites).
+1. Turn on audiences and rounds. See [Turn on audiences and rounds](#turn-on-survey-suites).
 2. Build the [Internship Program sample](#try-the-internship-program-sample) and look at it.
-3. For your own program, start with the audiences and waves that you are sure of. You can add a wave
+3. For your own program, start with the audiences and rounds that you are sure of. You can add a round
    later. It is a new column in the matrix and a new column on the Questions tab, and it does not
    change existing responses.
 
@@ -247,5 +246,5 @@ more rules help:
 * [The Questions Sheet](/concepts/questions-sheet) — the fixed columns, next to your combination columns
 * [Sheets to Survey](/workflows/sheets-to-flow) — the build loop
 * [Question Library & Versioning](/concepts/question-library-and-versioning) — reusing questions over time
-* [Data & Reporting](/concepts/data-and-reporting) — comparing waves when the answers are in
-* [Setup Home](/admin/setup) — where an admin turns on survey suites
+* [Data & Reporting](/concepts/data-and-reporting) — comparing rounds when the answers are in
+* [Setup Home Guide](/admin/setup) — where an admin turns on audiences and rounds

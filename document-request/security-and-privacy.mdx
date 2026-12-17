@@ -9,26 +9,26 @@ This page describes what the feature does. It is not a security review by an ind
 
 ## The client link and its token
 
-- The link holds a random token. The token is 32 to 64 characters long.
-- The token is stored on a Survey Invitation record. It has a purpose: `DOCUMENT_REQUEST` for the client, or `DOCUMENT_REQUEST_HANDOFF` for a staff device.
-- The system refuses a token for one purpose where the other purpose is necessary.
-- The default life of a link is 30 days. A template can set a different number (Expiry Days). A hand-off link lives 30 minutes.
-- The page refuses a token that is missing, wrong, expired, replaced or cancelled. The client sees "This link is not valid.", "This link has expired. Ask the office that sent it for a new link." or "This link is no longer valid." The page gives no more detail.
-- The guest user of the site has **no** object access to the Document Request objects. The token lets the server read one request only. A client cannot get to the items of another request.
+- The link holds a random token. One link opens the requests that staff added to the request center of the person.
+- The link alone does not show a request. The person must also enter a 6-digit code that AutoSurvey sends to the access email.
+- A code works for 10 minutes and for 5 tries. AutoSurvey sends at most 5 codes for one link in 60 minutes.
+- A link works for 180 days, or until the expiry date that staff choose. The longest time is one year. A hand-off link works for 30 minutes.
+- A link that is wrong, expired, replaced or revoked shows "This link is no longer valid." The page gives no more detail.
+- The guest user of the site has **no** object access to the Document Request objects. A client cannot open the requests of a different person.
 - A repeated send with the same key makes one attempt only.
 - A complete request is read-only.
-- The token shows in the page address and in the page reference script tag of the site page. This was reviewed and accepted.
 
 ## Revoking a link
 
 | Action | What happens |
 | --- | --- |
-| Resend | The old invitation expires now (event "Link Revoked"). Any hand-off ends. A new invitation starts (event "Link Reissued"). |
-| Cancel | The invitation and the hand-off end. Reminders stop. |
-| Expire | The link stops at its expiry time. |
+| **Revoke link** | The link stops at once. |
+| **Reissue link** | A new link starts. The old link stops at once. |
+| Expire | The link stops at the end of its expiry date. |
+| Cancel a request | The person cannot send more items for that request. Reminders stop. |
 | Erase | The system deletes the invitation with the request. See [Erasure](#erasure). |
 
-A hand-off also ends when the client taps **Finish and hand back**, when staff select **End hand-off**, or after 30 minutes.
+A hand-off also ends when staff select **End hand-off**, or after 30 minutes.
 
 ## What the system records
 

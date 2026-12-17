@@ -8,7 +8,7 @@ description: The Where answers are stored topic of Interview Mode. How AutoSurve
 AutoSurvey stores answers in a Salesforce object. The default name comes from the survey title. You can choose a different name before you create the survey. After Create, the name cannot change.
 
 <Note>
-You can set the name with no interview. When you make a new survey, open **Advanced** and set **Where answers are stored**. See [Prompt to Survey](/workflows/prompt-to-flow).
+You can set the name with no interview. On the **Review** step of a new survey, type the name in the field **Response object**. See [Prompt to Survey](/workflows/prompt-to-flow).
 </Note>
 
 ## When the interview asks
@@ -22,17 +22,17 @@ The screen selects the recommended choice first. You can click a different choic
 | Choice | What you see | What AutoSurvey changes |
 | --- | --- | --- |
 | **Use the name from the title** (recommended) | AutoSurvey names the object from the survey title. | Nothing. Create names the object. |
-| **Choose my own name** | AutoSurvey uses the name you give. It ends in __c. | No change from the click. The screen has no box for the name. The AI can propose a name at **Finish** from your brief or from your text in **Anything else to change?** |
+| **Choose my own name** | AutoSurvey uses the name you give. It ends in __c. | No change from the click. The screen has no box for the name. Type the name in **Overall instructions**, for example "Store the answers in Bike_Answers". |
 
-When the AI proposes a name, it shows as a change card. AutoSurvey adds __c to the end of the name. The name has 40 characters at most.
+AutoSurvey adds __c to the end of the name.
 
 ## Change it later
 
-After Create, the name cannot change. The interview refuses a name change after Create. To get a different name, ask for it before Create, in your brief or in **Anything else to change?** The **Reporting object** field is in the **Data** section of the survey **Settings** tab. See [Survey settings](/admin/survey-settings).
+After Create, the name cannot change. The interview refuses a name change after Create. To get a different name, ask for it before Create, in your brief, in **Overall instructions** or in the field **Response object** on the **Review** step. The **Response object** field is in the **Data** section of the survey **Settings** tab. See [Survey settings](/admin/survey-settings).
 
 ## Limits
 
-- The screen has no box to type the name. The name comes only from the AI.
+- The screen has no box to type the name. You type it in **Overall instructions**.
 
 ## Related
 

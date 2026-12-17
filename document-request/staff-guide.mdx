@@ -1,6 +1,6 @@
 ---
 title: "Document Request Staff Guide"
-description: "How staff create, send, review, resend, reassign and cancel document requests."
+description: "How staff create and send document requests, manage the link, review items, reassign and cancel."
 ---
 
 Read the [overview](/document-request/overview) for the flow.
@@ -10,67 +10,57 @@ You need the **Participant Requests User** permission set. Your administrator gi
 ## Create and send a request
 
 <Steps>
-  <Step title="Open the Contact">
-    Open the Contact record, for example Jordan Rivera.
+  <Step title="Open the person">
+    Open the Contact, Lead or Case record, for example the Contact Jordan Rivera. Find the panel **Participant Request Center**.
   </Step>
-  <Step title="Find the panel">
-    Find the panel **Participant Request Center**.
+  <Step title="Choose the scope">
+    If the person has an enrollment, the panel has a **Scope** list. Choose the enrollment, or **No enrollment**.
   </Step>
   <Step title="Start a request">
-    Select **New request for this enrollment**. You need the Send permission.
+    Select **New request for this enrollment**.
   </Step>
-  <Step title="Choose a template">
-    Choose a template. The panel lists its items. It marks each item as "Required" or "No form linked".
-  </Step>
-  <Step title="Set the due date">
-    Set the **Due date**. It must be tomorrow or later. The default is today plus the template Default Due Days (14 if empty).
-  </Step>
-  <Step title="Add a message">
-    Add a **Message** if you want. The limit is 2000 characters.
-  </Step>
-  <Step title="Send">
-    Select **Send**. The panel shows "Request sent".
+  <Step title="Create the request">
+    Keep **Add to the participant's request center** on. Select **Create request**. The panel shows "Request created."
   </Step>
 </Steps>
 
-If the list is empty, the panel says "No active templates. Ask an administrator to add one." Only Active templates show.
+AutoSurvey adds the request to the active link of the person and sends one email. If the person has no active link, AutoSurvey makes one. If email sending is off, the panel tells you. Then copy the link and give it to the person.
 
-The panel shows the 10 newest requests. Each row shows:
+The panel does not ask for a template. It uses the Active template with the code `DR_INTAKE`. If no Active template has that code, it uses the only Active template. If there are two or more, it makes no request and tells you to ask your admin.
 
-- The link state: "Not opened", "Opened" or "Link expired".
-- The progress: "N of M accepted".
-- "N waiting for review".
+If you turn **Add to the participant's request center** off, AutoSurvey creates the request and sends no email. The request shows under **Requests not in the request center**. Select **Add to request center** to add it.
 
-Select **Show items** to see the items and **Hide items** to hide them.
+## Read the panel
 
-The system sends the link by email. You can also copy the link on the request record page (see below) and give it to the client in another way.
+- **Link** shows the status of the link, the access email, the expiry date, when the person last opened it, and how many times.
+- **Included in the participant's view** lists the requests that the person sees. Each row shows the status, the number of items that the person sees, and the number of items that you must review.
+- **Items not visible yet** lists the items that the person does not see. Select **Add item** to show one.
+- **Remove** takes a request out of the view of the person. It does not cancel the request.
 
-## Copy or open the link
+## Manage the link
 
-Open the request record. Use **Copy link** to copy the client link. The screen says "Link copied". **Open link** opens the client page.
+One link opens all the requests of the person. The person confirms the access email with a code.
+
+| Button | What it does |
+| --- | --- |
+| **Issue link** | Makes the link and emails it. A blank **Access email** means the email address of the person. A blank **Expiry date** gives 180 days. |
+| **Copy link** | Copies the link. AutoSurvey records the copy with your name. |
+| **Reissue link** | Makes a new link and emails it. The old link stops at once. |
+| **Change expiry** | Sets a new end date. The last date is one year after the link was issued. |
+| **Change access email** | Sets a new email address for the link and the codes. Write how you checked who the person is in **Identity check note**. |
+| **Revoke link** | Stops the link at once. Choose a reason. |
 
 ## Hand the device to the client
 
 Use this procedure when the client is in the office and uses your tablet.
 
 1. In the panel, select **Hand to client on this device**.
-2. The page opens in a new tab. The screen says "Hand-off started. Give the device to the client. The link works for 30 minutes."
+2. The panel shows **Hand-off active until** and the end time. Select **Open the client page**.
 3. Give the device to the client.
-4. The client finishes and taps **Finish and hand back**.
+4. The client sends the items. Then the client gives the device back.
+5. Select **End hand-off**.
 
-The button shows only when all of these conditions are true: you can create requests, the request is Open, and the template has **Allow Staff Device** on. All seeded templates have it off. The server refuses a hand-off when a condition is not met.
-
-To stop early, select **End hand-off**. The screen says "Hand-off ended". The hand-off also ends when you resend, when you cancel, or when 30 minutes pass. Attempts from a hand-off record "Staff device" as where they were captured.
-
-## Resend the link
-
-Select **Resend** on an Open request. Resend:
-
-- stops the old link (the system records "Link Revoked"),
-- ends any active hand-off,
-- makes a new link (the system records "Link Reissued").
-
-The panel says "Link resent. The old link no longer works. A new link is ready." You can resend only an Open request. You need the Review permission.
+The button shows only when the request is Open and its template has **Staff can complete it on a staff device** on. A hand-off ends after 30 minutes. Work that the client did in a hand-off shows "Staff device" as where it was captured.
 
 ## Reminders
 
@@ -91,7 +81,7 @@ Open the request record. Each item that waits for review shows the attempt.
 
 1. Select **Reject**.
 2. Choose a reason. Suggested reasons: Blurry or cut off; Wrong document; Out of date; Missing page or side; Unreadable file; Signature missing; Other. The system keeps any reason that is not blank (up to 255 characters).
-3. Add a **Message to the recipient** if you want (up to 1000 characters).
+3. Add a **Message to the respondent** if you want (up to 1000 characters).
 4. Select **Send back**. The screen says "Item sent back".
 
 If you do not choose a reason, the screen says "Choose a reason before you send the item back."

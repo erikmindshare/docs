@@ -10,48 +10,42 @@ ordinary AutoSurvey survey — you edit and release it exactly like one you wrot
 
 ## Where it lives
 
-Click **New Survey**. The dialog opens on **Choose how to start**, with six ways as cards.
-**Describe it** is the first card, and the dialog opens on it:
+Click **New Survey**. The dialog opens on **What do you want to learn?** Write what you want to
+learn in the box, as you would say it to a colleague. Then click **Write my survey**. Under the box,
+links start the other ways:
 
 | | |
 | --- | --- |
-| **Describe it** | Your own words. The AI drafts the questions and the answer options |
-| **Paste your questions** | Your wording. AutoSurvey suggests the answer types |
-| **Start from a sample** | Open a sample to see what it asks, then click **Use this sample** |
-| **Import CSV/JSON** | Paste or upload a questions table, and the answer options if you have them |
-| **Bring your survey** | Copy an existing survey word for word — see [Import an Existing Survey](/workflows/import-an-existing-survey) |
-| **Bulk start in Google Sheet (advanced)** | Creates the survey first, with a blank sheet — see [Sheets to Survey](/workflows/sheets-to-flow) |
+| **Paste them in the box** | You have the questions already. Paste the list in the box. The AI keeps your wording and suggests the answer types |
+| **import a file** | Paste or upload a questions table, and the answer options if you have them. The button reads **Review my questions** |
+| **bring a survey** | Copy an existing survey word for word — see [Import an Existing Survey](/workflows/import-an-existing-survey) |
+| **start from a sample** | Open a sample to see what it asks, then click **Use this sample** |
+| **Bulk start in Google Sheet (advanced)** | Under **Options**. Creates the survey first, with a blank sheet — see [Sheets to Survey](/workflows/sheets-to-flow) |
 
-Every way except the Google Sheet way goes to a **Review** screen first. No survey is created until
-you click **Create survey** on the Review screen.
+Every way except the Google Sheet way goes to **Review your survey** first. No survey is created
+until you click **Create survey** there.
 
 <Note>
   **The survey already exists?** Open it and pick **Populate questions…** (a survey with no
-  questions) or **Change questions…** from the **⋯** menu in the survey header. On the
-  **Questions** tab you can also click **Replace all questions…**. These show the same kinds of
-  ways: **Describe it**, **Answer a few questions**, **Paste your questions**, **Import CSV/JSON**,
-  **Bring your survey** and **Bulk edit in Google Sheet (advanced)**. If the survey has questions,
-  AutoSurvey asks before it replaces them.
+  questions) or **Change questions…** from the **⋯** menu in the survey header. These items show for
+  a survey that has a Google Sheet. They show these ways: **Describe it**, **Answer a few
+  questions**, **Paste your questions**, **Import CSV/JSON**, **Bring your survey** and **Edit in
+  Google Sheet (advanced)**. On the **Questions** tab, **Start over with new questions…** in the
+  **⋯** menu of the toolbar opens the same ways. If the survey has questions, AutoSurvey asks
+  before it replaces them.
 </Note>
 
-## Two ways to describe what you want
+## Write a good brief
 
-**Describe it** — one box, free text. Write what you would tell a colleague.
+The box takes free text. Write the moment, what you want to learn, and what you do with the answers.
+Click **See good briefs** to read examples. Click **Use** beside an example to put it in the box.
 
-**Answer guided questions** — click it under the box to open five short questions. The AI writes
-the survey from your answers:
+Naming the *decision* is what stops a generator from writing twenty interesting questions that
+answer nothing.
 
-| Question | What you choose |
-| --- | --- |
-| **What kind of survey is this?** | **General**, **Customer satisfaction**, **Net Promoter Score (NPS)**, **Event or community** or **Onboarding**. Each type says what it is for |
-| **Who answers it?** | The audience, in your words |
-| **What decision does it inform?** | The decision the answers serve |
-| **How long?** | **Short** (5 to 8 questions, about 2 min), **Medium** (8 to 12 questions, 2 to 3 min) or **Long** (12 or more questions, 3 min or more) |
-| **Tone** | **Neutral**, **Warm and friendly**, **Formal** or **Playful**, or type your own. Each preset shows a sample question |
-
-You can use the box, the guided questions, or both. The guided questions are worth the extra
-minute when the survey has to earn its place: naming the *decision* is what stops a generator
-from writing twenty interesting questions that answer nothing.
+After **Write my survey**, the AI drafts the survey. Then it can ask you short questions about the
+survey. Each answer changes the draft or a setting. Click **Skip the interview** to go straight to
+the review. See [Interview Mode](/interview-mode).
 
 ### A worked example
 
@@ -65,9 +59,8 @@ long-text question. The choice lists are built as reusable [Option Sets](/concep
 
 ## The AI level
 
-Beside **Build my survey**, the line **AI:** and a tier name shows the AI tier this build uses. It starts
-at your own tier. Click **Change AI level** to pick another tier that your org offers. Each tier
-lists its models.
+Under **Options**, the button **AI:** and a tier name shows the AI tier this draft uses. It starts
+at your own tier. Click it to pick another tier that your org offers. Each tier lists its models.
 
 * **Custom** — shows only if you have the **Choose AI Models** permission. You pick the model for
   each step, for this survey only. The next survey starts from your tier again.
@@ -78,36 +71,38 @@ lists its models.
   **AI Tier** list, and a **Generation Quality** choice under **Optional AI Guidance**:
   **Fast (Quick draft)** uses one AI pass and can need more cleanup; **Standard (Higher accuracy)**
   uses more passes for better structure and consistency. Standard is the right default for most
-  surveys. The New Survey flow always uses Standard.
+  surveys. The New Survey dialog always uses Standard.
 </Note>
 
 ## What happens to the result
 
-Click **Build my survey**. The working screen says it usually takes under a minute; some runs take
-up to 2 minutes. Then **Review your survey** opens. Nothing goes live because it was generated.
+Click **Write my survey**. The AI usually takes under a minute. Then **Review your survey** opens.
+Nothing goes live because it was generated.
 
 On the Review screen:
 
 * **List** shows each question with its type. **Preview** shows each screen as a read-only form.
-* **Why these questions** quotes your description and answers. **Change my description** takes you
-  back.
+* **What you asked for** quotes your description. **Show** opens it and **Hide** closes it. It can
+  also show **What it covers:** and **Why this order:**. **Change my description** takes you back.
+  **Ask the AI for changes** and **Make a new draft** write the draft again.
 * Click **×** to remove a question. **Undo** puts it back, newest first.
 * If a row has a value AutoSurvey cannot accept, the row shows **Blocks Create**, and the message
-  above the list has **Show the row**. Change it, then build again.
+  above the list has **Show the row**. Change it, then write the survey again.
 * **Title**, **Workspace** and **Survey ID** sit together at the top. A title that another survey
   already uses gives a warning with **Rename** or **Keep it**; it does not block Create. The Survey
   ID is part of your public link and cannot change after you create the survey.
-* **Look** — choose a theme, then its palette. A sample question shows the chosen look. This is
-  optional; you can change it later on the Design page.
-* **Advanced** — a **Description**, and **Where answers are stored** (the Salesforce object that
-  holds the answers). Both have defaults.
+* **Look:** names the theme and the palette that AutoSurvey chose. **Change** lets you pick others.
+  You can change the look later on the Design page.
+* **Written in:** names the language of the questions. **Change** lets you pick another.
 
-Click **Create survey**. AutoSurvey creates the survey and its Google Sheet, and opens the
-**Questions** tab in Preview. From there it is an ordinary survey: edit, add and move questions on
-the Questions tab, then release it.
+The description and the response object have defaults. You can change them later on the
+**Settings** tab.
+
+Click **Create survey**. AutoSurvey creates the survey and opens its **Questions** tab. From there
+it is an ordinary survey: edit, add and move questions on the Questions tab, then release it.
 
 <Tip>
-  Treat the first generation as a draft, not an answer. The fastest workflow is build → remove a
+  Treat the first generation as a draft, not an answer. The fastest workflow is write → remove a
   third on the Review screen → create → change the rest on the Questions tab.
 </Tip>
 
@@ -130,13 +125,14 @@ it's done. Very large surveys need a higher AI tier:
 <Warning>
   **AI generation needs the AI model catalog seeded first.** If it hasn't been, the AI ways under
   **Populate questions…** / **Change questions…** are disabled and show an **AI generation is not
-  available** warning that explains why. The fix is the **Seed AI models** button in Setup — running setup again does *not* seed it.
+  available** warning that explains why. The fix is the **Seed AI models** button in **AI Models &
+  Tiers** on the **Setup** tab — running setup again does *not* seed it.
   See the [Setup Home Guide](/admin/setup).
 </Warning>
 
 ## Related
 
 * [Design with an AI Chatbot](/workflows/design-with-ai) — drafting questions in ChatGPT, Claude or Gemini instead
-* [The Questions Sheet](/concepts/questions-sheet) — what the generator writes into
-* [Sheets to Survey](/workflows/sheets-to-flow) — bulk editing in Google Sheet (advanced)
+* [The Questions Sheet](/concepts/questions-sheet) — the columns of the Google Sheet
+* [Sheets to Survey](/workflows/sheets-to-flow) — copying the survey to a Google Sheet and updating it from there (advanced)
 * [Release & Share](/workflows/deploy-and-verify) — releasing it

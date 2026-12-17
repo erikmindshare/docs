@@ -1,6 +1,6 @@
 ---
 title: "Questions, Versions & Releases"
-description: "How AutoSurvey keeps a question the same question while its wording changes — and how to name questions so a three-wave trend still works."
+description: "How AutoSurvey keeps a question the same question while its wording changes — and how to name questions so a three-round trend still works."
 ---
 
 
@@ -14,8 +14,8 @@ so that doesn't happen.
 
 <Note>
   **The `API Name` is the key, and it is the only thing you should be careful about.** It names the
-  reporting field, it is what Show If rules reference, and it is what makes a question *the same
-  question* across every wave and every survey that uses it.
+  answer field, it is what Show If rules reference, and it is what makes a question *the same
+  question* across every round and every survey that uses it.
 </Note>
 
 That gives you a simple rule:
@@ -25,7 +25,7 @@ That gives you a simple rule:
 | Improve the wording | Change the question text. Keep the API Name |
 | Change the scale or the choices | Change them. Keep the API Name |
 | Ask a genuinely different thing | Use a **new** API Name |
-| Stop asking something | Set `Active = FALSE`, or drop it from that wave's column |
+| Stop asking something | Set `Active = FALSE`, or drop it from that round's column |
 
 **Name the API Name for what the question measures, not for how it is worded today.**
 `Onboarding_Ease__c` survives three rewordings; `How_Easy_Was_Setup__c` is wrong the first time
@@ -33,7 +33,7 @@ someone rewrites the sentence.
 
 <Warning>
   **Changing an API Name does not rename anything — it creates a second question.** You get a new
-  reporting field, the old one keeps its data, and a trend across the two is a manual join. If you
+  answer field, the old one keeps its data, and a trend across the two is a manual join. If you
   are tempted to rename one, ask whether you actually want a new question; if you don't, leave it.
 </Warning>
 
@@ -58,11 +58,11 @@ A question's **content** is versioned. Its **placement** is not:
   version rather than minting a third.
 </Tip>
 
-## Reuse across surveys and waves
+## Reuse across surveys and rounds
 
 Because a question is a thing in its own right and not a row inside one survey, the same question can
 appear in many — a member survey and a supervisor survey, baseline and month twelve — while staying
-one question with one reporting field. That is what makes a wave-over-wave comparison a report
+one question with one answer field. That is what makes a round-over-round comparison a report
 rather than a data project. See [Matrix programs](/concepts/matrix-programs).
 
 ## Versions and releases
@@ -112,6 +112,6 @@ Every response records the version it was collected under:
 ## Related
 
 * [The Questions Sheet](/concepts/questions-sheet) — the `API Name` and `Active` columns
-* [Matrix programs](/concepts/matrix-programs) — one question bank across audiences and waves
+* [Matrix programs](/concepts/matrix-programs) — one question bank across audiences and rounds
 * [Release & Share](/workflows/deploy-and-verify) — releasing a new version
 * [Data & Reporting](/concepts/data-and-reporting) — reporting across versions

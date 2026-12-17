@@ -13,14 +13,15 @@ This page takes you from an empty org to a sent request. The example sends an in
 
 ## Open the app
 
-Open the App Launcher. Search for **Document Requests**. Open the app **AutoSurvey - Document Requests**. The app has four tabs:
+Open the App Launcher. Search for **Document Requests**. Open the app **AutoSurvey - Document Requests**. The app has five tabs:
 
 | Tab | Use it to |
 | --- | --- |
 | Contacts | Open a client and send a request from the panel. |
 | Document Requests | List all requests and open one to review it. |
 | Document Review Queue | See the items that wait for your review. |
-| Document Request Templates | Create and change templates. |
+| Document Request Templates | List the templates. |
+| Template Builder | Create and change templates. |
 
 If the app is not in the App Launcher, open the tab by its name in the App Launcher search instead.
 
@@ -28,13 +29,13 @@ If the app is not in the App Launcher, open the tab by its name in the App Launc
 
 <Steps>
   <Step title="Start a template">
-    Open the **Document Request Templates** tab. Click **New**.
+    Open the **Template Builder** tab. Click **New template**. Choose **Start blank**.
+  </Step>
+  <Step title="Name the template">
+    Enter the **Name of the template**, for example "Family Support Intake". Click **Make a blank Draft**. The builder opens. The template is a Draft.
   </Step>
   <Step title="Fill in the fields">
-    Enter a **Name**, for example "Family Support Intake", and a **Code**, for example "FSS_INTAKE". Leave **Status** as Draft. Set **Parent Object API Names** to `Contact`. Set **Default Due Days** to 14 and **Expiry Days** to 30. Turn on **Channel Email**.
-  </Step>
-  <Step title="Save">
-    Click **Save**. The template record page opens.
+    Enter a **Code**, for example "FSS_INTAKE". Set **Due after (days)** to 14. Click **Save**.
   </Step>
 </Steps>
 
@@ -42,13 +43,13 @@ If the app is not in the App Launcher, open the tab by its name in the App Launc
 
 <Steps>
   <Step title="Add an item">
-    On the template record page, find the **Document Request Template Items** related list. Click **New**.
+    In the builder, find **Add an item**. Click **File upload**.
   </Step>
   <Step title="Describe the item">
-    Enter a **Label**, for example "Photo ID". Set **Item Kind** to File Upload. Set **Sort Order** to 1. Turn on **Is Required**. Set **Review Rule** to Staff review.
+    Enter a **Label the client sees**, for example "Photo ID". Check that **Kind of item** is File upload. Turn on **Required**. Set **Review** to Staff review.
   </Step>
   <Step title="Save and repeat">
-    Click **Save**. Add the next item the same way. Example: "Consent to share information" with Item Kind Acknowledgment and Sort Order 2.
+    Click **Save**. Add the next item the same way. Example: "Consent to share information" with Kind of item Acknowledgment. Use **Move up** and **Move down** to set the order.
   </Step>
 </Steps>
 
@@ -56,7 +57,9 @@ For each field, see [Template item fields](/document-request/admin-setup#templat
 
 ## Make the template Active
 
-Open the template. Click **Edit**. Set **Status** to Active. Click **Save**. Only an Active template shows in the panel.
+In the builder, click **Review readiness**. Click **Activate**. You need the **Activate Document Request Templates** permission. Only an Active template can be sent.
+
+The panel does not ask for a template. It uses the Active template with the code `DR_INTAKE`. If no Active template has that code, it uses the only Active template. Keep one template Active, or give your main template the code `DR_INTAKE`.
 
 ## Send the first request
 
@@ -67,11 +70,8 @@ Open the template. Click **Edit**. Set **Status** to Active. Click **Save**. Onl
   <Step title="Start the request">
     In the **Participant Request Center** panel, click **New request for this enrollment**.
   </Step>
-  <Step title="Choose the template">
-    Choose "Family Support Intake". The panel lists its items.
-  </Step>
-  <Step title="Send">
-    Check the **Due date**. Add a **Message** if you want. Click **Send**. The panel shows "Request sent".
+  <Step title="Create it">
+    Keep **Add to the participant's request center** on. Click **Create request**. The panel shows "Request created." AutoSurvey emails the link.
   </Step>
 </Steps>
 

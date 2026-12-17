@@ -3,7 +3,7 @@ title: "Document Request Overview"
 description: "What Document Request does, how a request moves from sent to reviewed, and which parts are off."
 ---
 
-Document Request lets your staff ask a client for documents and forms. The client opens a link on a phone. The client sends each item. Staff review the items.
+Document Request lets your staff ask a client for documents and forms. The client opens a link on a phone and confirms the email address with a code. The client sends each item. Staff review the items.
 
 <Note>
 All examples on these pages use fictional data. The example organization is Harbor Community Health. The example client is Jordan Rivera. The example staff are Alex Morgan (reviewer), Priya Natarajan and Sam Okafor. The example program is Family Support Services.
@@ -23,7 +23,7 @@ All examples on these pages use fictional data. The example organization is Harb
 
 <Steps>
   <Step title="Request">
-    A staff member creates a request for a Contact from a template. The request has a due date and an optional message. The client gets a link.
+    A staff member creates a request for a Contact from a template. The request has a due date. The client gets a link by email.
   </Step>
   <Step title="Item">
     The request holds one or more items. An item is one thing the client must give. Example: "Photo ID".
@@ -48,7 +48,7 @@ When every required item is accepted or waived, the request is complete. A compl
 | Scored Instrument | Answers a scored form | Auto-accept |
 | Signed Document | Reads, signs and sends a document | Staff review |
 
-A template can change the review rule for an item to **Staff review** or **Auto-accept**.
+A template can change the review rule for an item to **Staff review** or **Accept without review**.
 
 ## Statuses
 
@@ -62,14 +62,14 @@ A template can change the review rule for an item to **Staff review** or **Auto-
 
 ## Which parts are off
 
-- Document Request is off until an admin turns on the card **Participant Request Center** in **Setup**, **Optional Capabilities**.
+- Document Request is off until an admin turns on the card **Participant Request Center** on the **Setup** tab, in **Features**.
 - For the limits of the feature, see [Limits](/document-request/known-gaps).
 - Live reminder email is off by default. A reminder pass writes a dry-run log and sends no email.
 - AutoSurvey does not send text messages for Document Request. Your own SMS tool can send the link. See [Admin Setup](/document-request/admin-setup#text-message-flow).
 
 ## Where things are
 
-- **Contact record:** the **Participant Request Center** panel. Staff create and send requests here.
+- **Contact record:** the **Participant Request Center** panel. Staff create and send requests and manage the link here.
 - **Request record:** the review screen. Staff review items, copy the link, cancel, and reassign the reviewer here.
-- **Document Review Queue tab:** all items that wait for review.
+- **Document Review Queue** tab: all items that wait for review.
 - **Client page:** an Experience site page that the client opens with the link.

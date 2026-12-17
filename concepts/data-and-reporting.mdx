@@ -11,24 +11,25 @@ unpack before you can report.
 
 You don't choose a storage model up front. AutoSurvey saves every answer as a **Survey Submission**
 and its **Survey Answer** rows. It also copies each response to your survey's **Response Object** (in
-the app, the **reporting object**), so you pick the grain that suits the question you're asking:
+the app, the **response object**), so you pick the grain that suits the question you're asking:
 
 | Grain | One row per | Reach for it when |
 | --- | --- | --- |
-| **Your Response Object** | Response, with a field per question | Ordinary reports, dashboards, roll-ups, list views |
+| **Your response object** | Response, with a field per question | Ordinary reports, dashboards, roll-ups, list views |
 | **Survey Submission** | Response — who, when, which release, what state | Completion rates, operational reporting, funnels |
 | **Survey Answer** | Answer | Comparing across surveys, tracking a question over time, drop-off |
 
 <Tip>
-  **Start with the Response Object.** One field per question is what Salesforce reporting is good
+  **Start with the response object.** One field per question is what Salesforce reporting is good
   at, and most questions are answered there. Move to Survey Answer only when your question spans
-  surveys or waves — that's where the wide layout stops helping.
+  surveys or rounds — that's where the wide layout stops helping.
 </Tip>
 
-## The reporting object is a copy
+<a id="the-reporting-object-is-a-copy"></a>
+## The response object is a copy
 
 Your answers are always saved in AutoSurvey. The Response Object is an extra copy for Salesforce
-reports. Each survey shows its state on **Settings** › **Data**, under **Reporting object**:
+reports. Each survey shows its state on **Settings** › **Data**, under **Response object**:
 
 * **On** — "Responses are also copied to" the object "for reports".
 * **Off** — "Responses are not copied to" the object. Use **Turn off…** if you do not report on it.
@@ -37,10 +38,11 @@ reports. Each survey shows its state on **Settings** › **Data**, under **Repor
 
 A copy can fail or wait. When it does:
 
-* The survey header shows **Reporting: N responses not copied**. Click it to open the **Results** tab.
-* The **Results** tab shows a **Missing from Salesforce reports** card. It lists each response that
-  is not in reports, with the reason and a **Retry** button. **Details** shows the support code.
-* A row that is only waiting says "Waiting to be copied. You do not need to do anything."
+* The survey header shows **Response object: N responses have no record**. Click it to open the **Results** tab.
+* The **Results** tab shows the item "Responses have no record on the response object". It lists each
+  response that has no record, with the reason and a **Retry** button. **Add the N response
+  records** adds them. **Details** shows the support code.
+* A response that is only waiting says "You do not need to do anything."
 
 <Note>
   The **Results** tab reads your saved answers, not the copy. A failed copy affects Salesforce reports
@@ -97,21 +99,21 @@ for that submission. Marking your headline question is worth the thirty seconds.
 
 ## As surveys change
 
-Reporting fields are only ever added, never removed — so a report built against last quarter's
+Answer fields are only ever added, never removed — so a report built against last quarter's
 survey keeps working after you edit it. The honest flip side: a question you delete keeps its field
 and its collected answers. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts).
 
 <Note>
   This is what makes the **Survey Answer** grain valuable over a long programme. Because it's one row
-  per answer rather than one column per question, a question set that changes between waves doesn't
-  change the shape of the data — so a three-wave trend is a report rather than a data project. See
+  per answer rather than one column per question, a question set that changes between rounds doesn't
+  change the shape of the data — so a three-round trend is a report rather than a data project. See
   [Matrix programs](/concepts/matrix-programs).
 </Note>
 
 ## Related
 
 * [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts) — the objects behind these reports
-* [Matrix programs](/concepts/matrix-programs) — comparing audiences and waves
+* [Matrix programs](/concepts/matrix-programs) — comparing audiences and rounds
 * [The Questions Sheet](/concepts/questions-sheet) — Metric Type and scoring
 * [Installation & Permissions](/admin/installation-and-permissions) — who can see raw responses

@@ -7,7 +7,7 @@ description: "The questions people actually ask before they commit — where the
 ## Where do responses actually go?
 
 Into your own Salesforce org, as records — a submission record and one record per answer, plus a
-copy in a custom **reporting object** with a field per question. No sync, no export, no second database. See
+copy in a custom **response object** with a field per question. No sync, no export, no second database. See
 [Data & Reporting](/concepts/data-and-reporting).
 
 ## Do respondents need a Salesforce login?
@@ -25,13 +25,14 @@ Experience site, or by internal users only — your choice, per survey.
 No. You edit questions in the app, on the survey's **Questions** tab. To start, you can
 [describe a survey in plain language](/workflows/prompt-to-flow), paste your questions, start from a
 sample, or [import one you already run](/workflows/import-an-existing-survey) in Typeform, Google
-Forms, SurveyMonkey or GetFeedback. Google Sheet sync is an advanced option for bulk edits — see
-[Sheets to Flow](/workflows/sheets-to-flow).
+Forms, SurveyMonkey, GetFeedback, Salesforce Surveys or Qualtrics. The Google Sheet is an advanced
+option for bulk edits — see
+[Sheets to Survey](/workflows/sheets-to-flow).
 
 ## What does releasing change in my org?
 
-On the first release: the reporting object, a reporting field per question, and a page layout. After
-that, a release only ever **adds** fields. Each survey can turn its reporting object off on its
+On the first release: the response object, an answer field per question, and a page layout. After
+that, a release only ever **adds** fields. Each survey can turn its response object off on its
 **Settings** tab, in the **Data** card.
 
 ## If I delete a question, does its data go away?
@@ -40,7 +41,7 @@ that, a release only ever **adds** fields. Each survey can turn its reporting ob
 change does not save, and the message says *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from **Try it** do not count as answers.
 
 You can remove a question from a survey that was never released, or a question that has no answers.
-A release only adds, so a reporting field that the question already has stays. If you must remove
+A release only adds, so an answer field that the question already has stays. If you must remove
 collected data, that's an ordinary Salesforce admin task. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts).
 
@@ -76,7 +77,7 @@ It doesn't need one — your responses are Salesforce records, so you integrate 
 ## What happens if we uninstall?
 
 AutoSurvey's own objects and the responses in them are removed, as with any managed package. Your
-**customer-owned reporting object and its data remain**, carrying responder identity, timestamps and
+**customer-owned response object and its data remain**, carrying responder identity, timestamps and
 the full answer set. **Export anything you want to keep before uninstalling.**
 
 ## Related

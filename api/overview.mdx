@@ -17,12 +17,12 @@ has and your team already knows.
 
 | Object | One record per | Use it for |
 | --- | --- | --- |
-| **Your Response Object** | Response, with a field per question | The usual choice — a flat, queryable row per response |
+| **Your response object** | Response, with a field per question | The usual choice — a flat, queryable row per response |
 | **Survey Submission** | Response, with status, timing, release and form | Operational integrations: completion, drop-off, lifecycle |
 | **Survey Answer** | Individual answer | Answer-level analysis across surveys and waves |
 
-The Response Object is a reporting copy. AutoSurvey always saves the Survey Submission and Survey
-Answer records, but a survey can have its reporting object turned off (**Settings** › **Data**), and
+The response object is a reporting copy. AutoSurvey always saves the Survey Submission and Survey
+Answer records, but a survey can have its response object turned off (the **Data** card on the **Settings** tab), and
 a single copy can fail. If your integration must see every response, read Survey Submission. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts) and
 [Data & Reporting](/concepts/data-and-reporting).
@@ -31,19 +31,19 @@ a single copy can fail. If your integration must see every response, read Survey
 
 | You want to | Use |
 | --- | --- |
-| Pull responses on a schedule | REST or Bulk API against the Response Object |
-| React the moment a response lands | A record-triggered Flow, or Platform Events / Change Data Capture on the Response Object |
+| Pull responses on a schedule | REST or Bulk API against the response object |
+| React the moment a response lands | A record-triggered Flow, or Platform Events / Change Data Capture on the response object |
 | Push a survey invitation from another system | Create the Campaign Member and let AutoSurvey's [campaign distribution](/admin/campaign-distribution) issue the link |
 | Report inside Salesforce | You don't need an integration — see [Data & Reporting](/concepts/data-and-reporting) |
 
 <Tip>
-  **A record-triggered Flow on the Response Object is the shortest path to "do something when a
+  **A record-triggered Flow on the response object is the shortest path to "do something when a
   response arrives"** — post to Slack, create a case for a detractor, notify an owner. No middleware,
   no polling, no credentials to manage.
 </Tip>
 
 <Note>
-  Your generated Response Object is created in your org **without** a namespace prefix — query it by
+  Your generated response object is created in your org **without** a namespace prefix — query it by
   the API name shown in Setup, e.g. `Customer_Feedback__c`, and its fields follow the same rule. The
   packaged objects are the ones that carry the `atsv__` prefix: Survey Submission is
   `atsv__Survey_Submission__c` and Survey Answer is `atsv__Survey_Answer__c`, with `atsv__`-prefixed
@@ -58,10 +58,10 @@ packaged reporting objects — Survey Submission and Survey Answer — so indivi
 responses are queryable there with it alone.
 
 <Note>
-  **AutoSurvey Reporting Permissions does not cover your generated Response Objects.** It is part of the managed
+  **AutoSurvey Reporting Permissions does not cover your generated response objects.** It is part of the managed
   package, so Salesforce does not allow it to be changed in your org, and it can never be given
-  access to the per-suite Response Objects that AutoSurvey creates there. Grant those through the
-  per-suite permission set AutoSurvey creates alongside each Response Object, which is not part of
+  access to the per-suite response objects that AutoSurvey creates there. Grant those through the
+  per-suite permission set AutoSurvey creates alongside each response object, which is not part of
   the package and can be assigned normally.
 </Note>
 
