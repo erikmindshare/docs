@@ -1,41 +1,45 @@
 ---
-title: "Document Request Known Gaps"
-description: "The limits of Document Request, the parts that are off, and the open questions, in plain words."
-robots: "noindex"
+title: "Document Request Limits"
+description: "The limits of Document Request: files, reminders, text messages, permissions and the client page."
 ---
 
-This page lists the limits and the open items of Document Request.
+Read these limits before you use Document Request with clients.
 
-- Tests for the case "no site link" on the client page are not done.
-- Zoom and screen-size checks, and an accessibility review, are not done.
-- No person has done a security review of the client page.
+## Files
 
-## Not built or not active
+- AutoSurvey does **not** scan files for malware. The review screens show "Not malware-scanned".
+- AutoSurvey does not use AI to read the files.
+- The file limit is never above 3.5 MB. The template field Max File MB can set a lower limit for an item. It cannot set a higher one.
+- The picture checks on the client device help the client to take a clear picture. They do not prove that a document is real.
+- If the photo check of an item is set to **Require a clear result: no override**, the client can send only a photo that passes the check. A PDF, or a photo that the page cannot check, goes through. Choose **Ask to retake, then offer staff review** if staff must be able to see a photo that fails.
+
+## Reminders and text messages
 
 - **Live reminder email** needs the `Reminders_Live` custom permission and the org setting. Without the two, a reminder pass writes a log and sends no email.
-- AutoSurvey does not send text messages for Document Request. See [Text message flow](/document-request/admin-setup#text-message-flow).
-- **No malware scan** of files. No AI review of files.
-- **No chain checkpoint** object. The chain check only reads the chain.
-- **No Attempt record page.**
-- **No screen to erase** a person. Erasure is code only.
-- **No way in the screens to create a Draft request.**
-- No template tab ships with the package.
-- The Document Request panel shows in other apps (Sales, Service and your own apps) only after an administrator sets the AutoSurvey Contact Record Page as the org default for Contact. The package cannot do this at install. Until then, a user who has the Document Request permission sets but not `AutoSurvey_App_Access` sees no panel. See [Admin Setup: The Contact page](/document-request/admin-setup#the-contact-page).
-- On the AutoSurvey Contact Record Page, the panel is below the **Survey History** list. A user who has only **Participant Requests User** has no access to the survey history Apex class, so the Survey History card can show an access message above the panel. This was not checked in the UI.
+- AutoSurvey does not send text messages for Document Request. Your own SMS tool can send the link. See [Text message flow](/document-request/admin-setup#text-message-flow).
 
-## Open questions
+## Permissions
 
-- Waiving a required item needs `Waive_Required_Items` but not the Review permission. A user with only the waive permission can waive a required item. This is not decided.
+- To waive a required item, a user needs `Waive_Required_Items`. The action does not check the Review permission. A user with only the waive permission can waive a required item. Give this permission only to people who can make that decision.
 - `Waive_Required_Items` is in no shipped permission set.
 
-## Limits you can meet
+## Staff screens
 
-- A one-page form can lose answers if the client reloads before Next or Submit.
-- The file limit is never above 3.5 MB. The template field Max File MB can set a lower limit for an item. It cannot set a higher one.
-- The picture checks on the client device are advice only.
-- Large chain checks read again only 25 files.
-- The panel on the Contact shows 10 requests.
-- The client page header shows the Salesforce org's own organization name (Company Information). No AutoSurvey setting changes it.
+- The panel on the Contact shows the 10 newest requests.
+- The Document Request panel shows in other apps (Sales, Service and your own apps) only after an administrator sets the AutoSurvey Contact Record Page as the org default for Contact. The package cannot do this at install. Until then, a user who has the Document Request permission sets but not `AutoSurvey_App_Access` sees no panel. See [Admin Setup: The Contact page](/document-request/admin-setup#the-contact-page).
+- The panel creates Open requests. It does not create a Draft request.
+- An attempt has no record page of its own. Staff read the attempts on the review screen.
+- There is no screen to erase a person. An administrator or developer runs the erasure. See [Erasure](/document-request/security-and-privacy#erasure).
+
+## Client page
+
+- A one-page form can lose answers if the client reloads the page before Next or Submit.
+- The header shows the Salesforce org's own organization name (Company Information). No AutoSurvey setting changes it.
+
+## Check of a signed document
+
+- One check reads 25 stored files at most. The other files show "Not checked".
+- The check reads the event history of the request. It does not save a checkpoint.
 
 ## See also
 
