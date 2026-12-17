@@ -20,45 +20,48 @@ The whole experience lives on a panel on the Campaign record page inside the **A
 
 1. Switch to the **AutoSurvey** app (App Launcher → AutoSurvey).
 2. Click the **Campaigns** tab and open (or create) a Campaign.
-3. Open the **Survey Distribution** tab on the record page. The **Campaign Distribution** panel is
-   there.
+3. Open the **Survey Send** tab on the record page. The **Survey Send** panel is there.
 
-You can also start from a survey: on the survey's **Send** tab, **＋ New send ▾ → Email a campaign…**
-sends the survey to a campaign.
+You can also start from a survey: on the survey's **Send** tab, click **Send through a Campaign
+record**, then select a campaign or click **New campaign**.
 
 > The custom Campaign record page is applied **only inside the AutoSurvey app**. Your organization's default Campaign page in other apps is not changed.
 
-Every field on the panel has an inline help icon (the small circled **i**). Hover or click it for a quick explanation.
+Some fields on the panel have an inline help icon (the small circled **i**). Hover or click it for a quick explanation.
 
-## Quick send
+## The checklist
 
-The top of the panel, **Send a survey to recipients**, sends a survey in one step:
+The top of the panel, **Send a survey to respondents**, is a checklist. Finish rows 1 to 4 before you
+send. Row 5 is recommended.
 
-1. Pick the **Survey**.
-2. Under **Recipients (N)**, click **+ Add** to add people to the campaign.
-3. Click **Add & Send** (it reads **Add & Send to N people** when it has recipients).
+| Row | What it does |
+| --- | --- |
+| **1. Survey** | The survey form sent to this campaign's members. Only released forms show in the list. Each eligible member receives a unique, single-use link to this form. Changing the form after links exist starts a new survey for members who have not completed the old one. |
+| **2. Delivery** | A safety switch. It is off on each new campaign. Turn it **on** to allow sends. Turn it **off** to stop further sends without losing existing links or responses. A test email works while it is off. |
+| **Allow retakes** (in row 2) | Turn **on** to let members of this campaign retake the survey. |
+| **3. Survey link** | Shows **Ready** and the name of your site. **Details** opens the link settings. |
+| **4. Email** | Click **Write email** to write and save the invitation. |
+| **5. Test** | Click **Send test** to send the email to yourself and to check the link. |
+
+The switches save at once.
+
+Then send:
+
+1. Click **+ Add respondents** to add people to the campaign. **Add & Send** in that dialog adds the
+   people and sends to them. If the checklist is not finished, the button only adds the people.
+2. Click **Send to N**. If a member has no link, AutoSurvey makes the link first.
 
 If email or a public site is not set up, the panel says so. **Set up email** opens the email setup in
-place. For the full set of controls, click **Advanced settings**. The steps below are in that
-section.
-
-## Step 1 — Configure campaign
-
-| Field | What it does |
-| --- | --- |
-| **Form** | The survey form sent to this campaign's members. Each eligible member receives a unique, single-use link to this form. Changing the form after links exist starts a new survey for members who have not completed the old one. |
-| **Survey run mode** | How the survey runs. The only mode is **Runner (LWC)**. |
-| **Delivery enabled** | Turn **on** to allow this campaign to generate invitation links and deliver surveys. Turn **off** to pause delivery without losing existing links or responses. |
-| **Allow invitation retakes** | Turn **on** to let members of this campaign retake the survey. |
-| **Save Settings** | Saves these values to the Campaign record. |
+place. For the link settings, the manual send and the text options, click **Link details and manual
+send**.
 
 ## Distribution status
 
-Step 6, **Track invitation activity**, shows a live snapshot of this campaign's survey progress.
-Counts are computed fresh each time the panel loads. A status line names the survey and counts the
+**Track invitation activity** shows a live snapshot of this campaign's survey progress. It shows when
+the campaign has an invitation or a send. Counts are computed fresh each time the panel loads. A status line names the survey and counts the
 members, the tokens (members who already have an invitation link for the selected form) and the
 completions. Members without a Contact or Lead, or who have opted out of email, are skipped when
-generating links. Four tiles follow:
+generating links. Click **Show details** to see four tiles:
 
 | Metric | Meaning |
 | --- | --- |
@@ -67,37 +70,42 @@ generating links. Four tiles follow:
 | **Completed** | Members who finished the survey. |
 | **Abandoned** | Drafts whose invitation expired before completion (partial answers are kept). |
 
-**View reports** opens the survey reports. Member-level status is on the **Members** tab.
+An anonymous survey does not show these tiles, the status of each member or the links of members.
 
-## Step 2 — Build survey links
+**View reports** opens the Reports home page. Member-level status is on the **Members** tab.
 
-This section assembles a merge-ready link for public (unauthenticated) distribution.
+## Survey link details
+
+Click **Link details and manual send** to open this section. It sets the address of the survey links.
 
 | Field | What it does |
 | --- | --- |
 | **Experience Site Domain** | The public Experience Cloud site that hosts your survey page. Sites marked **Ready** have the `AutoSurvey_Guest_Access` permission assigned to their guest user. |
 | **Survey Page Path** | The path to the Experience page that hosts the Survey Runner LWC, for example `/survey`. Combined with the site domain to build the full link. |
-| **Merge-ready URL Template** | A copy-ready link for your email or merge tool. The `{!Survey_Invitation__c.Invite_Token__c}` placeholder is replaced with each member's unique token at send time. |
-
-> The template uses your email platform's merge syntax. Paste it into the campaign email so each recipient receives their own tokenized link.
+| **Save Settings** | Saves these values. |
 
 ## Generate invitation links
 
-Click **Generate Links** to create a unique invitation for each eligible campaign member.
+**Send to N** makes the missing links for you. To make the links without a send, open **Link details
+and manual send** and click **Generate Links**.
 
 What happens:
 
 - One `Survey_Invitation__c` is created per eligible member, each with its own single-use token and a 14‑day expiration.
 - Members are **skipped** when they:
   - Have **no Contact or Lead** identity on the campaign member.
-  - Have **opted out of email** (`HasOptedOutOfEmail`).
+  - Have **opted out of email** (`HasOptedOutOfEmail`), unless the campaign can send texts.
   - Already have an **active invitation for the same form from another campaign** (duplicate suppression).
-- Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working.
+- Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working. If the link expired before the member completed the
+  survey, it gets 14 more days.
+- One campaign can have at most 9,000 members for a generate or a send. Split a larger campaign.
+- A large campaign gets some of its links in the background. The summary says how many.
 
 After generation, a summary shows how many invitations were **created, reused, suppressed,** and **opt-out skipped**.
 
 You can also click **Copy Member Links** to copy a tab-separated export
-(`Member Name`, `Email`, `Survey Status`, `Survey URL`) for the campaign.
+(`Member Name`, `Email`, `Survey Status`, `Survey URL`) for the campaign. The `Survey URL` column needs
+the permission **Copy Campaign Links**. An anonymous survey has no **Copy Member Links** button.
 
 ### How responses are attributed
 
@@ -107,20 +115,20 @@ When a respondent opens their link and clicks **Start**, AutoSurvey:
 2. Creates or resumes a single submission and links it to the invitation.
 3. Stamps the first-opened time and tracks status as **In Progress → Completed**.
 
-The moment a member completes the survey, the Campaign's **Total Completed**, **Completion Rate**, and **Last Sync** rollups are recomputed automatically. A nightly sync acts as a backstop for anything that refresh misses, and also rolls each member's status, completion time, and latest invitation up to the **Campaign Member**.
+The moment a member completes the survey, the Campaign's **Total Completed**, **Completion Rate**, and **Last Sync At** rollups are recomputed automatically. A nightly sync acts as a backstop for anything that refresh misses, and also rolls each member's status, completion time, and latest invitation up to the **Campaign Member**.
 
 <Note>
   The completion figures **in this panel are calculated live**, so they are correct the moment a
   response lands. The same figures on **list views, reports and the Campaign record page** come
   from cached rollup fields — these refresh automatically within moments of each completion, with
-  the nightly sync as a backstop for anything the automatic refresh misses. **Last Sync** tells
+  the nightly sync as a backstop for anything the automatic refresh misses. **Last Sync At** tells
   you when they were last refreshed; in the rare case the cached figures lag the panel, they
   catch up no later than the next nightly run.
 </Note>
 
 ## Validate the survey URL
 
-Step 4, **Test delivery**, checks your link configuration automatically — no manual step required. Its **B. Link configuration** line shows the result. The check runs when the panel opens and re-runs automatically after you click **Save Settings**. When everything resolves correctly, it shows **"Link points to a live, published survey (`<suite>` / `<form>`)."** If something's wrong (for example, the selected form is missing a survey or form code, or the survey base URL isn't configured in Setup), it shows **"Link configuration needs attention — see details below."** with the specific issues listed. Use the passive **Re-check** button to run the check again on demand, such as after fixing an issue elsewhere in Setup.
+Row **5. Test** checks your link configuration automatically — no manual step required. Its **B. Link configuration** line shows the result. The check runs when the panel opens and re-runs automatically after you click **Save Settings**. When everything resolves correctly, it shows **"The link opens a live survey"** and the name of the survey. If something's wrong (for example, the selected form is missing a survey or form code, or the survey base URL isn't configured in Setup), it shows **"Link configuration needs attention — see details below."** with the specific issues listed. Use the passive **Re-check** button to run the check again on demand, such as after fixing an issue elsewhere in Setup.
 
 ## Reporting
 
@@ -136,10 +144,10 @@ See [Data and Reporting](/concepts/data-and-reporting) for the underlying object
 
 ## Send survey emails
 
-AutoSurvey sends campaign invitation emails directly from the Campaign
-Distribution panel — no external email tool or Salesforce List Email is
-required. Step 3, **Compose email invitation**, holds the email. Step 5,
-**Send survey emails**, sends it.
+AutoSurvey sends campaign invitation emails directly from the Survey
+Send panel — no external email tool or Salesforce List Email is
+required. Row **4. Email** holds the email. **Send to N** sends it. To include texts, see
+[Text messages](/text-messages).
 
 <Note>
   Emails sent to a list carry an **unsubscribe link** automatically — insert it with
@@ -155,16 +163,16 @@ required. Step 3, **Compose email invitation**, holds the email. Step 5,
 
 Prerequisites:
 
-- Campaign has a saved **Form**
-- **Delivery Enabled** is on
-- Invitation links were generated
+- Campaign has a saved **Survey**
+- **Delivery** is on
+- The domain of the From address has an active DKIM key
 - Org deliverability is **All email**
 - The subscription is active (otherwise the panel shows **Renew to send campaigns.**)
 
 Workflow:
 
 1. Review the audience summary (`eligible`, `already sent`, `completed`,
-   `opted out`, `no identity`, `suppressed`, `missing email`, `need links`).
+   `expired`, `opted out`, `no identity`, `suppressed`, `missing email`, `need links`).
 2. Enter the **Email subject** and the **Email body (HTML allowed)**.
 3. Include `%%LINK%%` in the body where each member-specific survey URL should
    be inserted (AutoSurvey appends the link if the placeholder is missing).
@@ -173,10 +181,14 @@ Workflow:
    **Instant** submits the clicked answer at once; **Validated** asks the
    respondent to confirm in the browser, so an email scanner that follows links
    cannot record an answer.
-5. Pick a **From address**, then click **Save**. **Send Emails** stays off until the subject, the
+5. Pick a **From address**, then click **Save email**. The send stays off until the subject, the
    body and the From address are saved. **Set up email** helps you add a From address.
-6. In step 4, **Test delivery**, enter a test recipient and click **Send Test Email**.
-7. Click **Send Emails (N)**.
+6. In row **5. Test**, enter the **Test email address** and click **Send Test Email**.
+7. Click **Send to N**, or **Send Emails (N)** below **Manual send**.
+
+To send on a later date, pick the time in **Send later**, below **Manual send**, and click **Schedule
+send**. The email goes out within about one hour after that time. The time must be before the first
+survey link expires (links last 14 days). **Send later** sends email only.
 
 Delivery visibility:
 
@@ -188,10 +200,11 @@ Delivery visibility:
   - first opened timestamp
   - expiration timestamp
   - last send error
-- Use filter chips for **All / Sent / Not sent / Errors / Completed**.
+- The log shows the newest 5,000 survey links.
+- Use filter chips for **All / Sent / Not sent / Errors / Bounce reported / Completed**.
 - Row actions:
   - **Resend invitation**
-  - **Copy link**
+  - **Copy link** (needs the permission **Copy Campaign Links**)
   - **Open invitation record**
 - Use **Download Delivery Log (CSV)** for external review.
 
@@ -199,8 +212,8 @@ Default send policy:
 
 - Already-sent invitations are skipped by default.
 - Turn on **Resend to all eligible (including already sent)** to include already-sent invitations.
-- If one or more members are in **need links**, Send is blocked to prevent a
-  partial batch. Click **Generate links for missing members** first, then send.
+- If one or more members are in **need links**, **Send to N** makes the links first. **Send Emails** is
+  blocked to prevent a partial batch. Click **Generate links for missing members** first, then send.
 - You can resend only specific invitations with **Resend selected (N)**, or use
   the row-level **Resend invitation** action.
 
@@ -215,6 +228,9 @@ Tracking fields:
 Important caveats:
 
 - Salesforce daily/org email limits still apply.
+- By default, AutoSurvey sends at most 1,000 emails in one day for the org, and keeps 100 of them for
+  one-time access codes. The day starts at midnight UTC. An email above the limit is not sent, and
+  nothing sends it later by itself. Send to the campaign again the next day.
 - Opted-out members are excluded from send eligibility.
 - Missing `Survey_URL__c` means no send target for that member until links are generated.
 - Targeted resend still skips invitations that are completed, opted out,
@@ -226,27 +242,17 @@ Important caveats:
 
 ## Alternative: native Salesforce List Email
 
-Direct send above covers most cases, but you can still generate links only
-and send through Salesforce's native List Email or your own email platform
-instead — useful if your org's email approval process requires List Email,
-or you want tighter control over the merge template.
+Direct send above covers most cases. You can also generate links only and send through your own email
+platform.
 
-Recommended flow:
+1. Generate links from the campaign panel (do not click **Send**).
+2. Click **Copy Member Links**. You need the permission **Copy Campaign Links**.
+3. Send through your external email platform.
 
-1. Generate links from the campaign panel (skip **Send Emails**).
-2. Use a Campaign Member email template with `{!CampaignMember.Survey_Link__c}`.
-3. Send via List Email from the Campaign.
-
-Fallback flow:
-
-1. Copy/export member links (`Survey Link`) from the panel/report.
-2. Send through your external email platform.
-
-Important caveats:
-
-- Prefer **Classic** templates for reliable Campaign Member merge behavior.
-- List Email send limits and org deliverability policies still apply.
-- If a member has blank `Survey_Link__c`, the merged email can contain no URL.
+<Warning>
+  A List Email cannot merge the survey link. The Campaign Member field **Survey Link**
+  (`Survey_Link__c`) is blank for each link that AutoSurvey 2.4 or later made, so the email has no URL.
+</Warning>
 
 ## Privacy and retention
 
@@ -260,9 +266,9 @@ For the full data-handling model, see [Security and Privacy](/admin/security-and
 
 | Symptom | Cause / fix |
 | --- | --- |
-| **"Campaign must be linked to a form…"** | Select a **Form** and click **Save Settings** before generating links. |
+| **"Campaign must be linked to a form…"** | Select a survey in row **1. Survey** before you generate links. |
 | **Many members suppressed** | Members already have an active invitation for the same form from another campaign, or have opted out of email. Review the generation summary. |
 | **No Experience sites listed / all "Not configured"** | The site must be **Active** (publish and activate it in Experience setup — use the **Open Experience setup** link by the Experience Site Domain field), and the guest user must have `AutoSurvey_Guest_Access` assigned. Newly created sites are inactive until you activate them. See [Setup Home → Public Survey Access](/admin/setup). |
 | **"Link configuration needs attention"** | Check the listed issues: confirm a form is selected, that it (or its survey) has both a survey code and form code, and that the survey base URL is configured in Setup. Click **Re-check** after fixing an issue. |
-| **Panel not visible on the Campaign** | Confirm you are in the **AutoSurvey** app, open the **Survey Distribution** tab, and check that you have the **AutoSurvey Operator** or the **AutoSurvey Full Admin** permission set group. |
-| **Counts look stale** | Cached rollups refresh within moments of each completion; check **Last Sync** on the Campaign. If a refresh was missed, the nightly sync catches it up — allow one nightly cycle to elapse. |
+| **Panel not visible on the Campaign** | Confirm you are in the **AutoSurvey** app, open the **Survey Send** tab, and check that you have the **AutoSurvey Operator** or the **AutoSurvey Full Admin** permission set group. |
+| **Counts look stale** | Cached rollups refresh within moments of each completion; check **Last Sync At** on the Campaign. If a refresh was missed, the nightly sync catches it up — allow one nightly cycle to elapse. |

@@ -43,7 +43,7 @@ There are three exceptions. None of them gives you a role.
   default.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
   who clicks it.
-- A switch on a card in **Optional Capabilities** gives the set of the feature to the AutoSurvey admins.
+- A switch on a card in **Features** gives the set of the feature to the AutoSurvey admins. The **Change with AI** switch gives its set to the authors too.
 
 ## The AutoSurvey server connection
 
@@ -54,12 +54,14 @@ Operator and Support groups contain it. The Reporting and Respondent groups do n
 
 ## People who release surveys
 
-AutoSurvey signs in to your org as the user who releases a survey, to add the reporting fields of
-the survey.
+AutoSurvey signs in to your org as the user who releases a survey, to make the
+response object of the survey and its fields.
 
 1. The user holds **Self Org Access**. The Full Admin, Operator and Support groups contain it.
 2. The user clicks **Authorize AutoSurvey** one time on the **AutoSurvey Sign-In** row, then clicks
-   **Allow**. Until then, the first release fails. The row is in two places:
+   **Allow**. Until then, the Release dialog holds the release. The user can select **Release without the
+   response object for now**. AutoSurvey then saves the answers, but reports do not show them until the
+   sign-in works and you repair the response object. The row is in two places:
    - A Full Admin uses the row on Setup Home. See [Setup Home](/admin/setup#self-org-sign-in).
    - An Operator or a Support user cannot open Setup. The release dialog shows the same row when the
      sign-in check fails. Click **Release** in the survey header to open the dialog.
@@ -73,6 +75,8 @@ You do not need to assign **Self Org JWT Access**. It is deprecated and gives no
 | Members who are signed in to your Experience site | **Member Runtime** |
 | All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the site |
 | People who open a booking link | **Slot Booking Guest Access**, on the guest user of the site, only when **Program Slot Booking** is on |
+| People who reply to a text message through Twilio | **AutoSurvey Guest Text Webhook**, on the guest user of the site |
+| People who open a participant request link | **AutoSurvey Guest Request Center**, on the guest user of the site, only when **Participant Request Center** is on |
 
 <Note>
 Guest access belongs to the Experience site, not to a person. If a public survey does not open, check
@@ -91,8 +95,8 @@ the permissions of the guest user first. The **Public link** row on the Send tab
 
 ## Sets for the optional features
 
-Each optional feature has a card in **Setup**, **Optional Capabilities**. See
-[Optional Capabilities](/admin/setup#optional-capabilities).
+Each optional feature has a card in **Setup**, **Features**. See
+[Features](/admin/setup#features).
 
 - The set in the column "The switch gives" goes to the AutoSurvey admins when you turn the feature on.
   If you turn the feature off, AutoSurvey removes that set from every user. You can also assign
@@ -108,8 +112,10 @@ Each optional feature has a card in **Setup**, **Optional Capabilities**. See
 | **Participant Request Center** | The group **Participant Request Center (feature)**: the two template sets, and no participant data | **Participant Requests User**, to case workers. **Document Request Author** and **Document Request Template Publisher**, to other staff who write or activate templates. |
 | **Fraud & Quality Shield** | **AutoSurvey Shield Admin**: policies, rules and bindings | **AutoSurvey Shield Reviewer**: approve or reject a held submission |
 | **Shield Rewards** | **AutoSurvey Rewards Manager**: the connection, reward rules, budgets and the approval mode | **AutoSurvey Rewards Approver**: approve reward spend. **AutoSurvey Rewards Corrector**: fix a failed or misdirected reward. **AutoSurvey Rewards Worker**: the integration user only. |
-| **Change with AI** | **AutoSurvey Change with AI** | None |
-| **AI images** | **AutoSurvey AI Images** | None |
+| **Response Review** | **AutoSurvey Response Review Admin** | **AutoSurvey Response Reviewer**, to the people who review responses |
+| **Change with AI** | **AutoSurvey Change with AI**, to the admins and the authors | None |
+| **Allow AI image generation** | None | None |
+| **AI checks documents** | None | **AutoSurvey Doc AI Service**, to one service user |
 | **Record writes** | **AutoSurvey Record Writes** | None |
 | **AI you control** | **AutoSurvey AI You Control** | None |
 | **Intake to Record** | **AutoSurvey Intake to Record** | None |
@@ -117,6 +123,13 @@ Each optional feature has a card in **Setup**, **Optional Capabilities**. See
 | **AI reads answers** | **AutoSurvey AI Reads Answers** | None |
 | **Workspace environments** | **AutoSurvey Workspace Environments** | None |
 | **Standard questions** | **AutoSurvey Standard Questions** | None |
+| **Anonymous surveys** | **AutoSurvey Anonymous Surveys** | None |
+| **Capacity rules** | **AutoSurvey Capacity Rules** | None |
+| **Logic tools** | **AutoSurvey Logic Tools** | None |
+| **Brand tools** | **AutoSurvey Brand Tools** | None |
+| **Qualtrics import** | **AutoSurvey Qualtrics Import** | None |
+| **Move surveys between orgs** | **AutoSurvey Suite Move** | None |
+| **Account and team views** | **AutoSurvey Team Views** | None |
 
 ## Custom permissions for one action
 
@@ -127,6 +140,8 @@ Each optional feature has a card in **Setup**, **Optional Capabilities**. See
 | **Send Invitations**, **Assign Recipients** | Send a survey and choose who gets it. |
 | **Send Text Invitations** | Send a survey by text message. The person also needs **Send Invitations**. |
 | **Reminders Live** | Let reminder schedules send email. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. Until then, reminders run as a dry run. |
+| **Author Surveys** | Create and edit surveys. |
+| **Copy Campaign Links** | Copy the survey links of a campaign. |
 | **Choose AI Models** | Choose the AI model for each step of one survey build. It does not change the tiers of the org. |
 | **Delete Submission** | Delete a response. |
 | **Reveal Masked Answers** | See the contents of a masked answer. |
@@ -142,7 +157,7 @@ invitations and cannot publish.
 - The sets in a role group. Assign the group.
 - **Setup Bootstrap**, except for the person who runs the first setup. It is the smallest access that
   opens Setup Home.
-- **Default Admin Field Access**, **Config Version Fields Access**, **AutoSurvey Flat Object Access**
+- **AutoSurvey AI Images**, **Default Admin Field Access**, **Config Version Fields Access**, **AutoSurvey Flat Object Access**
   and **Self Org JWT Access**. They are deprecated and give nothing new.
 - **AutoSurvey SuiteKey Reporting TEMPLATE**. AutoSurvey copies it for each survey.
 - **Participant Request Center (feature)**. The Setup Home switch assigns and removes this group.

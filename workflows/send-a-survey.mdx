@@ -1,6 +1,6 @@
 ---
 title: "Send a Survey"
-description: "Use the survey's Send tab to see who can respond, share the public link or QR code, give in-app access, and email people."
+description: "Use the survey's Send tab to see who can respond, share the public link or QR code, give in-app access, and invite people by email or text."
 ---
 
 The **Send** tab of a survey is where you get the survey to respondents. It shows who can respond
@@ -9,44 +9,50 @@ now, the state of each channel, and the sends you made.
 You must release the survey before you can send it. To release, see
 [Release & Share](/workflows/deploy-and-verify).
 
+The tab has two halves. **Share a link** has the public link, in-app access and site members.
+**Invite people** has email, text messages and WhatsApp.
+
 ## Who can respond
 
-The block at the top of the tab says who can answer the survey now.
+The top of the tab says who can answer the survey now.
 
 * Before the first release, it says: *Nobody yet. The survey has no released version.*
-* After a release, it shows the version (for example *Version 2 is released · Accepting
-  responses*) and one sentence about reach now. For example: *Now: anyone with the public link can
-  respond.* If the public link is paused or not set up, the sentence says that only people you send
-  the survey to can respond.
+* After a release, the line below **Share a link** shows the version, for example *Released v2 ·
+  Accepting responses · No message is sent.*
+* If the public link is paused or not ready, a sentence says that only people you send the survey to
+  can respond. If the link needs an invitation, the sentence says that only people with an invitation
+  can respond.
 * When collection is closed, it says that links show a closed message, and that a response in
   progress can finish. A link sends you to Results to reopen collection.
-* When email is not set up, it says *Email is not set up* and links to the **Email** row.
+* If you changed questions after the release, a note says that a send uses the released version and
+  that your draft changes are not included.
 
 ### When a control is off
 
-When **＋ New send ▾** is off, the reason shows as text next to the button, not in a tooltip. Before
-the first release it says *Release version 1 first. Then you can send.* On a closed survey it says
+When **Choose people** is off, the reason shows as text next to the button. Before
+the first release the tab says *Release version 1 first. Then you can send.* On a closed survey it says
 *Collection is closed. Reopen collection to send.*, or that you need permission to reopen.
 
-## Help me choose, or All channels
+## Help me choose
 
-After the first release, two tabs show. **Help me choose** asks *How should I send this?* and
-recommends a channel. If that channel is not set up, it tells you to fix it first. **All channels**
-shows the channel rows. The Send tab remembers your choice.
+After the first release, the button **Help me choose** shows at the top of the tab. It asks *How should
+I send this?* and recommends a channel. If that channel is not set up, it tells you to fix it first.
+Click the button again to close it. The channel rows always show. The Send tab remembers your choice.
 
 ## The channel rows
 
-The **Channels:** line gives a short summary, for example *All 4 channels ready*. Click it to show
-or hide the rows. **Check again** reads the state of every channel again.
+A line above the rows gives a short summary, for example *All 6 channels ready*. **Check again** reads
+the state of every channel again and shows the time of the last check.
 
 Each row has a status chip:
 
 | Chip | Meaning |
 | --- | --- |
 | **Active** / **Ready** | The channel works. |
-| **Needs attention** | A channel that already collected responses has a problem. |
-| **Not set up** | The channel is not set up. A channel that never collected a response shows this, not **Needs attention**. |
-| **Partly set up** | The channel works, but a setup step is not done. |
+| **Waiting for the first visitor** | The public link works, but no visitor started the survey from your site yet. |
+| **Needs you** | You must do something. For example: a channel that already collected responses has a problem, a setup step is not done, or AutoSurvey could not check the channel. |
+| **Not set up** | The channel is not set up. A channel that never collected a response shows this, not **Needs you**. |
+| **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. |
 | **Paused** | You paused the public link. |
 | **Closed** | Collection for the survey is closed. |
 
@@ -57,9 +63,9 @@ without signing in. The link runs on an Experience site in your org, so the org 
 first. If the link is not set up, the row shows **Set up…** and, when you open it, **What’s missing**
 with each check that is not done. See [Setup Home Guide](/admin/setup).
 
-When the link is ready, the row gives you:
+When the link is ready, the buttons below the rows give you:
 
-* **Copy link**, and **QR ▾** with a preview of the code, **Download PNG** and **Copy image**.
+* **Copy link**, and **QR code** with a preview of the code, **Download PNG** and **Copy image**.
 
 Open the row (the **▾** chevron) to see more:
 
@@ -71,7 +77,9 @@ Open the row (the **▾** chevron) to see more:
   submitted.
 * The full link, and an **Embed** snippet with **Copy snippet**. The QR code and the snippet use
   the same link as **Copy link**, so they follow **Start at** too. If your org was upgraded to 2.2, see
-  [Embedded surveys in an upgraded org](#embedded-surveys-in-an-upgraded-org).
+  [Embedded surveys in an upgraded org](#embedded-surveys-in-an-upgraded-org). If another web site
+  shows an empty box, your Experience site does not let other sites show it in a frame. Follow the
+  steps that the row shows, then publish the site.
 * **Pause public link…** — a new visitor sees a paused message and cannot start. Anyone already
   answering can finish. The link and QR code stay valid. **Resume public link…** turns it on again.
 
@@ -98,8 +106,9 @@ The **In-app** row is for people in your Salesforce org. They take the survey in
 The count reads, for example, *3 with access*: the people who hold the permission set of the
 survey. Releasing gives that access to the person who releases.
 
-**Open in app** opens the survey. Open the row for **Copy internal link** and the setup checks.
-If a check fails, **Fix →** shows on the row.
+**Assign in-app…** gives people access. No email goes out. **Open in app** opens the survey. Open the
+row for **Copy internal link** and the setup checks. If AutoSurvey did not finish the access, **Set up**
+shows on the row.
 
 ### Site members
 
@@ -110,10 +119,15 @@ under **Set up member access**. When all steps are done, the row gives the membe
 
 ### Email
 
-The **Email** row covers list and campaign sends. You start them from **＋ New send ▾**.
-AutoSurvey sends email only from a **verified send-from address** (an org-wide email address that
-Salesforce verified). If there is none, the row shows **Set up email**. It opens the email setup
+The **Email** row covers list and campaign sends. You start them with **Choose people** or **Send
+through a Campaign record**. AutoSurvey sends email only from a **verified send-from address** (an
+org-wide email address that Salesforce verified). The domain of the address must also have an active
+DKIM key. If there is no verified address, the row shows **Set up email**. It opens the email setup
 panel in the row. **Hide setup** closes it.
+
+### Text (SMS) and WhatsApp
+
+These rows show if you can send texts. To set up a sender, see [Text messages](/text-messages).
 
 ## Set up email
 
@@ -123,6 +137,8 @@ The **Set up email invitations** panel has two tasks:
 2. **Verify your email domain with DKIM** — the steps, and **Open DKIM Keys in Setup**. The panel
    does not show this task when it is done. AutoSurvey can check the DKIM key. It cannot check SPF
    and DMARC.
+
+Below the tasks, **Bounce data** has the steps that let Salesforce report a bounced email.
 
 **Check again** reads the email setup again. When the panel finds a verified address, the chip on
 the Email row changes with no page reload. You need permission to change Setup. If you do not have
@@ -134,58 +150,74 @@ it, send the steps to your Salesforce administrator.
   the base URL is set.
 </Warning>
 
-## New send
+## Start a send
 
-**＋ New send ▾** is the one way to start a send. The first line of the menu says what you send,
-for example *Sends version 2 · Accepting responses*. The menu has:
+There are three ways to start:
 
-* **Email people…** — pick Leads, Contacts or Users, or paste addresses. No campaign is needed.
-* **Email a campaign…** — send to the members of a Salesforce campaign. See
-  [Campaign Survey Distribution](/admin/campaign-distribution).
-* **Assign in-app…** — no email. The survey shows in the Salesforce app of the people you assign.
+* **Choose people**, below **Invite people** — pick Leads, Contacts, colleagues or the members of a
+  campaign, or paste email addresses and phone numbers.
+* **Send through a Campaign record**, below **Invite people** — send from the record of a Salesforce
+  campaign. See [Campaign Survey Distribution](/admin/campaign-distribution).
+* **Assign in-app…**, on the **In-app** row — no email. The survey shows in the Salesforce app of the
+  people you assign.
 
-Each send makes a tracked round in **Send activity**.
+Each email or text send shows in **What got sent**.
 
-## Email people
+## Choose people
 
-The **Email people** dialog sends a survey invitation to each person.
+The **Choose people** dialog sends a survey invitation to each person. AutoSurvey picks Email, WhatsApp
+or SMS for each person.
 
-1. Use **Find people** or **Paste addresses** to add recipients.
-2. Click **Preview recipients**.
-3. Write the **Subject** and the **Body**.
-4. Choose the **From** address.
+1. Use **Find people**, **Browse** or **Paste** to add people to **Selected**.
+2. Click **Review** (the button shows the number of people).
+3. Check the channel, the reason and the cost. To try the channels in a different order, click
+   **Change order**.
+4. Write the **Subject** and the **Body**, and choose the **From** address. If the send has texts, write
+   the **SMS message** too.
 5. Click **Send me a test**. AutoSurvey sends this email, from this address, to you only. Its link
    opens a test run, which does not count in results.
-6. Click **Send**, then **Confirm & send**.
+6. Tick the statement that you are permitted to email these people. For texts, also tick the statement
+   that they agreed to receive texts.
+7. Click **Send** (the button shows the number of invitations).
+
+Limits:
+
+* One send takes at most 7,000 people by email, or 800 people when it has a text channel.
+* A person gets one invitation to a survey. To contact the person again, send a reminder.
+* Colleagues get email only.
+* By default, AutoSurvey sends at most 1,000 emails in one day for the org. It keeps 100 of them for
+  one-time access codes. The day starts at midnight UTC. If a send needs more emails than the limit
+  has left, nothing is sent.
 
 If there is no verified send-from address, the dialog says so when it opens: *This email cannot be
 sent yet: there is no verified send-from address.* You can still pick people. **Set up email**
 shows the email setup panel in the dialog. **Back** returns to your picked people and your message.
 
 If the **From** address is not verified, or its domain has no active DKIM key, the dialog says so
-when you choose it.
+when you choose it. You cannot send email from that address.
 
 After the send, the dialog says **Sending started**.
 
-## Send activity
+## What got sent
 
-After the first send, **Send activity** shows the last send, the **Accepted** and **Failed**
-counts, and **Responses**. **See responses in Results →** opens the Results tab.
+After the first send or response, **What got sent** shows the last send, the **Accepted** and **Failed**
+counts, and **Responses**. **Accepted** means that Salesforce took the email. It is not proof of
+delivery. **Bounce reported** shows the bounces that Salesforce reported. **See responses in Results →** opens the Results tab.
 
-Below it, the **Sends**, **People** and **Registrations** tabs list the detail. The **People** tab
-lists email invitations (list, campaign or flow) and public-link registrations. In-app access does
-not make an invitation, so in-app people are not on the People tab. The **In-app** row counts them.
+Below it, the **Sends**, **Respondents** and **Registrations** tabs list the detail. The **Respondents**
+tab lists invitations (list, campaign or flow) and public-link registrations. In-app access does
+not make an invitation, so in-app people are not on the Respondents tab. The **In-app** row counts them.
 
 ## Follow-up reminders
 
-The **Follow-up reminders:** line shows **On** or **Off**. When reminders are on, it shows
-**Edit schedule…** and **Turn off**. When they are off, it shows **Turn on**. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
+The **Follow-up reminders:** line shows after the first send. It shows **On** or **Off**, and **Edit
+schedule…**. When reminders are on, it shows **Turn off**. When they are off, it shows **Turn on**. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
 See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-people-who-havent-answered).
 
 ## When the survey is closed
 
 When collection is closed, the **Public link**, **In-app** and **Site members** rows show **Closed**
-in place of **Active**. A row with a problem keeps its own chip. **＋ New send ▾** is off.
+in place of **Active**. A row with a problem keeps its own chip. **Choose people** is off.
 The reminders line does not show. To open the survey again, see
 [Stopping collection](/workflows/deploy-and-verify#stopping-collection).
 

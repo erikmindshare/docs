@@ -3,9 +3,9 @@ title: "Save and come back"
 description: "Who can stop in the middle of a survey and continue later, and who must finish in one visit."
 ---
 
-Save and come back lets a person stop and finish later. It is part of the org feature Respondent
-self-service, which an admin turns on in AutoSurvey Setup. When the feature is on, each survey has
-it, and you can turn it off for one survey on its Settings tab.
+Save and come back lets a person stop and finish later. It is part of the org feature **Respondent
+self-service**. The feature is on by default. An admin can turn it off in AutoSurvey Setup, on the
+**Features** tab. You can turn it off for one survey on its **Settings** tab.
 
 A long survey can take more than one visit. The way that the person opens the survey decides if the
 person can continue later.
@@ -13,10 +13,24 @@ person can continue later.
 | How the person opens the survey | Can continue later |
 | --- | --- |
 | Signed in to your org or to your Experience site | Yes. The survey finds the draft and offers to continue. |
-| A personal invitation link | Yes. The same link opens the survey where the person stopped. |
-| The public link, with no sign-in | No. Each visit starts a new response. |
+| A personal invitation link | Yes. The same link opens the survey where the person stopped, on any device. |
+| The public link, with no sign-in | Yes, on the same device and in the same browser, with the answers kept. On a different device, the visit starts a new response. |
 
-To let people continue later, send the survey by invitation or ask them to sign in.
+A survey with more than 3 screens shows the button **Finish later**. With an invitation, the person can
+click **Email me a link** there. AutoSurvey sends at most 1 link in 10 minutes and 3 links in a day.
+No email goes out until an admin turns on **Send reminder email for real** in AutoSurvey Settings.
+
+To let people continue on a different device, send the survey by invitation or ask them to sign in.
+
+## Limits
+
+- AutoSurvey saves a step when the person clicks **Next**. Changes on a step that is not saved are lost.
+- By default, a draft expires 14 days after the person starts. After that, the person cannot continue it.
+- On a shared device, the next person who opens the same survey link in the same browser sees the saved
+  answers until the survey is submitted. Turn the feature off for a survey that people take on a shared
+  device.
+- When the feature is off, a visit to the public link starts a new response. An invitation link still
+  opens at the screen where the person stopped, but without the earlier answers.
 
 ## Related
 

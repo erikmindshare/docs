@@ -13,6 +13,12 @@ After installing AutoSurvey, open the **AutoSurvey** app and click the **Setup**
 
 The Setup Home page runs automated checks and shows what is ready and what still needs attention. The summary at the top reads **System Ready**, **Setup Incomplete**, or **Action Required**, and counts the required checks that pass.
 
+The page has tabs on the left, in three groups:
+
+- **Get ready**: **Overview**, **Required Checks**, **Roles & Permissions**, **Public Survey Access** and **Server Security**.
+- **Add more**: **Features**, **Question Library**, **AI Models & Tiers**, **Optional Integrations**, **Text Messaging** and **Confidentiality Note**.
+- **Maintain**: **Recommended Checks**, **Scheduled Jobs**, **Response Objects**, **Content Library**, **Diagnostics** and **Uninstall**.
+
 When a check needs attention, the summary lists it under **Needs attention**. Click a name in that list to go to the check. Each failing check has one action: a button that runs the fix, a link that opens the Setup page where you make the fix, or a button that opens the part of Setup Home that holds the fix.
 
 ### Finish Initial Setup
@@ -22,7 +28,13 @@ On a new install, the **Finish Initial Setup** card shows a **Complete Setup** b
 - Creates or repairs the internal connection and the Guest Response Queue.
 - Assigns you the **Self Org Access** and **Self Org JWT Access** permission sets.
 - Adds the sample surveys.
+- Gives every AutoSurvey admin the permission sets of the features that start on, unless an admin already turned that feature on or off.
+- Gives **AutoSurvey Guest Access** to the guest user of each active Experience site.
 - Tests the connection to the AutoSurvey server, and connects the org to the server if it is not connected yet. When the server asks for proof, Salesforce first asks you to verify the org.
+
+The click does not assign your admin access. Assign the **AutoSurvey Full Admin** permission set group to your user.
+
+AI images need a public Documents folder. If your org has none, open Salesforce Classic, go to the **Documents** tab and click **Create New Folder**. Name it **Survey Images**. Select **Read Only** and **This folder is accessible by all users**, then click **Save**.
 
 ### If Setup Home cannot load for you
 
@@ -134,7 +146,7 @@ In customer orgs this check is shown as **AutoSurvey Server Verification**.
 | Item | Details |
 | --- | --- |
 | **What it checks** | Whether AutoSurvey can sign in to this org as you, through its app **AutoSurvey Self Org JWT**. |
-| **Why it matters** | AutoSurvey uses this sign-in to add reporting fields when you release a survey. If it fails, the first release fails. **System Ready** waits for this check to pass. |
+| **Why it matters** | AutoSurvey uses this sign-in to make the response object and its fields when you release a survey. If it fails, you can still release: in the Release dialog, select **Release without the response object for now**. AutoSurvey saves the answers, but reports do not show them until the sign-in works and you repair the response object. **System Ready** waits for this check to pass. |
 | **How to fix** | Click **Authorize AutoSurvey**, then click **Allow** on the Salesforce page that opens. Each user who releases surveys does this once. If you do not have the **Self Org Access** permission set, the row first shows **Grant sign-in access**. Click it, then click **Authorize AutoSurvey**. If an admin set the app policy to "Admin approved users are pre-authorized", the row shows **Open External Client App Manager** instead. |
 | **Status values** | **NOT TESTED** until the sign-in answers. **PASS** = AutoSurvey signed in. **FAIL** = the detail says why. |
 
@@ -162,13 +174,27 @@ This check appears only when the hourly guest start cap refused respondents in t
 | **Why it matters** | The cap closes the whole survey to anonymous respondents until the hour passes. |
 | **How to fix** | Click **Raise the cap in Setup** to raise **Max Guest Starts Per Hour**, or enter reCAPTCHA keys so a surge is challenged instead of refused. |
 
+### Other required checks
+
+The checks **Survey Base URL** and **AI Models** always show. Each other check shows only when its condition is true.
+
+| Check | When it shows | How to fix |
+| --- | --- | --- |
+| **Survey Base URL** | Always. AutoSurvey builds the survey link in each email invitation from this URL. Without it, **Send** stops with an error. | Click the button on the check and enter the [Survey Base URL](#survey-base-url). |
+| **AI Models** | Always. Without an active model for each AI quality level, AI survey generation does not run. | Click **Seed AI models**. |
+| **Google Sheet Links** | Your org holds a Google Sheet of a survey. The link of a sheet ends after 30 days. Then **Copy to sheet** and **Update from sheet** stop. | Click **Reconnect sheets**. |
+| **Participant Link Keys** | The keys that protect survey links are missing or not complete. New invitations, booking links and registration links are refused. | Click **Create Link Keys**. |
+| **Fraud & Quality Shield** | A Shield policy protects a form or a survey. The check fails when the policy shows a challenge and its provider has no secret key. | Enter the key in **Shield Settings**. Click **Test key** there to see if the key is valid. |
+| **Slot Booking Guest Access** | **Program Slot Booking** is on. The guest user of the survey site needs the set **Slot Booking Guest Access**, or each booking link shows an error. | Assign the set to the guest user of the site. |
+| **Feature Guest Access** | Text messages go through Twilio, or **Participant Request Center** is on. The guest user of the site needs **AutoSurvey Guest Text Webhook** or **AutoSurvey Guest Request Center**. | Click **Give guest access**. |
+
 ## Permission Sets
 
 Open the tab **Roles & Permissions**. It has two parts.
 
 **Roles** lists the six role groups: **AutoSurvey Full Admin**, **AutoSurvey Author**, **AutoSurvey Operator**, **AutoSurvey Support**, **AutoSurvey Reporting** and **AutoSurvey Respondent**. Each role shows who it is for, what the person can and cannot do, the sets in the group and how many people hold it. Click **Manage Assignments** to open the group in Salesforce Setup. The page does not assign a role. At least one person must hold **AutoSurvey Full Admin**.
 
-**Individual permission sets (advanced)** lists the sets. Most people need only a role. Use a set for one extra right, for a feature team or for a site user. A set that an **Optional Capabilities** switch owns is not in the list.
+**Individual permission sets (advanced)** lists the sets. Most people need only a role. Use a set for one extra right, for a feature team or for a site user. A set that a switch on the **Features** tab owns is not in the list.
 
 The four sets in **AutoSurvey Full Admin** are required. A set shows **Required** when no user holds it:
 
@@ -185,10 +211,10 @@ For each role and each feature set, see [Installation & Permissions](/admin/inst
 
 ## Prepare for Uninstall
 
-The **Uninstall Preparation** card readies the org for uninstalling the AutoSurvey package. Clicking **Prepare for Uninstall** removes every removable AutoSurvey permission set and permission set group assignment for **all users in the org**, then scans for uninstall blockers it cannot clear for you (such as a custom object of yours with a relationship field pointing at an AutoSurvey object) and lists them with instructions.
+Open the tab **Uninstall**. The **Uninstall Preparation** card readies the org for uninstalling the AutoSurvey package. Clicking **Prepare for Uninstall** removes every removable AutoSurvey permission set and permission set group assignment for **all users in the org**, then scans for uninstall blockers it cannot clear for you (such as a custom object of yours with a relationship field pointing at an AutoSurvey object) and lists them with instructions.
 
 <Warning>
-This action is destructive and org-wide: it revokes AutoSurvey access for every user, not just you. And uninstalling the package afterward permanently deletes all survey response data stored in the package's objects. Export responses first. The card shows how many submissions are affected, and **Open the export screen** takes you to the export. The button stays off until you tick "I've exported my responses, or don't need them".
+This action is destructive and org-wide: it revokes AutoSurvey access for every user, not just you. And uninstalling the package afterward permanently deletes all survey response data stored in the package's objects. Export responses first. The card shows how many submissions are affected, and **Open the export screen** takes you to the export. A CSV export is refused above 10,000 responses. A ZIP export is refused above 500 responses or 2,000 answer rows. An export needs the **AutoSurvey: Raw Response Access** permission. The button stays off until you tick "I've exported my responses, or don't need them".
 </Warning>
 
 The result reports what was removed, any profile-owned assignments Salesforce requires you to clear manually, and remaining blockers to clear by hand before the uninstall will run. **Ready** means no known blockers remain. It is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.
@@ -229,14 +255,16 @@ Setup Home shows one card for each packaged CRM record page: **Contact Record Pa
 | **Status values** | **PASS** = the AutoSurvey page is the org default. **ACTION NEEDED** = it is not. You may keep another page on purpose. |
 | **How to fix** | Click **Activate**. The card shows **STARTED** while Salesforce applies the change, then shows the result. After a recorded activation, the button reads **Activate again**. |
 
-### Publishing Health
+<a id="publishing-health"></a>
+
+### Release Health
 
 | Item | Details |
 | --- | --- |
-| **What it checks** | The last 7 days of release activity: reporting-field setup steps that failed, and survey responses that failed to write back to their reporting fields. |
-| **Why it matters** | A release whose reporting setup failed, or a response that never copied into reporting fields, leaves reports and exports incomplete even though responses themselves are captured safely. |
-| **How to fix** | On failure, the check lists each affected survey or response with its error text. For failed reporting-setup steps, use the [reporting drift repair](#reporting-drift-repair) further down the page. The **Go to reporting repair** button goes straight to it. For failed write-backs, open that survey, go to its **Results** tab, and click **Retry** on the **Missing from Salesforce reports** card. |
-| **Status values** | **PASS** = no failed releases or write-backs in the last 7 days. **FAIL** = failures found; each is listed. **NOT TESTED** = responses are still waiting for write-back. This usually resolves within a few minutes. |
+| **What it checks** | The last 7 days of release activity: response object setup steps that failed, and survey responses whose record was not written on the response object. |
+| **Why it matters** | A release whose response object setup failed, or a response with no record on the response object, leaves reports and exports incomplete even though responses themselves are captured safely. |
+| **How to fix** | On failure, the check lists each affected survey or response with its error text. For failed setup steps, click **Open Response Objects** and use the card [Check that each live survey matches its response object](#reporting-drift-repair). For responses with no record, open that survey, go to its **Results** tab, and select **Add the response records** on the item **Responses have no record on the response object**. |
+| **Status values** | **PASS** = no failed releases or response records in the last 7 days. **FAIL** = failures found; each is listed. **NOT TESTED** = responses still wait for their record. This usually resolves within a few minutes. |
 
 ### Raw Response Access
 
@@ -273,10 +301,23 @@ lands **hidden** until an admin shares it once.
 | **How to fix** | Click **Share with all internal users**. The button disappears once the folder is shared. |
 | **Status values** | **PASS** = folder shared with internal users. **NOT TESTED** / **FAIL** = still hidden. Click the share button. |
 
-## Optional Capabilities
+### Other recommended checks
 
-AutoSurvey operates without these features. Each card is one feature. A card shows what the feature
-needs, the permission sets that it uses, and the place to set it up.
+The first check always shows. Each other check shows only when its condition is true.
+
+| Check | What it tells you | How to fix |
+| --- | --- | --- |
+| **Salesforce Platform licence users** | Names users with a Salesforce Platform licence who hold a release role. That licence cannot release a survey or send to a Campaign. It also names sets that refuse that licence. | Do what each row says. |
+| **AI Run Privacy** | The org-wide default of AI Generation is not Private, so a user can read the AI runs of other authors. An upgrade keeps your earlier setting. | Click **Open Sharing Settings** and set AI Generation to Private. |
+| **Old survey links** | Survey links that went out before this version still store their token in plain text. The links keep working. | Click **Convert old links**. |
+| **Old text links** | Text links that went out before this version still store their token in plain text. AutoSurvey clears them each hour. | Click **Run now** to start at once. |
+
+<a id="optional-capabilities"></a>
+
+## Features
+
+Open the tab **Features**. AutoSurvey operates without these features. Each card is one feature. A card
+shows what the feature needs, the permission sets that it uses, and the place to set it up.
 
 - A card with a switch shows **On** or **Off**. A card with no switch shows **Available**. A card that
   needs a step shows **Needs setup** or the number of steps, for example **2 to set up**.
@@ -288,52 +329,91 @@ needs, the permission sets that it uses, and the place to set it up.
   Sets to use such a switch.
 - Some cards need a different card to be on first.
 
-### Ways to collect responses
+### Sending and channels
 
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
 | **Email invitations** | Send survey invitations by email, to a list or a campaign. Needs a verified send-from address, the survey base URL, email deliverability and domain authentication (DKIM). Click **Set up email** to open the steps. | Shows its readiness |
 | **Public and member surveys** | Collect responses from people outside Salesforce on an Experience site. Needs Digital Experiences. | Shows its readiness |
 | **Text messages** | Send survey invitations and reminders by text message, through Twilio. See [Text messages](/text-messages). | Off. On in an org that activated text sending before the switch existed. |
-| **Program Slot Booking** | Let people book a time for a program session or a cohort, from a link that you send. See [Program Slot Booking](/time-slots). | Off |
-| **Participant Request Center** | Send participants one secure link to their document requests, receipts and details, and review what they return. | Off |
+| **WhatsApp messages** | Send survey invitations and reminders with approved WhatsApp templates through Twilio. Needs **Text messages**. | Off |
+| **Respondent self-service** | Let people finish a long survey later, and email them a copy of their answers. Each survey can turn it off. See [Save and come back](/save-return). | On |
 
-### Survey building
+### Building surveys
 
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
-| **Show survey suites** | A suite holds several forms of one survey. Turn this on when you need variations by audience or wave. See [Audiences and waves](/concepts/matrix-programs). | Off |
-| **Multi-language surveys** | Translate a survey and its emails into other languages, and translate text answers back. See [Languages](/languages). | Off |
+| **Logic tools** | Edit a Show If rule with AND, OR and groups, see the survey logic as a map, and test the route of each set of answers. | On |
 | **Calculated values** | Add a row that adds up points from the answers, such as a score or a total. The respondent does not see or fill it. | On |
-| **Standard questions** | Keep a library of locked standard questions and insert them into any survey. See [Standard questions](/question-bank). | On |
-| **Intake to Record** | A submitted survey creates one record, such as a Lead or a Case, from the answers. Each survey picks the object and the field map in its Settings tab. | On |
-| **Workspace environments** | Mark each workspace as Draft, Demo, Test or Production, and filter the workspace switcher by environment. | Off |
+| **Standard questions** | Keep a library of locked standard questions and insert them into any survey. See [Standard questions](/question-bank). | Off. On in an org that already uses the library. |
+| **Fast question entry** | Type a question and press Enter to add it, paste a list to make one option per line, and change many questions at one time. | On |
+| **Audiences and rounds** | A survey can have one form for each audience and each round. See [Audiences and waves](/concepts/matrix-programs). | Off |
+| **Multi-language surveys** | Translate a survey and its emails into other languages, and translate text answers back. See [Languages](/languages). | Off |
+| **Brand tools** | Use one brand look on your surveys. | Off |
+| **Accessibility checks** | Check every survey for colour contrast and image alt text. Two more settings, **Stop a release that fails the accessibility check** and **Images need alt text**, are on the card. | On. It reports only. It does not stop a release. |
+| **Qualtrics import** | Import a survey from a Qualtrics .qsf export file as a new draft. | On |
 
 ### AI
 
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
 | **AI features** | Draft survey questions and artwork with an AI model. Turn this off to stop every new request to an AI provider. | On |
-| **Change with AI** | On the Review step of a new survey, mark questions and ask AI to propose changes. No respondent answer goes to the AI provider. | On |
-| **AI images** | Make answer-choice pictures and a page background with AI. The author sees 3 candidates for each image and keeps one. | On |
-| **AI you control** | One switch stops every new AI request in this org. Each AI action starts only when you click it. | Off |
-| **AI reads answers** | Let the features that read answers send answer text to a Salesforce Einstein model in your org: translation of text answers, AI follow-up questions and the Fraud & Quality Shield AI review. While it is off, no answer text goes to an AI model. | Off |
+| **Change with AI** | On the Review step of a new survey, mark questions and ask AI to propose changes. No respondent answer goes to the AI provider. The switch gives access to the AutoSurvey admins and authors, so authors can use your AI credits. | On |
+| **Allow AI image generation** | Make answer-choice pictures and the header, background and favicon with AI. The author sees the candidates for each picture and keeps one. Needs **AI features**. | On |
+| **AI reads answers** | Let four features send the text of answers to a Salesforce Einstein model in your org: translation of text answers, AI follow-up questions, the Fraud & Quality Shield AI review and AI themes of text answers. Each survey also needs **AI reads the answers of this survey** on, in its Settings tab. While the card is off, no answer text goes to an AI model. | Off |
 | **AI follow-up questions** | Ask one short follow-up question after an open-text answer. Needs **AI reads answers**. See [AI follow-up questions](/ai-follow-ups). | Off |
+| **AI checks documents** | After the client agrees, AI checks an uploaded photo of an identity document: the type, the side, the country and the expiration date. Needs **AI reads answers** and an approved model. | Off |
+| **AI you control** | Paste questions in your own words, request changes to a survey and check a survey. | Off |
 
-### Data quality and support
+To stop every new AI request in this org, turn off **AI features**. Most AI actions start when you click
+them. These five start with no click:
+
+1. When you create a survey, AI can make its pictures. To stop this, set **Pictures for new surveys** to **Never** on the tab **AI Models & Tiers**.
+2. When you open the image panel, AI suggests a picture style. To stop this and item 1, turn off **Allow AI image generation**.
+3. Each hour, AI translates the text answers of a survey that translates its answers.
+4. Each hour, the Shield AI review reads open-text answers, if a Shield policy has **AI review** on.
+5. Each hour, AI puts new text answers into themes, if a person turned on **Theme new answers every hour** for that question.
+
+Items 3, 4 and 5 occur only while **AI reads answers** is on for the org and for that survey.
+
+### Responses and review
 
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
+| **Capacity rules** | Close a survey after a number of responses, and limit how many people can choose an option. | On |
+| **Anonymous surveys** | Mark a survey Anonymous: finished answers keep no link to a person, and results hide small groups. See [Anonymous answers](/anonymous-surveys). | Off |
 | **Fraud & Quality Shield** | Score each response for fraud and low quality, and hold or flag the risky ones for review. See [Bot check and Shield](/bot-check). | Off |
 | **Shield Rewards** | Pay respondents a reward after the Shield accepts their response. Needs **Fraud & Quality Shield**. See [Shield Rewards](/rewards). | Off |
-| **Record writes** | See which survey answers did not reach their Salesforce record, and try the update again. | Off |
+| **Response Review** | Send a submitted response to one reviewer. The reviewer approves it, or rejects it with a comment. | Off |
+
+### Salesforce records
+
+| Card | What it does | Before an admin changes it |
+| --- | --- | --- |
+| **Intake to Record** | A submitted survey creates one record, such as a Lead or a Case, from the answers. Each survey picks the object and the field map in its Settings tab. | On |
+| **Record writes** | See which survey answers did not reach their Salesforce record, and try the update again. | On |
+| **Account and team views** | Show survey results for an Account on its record page. A score shows only when enough people answered. Add the Survey Feedback card to the Account record page in Lightning App Builder. | Off |
+
+### Programs and participants
+
+| Card | What it does | Before an admin changes it |
+| --- | --- | --- |
+| **Program Slot Booking** | Let people book a time for a program session or a cohort, from a link that you send. See [Program Slot Booking](/time-slots). | Off |
+| **Participant Request Center** | Send participants one secure link to their document requests, receipts and details, and review what they return. | Off |
+
+### Administration
+
+| Card | What it does | Before an admin changes it |
+| --- | --- | --- |
+| **Workspace environments** | Mark each workspace as Draft, Demo, Test or Production, and filter the workspace switcher by environment. | Off |
+| **Move surveys between orgs** | Download a released survey as one file in a sandbox, and install it in production. Responses never move. | Off |
 | **Secure Telemetry** | Send error codes to AutoSurvey support. No answers, record values or secrets leave your org. | Off |
 
-### Email suppression list
+### Email opt-out list
 
 The list is below the cards. AutoSurvey does not send survey emails to an address on the list. Each
 send and each reminder skips it. A person who clicks the unsubscribe link goes on the list. To add a
-person, enter the **Email address** and the **Reason**, and click **Add to suppression list**.
+person, enter the **Email address** and the **Reason**, and click **Add to opt-out list**.
 
 ## Question Library
 
@@ -345,22 +425,24 @@ The tab shows only while the card **Standard questions** is on. See
 ## AI Models & Tiers
 
 - **Hosted AI allowance**: shows how much hosted AI this org has left this month. If the org uses its own key, no allowance applies.
-- **AI provider**: choose **Hosted** (AutoSurvey's key, metered against this org's monthly allowance) or **Bring your own key** (this org's own OpenAI or Anthropic key, no allowance). With Bring your own key, enter each provider's key here and click **Save key** (or **Replace key**).
+- **AI provider**: choose **Hosted** (AutoSurvey's key, metered against this org's monthly allowance) or **Your own AI key** (this org's own OpenAI or Anthropic key, no allowance). With your own AI key, enter each provider's key here and click **Save key** (or **Replace key**).
 - **Default Tiers**: choose which AI model each tier runs on. Authors pick a tier when they generate a survey. Only admins change what a tier means.
 - **Model updates from the AutoSurvey server**: shows when AutoSurvey last checked for new models, and has a switch to **Apply new model catalogs automatically**.
 
-## Reporting Drift Repair
+<a id="reporting-drift-repair"></a>
 
-The card **Check that each live survey matches its report object** finds live surveys whose report object does not match the survey. The usual causes are a question with no field on the object, or no access to a field. The answers stay safe in AutoSurvey, and the **Results** tab shows them. Only Salesforce reports on that object do not show them. This is the remedy [Publishing Health](#publishing-health) points at when reporting-setup steps fail.
+## Response Objects
 
-Click **Check surveys** to list the surveys that do not match. After the first check, the button says **Check again**. **Review & repair** shows you exactly which fields and permissions will change before the repair runs reporting setup again for that survey.
+The card **Check that each live survey matches its response object** finds live surveys whose response object does not match the survey. The usual causes are a question with no field on the object, or no access to a field. The answers stay safe in AutoSurvey, and the **Results** tab shows them. Only Salesforce reports on that object do not show them. Use this card when [Release Health](#publishing-health) shows a failed setup step.
+
+Click **Check surveys** to list the surveys that do not match. After the first check, the button says **Check again**. **Review & repair** shows you exactly which fields and permissions will change before the repair runs the response object setup again for that survey.
 
 ## Scheduled Jobs
 
 AutoSurvey runs its background work from two shared jobs. The panel shows each job's state, last run, and next run.
 
 - **Essential jobs** run every hour. They are always on, because AutoSurvey needs them (for example survey reminders and scheduled close).
-- **Optional jobs** run every day at 02:00 (for example log cleanup and expired draft cleanup). Use the **Run the optional jobs** switch to turn them off or on.
+- **Optional jobs** run every day at 02:00, in the time zone of the user who owns the job (for example log cleanup and expired draft cleanup). Use the **Run the optional jobs** switch to turn them off or on.
 
 ## Public Survey Access
 
@@ -370,14 +452,18 @@ Public links and QR codes run on an Experience Cloud site. Complete the steps in
 
 ### Survey Base URL
 
-Enter the **Base Survey URL** and click **Save URL**. This value builds the survey links in email invitations. The public link and the QR code use your Experience site.
+Enter the **Base Survey URL** and click **Save URL**. The URL must start with `https://` or `http://` and must not contain `#`. This value builds the survey links in email invitations. The public link and the QR code use your Experience site.
 
 ### Experience Cloud Site Setup
 
 To support guest respondents:
 
-1. Create or open your Experience Cloud site in **Setup → Sites and Domains**.
-2. Assign the **AutoSurvey Guest Access** permission set to the site guest user.
+1. Create or open your Experience Cloud site in **Setup → Digital Experiences → All Sites**. For a new site:
+   - Select the **Build Your Own (LWR)** template.
+   - In Experience Builder, drag the **Survey Runner (LWC)** component onto the Home page.
+   - Open **Settings → General**. Under **Public Access**, select **Guest users can see and interact with the site without logging in**.
+   - Click **Publish**. Then click **Check again** on Setup Home.
+2. Give the site guest user the **AutoSurvey Guest Access** permission set. **Complete Setup** does this for each active site. For a site that you make later, click **Give guest access** on the row of the site.
 3. Release your survey and share its live link. Guests can respond without signing in once the site is ready.
 
 If Digital Experiences is not turned on in your org, Setup Home says so and links to the Digital Experiences settings.
@@ -386,7 +472,7 @@ If Digital Experiences is not turned on in your org, Setup Home says so and link
 
 Setup automatically detects active sites and their readiness:
 - **Ready**: The guest user has the required access.
-- **Not configured**: The guest user still needs access. Click **Assign guest access** to open Permission Sets.
+- **Not configured**: The guest user still needs access. Click **Give guest access**. If Salesforce refuses the change, the row shows the steps to do it by hand.
 - **Default**: The site AutoSurvey uses by default.
 
 ### CAPTCHA Configuration
@@ -427,9 +513,11 @@ Choose an image from **Your computer**, **A web address**, or **Built-in artwork
 
 ## Optional Integrations
 
-### Bring your own AI keys (OpenAI and Anthropic)
+No integration is available on this tab in this version.
 
-Optional, for orgs that want to use their own AI accounts. The AI tiers use models from both vendors, so a BYOK org needs a key for **each** provider its tiers use. Enter the keys in the **AI provider** chooser under [AI Models & Tiers](#ai-models).
+### Your own AI keys (OpenAI and Anthropic)
+
+Optional, for orgs that want to use their own AI accounts. The AI tiers use models from both vendors, so an org with its own keys needs a key for **each** provider its tiers use. Enter the keys in the **AI provider** chooser under [AI Models & Tiers](#ai-models).
 
 ## Text Messaging
 
@@ -456,9 +544,9 @@ The wording is an editable org-wide default (up to 255 characters); leave it bla
 
 ## Diagnostics
 
-### Show system details
+### System details
 
-Displays:
+The tab **Diagnostics** shows:
 - Package Version
 - Org ID
 - Namespace

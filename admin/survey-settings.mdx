@@ -5,9 +5,9 @@ description: Every card and control on a survey's Settings tab, what each one ch
 
 # Survey Settings
 
-Open a survey and click the **Settings** tab. It shows five cards: **How it runs**, **Answers**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
+Open a survey and click the **Settings** tab. It shows the cards **How it runs**, **Answers**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While the feature is on in Setup, it also shows **Responses** (**Capacity rules**), **AI reads answers** and **Languages** (**Multi-language surveys**). Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
 
-Everyone who can see the survey can read the settings. A card opens only for a person with deploy access. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
+Everyone who can see the survey can read the settings. A card opens only for a person who can edit the settings. If you can read but not edit, the tab says so. Ask your Salesforce admin for the **AutoSurvey Admin** permission set.
 
 ## When a change reaches a respondent
 
@@ -15,10 +15,12 @@ Everyone who can see the survey can read the settings. A card opens only for a p
 | --- | --- |
 | **How it runs** | At the next release. |
 | **Answers** | At the next release. |
+| **Responses** | At once. |
+| **Respondent self-service** | At once. |
 | **Scoring & alerts** | At the next release. |
 | **Data › Record data in questions** | At the next release. |
 | **Data › Answers written to records** | At the next release. |
-| **Data › Reporting object** | At once, when you confirm the switch. |
+| **Data › Response object** | At once, when you confirm the switch. |
 | **Data › Description** | At once (authors only; respondents never see it). |
 | **The questions sheet** | At once. |
 
@@ -31,6 +33,7 @@ The settings that apply "at the next release" are copied onto the release when y
 | **Screen flow** | A screen is a page of the survey. **Adapt to device** (recommended): one question per screen on phones, grouped pages on desktop. **Grouped pages**: several questions per page on every device. **One per screen**: one question per screen on every device. |
 | **Auto-advance** | After a rating, a scale or a single choice, the survey moves to the next question by itself. A text answer waits for **Next**. With **One per screen** this happens on every device; with **Adapt to device** it happens on phones only. It does not operate with **Grouped pages**: the switch is off and cannot be changed. |
 | **Long text answers: default lines** | How tall a long-text box is when the screen opens (1 to 30 lines). It grows as the person types. A question can set its own height in its Display properties; that setting wins for that question. |
+| **New first view** | **On**: the opening sentence and the context block show above the first question, the survey title is not a heading, and the person gets a receipt after they send the answers. **Off**: the page stays as it was. A survey made before this setting stays **Off**. |
 
 ## Answers
 
@@ -38,7 +41,26 @@ The settings that apply "at the next release" are copied onto the release when y
 | --- | --- |
 | **Strict validation** | **On**: a long-text answer must fit its length limit, and a person who picks "Other" must type what they mean before they can continue. **Off**: those two checks do not run. Everything else — required questions, number ranges, formats — is always checked. |
 | **Skip validation while testing** | While you test, you can skip questions and leave required ones empty. This applies to previews and test runs only. It never reaches a released survey: a respondent is always validated. |
+| **Respondents can clear an answer** | **On**: an optional question shows a **Clear** link, so the person can remove an answer. **Off**: no question shows the link. A required question never shows it. |
 | **Identify the respondent** | **Off**: no registration step. **Optional**: a registration step (name and email) shows after the person finishes, and they can skip it. **Required**: the person must register before the first question. Registered responses show the person on the submission. **Optional** and **Required** promise the person a results report, so the survey needs a delivery date first: a scheduled close date or a report cadence, both set on the Send tab. |
+| **Answers** | **Named**: each answer shows who gave it. **Anonymous**: a finished response keeps no link to a person. Shows only while **Anonymous surveys** is on in Setup, or when the survey is already Anonymous. See [Anonymous answers](/anonymous-surveys). |
+| **Minimum group size** | Shows with **Anonymous**. Results show no group with fewer answers than this. It cannot be lower than 5 or higher than 445. A survey with more questions can release a smaller group only. |
+| **Who can read raw answers** | Lists the profiles and permission sets that can read raw answers. |
+
+## Responses
+
+The card shows only while **Capacity rules** is on in **Setup**, **Features**. Each change applies at once.
+
+| Control | What it does |
+| --- | --- |
+| **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
+| **One response per** | **No limit**, **Email address question** or **Link value**. The rule refuses a second response with the same email address or link value. It does not verify who responds. It skips a missing link value or a blank optional email. It does not check imported responses, or responses submitted before you set the rule. The name of a link value has at most 40 characters. |
+
+While **Response Review** is on in Setup, you can also turn on **Send each submitted response to a reviewer** and pick the **Reviewer**.
+
+## Respondent self-service
+
+The card has one switch: **Respondents can finish later and get a copy of their answers**. It applies at once. If an admin turns off **Respondent self-service** in Setup, it is off for every survey. Turn it off for a survey that people take on a shared device. See [Save and come back](/save-return).
 
 ## Scoring & alerts
 
@@ -48,25 +70,31 @@ This card decides when a response is marked negative or positive, and lists the 
 
 | Control | What it does |
 | --- | --- |
-| **Reporting object** | Answers are always saved in AutoSurvey and show on the Results tab. The reporting object is an extra copy of each response for Salesforce reports. The card shows the object name and **On** (responses are also copied to it) or **Off** (responses are not copied). The object name is set when the survey is created and cannot change. The link **View the fields in Setup** opens that object in Setup. A survey with no reporting object shows **None**. |
-| **Turn off… / Turn on…** | Turns the copy to the reporting object off or on for this survey. You confirm first. **Off**: new responses are not copied, a release does not create or update the object, and the "Reporting needs repair" warning stops. Nothing is deleted. **On**: the reporting setup creates or updates the object, its fields and its permission sets (now on a released survey, else at the next release), and new responses are copied. Responses saved while it was off are not copied. |
+| **Response object** | Answers are always saved in AutoSurvey and show on the Results tab. The response object is a second copy of each response for Salesforce reports, list views and flows. The card shows the object name and **On** (each response also gets a record on it) or **Off** (new responses get no record). The object name is set when the survey is created and cannot change. The link **View the fields in Setup** opens that object in Setup. A survey with no response object shows **None**. |
+| **Turn off… / Turn on…** | Turns the response object off or on for this survey. You confirm first, with **Turn off response object** or **Turn on response object**. **Off**: new responses get no record, a release does not create or update the object, and the "Response object needs repair" warning stops. Nothing is deleted. **On**: the setup creates or updates the object, its fields and its permission sets (now on a released survey, else at the next release), and each new response gets a record. Responses saved while it was off get no record. |
 | **Record data in questions** | A question can show a value from the record the survey is about, with a tag such as `%%record.Account.Name%%`. Only the fields listed here can be shown; a field a respondent must not see stays off this list. Applies at the next release. |
 | **Answers written to records** | When a survey is about a record (a Case, a Contact), an answer or a score can be written onto that record when the response is submitted. Click **Add mapping**, then pick the **Source** (**Answer** or **Score**), the **Question** or **Score**, the object it is **Written to**, and the **Field**. Only a field you can edit yourself can be chosen. Click **Save** in this section to keep the mappings. Applies at the next release. |
-| **Description** | An authors' note. It is shown in the survey list and the sheet monitor. It is not shown to respondents. |
+| **Description** | An authors' note of up to 1,000 characters. Click **Save description** to keep it. It is shown in the survey list and the sheet monitor. It is not shown to respondents. |
+
+While **Intake to Record** is on in Setup, the card also holds the settings that create a record from each response.
 
 ## The questions sheet
 
 | Control | What it does |
 | --- | --- |
-| **Sheet** | The Google Sheet this survey's questions come from, with the time of the last sync. Click the sheet's name to open it. **Change sheet…** points the survey at another sheet. |
+| **Sheet** | The Google Sheet this survey's questions come from, with the time of the last copy and the person who made it, or **Not copied yet**. Click the sheet's name to open it. **Change sheet…** points the survey at another sheet. |
 | **Who has access** | **See who has access** lists the people the sheet is shared with, and their role. |
 | **Share with someone** | **Share the sheet…** shares the sheet with a person. Google may otherwise ask them for access when they open it; sharing here removes that step. Applies at once. |
 
-A survey with no questions sheet says so; its questions are edited on the Questions tab. **Connect a sheet…** connects one. Sheet sync is an advanced option: the **Sheet sync** button in the survey header and the **Sheet sync** group in the survey's **⋯** menu hold the other sheet actions.
+A survey with no questions sheet says so; its questions are edited on the Questions tab. **Connect a sheet…** connects one. The sheet is an advanced option. The **Sheet** button in the survey header and the survey's **⋯** menu hold the other sheet actions.
+
+## AI reads answers
+
+The switch **AI reads the answers of this survey** lets AI read the text answers of this survey. It starts nothing by itself. AI reads no answer until **AI reads answers** is also on in **Setup**, **Features**.
 
 ## Languages
 
-The card shows only while **Multi-language surveys** is on in **Setup**, **Optional Capabilities**. Use it to add a language, to set the default language and to translate text answers. See [Languages](/languages).
+The card shows only while **Multi-language surveys** is on in **Setup**, **Features**. Use it to add a language, to set the default language and to translate text answers. See [Languages](/languages).
 
 ## Related
 
