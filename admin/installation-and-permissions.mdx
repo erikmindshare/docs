@@ -22,8 +22,9 @@ example Author and Reporting.
 - **AutoSurvey Support** can read and delete every response. Give it to a small number of trusted users.
 - To show who answered to a reporting user, add **AutoSurvey Raw Response Access**.
 - To release, an operator also needs the System Administrator profile or the
-  `AutoSurvey_Admin_Salesforce_Permissions` set that your org makes. A Salesforce Platform user cannot
-  release.
+  `AutoSurvey_Admin_Salesforce_Permissions` set that your org makes. See
+  [Make the permission set for release](#make-the-permission-set-for-release). A Salesforce Platform
+  user cannot release.
 
 <Warning>
 Assign the group, not the sets in it. For example, **My Surveys** alone shows a **Take survey**
@@ -65,6 +66,35 @@ the survey.
      sign-in check fails. Click **Release** in the survey header to open the dialog.
 
 You do not need to assign **Self Org JWT Access**. It is deprecated and gives no access.
+
+### Make the permission set for release
+
+A release changes the setup of your org: it adds objects and fields. Salesforce checks the permissions
+of the person who releases. A package cannot give these permissions, so your org makes the set. You do
+not need it for a person who has the System Administrator profile.
+
+1. In Salesforce Setup, open **Permission Sets** and click **New**.
+2. Enter the label `AutoSurvey Admin - Salesforce Permissions` and the API name
+   `AutoSurvey_Admin_Salesforce_Permissions`. Do not select **Session Activation Required**. Click
+   **Save**.
+3. Open **System Permissions** and click **Edit**.
+4. Select these six permissions, then click **Save**:
+   - **API Enabled**
+   - **View Setup and Configuration**
+   - **View Roles and Role Hierarchy**
+   - **Manage Custom Permissions**
+   - **Customize Application**
+   - **Modify Metadata Through Metadata API Functions**
+5. Click **Manage Assignments** and add each person who must release surveys. Each person also keeps
+   the AutoSurvey group of the role.
+
+If a person does not have these permissions, AutoSurvey hides the **Release** button. A message in its
+place names the permissions that are missing.
+
+<Warning>
+These permissions let a person change the setup of your org, not only AutoSurvey. Give the set only to
+people whom you trust with that.
+</Warning>
 
 ## Respondents outside your staff
 
