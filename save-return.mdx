@@ -4,7 +4,7 @@ description: "Who can stop in the middle of a survey and continue later, and who
 ---
 
 Save and come back lets a person stop and finish later. It is part of the org feature Respondent
-self-service, which an admin turns on in AutoSurvey Setup. When the feature is on, each survey has
+self-service in AutoSurvey Setup. The feature is on in a new org. When it is on, each survey has
 it, and you can turn it off for one survey on its Settings tab.
 
 A long survey can take more than one visit. The way that the person opens the survey decides if the
@@ -14,9 +14,15 @@ person can continue later.
 | --- | --- |
 | Signed in to your org or to your Experience site | Yes. The survey finds the draft and offers to continue. |
 | A personal invitation link | Yes. The same link opens the survey where the person stopped. |
-| The public link, with no sign-in | No. Each visit starts a new response. |
+| The public link, with no sign-in | On the same device and in the same browser only, while Respondent self-service is on. In a different browser, or when the feature is off, each visit starts a new response. |
 
-To let people continue later, send the survey by invitation or ask them to sign in.
+To let people continue later on any device, send the survey by invitation or ask them to sign in.
+
+<Warning>
+For a public link, the browser keeps a key to the unfinished response until the person submits. On a
+shared device, the next person who opens the same link in that browser sees the saved answers. Turn
+Respondent self-service off for a survey that people take on a shared device.
+</Warning>
 
 ## Related
 
