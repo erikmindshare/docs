@@ -1,0 +1,70 @@
+---
+title: "Move a survey from a sandbox to production"
+description: "Deploy a Salesforce survey from a sandbox to production: download a released survey as one file and install it in another org."
+---
+
+You build and test a survey in a sandbox. Then you need the same survey in production. AutoSurvey saves a released survey as one file. You install the file in the other org. The install makes a draft, and you release it there.
+
+## Before you start
+
+- In the source org, the survey has a release. A survey with no release cannot be downloaded.
+- An admin turns on the card **Move surveys between orgs**. Do this in **both** orgs. Open the **Setup** tab, open **Features**, and turn the switch on. The default is **Off**.
+- The switch gives the permission set **AutoSurvey Suite Move** to the AutoSurvey admins. Do not assign this set by hand.
+- You can edit the survey, and you hold the **Deploy Surveys** custom permission.
+- An admin adds the component **AutoSurvey Move Between Orgs** in Lightning App Builder. The component has a property **Mode**:
+  - **download** goes on the record page of the survey in the source org.
+  - **install** goes on an app page in the target org.
+
+## Download the file
+
+1. Open the survey in the source org.
+2. In the component, click **Move to another org**.
+3. Save the file. The file name is the survey code, the release number and `.autosurvey.json`.
+
+## Install the file
+
+1. In the target org, open the page that has the component in **install** mode.
+2. Under **Survey file (.json)**, choose the file.
+3. Read the table **Fix these first**. For each row, choose a value in the list **Pick one**. A row can ask for a user, a site, a workspace or a survey group of this org.
+4. Read the table **Changes**. It compares the file with the survey in this org that has the same code.
+5. Click **Install**.
+6. Under **Settings to set up in this org**, do what each row says. A row can have the button **Apply this change**.
+7. Click **Open the draft survey**. Check it, and release it.
+
+## What the file holds
+
+- The newest release of the survey: questions, options, answer-field map, texts and design.
+- The settings of the survey in the source org: the owner and intake owner usernames, the default account name, the Google Sheet ID, the intake field values and the survey texts.
+- Images, up to the limits below. People, sites, workspaces and survey groups go by name, not by Id.
+
+Share the file only with people who may see these values.
+
+## What the file does not hold
+
+- Responses. Responses never move.
+- A release. The install makes a draft only.
+
+## After the install
+
+- A new survey is made when no survey in the target org has the same code. Otherwise the install replaces the draft of that survey. AutoSurvey keeps a copy of the old draft.
+- The install changes no release and deletes nothing.
+- If the draft changed after you compared, the install stops with "The draft changed after you compared. Compare again." Click **Compare again**.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Records in one survey | 3,000 |
+| Images in one survey | 10 |
+| Image data | 1,300,000 bytes |
+| File size | 1,900,000 characters |
+
+- A protected survey cannot be downloaded.
+- A survey that is Anonymous needs the card **Anonymous surveys** on in the target org.
+
+## Related
+
+- [Setup Home](/admin/setup)
+- [Installation and permissions](/admin/installation-and-permissions)
+- [Results and responses](/concepts/results-and-responses)
+- [Anonymous surveys](/anonymous-surveys)

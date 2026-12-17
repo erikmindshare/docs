@@ -1,0 +1,60 @@
+---
+title: "NPS and CSAT reports in Salesforce"
+description: "Get an NPS and CSAT dashboard in Salesforce. CX Analytics shows each score by month, channel and audience, with the change from the last period."
+---
+
+A team that sends an NPS or CSAT survey wants one place to see the score. AutoSurvey has the **CX Analytics** tab. It shows NPS, CSAT and CES for one survey at a time. It shows the trend, the split by channel, and the change from the period before.
+
+## Before you start
+
+- There is no switch for this feature in **Setup**, **Features**.
+- The tab shows in the permission sets **AutoSurvey Admin**, **AutoSurvey Reporting Permissions** and **AutoSurvey Support Permissions**. See [Installation and permissions](/admin/installation-and-permissions).
+- The org needs an active AutoSurvey subscription.
+- The survey needs a question with a **Metric type** of NPS, CSAT or CES. See [The Questions Sheet](/concepts/questions-sheet).
+- AutoSurvey saves the score on each response when the respondent submits. CX Analytics reads that saved score.
+
+## Read a score
+
+1. Open the **CX Analytics** tab. Or open a survey, click **Results**, and click **CX Analytics** under **Analyze**. The page then opens filtered to that survey.
+2. Click **Filters**. In **Survey**, choose a survey.
+3. Click **NPS**, **CSAT** or **CES** to choose the metric.
+4. In **Date range**, choose **All time**, **Last 30 days**, **Last 90 days**, **Last 12 months**, **This year** or **Custom…**.
+5. To narrow the view, use the other fields in **Filters**: **Group**, **Form**, **Channel**, **Audience**, **Round** and **Country**. A field shows only when the data has values for it. **Form**, **Audience** and **Round** need the card **Audiences and rounds** to be on.
+6. To remove one filter, click the **✕** on its chip. To remove all, click **Clear all**.
+7. Click **Refresh** to read the data again.
+
+To keep related surveys together, click **Manage survey groups**. The button shows to a person who can edit groups. Then use **Group** in **Filters**.
+
+## What you see
+
+| Part | What it shows |
+| --- | --- |
+| Headline tile | **NPS**: the percent of Promoters minus the percent of Detractors, from -100 to 100. **CSAT (top-2-box)**: the percent of Satisfied responses. **CES (% low effort)**: the percent of Low effort responses. |
+| **vs prior** | The change from the period before. It has the same length as the range. It shows for a range that has a start and an end date. |
+| **Positive scores** | The share of Promoters, Satisfied or Low effort responses, for example "3 of 6 responses". |
+| **Responses** | The number of responses in the range. |
+| Negative tile | The number of Detractors, Dissatisfied or High effort responses. The tile says "close-the-loop candidates". |
+| **Score breakdown** | The count and percent of each band. |
+| **Trend by month** | The score of each month. |
+| **By channel**, **By audience**, **By country** | The score and the number of responses ("n=") of each part. |
+
+The bands are the same as in [Scoring and alerts](/admin/scoring-and-alerts).
+
+## Example
+
+You choose the survey "Support follow-up", **NPS** and **Last 90 days**. The tile shows +32, "▲ 5 vs prior". **Trend by month** shows three bars. **By channel** shows that email has a lower score than the public link.
+
+## Limits
+
+- CX Analytics shows one survey at a time. With no survey chosen, the page says "Select a survey to see its scores." It lists each survey in **By survey** and adds no total.
+- An NPS needs at least 20 responses. With fewer, the tile says "Not enough data".
+- The page does not count anonymous responses, Test runs, Ignored runs, or responses that Shield holds, rejects or marks as duplicate.
+- A response that a script or an import wrote has no saved score, so the page leaves it out. The empty-state text names the Flow action **Recalculate Submission Score** for this case.
+- While the card **Account and team views** is on, **Date range** offers only **Last 30 days**, **Last 90 days** and **Last 12 months**. Small groups are hidden. See [NPS and CSAT by account and team](/features/nps-by-account-and-team).
+
+## Related
+
+- [Results and responses](/concepts/results-and-responses)
+- [Scoring and alerts](/admin/scoring-and-alerts)
+- [NPS and CSAT by account and team](/features/nps-by-account-and-team)
+- [The AutoSurvey app](/concepts/the-autosurvey-app)

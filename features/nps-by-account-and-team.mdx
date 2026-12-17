@@ -1,0 +1,68 @@
+---
+title: "See NPS and CSAT by account and by team"
+description: "See NPS by account in Salesforce and CSAT by agent or owner. A manager sees a team score. Groups of fewer than 5 people show no score."
+---
+
+An account manager wants the survey score of one Account. A sales manager wants the score of each team. AutoSurvey shows the NPS or CSAT of an Account on its record page, and the score of each team on the **CX Analytics** tab. It shows a score only when enough people answered, so a score never points to one or two people.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and turn on the card **Account and team views**. It is off until an admin turns it on.
+- The switch gives the permission set **AutoSurvey Team Views** to the AutoSurvey admins. This set gives read access to survey responses and to the **Account** field of a response. Do not assign it by hand.
+- Each other user needs their own read access to survey responses and to Accounts. Salesforce sharing decides which records a user can read.
+- A response counts for an Account when AutoSurvey can link it to one. AutoSurvey takes the Account of the responder contact. If there is none, it takes the Account of the Case, then the Account the survey is about, then the Account of the contact the survey is about.
+- Questions need a **Metric type** of NPS, CSAT or CES.
+
+## Choose what counts
+
+1. In **Setup**, **Features**, find the card **Account and team views** and click **Settings**.
+2. Under **Surveys that count**, choose **All surveys**, or choose **Choose surveys…** and tick the surveys. An Anonymous survey is not in the list.
+3. In **Window**, choose **Last 12 months**, **Last 90 days** or **Last 30 days**.
+4. Under **Group My team by**, choose **Account owner**, **Account** or **A lookup on Contact**. For a lookup, enter its API name.
+5. Optional: under **Write the scores to Account fields**, choose an Account field for each score. AutoSurvey writes once a night.
+6. Click **Save**.
+
+## Show the score on the Account page
+
+1. Open an Account record page and click **Edit Page** in Lightning App Builder.
+2. Drag the component **Survey Feedback** onto the page.
+3. In **Period (Account pages)**, choose the period. The default is **Last 90 days**.
+4. Save and activate the page.
+
+## See the team
+
+1. Open the **CX Analytics** tab.
+2. Click **My team**. The tab **All results** shows the other view.
+3. Click **NPS**, **CSAT** or **CES**, and choose a **Date range**.
+
+## What you see
+
+- The Account card shows one line, for example "NPS +40 · 12 responses · 8 people". Below it are the 20 newest responses, with the date, the respondent, the form and the score.
+- **My team** shows **Team score**, **People**, **Rank** and **Lowest Account**. A table lists each **Owner** with **People** and **Score**.
+- **My team** covers the Accounts that the viewer owns and the Accounts of users in roles below the viewer in the role hierarchy. A user with no role sees only their own Accounts.
+- **Rank** shows, for example, "2nd of 6 teams". A peer team is a team of a sibling role, with the roles below it.
+
+## How small groups are hidden
+
+- The minimum is 5 people. AutoSurvey counts different people, not responses. A higher minimum in the org's privacy policy applies. Nobody can set it lower than 5.
+- A group under the minimum shows no score. The Account card says "No score yet". A team row shows "Fewer than 5" and "—".
+- When one row is hidden, the **People** tile shows "Hidden". A hidden row adds nothing to **Team score**.
+- A month or an Account can also be hidden when a wider window, minus this window, would leave a small group.
+- In **All results**, small groups join one row, **Other**. The page says "The scores are hidden in this view." when it cannot show a safe number.
+- Anonymous surveys never count. A response from an Anonymous release is left out of every score, row and rank. Test and Ignored runs do not count.
+- The list of the 20 newest responses on the Account card is not hidden by the minimum. It shows only responses that the user can open, and never an Anonymous response.
+
+## Limits
+
+- The windows are **Last 30 days**, **Last 90 days** and **Last 12 months**. There is no free date range.
+- **Surveys that count** lists the first 200 surveys by name. A save with more than 200 chosen surveys is refused.
+- A team view that is too large to read says "Your team is larger than this page can read. Use a report for this team."
+- A user who cannot read the contact details that **My team** counts sees "You do not have access to the contact details that this view counts."
+- The nightly Account fields are blank for a group under the minimum.
+
+## Related
+
+- [NPS and CSAT reports in Salesforce](/features/nps-csat-reports)
+- [Anonymous surveys](/anonymous-surveys)
+- [Setup](/admin/setup)
+- [Installation and permissions](/admin/installation-and-permissions)

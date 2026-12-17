@@ -38,7 +38,10 @@
           "concepts/validation",
           "concepts/conditional-visibility",
           "concepts/piping",
-          "concepts/matrix-programs"
+          "concepts/matrix-programs",
+          "features/survey-scoring",
+          "features/not-applicable-answers",
+          "features/records-as-choices"
         ]
       },
       {
@@ -46,14 +49,19 @@
         "pages": [
           "concepts/themes-and-design",
           "workflows/deploy-and-verify",
-          "concepts/question-library-and-versioning"
+          "concepts/question-library-and-versioning",
+          "features/survey-branding",
+          "features/response-limits",
+          "features/sandbox-to-production"
         ]
       },
       {
         "group": "Distribution",
         "pages": [
           "workflows/send-a-survey",
-          "admin/campaign-distribution"
+          "admin/campaign-distribution",
+          "features/whatsapp-surveys",
+          "features/bounced-invitations"
         ]
       },
       {
@@ -61,7 +69,14 @@
         "pages": [
           "concepts/results-and-responses",
           "concepts/data-and-reporting",
-          "api/overview"
+          "api/overview",
+          "features/nps-csat-reports",
+          "features/nps-by-account-and-team",
+          "features/compare-answers-between-groups",
+          "features/answer-themes",
+          "features/response-quality-hints",
+          "features/response-review",
+          "features/contact-requests"
         ]
       },
       {
@@ -72,7 +87,21 @@
           "admin/scoring-and-alerts",
           "admin/installation-and-permissions",
           "admin/objects-permissions-layouts",
-          "admin/security-and-privacy"
+          "admin/security-and-privacy",
+          "features/platform-licenses"
+        ]
+      },
+      {
+        "group": "Document Request",
+        "pages": [
+          "document-request/overview",
+          "document-request/quick-start",
+          "document-request/admin-setup",
+          "document-request/staff-guide",
+          "document-request/client-guide",
+          "document-request/security-and-privacy",
+          "document-request/known-gaps",
+          "features/collect-documents"
         ]
       },
       {

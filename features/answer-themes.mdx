@@ -1,0 +1,77 @@
+---
+title: "Group open-text survey answers into themes with AI"
+description: "Salesforce text analysis for a survey: group open-ended survey responses into themes with counts and quotes, using Salesforce Einstein."
+---
+
+A survey with 200 text answers is hard to read one by one. AutoSurvey can ask Salesforce Einstein to group the answers to one question into themes. Each theme shows a count and a short description. A summary quotes the answers. You can open each theme and check the answers behind it.
+
+## Before you start
+
+Two switches must be on. If one is off, no answer text goes to AI.
+
+1. **Org switch.** Open the **Setup** tab and open **Features**. Turn on the card **AI reads answers**. The default is **Off**. The card sends the text of survey answers to Einstein. The switch gives the permission set **AutoSurvey AI Reads Answers** to the AutoSurvey admins.
+2. **Survey switch.** Open the survey, open the **Settings** tab, and find the box **AI reads the answers of this survey**. The default is off. Only a user with the permission set **AutoSurvey AI Reads Answers** can change it.
+
+The person who runs the analysis also needs:
+
+- The permission set **AutoSurvey AI Reads Answers**.
+- The permission set **AutoSurvey Raw Response Access**. A person without it cannot read the answers. That person sees only the counts of each theme.
+
+The question needs at least 10 text answers. Your org can set a higher minimum. It is never lower.
+
+## What goes to Einstein
+
+A run sends one request that holds:
+
+- The text of the question.
+- The label and description of each current theme.
+- The newest answers to the question, with the score group of each answer (low, middle, high or none).
+
+AutoSurvey adds no Salesforce Id, no name of the respondent and no email address of the respondent to the request. But a person can type a name in an answer. AutoSurvey does not hide names, so that name goes to Einstein.
+
+AutoSurvey hides email addresses and numbers with 8 or more digits before it sends the text. Dates with separators stay. A number that is written like a range or with slashes can still go to Einstein. A short local phone number can still go to Einstein.
+
+These answers never go:
+
+- Answers to a question that the author marked **Collects personal data**.
+- Answers from a survey that has an Anonymous release.
+- Answers that are not submitted, answers to a masked or encrypted question, and file, multi-select and ranking answers.
+
+## Run the analysis
+
+1. Open the survey and open the **Results** tab.
+2. Find a text question and click **What are people saying?**
+3. Click **Read the answers**. The screen says how many answers the run sends and how many AI requests it makes.
+4. Click **Run**. The run takes about a minute.
+
+If a run needs more than half of the AI answers left this month, the screen asks you to confirm. A run does not start when 80% of the monthly AI answer limit is used.
+
+## What you see
+
+- A list of themes. Each theme has a label, a description, a count and a share.
+- A summary of 2 to 4 sentences. Click the quote mark on a sentence to see the answer that it quotes.
+- A bar for each theme that shows how the people in it scored the survey. This bar uses the score that each person gave. It is not an AI sentiment score.
+- A footer that says how many answers the run read, and how many fit no theme.
+
+Click a theme to read its answers. AI can be wrong, so check a theme before you use it.
+
+To change themes, click **Edit themes**. You can rename a theme, **Accept** or **Hide** it, and use **Merge into…**. **Export CSV** saves the themes.
+
+To theme new answers every hour, select **Theme new answers every hour**. The default is off. The hourly job puts new answers only into the themes that exist. It stops while the survey switch is off.
+
+## When small groups are hidden
+
+A theme with fewer than 10 answers shows no count. Its answers join the group **Other**. The footer says that groups of fewer than the minimum are in **Other**. A score group with fewer than the minimum number of people has no bar. You cannot change a theme that has fewer answers than the minimum. If no safe split exists, the page shows no themes.
+
+## Limits
+
+- One run reads the newest 2,000 answers of the question. It sends up to 300 of them, with up to 20,000 characters in all.
+- AutoSurvey cuts each answer to 1,000 characters.
+- A theme label has at most 60 characters.
+
+## Related
+
+- [AI follow-up questions](/ai-follow-ups) uses the same two switches.
+- [Anonymous answers](/anonymous-surveys) explains why an anonymous survey has no themes.
+- [Setup Home Guide](/admin/setup) lists all cards in **Features**.
+- [Results and Responses](/concepts/results-and-responses) describes the **Results** tab.

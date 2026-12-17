@@ -1,0 +1,67 @@
+---
+title: "Use AutoSurvey with Salesforce Platform licenses"
+description: "Run AutoSurvey for users with a Salesforce Platform license: assign the role groups, and learn what a Platform user cannot do."
+---
+
+Many orgs have users with a Salesforce Platform license. These users can author surveys, read reports and answer surveys. Two things differ. Salesforce refuses to assign some AutoSurvey permission sets to them directly. The license also does not allow a release.
+
+## Before you start
+
+- You are an AutoSurvey admin. You hold the **Deploy Surveys** custom permission.
+- There is no switch for this feature in **Setup**, **Features**.
+- You know which users have a Salesforce Platform license. The check below counts them.
+
+## Check your org
+
+1. Open the **Setup** tab of the AutoSurvey app.
+2. Open **Recommended Checks**.
+3. Find the card **Salesforce Platform licence users**.
+4. Read the status.
+
+| Status | Meaning |
+| --- | --- |
+| **PASS** | No AutoSurvey set refuses the license, and no Platform user holds a release role. |
+| **ACTION NEEDED** | At least one gap exists. Each row of the card says what to do. |
+| **UNKNOWN** | The check could not read your org. |
+
+The card lists each AutoSurvey permission set that keeps the Salesforce license. It also lists each Platform user who holds a release role. It names up to 10 users, and gives a count for the rest.
+
+## Assign the groups
+
+1. Open **Setup**, then **Permission Set Groups** in Salesforce.
+2. Give a Platform user the group of the role: for example **AutoSurvey Author** or **AutoSurvey Reporting**. See [Installation & Permissions](/admin/installation-and-permissions).
+3. Do not assign a set from the group by hand.
+
+Two sets can keep the Salesforce license after an upgrade. Salesforce then refuses a direct assignment with "user license doesn't match".
+
+| Set label | Assign this group instead |
+| --- | --- |
+| **AutoSurvey Author Permissions** | **AutoSurvey Author** |
+| **AutoSurvey Reporting Permissions** | **AutoSurvey Reporting** |
+
+The group gives the same access. A set that a release made for one survey, named `AutoSurvey_<code>_Reporting`, has the same gap. A Platform user reads those responses through the group **AutoSurvey Reporting**.
+
+## What a Platform user cannot do
+
+Each refusal states its reason on screen.
+
+- **Release a survey.** A release needs the Salesforce permissions Modify Metadata Through Metadata API Functions and Customize Application. The Platform license does not allow them. The user sees: "Ask a user with the Salesforce licence to release this survey, or ask your Salesforce admin to move your user to a Salesforce licence."
+- **Send to a Campaign.** The license does not include Campaigns. The user sees: "Send this survey by email or by public link, or ask a user with the Salesforce licence to send it to a Campaign."
+
+The other work of the role does not change.
+
+## Which licenses count
+
+AutoSurvey treats these as Platform licenses: Salesforce Platform, Force.com - App Subscription, Partner App Subscription, Force.com - Free, and any license whose name starts with "Lightning Platform" or "Salesforce Platform".
+
+## Limits
+
+- The check only reads. It changes no set and no user.
+- AutoSurvey cannot change the license of an existing permission set. Salesforce does not allow it.
+- A user with the Operator role and a Platform license cannot release. Give the release to a user with a Salesforce license.
+
+## Related
+
+- [Installation & Permissions](/admin/installation-and-permissions)
+- [Setup Home](/admin/setup)
+- [Campaign distribution](/admin/campaign-distribution)

@@ -1,0 +1,62 @@
+---
+title: "Add a \"Not applicable\" answer"
+description: "Add an n/a option to a survey question. A Not applicable answer has no value, so it stays out of scores, and reports count it apart."
+---
+
+Some questions do not fit every person. A person who has no support case cannot rate support. If you force a rating, the data is wrong. With **Not applicable**, the person says that the question does not apply. AutoSurvey stores that answer with no value, so it does not change a score.
+
+## Before you start
+
+- There is no switch for this feature in **Setup**, **Features**.
+- You can edit the survey.
+- The question is not a Consent question. A Consent question never offers **Not applicable**.
+
+## Offer Not applicable
+
+1. Open the survey and open the question.
+2. Find **Offer Not applicable** in the Display Properties builder, and turn it on.
+3. Or type `notApplicable` in the Display Properties field of the question. `notApplicable=wholeQuestion` has the same effect.
+4. Release the survey.
+
+For a grid, the setting of the first row applies to the whole grid.
+
+## What the respondent sees
+
+- A button **Not applicable** shows under the question.
+- The respondent presses the button. The button stays pressed, and the question has this answer.
+- The respondent presses the button again. The question has no answer.
+- While the button is pressed, the **Clear** link does not show.
+- In a grid, one press covers every row that shows.
+
+The button text follows the language of the survey.
+
+## How AutoSurvey counts the answer
+
+- AutoSurvey stores one answer row with every value column blank. It has no text, no number and no option. It has the response state `not_applicable`.
+- The answer counts as an answer for a required question. The respondent can go on.
+- A calculated value reads the answer as blank.
+- A record write that maps the question writes a blank. It writes no text and no `false`.
+
+## How reports show it
+
+- On the Results page, a question shows a line such as "3 not applicable". A cleared answer has its own count, "cleared".
+- The count **answered** does not include the Not applicable answers.
+- The response viewer shows the words **Not applicable**. A cleared answer shows **Answer cleared**.
+- Only a user who can read the field Response State of Survey Answer sees these counts. A reader without access sees the old count.
+
+## Example
+
+A survey asks "How satisfied are you with support?" on a 1 to 5 scale. Ten people answer 4. Two people press **Not applicable**. The Results page shows 10 answered and "2 not applicable". The two people add no number to the scale.
+
+## Limits
+
+- The setting works for the whole question. It cannot offer N/A as one column or one option.
+- A save that has a Not applicable answer for a question that does not offer it is refused.
+- Consent questions, and structural rows such as a section or a terminal screen, do not offer it.
+
+## Related
+
+- [Display Properties](/concepts/display-properties)
+- [Results and responses](/concepts/results-and-responses)
+- [Scoring and alerts](/admin/scoring-and-alerts)
+- [Survey settings](/admin/survey-settings)

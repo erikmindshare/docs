@@ -1,0 +1,64 @@
+---
+title: "Find answers that people gave too fast"
+description: "Spot straightlining in a survey and check data quality: the response viewer flags speeding and the same answer on every row of a grid."
+---
+
+Some people click through a survey. They answer very fast, or they pick the same column on every row of a grid. This is called straightlining. The response viewer shows hints for each submitted response, so a researcher can review it before the data goes into a report.
+
+The hints are advice only. They do not mark the response, and they do not change any report.
+
+## Before you start
+
+- There is no switch for this feature in **Setup**, **Features**.
+- You hold the custom permission **AutoSurvey: Raw Response Access**. The permission set **AutoSurvey Raw Response Access** gives it. Without it, the panel shows no hint.
+- The response is submitted.
+- Other responses to the same form exist. The hints compare a response with them.
+
+## Read the hints
+
+1. Open the survey, open **Results**, and open a response in the Response Viewer. See [Results and responses](/concepts/results-and-responses).
+2. At the end of the page, open **Response timing (advisory)**.
+3. Read the label at the top of the panel.
+
+| Label | Meaning |
+| --- | --- |
+| **Possible speeding** | The response was fast on at least half of the compared screens. |
+| **Possible straightlining** | Every grid of 3 or more rows got the same answer on every row. |
+| **Possible speeding and straightlining** | Both are true. |
+| **No timing concern found** | Neither is true. |
+| **Not scored** | AutoSurvey could not compare. This is not a clean result. |
+
+4. Read the table. For each screen it shows the questions on the screen, the time on the screen and the comparison with other responses.
+5. Review the answers. Then mark the response yourself if you want to.
+
+## The exact thresholds
+
+- A screen is **fast** when the seconds per question are under one third of the median of the other responses to the same screen.
+- AutoSurvey compares a screen only when at least 5 responses reached it, this one included.
+- **Possible speeding** needs at least 2 compared screens. At least half of them must be fast.
+- A grid counts for straightlining only when it has at least 3 rows answered.
+- **Possible straightlining** needs at least one such grid. Every such grid must have one column on all rows.
+- The comparison uses the most recent 100 submitted responses to the form. It leaves out test responses, ignored responses and responses that Shield holds.
+
+## What you see after it
+
+Each screen shows its time and one of these lines:
+
+- "Fast: under a third of the median", with the median and the number of responses.
+- "Median ... per question across ... responses".
+- "Not compared: fewer than 5 responses, this one included, reached this screen."
+
+## Limits
+
+- Time is per screen, not per question. The time per question is an average of the questions on that screen.
+- The first screen is "Not measurable". For a guest, the clock starts at the first interaction. The total time can leave out the time spent reading the first screen.
+- A form with 2 screens has one measurable screen. The result is **Not scored**.
+- AutoSurvey stores no timing. It reads the times that it already saves, and it sends nothing to an AI model.
+- A fast response can be a careful one. A returning respondent, a short question or a keyboard user is also fast.
+
+## Related
+
+- [Results and responses](/concepts/results-and-responses)
+- [Bot check and Shield](/bot-check)
+- [Data and reporting](/concepts/data-and-reporting)
+- [Security and privacy](/admin/security-and-privacy)

@@ -1,0 +1,66 @@
+---
+title: "Approve or reject a survey response"
+description: "Salesforce form approval process for a survey: send each form submission to a reviewer who approves it, rejects it, or asks the respondent for more."
+---
+
+Some responses need a check before you act on them, for example an application or a request. With Response Review, AutoSurvey sends a submitted response to one reviewer. The reviewer reads the answers and approves the response, rejects it with a comment, or asks the respondent for more.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and turn on the card **Response Review**. The default is **Off**.
+- The switch gives the permission set **AutoSurvey Response Review Admin** to the AutoSurvey admins. This set lets them send a response to review and read every review. Do not assign it by hand.
+- Give the permission set **AutoSurvey Response Reviewer** to each reviewer. It gives the **Reviews** tab. It gives no access to responses outside a review.
+- The reviewer sees every answer except masked answers. Answers and file names can identify the respondent.
+
+## Send each response to a reviewer
+
+Use this to send every new response to the same reviewer.
+
+1. Open the survey and open the **Settings** tab.
+2. Find the section **Review**.
+3. Turn on **Send each submitted response to a reviewer**.
+4. In **Reviewer**, pick the reviewer. The picker lists active standard users.
+5. Click **Save review setting**.
+6. Release the survey. A release that exists keeps its old setting.
+
+After the release, each submitted response goes to the reviewer.
+
+## Send one response by hand
+
+1. Open the response record. The panel **Review** shows on the page.
+2. In **Reviewer**, pick a user.
+3. Click **Request review**.
+
+Only a submitted response can go to review. While the review waits, the panel shows **Change reviewer**.
+
+## Decide a response
+
+The reviewer gets a notification: "A response waits for your review".
+
+1. Open the **Reviews** tab. A response that waits shows **Waiting for you**.
+2. Click the response. The card lists each question and answer. A line says how many answers are hidden from reviewers.
+3. Choose one action:
+   - Click **Approve**. A comment is optional.
+   - Type a **Comment**, then click **Reject**. A comment is required: "Add a comment to reject."
+   - Click **Ask for more…**. Tick the questions to change (optional). Write the **Message to the respondent**, then click **Send request**.
+
+## What you see after it
+
+- On the response record, the panel **Review** shows **Status**, **Reviewer**, **Decided** and the **Comment**. The status is **Waiting for the reviewer**, **Approved** or **Rejected**.
+- On the card, the reviewer sees **Decision** and the comment.
+- After **Ask for more…**, the respondent gets an email with a link that opens the response again. The card says: "The respondent gets an email with a link to change the response."
+
+## Limits
+
+- A comment holds up to 4,000 characters. The message to the respondent holds up to 4,000 characters.
+- You can tick up to 20 questions to change.
+- **Ask for more…** needs an invitation link and an email address for the respondent. It does not work when the survey is closed.
+- A response that was reviewed cannot go to review again.
+- If you turn the card **Response Review** off, no new review starts. A review that is open stays, and its reviewer can still decide it.
+
+## Related
+
+- [Survey settings](/admin/survey-settings) describes the **Settings** tab.
+- [Setup Home Guide](/admin/setup) lists the cards in **Features**.
+- [Results and Responses](/concepts/results-and-responses) shows where you read a response.
+- [Bot check and Shield](/bot-check) holds risky responses for review too.

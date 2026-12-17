@@ -1,0 +1,64 @@
+---
+title: "Add your brand to a Salesforce survey"
+description: "Customize Salesforce survey branding: set one brand kit with your logo and colors, lock it for all authors, and show it in emails and PDFs."
+---
+
+Authors can set a different logo and different colors on each survey. Brand tools let an admin keep one brand look for all surveys. The same logo and button color then show in invitation emails and in the header of signed PDFs.
+
+The [Design tab](/concepts/themes-and-design) sets the look of one survey. This page covers only what Brand tools add to it.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and turn on the card **Brand tools**. The default is **Off**.
+- The switch gives the permission set **AutoSurvey Brand Tools** to the AutoSurvey admins. This set holds the custom permission **Manage Brand Tools**. Only a user with it can set the kit and the lock.
+- With the switch off, surveys, emails and PDFs keep the colors that they have.
+
+## Set the brand kit
+
+1. Open a survey and open the **Design** tab.
+2. Set the colors, fonts and logo that you want for all surveys. See [Themes & Design](/concepts/themes-and-design).
+3. In the panel **Brand kit**, click **Use this design as the brand kit**.
+
+The kit holds the colors, fonts and logo of this design. The panel shows the name of the kit.
+
+## Find colors from your logo
+
+The panel **Brand kit** also has **Match my logo**.
+
+1. Under **Logo file**, choose a PNG or JPEG file. Or type one color in **Colour (hex)** and click **Use this colour**.
+2. AutoSurvey reads the colors of the file in your browser. The file does not go to a server.
+3. AutoSurvey shows up to 2 looks: **Light page** and **Coloured page**. A look is shown only when its text is readable.
+4. Click **Use this look**, and save the design as usual.
+
+If the colors do not give readable text, AutoSurvey asks you to pick one color by hand.
+
+## Lock the kit
+
+1. In the panel **Brand kit**, find **Lock**.
+2. Select **Colours**, **Fonts**, **Logo**, or more than one.
+3. Click **Save the lock**.
+
+A locked group cannot change on any survey. A control in a locked group shows "Your admin set this in the brand kit." A new value that differs from the kit is refused with the error "Brand lock". This holds for every way to save the design, not only the Design tab.
+
+## Emails and PDFs
+
+With the switch on:
+
+- An invitation email shows the logo, the button color and the font of the **released** design. The email does not use the draft. The text of the email stays dark on white.
+- The logo in an email is at most 48 pixels high and 240 pixels wide. AutoSurvey shows it only when the file is public, is at most 1,500,000 bytes, and has not changed since the release.
+- The header of a signed PDF shows the survey logo, or the organization name when there is no logo. When you upload a logo on the Design tab, AutoSurvey also saves a JPEG copy of at most 150 KB for the PDF.
+- A button color with too little contrast is replaced by a darker color.
+
+Release the survey to put a new logo or color in emails and PDFs.
+
+## Limits
+
+- You can lock three groups: **Colours**, **Fonts** and **Logo**.
+- **Match my logo** reads a PNG or JPEG file of at most 16,777,216 pixels (4,096 by 4,096). It uses up to 6 colors.
+
+## Related
+
+- [Themes & Design](/concepts/themes-and-design)
+- [Setup Home](/admin/setup)
+- [Campaign distribution](/admin/campaign-distribution)
+- [Document requests](/document-request)

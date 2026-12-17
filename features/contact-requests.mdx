@@ -1,0 +1,65 @@
+---
+title: "Follow up when a person asks for contact"
+description: "Close the loop on a Salesforce survey: see each person who ticked Contact me, and create a follow-up Task from the survey response for the record owner."
+---
+
+A person can tick **Contact me** in a survey. Then sales must call them. AutoSurvey lists each such person on the **Results** tab, with a link to the Contact or Lead. You can also turn on a follow-up Task for the owner of that Contact or Lead.
+
+## Before you start
+
+- The survey needs the consent question **Contact me**. Lead capture adds it. See [Lead capture](/lead-capture).
+- The list shows to a person who can read the list of responses on the **Results** tab. A person who sees counts only does not see it.
+- The follow-up Task needs the card **Intake to Record**. Open the **Setup** tab, open **Features**, and check that this card is on. The default is **On**.
+- The Task setting is off by default. It works for a survey that makes a **Lead** or a **Contact**.
+
+## See the list
+
+1. Open the survey and open the **Results** tab.
+2. Find the card **Contact requests**.
+
+The card shows a line such as "3 people ticked Contact me. The newest first." Each row has three parts:
+
+| Column | What it shows |
+| --- | --- |
+| **Person** | The name, with a link to the Contact or Lead, and the account name. |
+| **In Salesforce** | **Lead already in Salesforce**, **Contact already in Salesforce**, **New Lead**, or **No record yet**. |
+| **Response** | The date of the response. Click it to read all the answers. |
+
+The card lists live, submitted responses. It shows the first 5 rows. Click **Show all** to see the rest. A survey with no contact request shows no card.
+
+## Make a follow-up Task
+
+Use this when you send named invitations to people who are already Contacts or Leads. AutoSurvey makes no second record for such a person. The Task tells the owner.
+
+1. Open the survey and open the **Settings** tab.
+2. Open the card **Data**. Turn on **Create a record from each response**, and choose **Lead** or **Contact** as the **Object**.
+3. Select **Make a follow-up task for a known person who asks to be contacted**.
+4. Click **Save intake settings**.
+5. Release the survey. A release that exists keeps its old setting.
+
+## What you see after it
+
+For each new response where the invitation names a Contact or a Lead and the person ticked **Contact me**, AutoSurvey makes one Task:
+
+- **Subject:** "Contact request: " and the survey name.
+- **Name:** the Contact or Lead.
+- **Due date:** the day that AutoSurvey makes the Task.
+- **Assigned to:** the owner of the Contact or Lead.
+- **Description:** the survey name and a link to the response. The Task holds no answer.
+
+If the owner is a queue or is not an active user, the Task goes to the user in **Owner of created records**. If no active user exists, AutoSurvey makes no Task.
+
+A person who answers from a public link gets a new Lead from the intake. That person gets no Task. The list shows the new Lead.
+
+## Limits
+
+- The card reads the newest 50 contact requests. Then it says "The newest 50".
+- AutoSurvey makes one Task for each response. It makes no second Task when the intake runs again.
+- A person who does not tick **Contact me** gets no Task.
+
+## Related
+
+- [Lead capture](/lead-capture) adds the **Contact me** question and makes the Lead.
+- [Answers to records](/records) describes **Create a record from each response**.
+- [Results and Responses](/concepts/results-and-responses) describes the **Results** tab.
+- [Survey settings](/admin/survey-settings) describes the **Settings** tab.

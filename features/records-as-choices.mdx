@@ -1,0 +1,70 @@
+---
+title: "Use Salesforce records as answer choices"
+description: "Build a dynamic picklist survey in Salesforce: a Flow reads records and sets the answer choices of one question for each person."
+---
+
+Some choices depend on the person. For example, a customer picks one of the assets or open cases that they have. A fixed list cannot do this. A Flow reads the records, and the action **AutoSurvey: Set Record Answer Options** turns them into the choices of one question for one run.
+
+## Before you start
+
+- You can build a Screen Flow.
+- There is no switch for this feature in **Setup**, **Features**.
+- The question is a choice question. It is not a matrix.
+- The survey is not Anonymous. On an Anonymous survey, the action refuses and writes nothing.
+- The Flow starts the survey with **AutoSurvey: Start Survey**.
+
+## Mark the question
+
+1. Open the Display Properties of the choice question. See [Display Properties](/concepts/display-properties).
+2. Enter `{"optionsSource":"flow"}`.
+3. Release the survey.
+
+A marked question shows only the choices that the Flow sets. It never shows choices from an answer list. If the Flow sets no choices, the question does not show.
+
+## Set the choices in the Flow
+
+1. Add the action **AutoSurvey: Start Survey**. It returns the run token and the resume secret.
+2. Add a **Get Records** element that reads the records, for example the Assets of a Contact.
+3. Build two text collections from the records. One has the values and one has the labels.
+4. After **AutoSurvey: Start Survey** and before the survey screen, add the action **AutoSurvey: Set Record Answer Options**.
+5. Fill in the inputs:
+
+   | Input | Value |
+   | --- | --- |
+   | **Run Token (Submission Key)** | The run token from **AutoSurvey: Start Survey**. |
+   | **Resume Secret** | The resume secret from **AutoSurvey: Start Survey**. |
+   | **Question API Name** | The API name of the marked question. |
+   | **Option Values** | The stored value of each choice. |
+   | **Option Labels** | The text that the person sees. It pairs with **Option Values** by position. |
+
+6. Read the outputs **Success**, **Option Count** and **Error Message**.
+
+For an invitation that nobody has opened, use the action **AutoSurvey: Set Record Answer Options on Invitation**. It takes **Invitation Id**, **Question API Name**, **Option Values** and **Option Labels**. Only an internal user can run it.
+
+## Example
+
+The Flow reads three Assets of a Contact. **Option Values** are `SN-100`, `SN-101` and `SN-102`. **Option Labels** are `Laptop`, `Phone` and `Router`. The person sees three choices and picks one.
+
+## What you see after it
+
+**Success** is true and **Option Count** is the number of choices. If one entry is not valid, **Success** is false and the action writes nothing. A second call for the same question replaces its choices.
+
+<Warning>
+The person can read every value and every label. Use a code or a name as the value, never a record Id. Do not use a record Id as a label. Do not use data that the person must not see.
+</Warning>
+
+## Limits
+
+- 50 choices for one question.
+- 255 characters for each value and each label.
+- 20 questions in one run can take choices from a Flow.
+- A value is unique in its question. It does not contain a semicolon and is not `__OTHER__`.
+- The run must be a draft. The action refuses a finished run.
+- A record Id is refused as a value, and as a label.
+
+## Related
+
+- [Fill in what you know](/prefill)
+- [Display Properties](/concepts/display-properties)
+- [Option sets](/concepts/option-sets)
+- [Anonymous surveys](/anonymous-surveys)

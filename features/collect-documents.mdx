@@ -1,0 +1,59 @@
+---
+title: "Collect documents in a Salesforce survey"
+description: "Add a Documents step to a Salesforce survey so people upload files, with no login. Set the file types, the size limit and who reviews the files."
+---
+
+Some surveys need a file from the respondent, for example a photo ID or a proof of address. A Salesforce file upload form for this needs your own build. In AutoSurvey, you add a Documents step to the survey. The respondent uploads the files in the survey, with no Salesforce login. A reviewer you choose checks the files later.
+
+This step is not the same as a [document request](/document-request/overview). A document request is a checklist that your staff send to one person. The Documents step asks for the same items inside a survey.
+
+## Before you start
+
+- You are an AutoSurvey admin.
+- The card **Participant Request Center** is on. It is **Off** at first. Open the **Setup** tab, open **Features**, and turn it on. A release of a Documents step is refused while it is off.
+- An Active request template exists on the **Template Builder** tab. It holds the items that you ask for. See [Admin Setup](/document-request/admin-setup).
+- One active user holds the permission **Review Document Requests**. This user is the reviewer.
+- You hold the permissions to send document requests and to manage participant links. Without them you cannot release the survey.
+- Each response must belong to a known person. Make the survey invitation only, or create a Contact or Lead from each response. The release dialog sets **Who can respond: Invitation only** for you when the survey has no intake.
+
+## Add the step
+
+1. Open the survey in the designer.
+2. Add a row. Change its type to **Documents**.
+3. In **Request template**, choose an Active template.
+4. In **Reviewer**, choose the user who reviews the files.
+5. Decide on **People may send required documents later**. When it is off, a person must upload each required file before they submit. A person can still submit if they say that they do not have the document. Your team then decides.
+6. Release the survey.
+
+The step shows the items of the template. You change the items in the Template Builder, not in the survey. A Documents step can hold 25 items.
+
+## What the respondent sees
+
+The step shows the heading **Documents** and each item with **Required** or **Optional**. For a file item, the respondent can use these buttons:
+
+- **Upload now** adds a file. **Add another page** adds more pages to the same item.
+- **Replace** and **Remove** change a file.
+- **Later** postpones the file. It shows only when you allow it.
+- **I do not have this document** asks for a reason: **I never had this document**, **It is lost or stolen**, **It is expired**, **It does not apply to me** or **Other reason**.
+
+The survey shows the file name and the size. After the respondent submits, an email gives a link to upload documents.
+
+## Where the file goes and who can open it
+
+- AutoSurvey stores each upload as a Salesforce File. It moves the file to an active user. The order is: the user who released the survey, then the default owner of the guest user of the Experience site, then the reviewer.
+- After the respondent submits, the files join a document request for that person. The reviewer sees them on the **Document Review Queue** tab. A badge on each file reads **Not malware-scanned**.
+
+## Limits
+
+- File types: JPG, JPEG, PNG and PDF. No other type is accepted.
+- File size: 3.5 MB for one file. **Largest file (MB)** on the template item can lower this, not raise it.
+- Each item takes at most 5 pages. A response takes at most 25 files.
+- AutoSurvey checks the extension, the first bytes of a PDF, PNG or JPG, and the size. It does not scan files for malware.
+- The step takes only file items and acknowledgments. A person completes a short form, a scored form or a signed document after the survey submit.
+
+## Related
+
+- [Document Request Overview](/document-request/overview)
+- [Admin Setup](/document-request/admin-setup)
+- [Security and privacy of Document Request](/document-request/security-and-privacy)
+- [Setup Home: Features](/admin/setup#features)

@@ -1,0 +1,92 @@
+---
+title: "Send Salesforce surveys by WhatsApp"
+description: "Send a Salesforce WhatsApp survey through Twilio. Set the sender, the consent field and an approved template, then choose WhatsApp when you send."
+---
+
+Some people answer WhatsApp faster than email or SMS. AutoSurvey sends the survey link by WhatsApp through your Twilio account. Each message is a template that WhatsApp approved.
+
+WhatsApp is a part of text messaging. It uses the same Twilio account, sending user and queue. Read [Text messages](/text-messages) first. This page covers only what is different for WhatsApp.
+
+## Before you start
+
+- You are an AutoSurvey admin.
+- The card **Text messages** is on, **How texts are sent** is **Twilio**, and sending is activated. See [Text messages](/text-messages).
+- Your Twilio account has a WhatsApp sender number.
+- You made a message template in the Twilio Content Template Builder and submitted it to WhatsApp there.
+- Contact or Lead has a checkbox field that records consent to receive WhatsApp messages. You can use the field that you use for SMS.
+
+## 1. Turn on the feature
+
+1. Open the **Setup** tab of the AutoSurvey app.
+2. Open **Features**.
+3. In **Sending and channels**, find the card **WhatsApp messages**. It is **Off** at first. The card needs **Text messages** to be on.
+4. Turn the switch on.
+
+While no WhatsApp sender is saved, the card shows the need **WhatsApp sender**. **Open Setup** opens **Text Messaging**.
+
+## 2. Set up the sender and the consent field
+
+In **Setup**, open **Text Messaging**. Find the block **WhatsApp**.
+
+1. In **WhatsApp number of your Twilio sender**, enter one number in international form, for example `+5511912345678`.
+2. Copy the address that the block shows. In Twilio, set it on the WhatsApp sender for incoming messages. AutoSurvey reads STOP there.
+3. Choose **Contact field that means WhatsApp is OK** and **Lead field that means WhatsApp is OK**.
+4. Optional: enter **Estimated price of one message (USD)**. AutoSurvey shows the messages times this price before a send.
+5. Optional: enter **Confirmation after STOP**. A blank field uses a default English text.
+6. Click **Save WhatsApp settings**. Click **Check sender**.
+
+The choice of a field does not give the permission. The field must show that the person agreed to get WhatsApp messages from you.
+
+## 3. Add a template
+
+1. Under **Templates**, click **Add a template**.
+2. Click **Choose** next to a template of your Twilio account.
+3. For each variable, choose **First name**, **Brand name**, **Survey name**, **Survey link** or **Fixed text**. Exactly one variable must be the survey link. To change this later, click **Map variables**.
+4. In **Use this template for**, choose **Invitations and reminders**, **Invitations only** or **Reminders only**. Save the template.
+5. Click **Default for invitations** or **Default for reminders**.
+
+The **Status** column shows **Approved**, **In review**, **Rejected** or **Paused**. To read the status again, click **Refresh from Twilio**.
+
+## 4. Send a test message
+
+In **Send a test message by WhatsApp**, enter your **Mobile number**. Click **Send test message**. AutoSurvey sends the default invitation template.
+
+## 5. Send a survey by WhatsApp
+
+1. Send the survey to people or to a campaign.
+2. In **How should we reach each person?**, choose **Text only**, **Email, else text** or **Text, else email**.
+3. Under **Text by:**, choose **WhatsApp**. The choice is off until the card **WhatsApp messages** is on.
+4. In **WhatsApp template**, choose the template. The dialog shows the message with sample values.
+5. Tick the box that says the people agreed to receive WhatsApp messages.
+
+## What AutoSurvey checks before each message
+
+- The person has a mobile number and the WhatsApp consent field is checked.
+- The person is not marked **Do Not Call**, unless you turned off **Do not text people marked Do Not Call**.
+- The time is inside the **Sending window (respondent's local time)** of **Text rules**.
+- The number is not on the opt-out list for WhatsApp.
+- The template is approved and active. If it is not, AutoSurvey sends no message.
+
+An email unsubscribe does not stop WhatsApp. A WhatsApp opt-out does not stop email.
+
+## Opt-outs
+
+A person who replies STOP gets no more WhatsApp messages. AutoSurvey also accepts STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE and OPTOUT. On WhatsApp it also accepts PARE, SAIR, CANCELAR, STOPP and ARRETER. A tap on a STOP button of the template counts too.
+
+Each opt-out stops one channel. STOPALL stops SMS and WhatsApp. The tab **Text Opt-outs** lists the numbers. Each row names SMS or WhatsApp.
+
+## Limits
+
+- WhatsApp works only when the sender is **Twilio**. It does not work with **My own Flow**.
+- A Twilio Messaging Service is not a WhatsApp sender. Enter one number.
+- The list shows the first 200 templates.
+- Meta does not deliver marketing templates to United States numbers, and it limits how many each person gets.
+- The price is for each message, not for each segment. Meta sets the real price, and Twilio adds its fee.
+- The landline mark skips SMS only. It does not skip WhatsApp.
+
+## Related
+
+- [Text messages](/text-messages)
+- [Send a survey](/workflows/send-a-survey)
+- [Reminders](/reminders)
+- [Setup Home: Features](/admin/setup#features)

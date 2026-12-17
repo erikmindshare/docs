@@ -1,0 +1,58 @@
+---
+title: "Calculate a score from survey answers"
+description: "Do survey scoring in Salesforce: add points from form answers into a score or a total, with rules or an expression, and save it with each response."
+---
+
+Some surveys need a total, not only a list of answers. A quiz adds points. A risk form adds a number for each risky answer. In AutoSurvey you add a **Calculated value** row. It adds up points from the answers and saves the result with the response. The respondent does not see the row and does not fill it.
+
+This page is about a score that you build from points. For how an NPS, CSAT or CES response gets its score and its negative or positive mark, see [Scoring and alerts](/admin/scoring-and-alerts).
+
+## Before you start
+
+- Open the **Setup** tab, open **Features** and find the card **Calculated values**. It is **On** by default. If an admin turned it off, no one can add or change a calculation. A calculation that is already released keeps running.
+- The switch gives the permission set **AutoSurvey Calculated Values** to the AutoSurvey admins. An author needs the custom permission **Author Calculated Values**, which that set holds. Give the set to each author who writes calculations.
+- The row can read a Number, Currency, Percent or Rating question, a slider or a scale. It can read a choice question whose options have scores. It can read a yes/no question. It can read an earlier **Calculated value**.
+
+## Add a calculated value
+
+1. Open the survey and open the **Questions** tab.
+2. Add a question. In **Question type**, choose **Calculated value**.
+3. Under **Calculation rules**, find **Start at**. Enter the first number. The default is 0.
+4. Click **Add rule**. Under **When**, choose the **Question**, a **Comparison** and a **Value**.
+5. In **Then**, choose **add** or **subtract**. Enter the **Amount**.
+6. Add more rules in the same way.
+7. Optional: enter **Keep between: lowest** and **Keep between: highest**. The result never goes outside these numbers.
+8. Under **Try with answers**, type a sample answer for each question. The page shows the **Value** and each step of the calculation.
+9. Release the survey.
+
+To write the calculation yourself, type it in the box **Expression** and click **Save**. Click **Open as rules** to see an expression as rules. The box lists the functions: IF, ROUND, MIN, MAX, DAYS_BETWEEN, TODAY, BLANK, ISBLANK, ISNOTBLANK and NOT. An example is `IF(Age__c >= 18, 10, 0)`.
+
+## Example
+
+A survey asks "How many late payments?" and "How many years have you been a customer?". Both are number questions. **Start at** is 0. Rule 1: when "How many late payments?" **is at least** 3, **add** 10. Rule 2: when "How many years have you been a customer?" **is less than** 1, **add** 5. **Keep between: highest** is 12. A respondent who answers 4 and 0 gets 15 from the rules, and the value is 12.
+
+## What happens next
+
+- The respondent sees no question for this row.
+- AutoSurvey calculates the value while the respondent goes through the survey. It saves the value with the response when the respondent submits.
+- A later question can show the value. See [Piping](/concepts/piping).
+- The Results page and Insights use the value as a number. The Results page does not give the row a question number.
+- A blank result is saved with no number, and is left out of averages.
+
+## Write with AI
+
+If the card **Change with AI** is on, **Write with AI** shows in the box **Expression**. You type one sentence that says what the value is. AutoSurvey sends the sentence and the names and labels of the questions to the AI model. It sends no answer. The sentence has at most 500 characters.
+
+## Limits
+
+- An expression has at most 2,000 characters and 200 parts.
+- A value keeps 4 decimal places at most.
+- A calculation that reads no scored question can run in the respondent's browser. The respondent can then read it. Do not put an answer key in it.
+- A calculated value goes only into a Number, Currency or Percent field when you map it to a record field.
+
+## Related
+
+- [Scoring and alerts](/admin/scoring-and-alerts)
+- [Piping](/concepts/piping)
+- [Display types](/concepts/display-types)
+- [Setup](/admin/setup)

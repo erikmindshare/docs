@@ -1,0 +1,55 @@
+---
+title: "Compare answers between groups (cross tabulation)"
+description: "Run a cross tabulation of survey answers in Salesforce. Compare a question by channel or by another question, see what differs, and export a CSV."
+---
+
+You want to know if one group answers differently from another. For example: do people who answered by email rate support lower than people who used the public link? On the **Trends** tab of the results, **Compare by** puts one question against a channel or against another question. It marks the differences that chance does not explain. It also gives a cross tabulation (crosstab) that you can export.
+
+## Before you start
+
+- There is no switch for this feature in **Setup**, **Features**.
+- The org needs an active AutoSurvey subscription. Without it, the tab says "Renew to analyze".
+- You need access to the answers of the survey. Without it, the page says "You do not have access to the answers of this survey."
+- The survey needs a release with one month that has ended and has enough responses. The minimum is 5, or the higher minimum of the org.
+- The question must have one answer for each response. Use a single-choice question.
+- An Anonymous survey shows no results until its results open. See [Anonymous surveys](/anonymous-surveys).
+
+## Compare two groups
+
+1. Open the survey and click **Results**.
+2. Click the tab **Trends**. Scroll to **Compare by**.
+3. In **Release**, choose a release. In **Closed month**, choose a month.
+4. In **Question**, choose the single-choice question to compare.
+5. In **Compare by**, choose **Channel** or another single-choice question.
+6. In **Confidence**, choose **95%** or **99%**. This changes only the crosstab.
+7. Read **Compare by**, then the crosstab.
+8. To save the crosstab, click **Export CSV**.
+
+## What you see
+
+- **N things that stand out across this page**: a list of the groups that are higher or lower than the others. It reads up to 4 questions of the page.
+- A table with the columns **Group**, **Base** and one column for each answer. Each cell shows a percent and one of **Higher**, **Lower**, **No reliable difference** or **Not enough data**.
+- **Higher** or **Lower** means that the difference from the other groups is larger than chance explains, at 95% confidence. **No reliable difference** is not proof that the groups are equal.
+- The crosstab, titled "Crosstab · *question* · by *dimension*". The rows are the answers. Each column is a group, with a letter such as (A) and its base. Each cell shows a count, a percent and letters.
+- A letter in a cell names a column that the cell is significantly higher than, at the confidence that you chose.
+- **Export CSV** saves the file `crosstab-YYYY-MM.csv`. The first column is **Answer**. The other columns are the groups. The cells are counts. The file has no percents and no names of people.
+
+## Example
+
+You compare "How satisfied are you?" by **Channel** for March. The **Email** column has the letter (B) in the row "Very satisfied". This means that Email is significantly higher than the column B for that answer.
+
+## Limits
+
+- One release and one closed month at a time. The picker has no "all releases" and no free date range.
+- A month is offered only when its number of responses reaches the minimum.
+- A month with more than 5,000 responses is not compared. The page says "This month has too many responses to compare (more than 5,000)."
+- A group with fewer than 30 answers shows counts only, with no percent, and no test.
+- If a group has too few responses for an answer, the page hides the whole crosstab. It says "Some groups have too few responses for each answer, so this comparison is hidden." It never says how many groups are hidden.
+- The page shows at most 12 groups. Small groups join **Other**. The crosstab has no **Other** column.
+- A multi-select question, or a grid question, cannot be compared. A question cannot be compared with itself.
+
+## Related
+
+- [Results and responses](/concepts/results-and-responses)
+- [Anonymous surveys](/anonymous-surveys)
+- [NPS and CSAT reports in Salesforce](/features/nps-csat-reports)

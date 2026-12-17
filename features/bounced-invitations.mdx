@@ -1,0 +1,51 @@
+---
+title: "Find survey invitations that bounced"
+description: "Find a Salesforce survey email that bounced or was not delivered. See which invitations got a bounce report and what AutoSurvey does with the address."
+---
+
+A survey invitation to a wrong address never reaches the person. Salesforce marks such an address as bounced. AutoSurvey reads that mark, shows the bounce on the **Send** tab, and sends no more survey email to the address while it is marked.
+
+## Before you start
+
+- Bounce management is on in Salesforce. It is on by default. To check it, open Salesforce Setup and go to **Email**, then **Deliverability**.
+- The **Email** field of Contact and Lead is not encrypted. Salesforce does not report bounces for an encrypted field. The email readiness check shows the row **Bounce data** with this fact.
+- The survey is not **Anonymous**. An anonymous survey shows no bounce for a person.
+- You hold the **Deploy Surveys** custom permission, the same as for the **Send** tab.
+
+No card in **Features** controls this. You turn on nothing in AutoSurvey.
+
+## Find the bounced invitations
+
+1. Open the survey and open the **Send** tab.
+2. In **What got sent**, read the **Bounce reported** count.
+3. Open the **Sends** tab. The last column **Bounce reported** gives the count for each send.
+4. Open the **Respondents** tab. Click the filter **Bounce reported**. The list shows the people whose newest email has a bounce report.
+5. Click a person. The section **Email bounce** shows the **Reason**, the **Code** and the time that it was **Reported**. It also links to the Contact or Lead record.
+6. Click **Refresh** to read the numbers again.
+
+For a campaign send, the delivery log has the same filter, **Bounce reported**.
+
+## What AutoSurvey does with the address
+
+- AutoSurvey reads the bounce mark of the Contact or Lead that has the address. It does not change the record.
+- A bounce report belongs to one email. AutoSurvey gives it to the newest email to that address that was sent in the 60 minutes before Salesforce marked the address.
+- AutoSurvey checks every hour. A report can come up to 60 minutes after the email.
+- AutoSurvey does not send the first invitation to a marked address. The invitation shows **Not sent: the address is marked as bounced.**
+- AutoSurvey holds the reminders to an address that has a bounce report or a bounce skip.
+- The filter **Address marked as bounced** lists the people whose next email would go to a marked address.
+
+To send again, correct the email address on the record, or confirm it there.
+
+## Limits
+
+- Salesforce reports a bounce only when the mail server says that the address does not exist.
+- The report is for the address. It can be for a different email that your org sent to the same address.
+- A count of 0 is not proof of delivery. **Accepted** means only that Salesforce accepted the email.
+- An email that has no bounce check after 3 days is **not checked**. It is not clear.
+- The check reads the address on Contact and Lead records.
+
+## Related
+
+- [Send a survey](/workflows/send-a-survey)
+- [Campaign Survey Distribution](/admin/campaign-distribution)
+- [Reminders](/reminders)
