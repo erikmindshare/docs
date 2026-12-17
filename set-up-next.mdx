@@ -139,9 +139,9 @@ The sections below are in the order of the cards.
 1. Click Open Text Messaging setup.
 2. Under Sender, in How texts are sent, choose Twilio or My own Flow.
 3. Under Sending user, choose the user, click Save sending user, then click Assign permission set.
-4. For Twilio, type the Account SID and Auth Token, click Save and verify, then fill Send from.
+4. For Twilio, type the Account SID and the primary Auth Token, click Save and verify, then fill Send from. If the page shows Give the webhook guest access, click it.
 5. For My own Flow, copy AutoSurvey: Text Sender (Template), activate it, type its Flow API name, click Save Flow.
-6. As the sending user, click Activate sending, then click Send test text.
+6. As the sending user, click Activate sending, then click Send test text. With Twilio, all other texts wait until the delivery report of this test text arrives.
 
 - The sending user needs the **AutoSurvey Text Sending** permission set. Only the sending user can click **Activate sending**.
 - On the **Setup** tab, in **Features**, the card **Text messages** must be on before you activate sending.

@@ -50,11 +50,19 @@ In **Setup**, open **Text Messaging**.
 You need the permission set **AutoSurvey Text Sending** to verify the account.
 
 1. In **Twilio account**, enter the **Account SID** and the **Auth Token** from your Twilio Console.
-2. Click **Save and verify**. Sending stays paused until Twilio accepts the two values.
+2. Click **Save and verify**. Use the primary Auth Token. After this step, only a test text can go
+   out. All other texts wait until the first signed delivery report of Twilio arrives.
 3. In **Send from**, enter a Twilio number or a Messaging Service SID. Click **Save send-from**.
 4. Click **Check credentials**.
 5. In **Webhook URLs**, copy the first address. In Twilio, paste it in the field "A message comes
-   in" of the number or the Messaging Service.
+   in" of the number or the Messaging Service. The second address is for delivery reports. AutoSurvey
+   sends it with each text, so you set nothing for it in Twilio.
+6. If the page shows **Give the webhook guest access**, click it. Without this access, no delivery
+   report can arrive.
+7. Send one test text. See [Send a test text](#4-send-a-test-text). When its delivery report arrives,
+   the other texts start to go out.
+
+The wait starts again each time you save new Twilio credentials.
 
 ### Your own Flow
 
@@ -88,6 +96,12 @@ Click **Save rules**.
 
 In **Send a test text to my mobile**, enter your **Mobile number** and click **Send test text**.
 **Health** then shows the time and the result of the last test.
+
+With Twilio, this test also starts the sending of all other texts. If the delivery report does not
+arrive in a few minutes, check two things:
+
+- The **Auth Token** is the primary token of the Twilio account.
+- **Health** shows "The survey site guest user can receive Twilio replies and delivery reports."
 
 ## 5. Send a survey by text
 
