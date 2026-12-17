@@ -8,19 +8,21 @@ This page takes you from an empty org to a sent request. The example sends an in
 ## Before you start
 
 - You have the **Participant Requests User** permission set. See [Admin Setup](/document-request/admin-setup#permission-sets).
-- To create templates, you need Create and Edit on the Document Request Template and Document Request Template Item objects. A System Administrator has this access.
+- To create templates, you need the **Document Request Author** permission set. To activate a template, you need **Document Request Template Publisher**.
+- The feature **Participant Request Center** is on, and email and **Code mail** work. Without them, the client cannot get the code that opens the page. See [Email and code mail](/document-request/admin-setup#email-and-code-mail).
 - The Contact page shows the **Participant Request Center** panel. See [The Contact page](/document-request/admin-setup#the-contact-page).
 
 ## Open the app
 
-Open the App Launcher. Search for **Document Requests**. Open the app **AutoSurvey - Document Requests**. The app has four tabs:
+Open the App Launcher. Search for **Document Requests**. Open the app **AutoSurvey - Document Requests**. The app has five tabs:
 
 | Tab | Use it to |
 | --- | --- |
 | Contacts | Open a client and send a request from the panel. |
-| Document Requests | List all requests and open one to review it. |
 | Document Review Queue | See the items that wait for your review. |
-| Document Request Templates | Create and change templates. |
+| Document Requests | List the requests and open one to review it. |
+| Document Request Templates | List the templates and open one. |
+| Template Builder | Create, change, activate and retire templates. It shows only to people with one of the two template permission sets. |
 
 If the app is not in the App Launcher, open the tab by its name in the App Launcher search instead.
 
@@ -28,13 +30,13 @@ If the app is not in the App Launcher, open the tab by its name in the App Launc
 
 <Steps>
   <Step title="Start a template">
-    Open the **Document Request Templates** tab. Click **New**.
+    Open the **Template Builder** tab. Click **New template**. Choose **Start blank**, or choose **Start from an example** or **Copy one of my templates**.
+  </Step>
+  <Step title="Name it">
+    Enter the **Name of the template**, for example "Family Support Intake". Click **Make a blank Draft**.
   </Step>
   <Step title="Fill in the fields">
-    Enter a **Name**, for example "Family Support Intake", and a **Code**, for example "FSS_INTAKE". Leave **Status** as Draft. Set **Parent Object API Names** to `Contact`. Set **Default Due Days** to 14 and **Expiry Days** to 30. Turn on **Channel Email**.
-  </Step>
-  <Step title="Save">
-    Click **Save**. The template record page opens.
+    Type the **Message to the client**. Open **Timing and code**. Set **Due after (days)** to 14. Type the **Code** `DR_INTAKE`. **Create request** uses the Active template with this code. If no Active template has this code, it uses the one Active template of the org.
   </Step>
 </Steps>
 
@@ -42,13 +44,13 @@ If the app is not in the App Launcher, open the tab by its name in the App Launc
 
 <Steps>
   <Step title="Add an item">
-    On the template record page, find the **Document Request Template Items** related list. Click **New**.
+    Under **Request items**, click **File upload** or another kind of item.
   </Step>
   <Step title="Describe the item">
-    Enter a **Label**, for example "Photo ID". Set **Item Kind** to File Upload. Set **Sort Order** to 1. Turn on **Is Required**. Set **Review Rule** to Staff review.
+    Enter the **Label the client sees**, for example "Photo ID". Turn on **Required**. Set **Review** to **Staff review**.
   </Step>
-  <Step title="Save and repeat">
-    Click **Save**. Add the next item the same way. Example: "Consent to share information" with Item Kind Acknowledgment and Sort Order 2.
+  <Step title="Repeat and save">
+    Add the next item the same way. Example: "Consent to share information" with the kind **Acknowledgment**. Use the arrows to change the order. Click **Save**.
   </Step>
 </Steps>
 
@@ -56,7 +58,7 @@ For each field, see [Template item fields](/document-request/admin-setup#templat
 
 ## Make the template Active
 
-Open the template. Click **Edit**. Set **Status** to Active. Click **Save**. Only an Active template shows in the panel.
+Click **Review readiness**. Fix each problem that blocks activation. Click **Activate**. An Active template is read-only: to change it, click **Copy to draft**. Staff can send only an Active template.
 
 ## Send the first request
 
@@ -67,11 +69,8 @@ Open the template. Click **Edit**. Set **Status** to Active. Click **Save**. Onl
   <Step title="Start the request">
     In the **Participant Request Center** panel, click **New request for this enrollment**.
   </Step>
-  <Step title="Choose the template">
-    Choose "Family Support Intake". The panel lists its items.
-  </Step>
-  <Step title="Send">
-    Check the **Due date**. Add a **Message** if you want. Click **Send**. The panel shows "Request sent".
+  <Step title="Create the request">
+    Keep **Add to the participant's request center** on. Click **Create request**. The panel shows "Request created." If the client has no active link, AutoSurvey makes one. AutoSurvey then emails the link to the client. If the email was not sent, the message says why.
   </Step>
 </Steps>
 

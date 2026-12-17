@@ -11,66 +11,72 @@ You need the **Participant Requests User** permission set. Your administrator gi
 
 <Steps>
   <Step title="Open the Contact">
-    Open the Contact record, for example Jordan Rivera.
+    Open the Contact record, for example Jordan Rivera. You can also use a Lead or Case record that shows the panel.
   </Step>
   <Step title="Find the panel">
-    Find the panel **Participant Request Center**.
+    Find the panel **Participant Request Center**. On a Contact, choose a **Scope**: **No enrollment**, or a Case of the Contact. Each scope has its own link.
   </Step>
   <Step title="Start a request">
     Select **New request for this enrollment**. You need the Send permission.
   </Step>
-  <Step title="Choose a template">
-    Choose a template. The panel lists its items. It marks each item as "Required" or "No form linked".
-  </Step>
-  <Step title="Set the due date">
-    Set the **Due date**. It must be tomorrow or later. The default is today plus the template Default Due Days (14 if empty).
-  </Step>
-  <Step title="Add a message">
-    Add a **Message** if you want. The limit is 2000 characters.
-  </Step>
-  <Step title="Send">
-    Select **Send**. The panel shows "Request sent".
+  <Step title="Create">
+    Keep **Add to the participant's request center** on. Select **Create request**. The panel shows "Request created."
   </Step>
 </Steps>
 
-If the list is empty, the panel says "No active templates. Ask an administrator to add one." Only Active templates show.
+The panel has no field for the template, the due date or the message. They come from the template: the Active template with the code `DR_INTAKE`, or the one Active template of the org. If the panel cannot choose a template, it says so and makes no request. See [Templates](/document-request/admin-setup#templates).
 
-The panel shows the 10 newest requests. Each row shows:
+If the client has no active link, AutoSurvey makes one. AutoSurvey then emails the link to the client. If the email was not sent, the panel says why, for example: "Request created. Email sending is off, so the email was not sent. Do not create the request again."
 
-- The link state: "Not opened", "Opened" or "Link expired".
-- The progress: "N of M accepted".
-- "N waiting for review".
+If you turn **Add to the participant's request center** off, the client does not see the request and gets no email. Select **Add to request center** later to show it.
 
-Select **Show items** to see the items and **Hide items** to hide them.
+Under **Included in the participant's view**, each request shows its status, how many items the client can see, and how many wait for you ("N to review"). Select **Remove** to take a request out of the client's view.
 
-The system sends the link by email. You can also copy the link on the request record page (see below) and give it to the client in another way.
+The client's view holds at most 10 requests. A request can have about 105 items there.
+
+## The client link
+
+One link opens all the requests that you added. The **Link** part of the panel shows the status, the access email, the expiry date, the last time that the client opened the link, and the number of opens.
+
+| Button | What it does |
+| --- | --- |
+| **Issue link** | Makes the first link and emails it to the client. The link works for 180 days, or until the expiry date that you choose. The longest time is 365 days. The link also stops when a Case is closed. |
+| **Copy link** | Copies the link. AutoSurvey records the copy with your name. |
+| **Reissue link** | Makes a new link. The old link stops working at once. |
+| **Change expiry** | Changes the last day of the link. |
+| **Revoke link** | Stops the link. You must choose a reason. |
+
+The client also needs a code by email to open the page. The link alone is not enough.
 
 ## Copy or open the link
 
-Open the request record. Use **Copy link** to copy the client link. The screen says "Link copied". **Open link** opens the client page.
+Open the request record. You need the Participant Grant Manage permission and Edit access to the Contact, Lead or Case. Use **Copy link** to copy the client link. The screen says "Link copied". **Open link** opens the client page.
 
 ## Hand the device to the client
 
 Use this procedure when the client is in the office and uses your tablet.
 
 1. In the panel, select **Hand to client on this device**.
-2. The page opens in a new tab. The screen says "Hand-off started. Give the device to the client. The link works for 30 minutes."
-3. Give the device to the client.
-4. The client finishes and taps **Finish and hand back**.
+2. The panel shows "Hand-off active until" and the time, 30 minutes from now. Select **Open the client page**.
+3. Give the device to the client. The client asks for a code, gets it by email and types it.
+4. The client finishes and taps **I'm finished**.
+5. Select **End hand-off** when you have the device again.
 
-The button shows only when all of these conditions are true: you can create requests, the request is Open, and the template has **Allow Staff Device** on. All seeded templates have it off. The server refuses a hand-off when a condition is not met.
+The button shows only when all of these conditions are true: you can create requests and manage the link, the request is Open and in the client's view, and the template has **Staff can complete it on a staff device** on. It is off by default. The server refuses a hand-off when a condition is not met.
 
-To stop early, select **End hand-off**. The screen says "Hand-off ended". The hand-off also ends when you resend, when you cancel, or when 30 minutes pass. Attempts from a hand-off record "Staff device" as where they were captured.
+To stop early, select **End hand-off**. The hand-off also ends when you reissue or revoke the link, when you cancel the request, or when 30 minutes pass. Attempts from a hand-off record "Staff device" as where they were captured.
 
-## Resend the link
+<a id="resend-the-link"></a>
 
-Select **Resend** on an Open request. Resend:
+## Make a new link
 
-- stops the old link (the system records "Link Revoked"),
+In the panel, select **Reissue link**, then **Confirm**. This:
+
+- stops the old link at once,
 - ends any active hand-off,
-- makes a new link (the system records "Link Reissued").
+- makes a new link with the same expiry date, and emails it to the client. If the old link had expired, the new link works for 180 days.
 
-The panel says "Link resent. The old link no longer works. A new link is ready." You can resend only an Open request. You need the Review permission.
+The panel says "Link reissued. The old link no longer works." If the email was not sent, the panel says so: copy the new link and give it to the client. The panel also says how many pages the client added but did not send. Those pages are deleted.
 
 ## Reminders
 
@@ -82,7 +88,7 @@ The reminder pass runs each hour. No button runs it.
 
 Open the request record. Each item that waits for review shows the attempt.
 
-1. Select **Preview file** to open the file in the Salesforce file preview. Select **Download file** to save a copy. A badge "Not malware-scanned" shows. The system does not scan files.
+1. Select **Preview file** to open the file in the Salesforce file preview. If the client sent more than one page, use **Previous** and **Next**. Select **Download file** to save a copy. A badge "Not malware-scanned" shows. The system does not scan files.
    - An image file shows on the card. If the image cannot load, the card says "This file cannot be shown as an image. It can be damaged or not an image. Download the file to check it."
 2. For a signed document, wait until finalization is done. Before that, the screen says "Accept is possible when finalization is done (status: …)".
 3. Select **Accept**. The screen says "Item accepted".
@@ -91,12 +97,12 @@ Open the request record. Each item that waits for review shows the attempt.
 
 1. Select **Reject**.
 2. Choose a reason. Suggested reasons: Blurry or cut off; Wrong document; Out of date; Missing page or side; Unreadable file; Signature missing; Other. The system keeps any reason that is not blank (up to 255 characters).
-3. Add a **Message to the recipient** if you want (up to 1000 characters).
+3. Add a **Message to the respondent** if you want (up to 1000 characters).
 4. Select **Send back**. The screen says "Item sent back".
 
 If you do not choose a reason, the screen says "Choose a reason before you send the item back."
 
-The client sees "Staff asked for a new one:" followed by the reason, and can send a replacement. For a rejected attempt, **Compare with the rejected attempt** shows the old and the new side by side.
+The client sees "Staff asked for a new one:" followed by the reason, and can send a replacement. When email is on, the client also gets an email with the reason. For a rejected attempt, **Compare with the rejected attempt** shows the old and the new side by side.
 
 ### Waive
 
@@ -105,13 +111,17 @@ Select **Waive** and then **Waive item**. The reason field says "Reason (require
 - Waiving an optional item needs the Review permission.
 - Waiving a required item needs the `Waive_Required_Items` permission. A reason is required.
 
-A request with a waived item ends with "All done. Thank you." on the client page.
+The client page shows a waived item as "No longer needed".
+
+### An item that the client does not have
+
+A client can say "I do not have this document" and give a reason. The item then shows **Not available** and the reason. You can waive the item, or select **Ask for it again** and write a reason of 2 to 255 characters. The client sees your reason.
 
 ## Upload a signed paper copy
 
 Use this procedure when a client cannot sign online and signs a paper copy at the office (the paper fallback).
 
-1. Scan or photograph the signed paper copy. Use a JPG, PNG or PDF file under 3.5 MB.
+1. Scan or photograph the signed paper copy. Use a JPG, PNG or PDF file of at most 3.5 MB.
 2. Open the request record. On the signed document item, select **Upload signed paper copy**.
 3. Choose the file and select **Record paper copy**. The screen says "Paper copy recorded".
 
@@ -140,25 +150,35 @@ The screen says "Request cancelled". Cancel works on a Draft or Open request. It
 The request record has a card **Signed documents** in the sidebar.
 
 - Select **Check now** to run the check. The check only reads. It does not change data.
-- The card shows "Chain intact", "Chain break found" or "No finalized documents yet".
+- The card shows "Chain intact", "Chain break found", "Audit trail break found", "Some files were not checked" or "No finalized documents yet".
 - If the chain is broken, the card names the first document with a break.
 - The table lists each attempt: finalization state, Document ID, file and previous check values, chain link and the stored-file check (Matches, Does not match, Missing, Not checked).
 - The check reads again up to 25 stored files. The other files show "Not checked".
 - For a failed finalization (or one that stays pending for a long time), **Re-run** makes the file again. You need the Review permission.
 
-The **Event trail** table lists each event: Type, Occurred at, Actor and Detail. The Detail shows readable "Key: value" text separated by " · ", and the text wraps inside the card. Point to a Detail cell to see the full text. The review screen shows "Event chain verified" or "Event chain broken at sequence N" for the audit trail. The device facts come from the browser and are not verified. See [Security & Privacy](/document-request/security-and-privacy).
+The **Event trail** table lists each event: Type, Occurred at, Actor and Detail. The Detail shows readable "Key: value" text separated by " · ", and the text wraps inside the card. Point to a Detail cell to see the full text. The review screen shows "Event chain intact" or "Event chain broken at sequence N" for the audit trail. The device facts come from the browser and are not verified. See [Security & Privacy](/document-request/security-and-privacy).
 
 ## The review queue
 
 Open the tab **Document Review Queue**.
 
 - Choose "Awaiting my review" or "Awaiting review - all".
+- Under **Show**, choose "Awaiting review", or "The person does not have it" to see the items that clients do not have.
+- The queue shows at most 200 rows.
 - Each row can show "Overdue" and "Not malware-scanned".
 - Use **Open**, **Preview file**, **Accept**, **Reject** and **Reassign reviewer**.
 - The refresh button is "Reload the queue".
-- If the queue is empty, it says "No items wait for review." For your own scope, it also tells you to choose "Awaiting review - all".
+- If the queue is empty, it says "No items wait for review." For your own scope, it says "No items wait for your review." and tells you to choose "Awaiting review - all".
 
 You can also use the list views on the Document Request Item object. See [Admin Setup](/document-request/admin-setup#list-views).
+
+## Share a file with the client
+
+The **Shared receipts** part of the panel lists the files on the record. Select **Share** to give a file to the client. The client needs a code to download it. A file can have at most 5.6 MB. One link can have at most 20 shared files.
+
+## Changes that the client asks for
+
+A client can ask to change contact details on the client page. Changes that need a decision show under **Self-service updates waiting for approval**. Select **Approve** or **Decline**. If you decline, write a reason. The client sees it. A change that nobody decides expires after 14 days.
 
 ## Draft requests
 

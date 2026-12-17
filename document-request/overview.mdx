@@ -23,7 +23,7 @@ All examples on these pages use fictional data. The example organization is Harb
 
 <Steps>
   <Step title="Request">
-    A staff member creates a request for a Contact from a template. The request has a due date and an optional message. The client gets a link.
+    A staff member creates a request for a Contact, a Lead or a Case. The template gives the items, the due date and the message. The client gets one secure link that opens all of their requests.
   </Step>
   <Step title="Item">
     The request holds one or more items. An item is one thing the client must give. Example: "Photo ID".
@@ -54,7 +54,7 @@ A template can change the review rule for an item to **Staff review** or **Auto-
 
 **Request:** Draft, Open, Complete, Cancelled.
 
-**Item:** Not Started, In Progress, Received, Accepted, Rejected, Waived.
+**Item:** Not Started, In Progress, Received, Accepted, Rejected, Waived, Unavailable. An item is Unavailable when the client says that they do not have the document.
 
 **Attempt:** Received, Accepted, Rejected, Superseded. An attempt is Superseded when the client sends a replacement.
 
@@ -62,14 +62,15 @@ A template can change the review rule for an item to **Staff review** or **Auto-
 
 ## Which parts are off
 
-- Document Request is off until an admin turns on the card **Participant Request Center** in **Setup**, **Optional Capabilities**.
+- Document Request is off until an admin turns on the card **Participant Request Center** in AutoSurvey **Setup**, on the tab **Features**.
 - For the other parts that are off, see [Known Gaps](/document-request/known-gaps).
-- Live reminder email is off by default. A reminder pass writes a dry-run log and sends no email.
+- Live email is off by default. While it is off, the client gets no link by email, no code and no reminder. A client needs a code by email to open the page, so turn on email and **Code mail** before you send a request. See [Email and code mail](/document-request/admin-setup#email-and-code-mail).
 - AutoSurvey does not send text messages for Document Request. Your own SMS tool can send the link. See [Admin Setup](/document-request/admin-setup#text-message-flow).
 
 ## Where things are
 
-- **Contact record:** the **Participant Request Center** panel. Staff create and send requests here.
+- **Contact, Lead or Case record:** the **Participant Request Center** panel. Staff issue the link and create requests here.
 - **Request record:** the review screen. Staff review items, copy the link, cancel, and reassign the reviewer here.
+- **Template Builder tab:** the templates. An administrator or an author makes, activates and retires templates here.
 - **Document Review Queue tab:** all items that wait for review.
 - **Client page:** an Experience site page that the client opens with the link.

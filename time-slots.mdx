@@ -12,7 +12,7 @@ in a survey.
 
 ## Before you start
 
-- An admin turns on the feature. Open the **Setup** tab, open **Optional Capabilities**, and turn on
+- An admin turns on the feature. Open the **Setup** tab, open **Features**, and turn on
   the card **Program Slot Booking**. The feature is off until an admin turns it on.
 - The switch gives **AutoSurvey Slot Booking Admin** to the AutoSurvey admins. This set shows only the
   tab **Slot Booking**.
@@ -23,38 +23,40 @@ in a survey.
 ## Add times
 
 1. Open the tab **Slot Booking**.
-2. Select the program in **Inventory**.
-3. On the tab **Times**, find **Generate slots** and fill in these fields:
+2. Select the program in **Program**.
+3. On the tab **Times**, find **Add times** and fill in these fields:
 
    | Field | Meaning |
    | --- | --- |
-   | **First day** | The date of the first slots. |
-   | **Days** | The number of days to make slots for. |
-   | **Start hour** | The hour of the first slot of each day. |
-   | **Per day** | The number of slots on each day. |
-   | **Minutes** | The length of one slot. |
-   | **Capacity** | The number of people who can book one slot. |
-   | **Staff** | The name of the staff member for the slots. |
+   | **First day** | The date of the first times. |
+   | **Days** | The number of days to make times for. At most 31. |
+   | **Start hour** | The hour of the first time of each day, from 0 to 23. |
+   | **Times per day** | The number of times on each day. At most 12. |
+   | **Minutes** | The length of one time. |
+   | **Places per time** | The number of people who can book one time. |
+   | **Staff** | The name of the staff member for the times. |
 
-4. Click **Add draft slots**.
-5. Click **Publish inventory**.
+4. Click **Add draft times**.
+5. Click **Publish program and draft times**.
 
 ## Change the times
 
 | To do this | Click |
 | --- | --- |
-| Publish one slot | **Publish** |
-| Close one slot | **Close** |
-| Change how many people can book a slot | **Capacity**, enter the **New capacity**, then **Save** |
-| Cancel a slot that has bookings | **Cancel slot**, enter the **Reason for the cancellation**, then **Cancel this time** |
-| Change all slots of one series | **Publish series**, **Unpublish series** or **Close series** |
+| Publish one time | **Publish** |
+| Close one time | **Close** |
+| Change how many people can book a time | **Edit places**, enter the **Total places**, then **Save** |
+| Cancel a time that has bookings | **Cancel time**, enter the **Reason for the cancellation**, then **Cancel this time** |
+| Change all times of one series | **Publish series**, **Unpublish series** or **Close series** |
 | Stop or start all booking for the program | **Close program** or **Open program** |
 
 ## Send a booking link
 
 1. In **Booking link**, select the **Contact**.
 2. Enter the **Name shown on the page**.
-3. Click **Create booking link**. Send the link to the person.
+3. Click **Create booking link**. Copy the link and send it to the person. AutoSurvey does not send it.
+
+The link works for 7 days after the last published time of the program, and for at least 30 days.
 
 ## What the person sees
 
@@ -62,8 +64,8 @@ The page shows **Nearest open times**. The person picks a time. The page then sa
 held. Finish the questions below to complete your intake." When the intake is complete, the page
 shows **Intake complete**.
 
-The person can use **Change time** and **Cancel booking**. When no time is open, the person can
-click **Ask to be told when a time opens**.
+The person can use **Change time** and **Cancel booking**. A person with no booking can also click **Ask staff to contact me if a time opens**. If the program has a cutoff,
+the page says until when the person can change or cancel online.
 
 ## The roster
 
@@ -77,7 +79,8 @@ The tab **Interest list** shows the people who asked to be told when a time open
 
 - **Book a time** books an open time for a person on the list.
 - **Remove from the list** takes a person off the list.
-- **Close the interest list** closes the list. AutoSurvey asks you to confirm.
+- **Close the interest list** closes the list. AutoSurvey asks you to confirm. Each person on the list
+  gets one message that booking has closed.
 
 ## Notices that did not send
 
@@ -86,8 +89,10 @@ one notice or **Try all again** for all.
 
 ## Limits
 
-- The **Inventory** list shows the first 1000 programs. Close or archive old programs to see the rest.
-- The board shows the first 500 times of a program.
+- The **Program** list shows the first 1000 programs. Close or archive old programs to see the rest.
+- The board shows the first 500 times of a program, and the names of the first 1000 bookings.
+- The interest list shows at most 500 people.
+- The roster shows at most 200 sessions and 2000 people for one day.
 
 ## Related
 

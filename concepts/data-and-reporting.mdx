@@ -10,8 +10,7 @@ unpack before you can report.
 ## Three grains for every response
 
 You don't choose a storage model up front. AutoSurvey saves every answer as a **Survey Submission**
-and its **Survey Answer** rows. It also copies each response to your survey's **Response Object** (in
-the app, the **reporting object**), so you pick the grain that suits the question you're asking:
+and its **Survey Answer** rows. It also copies each response to your survey's **Response Object**, so you pick the grain that suits the question you're asking:
 
 | Grain | One row per | Reach for it when |
 | --- | --- | --- |
@@ -25,22 +24,22 @@ the app, the **reporting object**), so you pick the grain that suits the questio
   surveys or waves — that's where the wide layout stops helping.
 </Tip>
 
-## The reporting object is a copy
+## The response object is a copy
 
 Your answers are always saved in AutoSurvey. The Response Object is an extra copy for Salesforce
-reports. Each survey shows its state on **Settings** › **Data**, under **Reporting object**:
+reports. Each survey shows its state on **Settings** › **Data**, under **Response object**:
 
-* **On** — "Responses are also copied to" the object "for reports".
-* **Off** — "Responses are not copied to" the object. Use **Turn off…** if you do not report on it.
+* **On** — "Each response also gets a record" on the object.
+* **Off** — "New responses get no record" on the object. Use **Turn off…** if you do not report on it.
   Your answers stay saved, and the **Results** tab still shows them. If you turn it on again, new
   responses are copied; responses saved while it was off are not.
 
 A copy can fail or wait. When it does:
 
-* The survey header shows **Reporting: N responses not copied**. Click it to open the **Results** tab.
-* The **Results** tab shows a **Missing from Salesforce reports** card. It lists each response that
-  is not in reports, with the reason and a **Retry** button. **Details** shows the support code.
-* A row that is only waiting says "Waiting to be copied. You do not need to do anything."
+* The survey header shows **Response object: N responses have no record**. Click it to open the **Results** tab.
+* The **Results** tab says "N responses have no record on the response object." Open the list to see each response,
+  with the reason and a **Retry** button. **Details** shows the support code. You can also add all the records, or
+  repair the response object.
 
 <Note>
   The **Results** tab reads your saved answers, not the copy. A failed copy affects Salesforce reports
@@ -51,7 +50,7 @@ A copy can fail or wait. When it does:
 
 ### Report types
 
-Five custom report types, so you can build your own without joining anything by hand:
+These custom report types let you build your own without joining anything by hand:
 
 | Report type | Grain |
 | --- | --- |
@@ -60,14 +59,18 @@ Five custom report types, so you can build your own without joining anything by 
 | **AutoSurvey CX Submissions (Scored)** | One row per submission with its stamped score, band, type, channel and program |
 | **Survey Invitations with Campaign and Form** | The distribution funnel, by invitation |
 | **Campaigns with Campaign Members and Survey Status** | Campaign funnel, with member survey rollups |
+| **Responses with Reviews** | Responses with their reviews |
+| **AutoSurvey Shield Events** and **AutoSurvey Shield Rewards** | Shield decisions, and rewards |
+| **Slot Booking attendance** | Attendance of booked times |
 
 ### Reports and a dashboard
 
 | Folder | Contains |
 | --- | --- |
-| **AutoSurvey Survey Reports** | Completion by suite, submission status summary, answers in long format, campaign member status |
+| **AutoSurvey Survey Reports** | Completion by suite, submission status summary, answers in long format, campaign member status, invitations with a bounce report, approval summary |
 | **AutoSurvey CX Analytics** | Average NPS by channel, average NPS by month, NPS band distribution, and a detractor worklist — plus the **CX Analytics Overview** dashboard built on them |
 | **AutoSurvey Raw Response Reports** | Suite submissions and suite answers, at the individual-response level |
+| Shield and Slot Booking folders | Shield decisions, the hold queue, rewards, and the slot attendance roster |
 
 <Warning>
   The **Raw Response Reports** folder is deliberately restricted. It shows individual, unaggregated

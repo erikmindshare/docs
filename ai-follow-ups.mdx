@@ -12,12 +12,15 @@ the survey asks one short question after an open-text answer, for example "What 
 
 ## Before you start
 
-Two switches in **Setup**, **Optional Capabilities** must be on. The two switches are off until an
+Two switches in **Setup**, **Features** must be on. The two switches are off until an
 admin turns them on.
 
 1. **AI reads answers**. This switch lets AutoSurvey send the text of survey answers to a Salesforce
    Einstein model in your org. While it is off, no answer text goes to an AI model.
 2. **AI follow-up questions**. You cannot turn it on while **AI reads answers** is off.
+
+Each survey also has its own switch. On the **Settings** tab of the survey, turn on **AI reads the answers of this
+survey**. While it is off, the follow-up comes from your list or is the standard question.
 
 ## Turn on follow-ups for a question
 
@@ -39,6 +42,11 @@ The other five properties apply only when **Ask follow-ups** is on.
 
 - A follow-up question that you write has no `;` in it. Use a comma.
 - **Ask follow-ups** works only while **AI follow-up questions** is on in Setup.
+- One response gets at most 3 follow-up questions.
+- An answer of 25 words or more gets no follow-up, unless the low score rule applies. An answer such as "No" or
+  "Nothing" also gets none.
+- AI does not write follow-ups for a survey with an encrypted question, for an anonymous survey, or for a question
+  that collects personal data. These get a question from your list or the standard question, or no follow-up.
 
 ## Related
 

@@ -12,7 +12,7 @@ translation before you release it.
 
 ## Before you start
 
-- An admin turns on the feature. Open the **Setup** tab, open **Optional Capabilities**, and turn on
+- An admin turns on the feature. Open the **Setup** tab, open **Features**, and turn on
   the card **Multi-language surveys**. The feature is off until an admin turns it on.
 - The switch gives the permission set **AutoSurvey Multi-language** to the AutoSurvey admins.
 - AI is set up for the org. See [Setup Home](/admin/setup#ai-models).
@@ -23,7 +23,7 @@ translation before you release it.
 2. Open the **Settings** tab and find the card **Languages**.
 3. Check **Written in**. This is the language of your questions. Reports use it. You cannot change
    it after the first release.
-4. Select a language in the list and click **Add language**. AutoSurvey translates the survey.
+4. Click **Add a language**. Select a language in the list and click **Add language**. AutoSurvey translates the survey.
    While it works, the card shows "A translation runs…".
 
 Each language shows as a row with its status and its counts. **Remove** takes a language off the
@@ -52,32 +52,33 @@ To review the translations:
 | Setting | What it does |
 | --- | --- |
 | **Default language** | The language that a respondent gets when no other rule gives one. |
-| **Languages that the team reads** | A text answer in one of these languages gets no translation. |
-| **Words to keep** | Words that a translation keeps as they are, for example brand names. Put one on each line, or put commas between them. Click **Save words**. |
+| **Languages that the team reads** | Under **More language options**. A text answer in one of these languages gets no translation. |
+| **Words to keep** | Under **More language options**. Words that a translation keeps as they are, for example brand names. Put one on each line, or put commas between them. Click **Save words**. |
 
 ## Edit translations in a sheet or a file
 
-- A survey with a Google Sheet shows **Sync now**. The **Translations** tab of the sheet has each text
-  of the survey. Change a translation there. **Sync now** imports your changes and writes new text to
-  the tab.
-- A survey with no Google Sheet shows **Export CSV** and **Import CSV**. Export the texts, change a
+- Each survey shows **Export CSV** and **Import CSV**. Export the texts, change a
   translation in the file, then import the file. AutoSurvey does not import a row that has a problem.
+- A survey with a Google Sheet also has a **Translations** tab in the sheet. It is a copy. In the survey menu, **Copy to
+  sheet** writes each text to the tab. Change a translation there, then select **Update from sheet** to read your changes.
 
 ## Translate text answers
 
-Two switches must be on:
+Three switches must be on:
 
-1. An admin turns on the card **AI reads answers** in **Setup**, **Optional Capabilities**. It is off by
+1. An admin turns on the card **AI reads answers** in **Setup**, **Features**. It is off by
    default. While it is off, AutoSurvey translates no answer.
-2. On the card **Languages**, turn on **Translate text answers**. It is off by default.
+2. On the **Settings** tab of the survey, turn on **AI reads the answers of this survey**.
+3. On the card **Languages**, turn on **Translate text answers**. It is off by default.
 
-When the two switches are on, AutoSurvey sends free-text answers to a Salesforce Einstein
+When the three switches are on, AutoSurvey sends free-text answers to a Salesforce Einstein
 model in your org for translation.
 
 - AutoSurvey translates new answers one time each hour. An answer can wait up to 60 minutes.
 - Only an AutoSurvey admin or a support user can change this setting.
-- **Put translations in the reporting record** writes each translation to the reporting record of
-  the survey, in place of the original text.
+- **Put translations in the response record** writes each translation to the response record of
+  the survey, in place of the original text. This updates the record a second time, so a Flow on the response object
+  can run again.
 - **Translate the earlier answers** sends the answers that came in before you turned the setting on.
 
 ## Related

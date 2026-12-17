@@ -22,7 +22,7 @@ has and your team already knows.
 | **Survey Answer** | Individual answer | Answer-level analysis across surveys and waves |
 
 The Response Object is a reporting copy. AutoSurvey always saves the Survey Submission and Survey
-Answer records, but a survey can have its reporting object turned off (**Settings** › **Data**), and
+Answer records, but a survey can have its response object turned off (**Settings** › **Data**), and
 a single copy can fail. If your integration must see every response, read Survey Submission. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts) and
 [Data & Reporting](/concepts/data-and-reporting).
@@ -68,7 +68,7 @@ responses are queryable there with it alone.
 **AutoSurvey Raw Response Access** grants the **AutoSurvey: Raw Response Access** custom permission,
 which unlocks the restricted raw-response report folder and raw CSV/ZIP exports inside Salesforce.
 It also grants Read on Survey Submission (`atsv__Survey_Submission__c`) and read-only field access to
-five of its fields: Data Quality and the four identity fields **Survey Responder Email**,
+seven of its fields: Data Quality, two Shield fields (held, and review status) and the four identity fields **Survey Responder Email**,
 **Responder Contact**, **Responder Lead** and **Responder User**. So a user with this set can read
 who answered. Assign it only to people who may see respondent identity. An API integration user
 typically does not need it. See [Installation & Permissions](/admin/installation-and-permissions).

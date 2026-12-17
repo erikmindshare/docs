@@ -15,7 +15,7 @@ A survey tool bolted onto Salesforce gives you responses in someone else's datab
 sync. AutoSurvey doesn't have that seam:
 
 * **Responses are Salesforce records.** AutoSurvey saves each completed survey as records in your
-  org, and copies it to a reporting object with a reporting field per question. Report on it, chart
+  org, and copies it to a response object with a reporting field per question. Report on it, chart
   it, roll it up, automate off it — like any other object.
 * **It runs on your infrastructure.** Surveys are served from your org, under your sharing rules
   and your security settings.
@@ -24,8 +24,8 @@ sync. AutoSurvey doesn't have that seam:
 
 ## Ways to start
 
-Click **New Survey** on the **Surveys** tab. The **Choose how to start** screen offers six ways.
-These three are the most common:
+Click **New Survey** on the **Surveys** tab. The dialog opens on *What do you want to learn?*
+These three ways are the most common:
 
 <CardGroup cols={3}>
   <Card title="Describe it" href="/workflows/prompt-to-flow">
@@ -39,7 +39,7 @@ These three are the most common:
   </Card>
 </CardGroup>
 
-You can also **Paste your questions**, **Import CSV/JSON**, or use **Bulk start in Google Sheet
+You can also paste your questions in the box, **import a file** (CSV or JSON), or use **Bulk start in Google Sheet
 (advanced)**. Every way ends on the same **Review** step, where you check the questions before you
 create the survey. After that you edit the survey on its **Questions** tab, and you **Release** it
 when it is ready. Google Sheet sync stays available as an advanced option for bulk edits — see
@@ -54,15 +54,15 @@ On the first release of a survey, AutoSurvey creates:
 
 | | |
 | --- | --- |
-| **A reporting object** | The custom object that gets a copy of each response — one record per completed survey |
+| **A response object** | The custom object that gets a copy of each response — one record per completed survey |
 | **A reporting field per question** | So every answer is reportable without unpacking anything |
 | **A page layout** | So the records are readable the moment they arrive |
 
 Later releases only ever **add** reporting fields. They never remove one, so a report built last
 quarter keeps working.
 
-Each survey can turn its reporting object off on its **Settings** tab, in the **Data** card. AutoSurvey
-still saves every response when the reporting object is off.
+Each survey can turn its response object off on its **Settings** tab, in the **Data** card. AutoSurvey
+still saves every response when the response object is off.
 
 <Note>
   Your survey goes live the moment you release it. Reporting setup runs in the background straight
