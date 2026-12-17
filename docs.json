@@ -41,7 +41,9 @@
           "concepts/matrix-programs",
           "features/survey-scoring",
           "features/not-applicable-answers",
-          "features/records-as-choices"
+          "features/records-as-choices",
+          "features/test-survey-logic",
+          "features/show-if-record-fields"
         ]
       },
       {
@@ -52,7 +54,9 @@
           "concepts/question-library-and-versioning",
           "features/survey-branding",
           "features/response-limits",
-          "features/sandbox-to-production"
+          "features/sandbox-to-production",
+          "features/accessibility-check",
+          "features/ai-images"
         ]
       },
       {
@@ -61,7 +65,9 @@
           "workflows/send-a-survey",
           "admin/campaign-distribution",
           "features/whatsapp-surveys",
-          "features/bounced-invitations"
+          "features/bounced-invitations",
+          "features/schedule-a-send",
+          "features/respondent-self-service"
         ]
       },
       {
@@ -76,7 +82,8 @@
           "features/answer-themes",
           "features/response-quality-hints",
           "features/response-review",
-          "features/contact-requests"
+          "features/contact-requests",
+          "features/survey-history-on-records"
         ]
       },
       {
@@ -88,7 +95,10 @@
           "admin/installation-and-permissions",
           "admin/objects-permissions-layouts",
           "admin/security-and-privacy",
-          "features/platform-licenses"
+          "features/platform-licenses",
+          "features/own-ai-key",
+          "features/workspace-environments",
+          "features/error-reports"
         ]
       },
       {

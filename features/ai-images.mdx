@@ -1,0 +1,71 @@
+---
+title: "Add AI pictures to answer choices and backgrounds"
+description: "Make a picture choice survey in Salesforce: an AI image survey tool makes pictures for answer choices, headers, backgrounds, icons and the submitted page."
+---
+
+A picture choice survey needs one picture for each answer, and finding them takes time. AutoSurvey asks an OpenAI image model for candidates. You see them, keep one for each place, and AutoSurvey saves it in your Salesforce org.
+
+## Before you start
+
+- In **AutoSurvey Setup**, open the **Features** tab. The card **AI features** is **On**. It is **On** at the start.
+- Open the **AI Models & Tiers** tab. The setting **Allow AI image generation** is **On**. It is **On** at the start. When it is **Off**, no image request goes to the AI provider.
+- The org has an active AutoSurvey subscription.
+- The org has a Documents folder that is accessible by all users. Without it, the panel says: "AI images need a public Documents folder."
+- You need a key for OpenAI:
+  - **Hosted**: the pictures use your monthly AI allowance. A Trial org can make 30 pictures a month.
+  - **Your own AI key**: the pictures use your OpenAI key. Without it, the panel says: "AI images need an OpenAI key." See [Use your own AI provider key](/features/own-ai-key).
+- To change a choice picture, you can edit the survey. To change the header, background, icon or submitted page picture, you also need deploy access, as an AutoSurvey admin has.
+
+## Make pictures for answer choices
+
+1. Open the question. It is a `Radio` or `Checkbox` question that has options. Save the question first.
+2. Click **Make pictures with AI**, next to **+ Add option**.
+3. In the panel **Make images with AI**, tick the options. Add details in the field **Add details (optional)** if you want.
+4. In **Look and feel**, write the style. The panel can suggest one.
+5. Set the number of image options for each picture. The default is 3.
+6. Click **Make**, for example **Make 3 pictures**.
+7. For each option, select the picture that you keep.
+8. Click **Use and save**, for example **Use and save 3 pictures**.
+
+Each picture shows with its choice text under it. To show only the pictures, clear **Show the text under each picture** on the question.
+
+## Make a header, background, icon or submitted page picture
+
+1. Open the **Design** tab.
+2. In the field for the picture, click **Add** or **Replace**, then **Make with AI…**.
+3. Follow steps 3 to 8 above.
+
+## What goes to the provider
+
+AutoSurvey sends these to OpenAI:
+
+- the style line;
+- the label of the choice, or the description of the picture, and your "Add details" text;
+- the survey description and the audience, shown in **What these images will be based on**;
+- for a choice picture: the text of the question, when one question uses the option set;
+- a fixed instruction for each place, for example "No text, no letters, no numbers, no logos, no trademarks, no real people.";
+- a tag that is a SHA-256 of the org Id and your user Id. It holds no name and no email.
+
+No respondent answer goes to the provider. When you open the panel, AutoSurvey also asks an AI model of your tier to suggest a style from the survey title, the welcome text and the prompt of the draft. See **AI and your data** in [Use your own AI provider key](/features/own-ai-key).
+
+The setting **Pictures for new surveys** has the choices **Let AI decide** (the start value), **Always ask** and **Never**. With **Let AI decide**, a new survey can get a header and an icon with no click. **Never** stops all automatic pictures.
+
+## Where a picture is stored
+
+AutoSurvey keeps the candidates as Files in your org. When you save a picture, AutoSurvey stores it as a Document in the public Documents folder, and deletes the candidate Files. The Document is set to public, so anyone who has its link can open it. The name of the Document starts with "AutoSurvey brand asset". The picture stays there until someone deletes the Document.
+
+## Limits
+
+- One request makes at most 12 pictures at a time and at most 36 candidates. You pick 1 to 5 candidates for each picture.
+- One image job runs at a time for the org. The panel says: "Another image job is running. Try again in a minute."
+- A picture to keep is at most 1,500,000 bytes.
+- The text of a picture is at most 255 characters. A request that names a logo, a trademark, a celebrity or a known character is refused.
+- The sizes are Square, Wide and Tall. A choice picture is square.
+- A Picklist question shows no option pictures.
+
+## Related
+
+- [Option sets](/concepts/option-sets) — option pictures and the image URL.
+- [Add your brand to a Salesforce survey](/features/survey-branding)
+- [Use your own AI provider key](/features/own-ai-key)
+- [Setup](/admin/setup) — the **AI** cards.

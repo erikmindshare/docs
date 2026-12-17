@@ -1,0 +1,51 @@
+---
+title: "Let people finish later and get a copy of their answers"
+description: "Save and resume a survey in Salesforce, and email a copy of the form response to the invited person."
+---
+
+A long survey can take more than one visit, and a person may want a record of what they sent. With Respondent self-service, a person can finish later, and an invited person can get a copy of their answers by email.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and find the card **Respondent self-service**. It is in the group **Sending and channels**. The default is **On**.
+- The switch gives no permission set. You need the **Deploy Surveys** custom permission to change it.
+- Each survey can turn the feature off. Open the survey, open the **Settings** tab, and open the card **Respondent self-service**. While the card in **Features** is **Off**, the feature is off for every survey.
+- Emails go out only when live sending is on. With live sending off, the respondent reads "Email sending is off, so no email went out." See [Send a survey](/workflows/send-a-survey).
+- The two emails need a survey that you send by invitation.
+
+## Let people finish later
+
+1. Turn the card **Respondent self-service** on in **Features**.
+2. Open the survey and open the **Settings** tab.
+3. Open the card **Respondent self-service** and check that **Respondents can finish later and get a copy of their answers** is **On**.
+4. Release the survey and send it.
+
+A survey with more than 3 screens shows **Finish later**. Only a person who is not signed in sees it. Signed-in users continue as described in [Save and come back](/save-return).
+
+- **Public link.** AutoSurvey saves the answers in Salesforce, and the browser keeps a key to the unfinished response. The person opens the same link in the same browser and continues. Anyone who opens the link in that browser sees the saved answers until the survey is submitted. Turn the feature off for a survey that people take on a shared device.
+- **Invitation link.** The person clicks **Email me a link**. AutoSurvey emails the invitation link to the address of the invitation. The person opens it on any device and continues at the next question not answered. The email holds the link, with no answers.
+
+## Send a copy of the answers
+
+After a person submits a survey that they opened from an invitation, the last screen shows **Email me a copy of my answers**.
+
+- The copy goes to the address of the invitation. The person cannot type another address.
+- The email holds the name of the survey and one line for each answer that the person gave. It uses plain text and HTML.
+- It leaves out answers that the survey logic hid, cleared answers and answers marked not applicable.
+- A **Masked Text** answer shows `••••••`, not the value. A signature shows "Signature captured". A documents answer shows "In the document request".
+- Every other answer is in the email as the person gave it. The email leaves Salesforce, so do not use the feature on a survey that collects secrets in other question types.
+- AutoSurvey sends no copy for an anonymous survey, for a response with no invitation, or for an address on the opt-out list, the suppression list or the bounce list.
+
+## Limits
+
+- An invitation link works until the invitation expires, or until the survey is completed from it. By default, an invitation expires after 14 days. After that, **Email me a link** sends no link.
+- One link email for each 10 minutes, and 3 for each invitation each UTC day.
+- One copy email for each 10 minutes, and 3 for each response.
+- The org daily send cap also applies to both emails.
+
+## Related
+
+- [Save and come back](/save-return) shows who can continue later.
+- [Send a survey](/workflows/send-a-survey) shows how to send invitations.
+- [Anonymous surveys](/anonymous-surveys) shows what an anonymous survey stores.
+- [Security and Privacy](/admin/security-and-privacy) describes masked answers.

@@ -1,0 +1,68 @@
+---
+title: "Send error reports to AutoSurvey support"
+description: "Send error reports from your Salesforce org to AutoSurvey support so failures are found and fixed. Each report holds error codes and no survey answers."
+---
+
+When AutoSurvey fails in your org, support cannot see why. With Secure Telemetry, an admin can send a short error report to AutoSurvey support each hour. A report names the failing class and the type of error. It holds no survey answers.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and find the card **Secure Telemetry**. It is in the group **Administration**. The default is **Off**. Nothing is sent until an admin turns it on.
+- You need the **Deploy Surveys** custom permission to change the switch.
+- You also need the permission set **PBO Service Access**. It is in the **AutoSurvey Admin** group. Without it, Setup refuses to turn the card on.
+- The switch gives no permission set to anyone. You do not need the Salesforce permission Assign Permission Sets.
+- The org must have an active connection to the AutoSurvey server. Without it, the job sends nothing.
+
+## Turn on error reports
+
+1. Open the **Setup** tab and open **Features**.
+2. Find the card **Secure Telemetry**.
+3. Turn the switch **On**.
+
+Setup starts an hourly job at minute 0. The job runs as the admin who turned the switch on. If Setup cannot start the job, the switch stays off.
+
+To stop the reports, turn the switch **Off**. The job stops.
+
+## What AutoSurvey sends
+
+Each hour, the job reads the errors that AutoSurvey logged in the last full hour. It sends only errors of the level ERROR. It sends no error that was logged before the switch was turned on, or while it was off. Errors that come from the telemetry code itself are not sent.
+
+A report holds these fields, and no others:
+
+| Field | What it holds |
+| --- | --- |
+| `correlationId` | A random identifier of this report |
+| `orgId` | The Salesforce ID of your org |
+| `isSandbox`, `orgType` | Whether the org is a sandbox, and the org type |
+| `namespacePrefix`, `packageVersion` | The package namespace and the package version |
+| `errorCode` | A code made from the class name and the error type. It starts with `T-` |
+| `component` | The class and method where the error occurred, for example `Foo.bar` |
+| `operation` | Always empty |
+| `severity` | `ERROR` |
+| `occurredAt` | The time of the error, in GMT |
+| `exceptionType` | The type name of the error, for example `System.DmlException` |
+| `messageCategory` | One of CALLOUT, DML, LIMIT, ACCESS, VALIDATION, NULL_REFERENCE, QUERY, OTHER |
+| `occurrences` | How many times this error code occurred in the hour |
+
+The error message and the stack trace are read to choose the category and the type. They are not sent. No survey question, answer, respondent, record ID, record value, token or key is in a report.
+
+## Where the reports go
+
+The job sends the reports from your org to the AutoSurvey server, through the named credential **PBO Service**. The reports do not go to any other service.
+
+## Example
+
+A save fails in your org because of a validation rule. The report says that the class `Foo.bar` had a `System.DmlException`, in the category DML, with `occurrences` of 3. It does not say which survey, which field or which value.
+
+## Limits
+
+- A run sends at most 25 reports. The same error code in one run counts as one report, with a higher `occurrences`.
+- A run reads at most 2,000 error rows.
+- A run that starts more than one hour late skips the hours it missed.
+- A failed send is not tried again.
+
+## Related
+
+- [Security and Privacy](/admin/security-and-privacy) describes what AutoSurvey stores and sends.
+- [Setup Home Guide](/admin/setup) lists all cards in **Features**.
+- [Troubleshooting](/support/troubleshooting) helps when a survey fails.

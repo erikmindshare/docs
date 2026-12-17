@@ -1,0 +1,59 @@
+---
+title: "Schedule a survey email for a date and time"
+description: "Schedule a survey email in Salesforce: pick a date and time, and AutoSurvey sends the campaign email within about one hour after it."
+---
+
+You may want a survey to go out on a set day, not when you click **Send**. In a campaign, you can pick a date and a time. AutoSurvey then sends the survey email on that day, to the members of the campaign.
+
+## Before you start
+
+- This feature has no card in **Features**. It is on the **Survey Send** card of a Campaign. See [Campaign Survey Distribution](/admin/campaign-distribution).
+- You need the **Deploy Surveys** custom permission, the permission to send survey invitations, and an active subscription.
+- Do rows 1 to 4 of the checklist: the survey, **Delivery**, the survey link and the email. Save the email subject, the email body and the **From address**.
+- Click **Generate Links** for the campaign. See [Generate invitation links](/admin/campaign-distribution#generate-invitation-links).
+- Send only by email. A text message send cannot be scheduled.
+
+## Schedule the send
+
+1. Open the Campaign in the **AutoSurvey** app and open the **Survey Send** tab.
+2. Click **Link details and manual send**.
+3. In **Send later**, pick a date and a time.
+4. Click **Schedule send**.
+5. Read the question. Click **OK** to confirm.
+
+The page shows a banner: "Send scheduled for …". The email goes out within about one hour after the time that you picked.
+
+## The time zone
+
+The picker and the banner use the time zone of your Salesforce user. The job that sends the email runs one time each hour. The send can be up to one hour late. It is never early.
+
+## Change or cancel a send
+
+- To change the time, pick a new time and click **Schedule send** again. The new schedule replaces the old one. The question tells you so.
+- To cancel, click **Cancel scheduled send** in the banner and confirm. No email goes out.
+- A campaign has one waiting send at a time.
+- You cannot cancel a send that already ran.
+
+## What is checked again at send time
+
+AutoSurvey sends with the same code as the **Send** button. On the day, it checks again:
+
+- The members of the campaign on that day get the email, not the members of the day you scheduled. A member who joined later gets the email if the member has a link.
+- Opted-out, completed and suppressed members are skipped. The daily send limit applies.
+- The person who scheduled the send must still be active, and must still hold the deploy and send permissions and read access to the campaign. If not, nothing is sent.
+- **Delivery** must be on. The survey must be open. If it is closed, nothing is sent.
+- A member whose survey link expired gets no email. A member with no link gets no email.
+
+After the send, the banner shows "Scheduled send ran at …" and counts. If the send fails, the banner says that it failed.
+
+## Limits
+
+- The time must be in the future and not more than 365 days ahead.
+- A survey link lasts 14 days after **Generate Links**. AutoSurvey refuses a time that is less than one hour before the first link expires.
+- One job run starts at most 10 scheduled sends. The rest wait for the next hour.
+
+## Related
+
+- [Campaign Survey Distribution](/admin/campaign-distribution) describes the **Survey Send** card.
+- [Send a survey](/workflows/send-a-survey) describes **Choose people** and the channels.
+- [Reminders](/reminders) shows how to follow up with people who did not answer.

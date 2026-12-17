@@ -1,0 +1,74 @@
+---
+title: "Use your own AI provider key"
+description: "Bring your own AI key to Salesforce: use your OpenAI or Anthropic key for AutoSurvey AI, and see what each AI feature sends in the AI and your data table."
+---
+
+By default, AutoSurvey AI uses the key of AutoSurvey, and your monthly allowance pays for it. Your security team may want the calls to go from your org to your own provider account. In that case, save your own OpenAI or Anthropic key. AutoSurvey then uses it, and your provider bills you.
+
+## Before you start
+
+- You are an AutoSurvey admin with deploy access.
+- The org is on the Enterprise plan, or on a trial. On other plans the choice is saved, but the message says: "AI calls still use AutoSurvey's key: your own AI key needs the Enterprise plan or a trial."
+- You have an API key from OpenAI, from Anthropic, or from both. A key for each provider that your tiers use is needed. The tiers can use both providers.
+- In **AutoSurvey Setup**, open the **AI Models & Tiers** tab.
+
+## Save your key
+
+1. In the section **AI provider**, choose **Your own AI key**. The other choice is **Hosted**.
+2. Find the line for the provider. It says **A key is set**, **No key set** or **Principal missing**. The key box shows only when the principal of the External Credential exists.
+3. In the box **Paste the OpenAI API key**, paste the key.
+4. Click **Save key**. To change a key later, click **Replace key**.
+5. Repeat for **Anthropic**, if your tiers use it.
+
+AutoSurvey does not show the key again. It shows only the status.
+
+## Where the key is stored, and who can use it
+
+- AutoSurvey saves the key in an External Credential in your org: **OpenAI_BYOK_External** or **Anthropic_BYOK_External**. The key is encrypted. It is not written to a field of a record, and it is not shown again.
+- The AI calls use the Named Credentials **OpenAI_BYOK** (to `api.openai.com`) and **Anthropic_BYOK** (to `api.anthropic.com`). With **Your own AI key**, the calls go from your org to the provider.
+- Only an admin with deploy access can save a key.
+- Two permission sets give the right to use a key: **OpenAI BYOK Access** and **Anthropic BYOK Access**. The text of each says: "Spends your own API key and bills your provider account. Limit to trusted admins."
+
+Your own calls are not counted against the monthly allowance.
+
+## See what each AI feature sends
+
+1. In the **AI Models & Tiers** tab, find **AI and your data**. It shows only when the card **AI you control** is **On** in the **Features** tab. An admin with deploy access can open it.
+2. Read **What each AI feature sends**. Each row has the columns Feature, How it starts, Model, Provider, Where the data goes, Data sent, and On or Off.
+3. Read **Stored prompts and replies** and **The last 20 AI generations**.
+
+The column **Where the data goes** says one of these:
+
+| Text | Meaning |
+| --- | --- |
+| Sent from Salesforce to the provider with your key. The provider's terms and retention apply. | Your own key is used. |
+| Sent from Salesforce through AutoSurvey's provider account. The provider's retention applies. | The hosted key is used. |
+| Sent through Salesforce's Einstein Trust Layer… | Einstein reads it. |
+
+## What starts an AI call
+
+Most AI actions start when a person clicks. The card **AI you control** lists the exceptions in its summary. Some AI actions start with no click:
+
+- a new survey can get its pictures;
+- the image panel suggests a picture style when you open it;
+- each hour, AI translates text answers, reviews them for Shield and puts new answers into themes, when the switches of these features are on;
+- an AI follow-up question starts when a respondent answers a question, when you turn **AI follow-up questions** on.
+
+The switch **AI features** off stops each new AI request.
+
+## What reads answers
+
+The respondent answers do not go to OpenAI or Anthropic. Only Salesforce Einstein reads the text of answers, and only when **AI reads answers** is **On**. AutoSurvey hides email addresses and numbers with 8 or more digits first. It does not hide a name that a person types in an answer. An Anonymous survey sends no answer.
+
+## Limits
+
+- AutoSurvey supports two providers: OpenAI and Anthropic.
+- A key for each provider that your tiers use is needed.
+- AI images use OpenAI only. See [Add AI pictures to answer choices and backgrounds](/features/ai-images).
+
+## Related
+
+- [Security and privacy](/admin/security-and-privacy)
+- [Setup](/admin/setup) — the **AI** cards and **AI Models & Tiers**.
+- [Add AI pictures to answer choices and backgrounds](/features/ai-images)
+- [AI follow-up questions](/ai-follow-ups)

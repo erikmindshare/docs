@@ -1,0 +1,80 @@
+---
+title: "Show a question based on a Salesforce record"
+description: "Make conditional survey questions in Salesforce that test a field of the record the survey is about, for example the Priority of a Case."
+---
+
+Some questions fit only some records. A survey about a Case can ask "Why was the delay long?" only for a Case with Priority High. A Show If rule can test a field of the record that the survey is about. AutoSurvey reads the field on the server and does not send the value to the respondent.
+
+For the Show If rule in general, see [Conditional visibility](/concepts/conditional-visibility).
+
+## Before you start
+
+- There is no switch for this feature in **Setup**, **Features**.
+- You can open the survey **Settings** tab and edit the survey.
+- The survey is about a record. An invitation sends the record: the Flow action **Send AutoSurvey Invitation** has the field **Related Record Id**. See [Set up next](/set-up-next).
+- The survey is not Anonymous. An anonymous survey keeps no link to the record, so each record field reads blank.
+
+## Choose the fields
+
+1. Open the survey **Settings** tab, section **Data**, and find **Record data in questions**.
+2. In **This survey is about**, choose the object. The list has Case, Contact, Account, Opportunity, Lead and Asset.
+3. Tick the fields. To use a field that is not in the list, type its path in **Add a field by path**, for example `Contact.Account.Name`, and click **Check and add**.
+4. Click **Save record fields**.
+5. Release the survey. The list applies at the next release.
+
+## Write the rule
+
+1. Open the **Questions** tab and open the question.
+2. In the **Logic** group, click **Add show-if condition**.
+3. In **When this question**, choose an entry that starts with **Record:**, for example **Record: Priority**.
+4. Choose the condition and the value. Click **Apply**.
+
+You can also type the rule in the **Show If** cell of the sheet. A record field starts with `record.`:
+
+```text
+record.Priority = 'High'
+```
+
+The operators are the same as for an answer. A multi-select picklist field matches `record.X IN ('A')` when the value is `A;B`.
+
+## What the respondent sees
+
+The respondent sees the question, or does not see it. The rule that the respondent's browser receives has a fixed answer, true or false, in place of the field. The browser does not get the field value or the text you compared it with.
+
+The respondent sees which questions show. A short rule can tell the respondent a little about the record, for example that the Priority is High. Write the rule with that in mind.
+
+## When the record or the field is not readable
+
+A record field reads as blank when:
+
+- the survey has no record, or the response is Anonymous;
+- the record is deleted, or it is not the object that you chose in **This survey is about**;
+- the field has no value;
+- the field is not in the list of the released survey.
+
+A blank field acts like an unanswered question. `=` and `IN` are false. `!=` and `NOT IN` are true. `ISBLANK` is true.
+
+AutoSurvey reads the record with system access. The respondent does not need access to the record or to the field.
+
+## What the checks say
+
+If a rule uses a field that is not in the list, the check of the sheet reports it, and the release stops. The text says that the Show If rule uses the field, "but that field is not in this survey's record merge fields, so it would be blank for every respondent". Add the field in **Record data in questions**, or remove it from the rule.
+
+## Limits
+
+- You can use a field with at most 2 relationships, for example `Contact.Account.Name`. A formula field, a long text field, an address, a location and an encrypted field cannot be used.
+- A survey reads at most 25 different record fields. A field over the limit reads blank.
+- AutoSurvey reads the values when the response starts, and keeps them on the response. A change of the record later does not change the rule for that response.
+- A date is compared as `2026-10-14`. A date and time is compared in GMT. A picklist is compared by its API value, not its label.
+- **Test all paths** tries each value at the edge of the rule. See [See and test survey logic](/features/test-survey-logic).
+
+<Warning>
+The **Record data in questions** section warns: "Anyone with a survey link can read these fields for the record that link was sent about." That is about a field that a question shows with a tag such as `%%record.Account.Name%%`. Publish only what the person who answers may see.
+</Warning>
+
+## Related
+
+- [Conditional visibility](/concepts/conditional-visibility)
+- [See and test survey logic](/features/test-survey-logic)
+- [Piping](/concepts/piping) — show a record field in the question text.
+- [Survey settings](/admin/survey-settings) — the **Data** section.

@@ -1,0 +1,69 @@
+---
+title: "Check the accessibility of a survey"
+description: "Accessible survey check in Salesforce: a contrast check against 4.5:1 and 3:1 (not a WCAG pass), and an image alt text check before release."
+---
+
+Some respondents cannot read text that has a weak colour contrast, or a picture that has no description. AutoSurvey compares the colours of the design with a minimum ratio and shows the numbers. It can also list the images that have no alt text. You see the result on the Design page and in the release dialog.
+
+The check compares numbers. A pass does not say that the survey meets WCAG, or any law or standard.
+
+## Before you start
+
+- In **AutoSurvey Setup**, open the **Features** tab and find the card **Accessibility checks**. It starts **On**.
+- The card has two settings. **Images need alt text** starts **Off**. **Stop a release that fails the accessibility check** starts **Off**. Turn them on in the card if you want them.
+- You can read the design of the survey. If you cannot, the check says: "The accessibility check cannot read the design of this survey with your access, so it cannot check the colours."
+
+## Read the result on the Design page
+
+1. Open the survey and open the **Design** tab.
+2. Find the badge in the top bar. It says **Text contrast and alt text pass ✓**, **Text contrast passes ✓ · Alt text not checked**, or a count such as **2 issues — fix**.
+3. Click the badge. The panel **Accessibility checks · this survey** lists each issue.
+4. For a text colour, click **Use #hex** to take the nearest colour that passes.
+5. Find the list **Colour contrast** on the page. It shows each pair of colours with its ratio and "Passes" or "Fails".
+
+The list has these pairs and minimums. A pair is left out when AutoSurvey does not know one of its colours.
+
+| Pair | Minimum ratio |
+| --- | --- |
+| Question text on the background | 4.5:1 |
+| Answer text on the selected option card | 4.5:1 |
+| Caption text on the background | 4.5:1 |
+| Button label on the button colour | 4.5:1 |
+| Accent controls on the background | 3:1 |
+| Progress bar on its track | 3:1 |
+
+When the appearance is not light, the list shows the light look and the dark look.
+
+## Fix an image with no alt text
+
+The check reads the questions of the last import. For each question of the display type `Image`, it looks for `altText` or `decorative` in the Display Properties of the row. A row with neither is an issue: "The image "…" has no alt text."
+
+1. Open the question.
+2. In the field **Display properties** under **Answer & options**, write the alt text, for example `{"altText": "Our team at a table"}`. For a picture that only decorates, write `{"decorative": true}`.
+3. Check again. See [Display Properties](/concepts/display-properties).
+
+## Check at release
+
+When you click **Release**, the dialog lists the problems of the question text and the answer text, and the images with no alt text. By default, the problems are warnings, and you can release.
+
+If **Stop a release that fails the accessibility check** is on, a problem stops the release. The message ends: "Correct them, or turn off "Stop a release that fails the accessibility check"."
+
+## What the check does not see
+
+- It compares colours. It does not look at a picture, so it does not check text over a background image.
+- The release dialog checks two pairs: question text and answer text. The other four pairs show only on the Design page.
+- For an `Image` row with no `altText`, a screen reader reads the question text. The check still reports the row as an issue.
+- It does not check the text label of a picture choice, a keyboard, a screen reader, the language or the reading level.
+- The alt text check reads only the questions that you imported. It checks nothing when the survey has no `Image` question.
+
+## Limits
+
+- With the card **On**, the Design page does not save a draft when the question text or the answer text is below 4.5:1. The message gives the ratio, for example "Question text is 3.21:1 against this surface".
+- Alt text is not checked while **Images need alt text** is off. The badge says "Alt text not checked".
+
+## Related
+
+- [Design, logo and colors](/design)
+- [Themes and design](/concepts/themes-and-design)
+- [Setup](/admin/setup) — the **Features** tab.
+- [Survey branding](/features/survey-branding)

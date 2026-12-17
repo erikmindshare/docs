@@ -1,0 +1,56 @@
+---
+title: "Separate draft, demo, test and production surveys"
+description: "Organize surveys in Salesforce: mark each workspace Draft, Demo, Test or Production, and filter the workspace list. The mark is a label only."
+---
+
+Your org holds surveys in different states: ideas, demos, tests and live surveys. With Workspace environments, you mark each workspace with one of four labels. You can then filter the workspace list by label. This helps you keep survey sandbox testing apart from live surveys.
+
+## Before you start
+
+- Open the **Setup** tab, open **Features**, and find the card **Workspace environments**. It is in the group **Administration**. The default is **Off**.
+- The switch gives the permission set **AutoSurvey Workspace Environments** to the AutoSurvey admins. Do not assign it by hand. The set holds the custom permission **Workspace Environments**.
+- You need the Salesforce permission Assign Permission Sets to use the switch.
+- A workspace is a folder for surveys. Surveys are in workspaces. See [Quickstart](/quickstart).
+
+## Mark a workspace
+
+1. Turn the card **Workspace environments** on in **Features**.
+2. Open the survey workspace page.
+3. Open **Settings**, then open the **Workspaces** tab.
+4. Find the workspace. Use the list next to its name.
+5. Pick **Draft**, **Demo**, **Test** or **Production**. Pick **None** to remove the mark.
+
+The change saves at once. A user without edit access to the field **Environment** on the workspace gets a refusal.
+
+## What you see after it
+
+- The workspace switcher shows the mark as a badge next to the name of the current workspace.
+- The menu of the switcher shows the badge on each workspace row.
+- The menu has a filter: **All**, **Draft**, **Demo**, **Test** and **Production**. A filter hides the workspaces with another mark. The current workspace and **All** always stay in the list.
+
+## What the mark does not change
+
+The mark is a label. No other part of AutoSurvey reads it. It does not change:
+
+- who can open, edit, release or send a survey,
+- who can answer a survey, or what a respondent sees,
+- how a survey is sent, scored or counted in results,
+- the sandbox or production state of your Salesforce org.
+
+A **Production** mark does not lock the workspace. A **Test** mark does not make a response a test response. To send a survey from a sandbox org to production, see [Sandbox to production](/features/sandbox-to-production).
+
+## Turn the feature off
+
+With the card **Off**, the badge, the filter and the list of marks do not show. Every change is refused. AutoSurvey keeps the marks that you set. Turn the card **On** to see them again.
+
+## Limits
+
+- There are four values. You cannot add a value or rename one.
+- A workspace has one mark or none.
+- AutoSurvey does not save the filter. It is not a setting of the workspace.
+
+## Related
+
+- [Sandbox to production](/features/sandbox-to-production) moves a survey between orgs.
+- [Quickstart](/quickstart) describes workspaces.
+- [Setup Home Guide](/admin/setup) lists all cards in **Features**.

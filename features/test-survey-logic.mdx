@@ -1,0 +1,75 @@
+---
+title: "See and test survey logic"
+description: "See survey branching logic in Salesforce as a map, test skip logic for each set of answers, and find rules that can never be true."
+---
+
+A survey with many Show If rules is hard to read. You do not know which screens a respondent sees, and a wrong rule can hide a question for everyone. AutoSurvey draws the logic as a map, tests each set of answers, and lists the rules that cannot work.
+
+This page covers the tools. For the rules themselves, see [Conditional visibility](/concepts/conditional-visibility).
+
+## Before you start
+
+- In **AutoSurvey Setup**, open the **Features** tab and find the card **Logic tools**. It starts **On**. With the card **Off**, the **Show logic map** button does not show.
+- The card gives the permission set **AutoSurvey Logic Tools** to the AutoSurvey admins. See [Setup](/admin/setup).
+- You can edit the survey. A person who has read-only access does not see the button.
+
+## Show the logic map
+
+1. Open the survey and open the **Questions** tab.
+2. Above the list of questions, click **Show logic map**.
+3. Read the map. Each box is a screen. Each arrow is a step that the survey can take, with the rule that decides it.
+4. Select an arrow to edit its rule. The rule builder opens.
+5. Read **The arrows as text** under the map. It lists each arrow as a line.
+6. Read **Rule checks**, if it shows. It lists the rules that cannot work.
+
+A red arrow goes to the default completion page. A respondent sees that page when no ending rule matches.
+
+The map reads the rules as text. It does not test answers.
+
+## Test one set of answers
+
+1. In the map, find **What if…**.
+2. Pick an answer for each question. **No answer** is a choice.
+3. Click **Show path**.
+
+You see one line for each screen: "shown", or "not shown" with the reason, for example "Its Show If rule is false for these answers." The last line says where the survey ends. The path uses the same rules as the survey. It saves nothing.
+
+## Test all paths
+
+1. Under the map, find **Test all paths**.
+2. Click **Test all paths**.
+3. Read the summary and the list. Each line has the answers, the screens that show and the ending.
+
+The summary says how many answer sets the test tried, and how many reach no ending. A respondent with those answers sees the default completion page. For a question with no options, and for a record field, the test takes the values at the edge of each rule.
+
+## Find the rules that cannot work
+
+The **Rule checks** list shows one line for each problem. Examples of the lines:
+
+| Line starts with | What is wrong |
+| --- | --- |
+| Rule can never be satisfied | No set of answers can make the rule true. |
+| Question can never show | The rule needs a question that never shows. |
+| Question is part of a visibility dependency cycle | Two or more rules wait for each other. |
+| Rule literal "…" is not an option of choice question | The text in the rule is not a choice. The condition never matches. |
+| Rule references "…", which appears LATER on the same screen | Move the controlling question before the other one. |
+
+## Check before you release
+
+When you click **Release**, the dialog can show **Some answers reach no ending**. It lists the answer sets that reach no ending, up to 20, then "And n more answer sets". The list is advice. The text says: "You can still release."
+
+## What you see after it
+
+You know which answer sets reach which ending, and which rules never match. Fix the rules and click **Test all paths** again.
+
+## Limits
+
+- **Test all paths** tries at most 256 answer sets. Above 256 sets, it tries a fixed sample. If the test reaches its time or size limit, it stops, and the summary says that the result is not complete.
+- The test and **What if…** save nothing.
+
+## Related
+
+- [Conditional visibility](/concepts/conditional-visibility) — the Show If rule and its operators.
+- [Show a question based on a Salesforce record](/features/show-if-record-fields) — a rule that tests a record field.
+- [Show and hide questions](/show-hide-logic)
+- [Setup](/admin/setup) — the **Features** tab.

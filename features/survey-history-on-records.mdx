@@ -1,0 +1,58 @@
+---
+title: "See a person's survey history on a Contact or Lead"
+description: "Show survey responses on a Contact or Lead record in Salesforce: the Survey History card lists each survey the person started or finished."
+---
+
+Your team opens a Contact or a Lead and cannot see which surveys the person answered. The **Survey History** card lists each survey response of that person on the record page.
+
+## Before you start
+
+- This feature has no card in **Features**. It has no switch.
+- You need a Lightning record page for Contact or Lead that you can edit in **Lightning App Builder**.
+- The people who read the card need the **Raw Response Access** custom permission. The permission set **AutoSurvey Raw Response Access** gives it. They also need access to the Apex class of the card. The permission sets **AutoSurvey Admin** and **Super User** give that access.
+- Without these, the card shows an error sentence and no rows.
+
+## Add the card
+
+The pages **AutoSurvey Contact Record Page** and **AutoSurvey Lead Record Page** already hold the card. People see these pages in the **AutoSurvey** app. To show the card on your own pages, do these steps:
+
+1. In Salesforce Setup, open **Object Manager** and open **Contact**.
+2. Click **Lightning Record Pages**, then open the page to change, and click **Edit**.
+3. In the component list, find **Contact Survey History**.
+4. Drag it to a region of the page.
+5. Click **Save**. Click **Activation** if the page is not active.
+6. For a Lead, do the same with **Lead** and the component **Lead Survey History**.
+
+## What you see
+
+The card has the title **Survey History**. It has one row for each response, newest first. The columns are **Submission**, **Status**, **Form**, **Campaign**, **Submitted**, **Last Saved** and **Linked by**. Click the name in **Submission** to open the response.
+
+**Linked by** says how AutoSurvey found the response:
+
+- **Contact record** (or **Lead record**): the response names this person, or the survey was about this record.
+- **Email address**: the person answered a survey that you sent to a list. The response holds only an email address. It matches the email address of this record. A response that already names a Contact, a Lead or a User never goes to another record by email.
+
+With no response, the card says "No survey submissions found for this Contact." (or "this Lead").
+
+## Who sees what
+
+- The card shows only the responses that the user can read, under the sharing of the user.
+- The card reads the email address of the record only if the user can read that field. If not, the card keeps the rows linked by record and drops the rows linked by email.
+- The card does not show the answers. It shows the status, the survey name, the campaign and two dates.
+
+## Anonymous surveys
+
+The card never shows a response of an anonymous survey. It also leaves out a response that was erased.
+
+## Limits
+
+- The card lists up to 200 responses.
+- It shows draft and abandoned responses too. The **Status** column tells them apart.
+- The Campaign record page does not hold this card. The **Survey Send** card on the Campaign shows the progress of the campaign. See [Campaign Survey Distribution](/admin/campaign-distribution).
+
+## Related
+
+- [Anonymous surveys](/anonymous-surveys) shows what an anonymous survey stores.
+- [Records](/records) shows how a survey is about a record.
+- [Lead capture](/lead-capture) shows how a survey makes a Lead.
+- [Security and Privacy](/admin/security-and-privacy) describes access.
