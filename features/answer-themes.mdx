@@ -31,6 +31,8 @@ AutoSurvey adds no Salesforce Id, no name of the respondent and no email address
 
 AutoSurvey hides email addresses and numbers with 8 or more digits before it sends the text. Dates with separators stay. A number that is written like a range or with slashes can still go to Einstein. A short local phone number can still go to Einstein.
 
+The answers go through Salesforce's Einstein Trust Layer. An Einstein model can be hosted by Salesforce or by an external partner, for example OpenAI or Anthropic. Your admin chooses the model.
+
 These answers never go:
 
 - Answers to a question that the author marked **Collects personal data**.

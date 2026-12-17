@@ -180,8 +180,10 @@ The AI features that build a survey (question generation, design and images) sen
 selected). They send no respondent answer.
 
 Four optional features send the **text of respondent answers** to an AI model. Each is off until an
-admin turns it on. Each of them uses only a Salesforce Einstein model in your org, never OpenAI or
-Anthropic:
+admin turns it on. AutoSurvey does not send answers over its own connection to OpenAI or Anthropic,
+or with your own AI key. It accepts only an Einstein model for answers. The answers go through
+Salesforce's Einstein Trust Layer. An Einstein model can be hosted by Salesforce or by an external
+partner, for example OpenAI or Anthropic. Your admin chooses the model.
 
 | Feature | When it sends | What it sends |
 | --- | --- | --- |
