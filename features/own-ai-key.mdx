@@ -43,7 +43,7 @@ The column **Where the data goes** says one of these:
 | --- | --- |
 | Sent from Salesforce to the provider with your key. The provider's terms and retention apply. | Your own key is used. |
 | Sent from Salesforce through AutoSurvey's provider account. The provider's retention applies. | The hosted key is used. |
-| Sent through Salesforce's Einstein Trust Layer… | Einstein reads it. |
+| Sent through Salesforce's Einstein Trust Layer… | Einstein reads it. The model can be hosted by Salesforce or by an external partner. |
 
 ## What starts an AI call
 
@@ -58,7 +58,7 @@ The switch **AI features** off stops each new AI request.
 
 ## What reads answers
 
-The respondent answers do not go to OpenAI or Anthropic. Only Salesforce Einstein reads the text of answers, and only when **AI reads answers** is **On**. AutoSurvey hides email addresses and numbers with 8 or more digits first. It does not hide a name that a person types in an answer. An Anonymous survey sends no answer.
+AutoSurvey does not send answers over its own connection to OpenAI or Anthropic, or with your own AI key. It accepts only an Einstein model for answers. The answers go through Salesforce's Einstein Trust Layer. An Einstein model can be hosted by Salesforce or by an external partner, for example OpenAI or Anthropic. Your admin chooses the model. Answers go to the model only when **AI reads answers** is **On**. AutoSurvey hides email addresses and numbers with 8 or more digits first. It does not hide a name that a person types in an answer. An Anonymous survey sends no answer.
 
 ## Limits
 
