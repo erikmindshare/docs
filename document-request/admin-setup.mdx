@@ -126,6 +126,34 @@ If no site link exists, staff see: "The participant site is not set up, so no li
 
 The guest user of the site has no object access to the Document Request objects. The page shows a request only after the person enters the code from the email. See [Security & Privacy](/document-request/security-and-privacy).
 
+## The email code
+
+A client types a 6-digit code before the client can open a request. AutoSurvey sends the code by email. If the code cannot leave your org, the client cannot open the request. Set up code mail before you send the first link.
+
+<Steps>
+  <Step title="Open the Code mail panel">
+    Open the AutoSurvey app. Open the **Setup** tab. Find the **Participant Request Center** card under **Features**. Turn the card on. Then click **Code mail**.
+  </Step>
+  <Step title="Turn on email sending">
+    Click the button of the first step, then click **Confirm**. AutoSurvey then sends survey reminders, invitations to requests and notices for real. This switch is for the whole org, not only for codes.
+  </Step>
+  <Step title="Have a verified send-from address that the site can use">
+    The panel has a link to **Organization-Wide Addresses** in Salesforce Setup. Salesforce must verify the address. The address must allow all profiles, or the profile of the site guest user. The domain of the address must have an active DKIM key.
+  </Step>
+  <Step title="Turn on code mail">
+    Turn on the **Code mail** switch.
+  </Step>
+  <Step title="Send a test">
+    Click **Send me a test code**. The test code does not open a request. Then click **Check again**. The panel says "Code mail works." when all three steps are complete.
+  </Step>
+</Steps>
+
+The `AutoSurvey_Admin` permission set gives the access for the Code mail panel. A Salesforce administrator adds the send-from address and the DKIM key in Setup.
+
+<Note>
+In a sandbox or a scratch org with email sending off, no email leaves the org. The code is then in the reminder log.
+</Note>
+
 ## Reminders
 
 - A reminder pass sends reminders to open requests that are due. It uses the same live-sending gate as other AutoSurvey reminders.
