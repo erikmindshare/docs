@@ -1,6 +1,6 @@
 ---
 title: "Import an Existing Survey"
-description: "Bring a survey you already run in Typeform, Google Forms, SurveyMonkey, GetFeedback, Salesforce Surveys or Qualtrics into AutoSurvey — paste its link or give its file, review what came across, and create the survey."
+description: "Bring a survey you already run in Typeform, Google Forms, SurveyMonkey, GetFeedback or Salesforce Surveys into AutoSurvey — paste its link, review what came across, and create the survey. For a Qualtrics survey, paste its questions."
 ---
 
 
@@ -17,7 +17,7 @@ found before the survey is created.
 | **GetFeedback** | From the public link, or connected to your account for private surveys |
 | **SurveyMonkey** | From the public `/r/` link, for a survey with one page. Connected to your account, for a survey with more pages or for any other link |
 | **Salesforce Surveys** | From a link to a survey in this org. The screen names it **Salesforce Surveys** |
-| **Qualtrics** | From a `.qsf` export file. See the note below |
+| **Qualtrics** | Not from a link and not from a file. Paste the questions in **New Survey**. See the note below |
 
 <Note>
   **Only private imports need a connection.** A public link imports with no set-up at all, from
@@ -34,12 +34,12 @@ found before the survey is created.
 </Note>
 
 <Note>
-  **Qualtrics imports from a `.qsf` file.** In Qualtrics, open the survey and choose **Tools**,
-  **Import/Export**, **Export Survey**. Then, in AutoSurvey, open a survey, pick **Populate
-  questions…** or **Change questions…** from its **⋯** menu, choose **Bring your survey** and give
-  the `.qsf` file. These menu items show only when the survey has a Google Sheet. The card **Qualtrics import** on the **Setup** tab, in **Features**, must be on. It is on in a new org.
-  That assigns the **AutoSurvey Qualtrics Import** permission set to the AutoSurvey admins. A file
-  that is too large is refused: export the survey from Qualtrics again without its responses.
+  **AutoSurvey cannot import a Qualtrics `.qsf` file.** No screen has an upload control for it. The
+  card **Qualtrics import** on the **Setup** tab, in **Features**, does not add one. To bring a
+  Qualtrics survey, copy its questions from Qualtrics. Click **New Survey**, then click **Paste them
+  in the box**. Paste one question on each line. AutoSurvey keeps your wording and suggests the
+  answer types. If you have the questions in a table, click **import a file** and paste or upload
+  the table (CSV or JSON). See [Prompt to Survey](/workflows/prompt-to-flow).
 </Note>
 
 <Warning>
