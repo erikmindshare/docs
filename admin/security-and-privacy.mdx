@@ -96,20 +96,23 @@ Each survey sets **Identify the respondent** to `Off`, `Optional` or `Required`,
 
 | Value | What the respondent sees | What you get |
 | --- | --- | --- |
-| `Off` | Nothing. They answer and finish | No responder identity captured on a public link |
+| `Off` | Nothing. They answer and finish | No responder identity captured on a public link, when the person is not signed in |
 | `Optional` | A step **after** they finish | Unlinked by default — a results subscription, not a link to their answers. The respondent may opt into linking on that step |
 | `Required` | A registration step **before** question 1 | Their answers are linked to them |
 
 `Optional` is the setting to use when you want to stay in touch without tying a person to their
-answers. The default is not to identify anyone. `Optional` and `Required` promise the person a
+answers. The default is `Off`. `Optional` and `Required` promise the person a
 results report, so the survey needs a scheduled close date or a report cadence (on the Send tab)
 before you can turn them on.
 
-**Anonymous responses.** On a public link, `Off` captures no responder name, no email and no record link. AutoSurvey
-still stores a session key on the response so a part-finished survey can be resumed. A resume also
+**Anonymous responses.** When a person opens the public link and is not signed in, `Off` captures no
+responder name, no email and no record link. AutoSurvey still stores a session key on the response so a part-finished survey can be resumed. A resume also
 needs a separate secret that only the respondent's browser holds. That key
-identifies a session, not a person, and nothing joins it to a Contact, Lead or User unless you
-switch identification on.
+identifies a session, not a person. For a person who is not signed in, nothing joins it to a Contact,
+Lead or User unless you switch identification on.
+
+If the person is signed in to your org or your Experience site, the response keeps the user, also when
+the value is `Off`.
 
 A personal invitation is different. On a Named survey, it links the response to the person who got the
 invitation, also when the value is `Off`. To remove the link between a finished response and its person,
