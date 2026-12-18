@@ -17,6 +17,7 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 - **Invitations:** the email address, the phone number and the links to the person.
 - **Responses:** the identity of the respondent. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records.
 - **Earlier copies of answers:** the email address in review copies, and response PDFs that can hold it.
+- **Response reviews:** the comment, the note, the request message and the copy of the earlier answers. The review record stays.
 - **Contacts and Leads:** the survey consent fields that AutoSurvey adds. The Contact or the Lead stays.
 - **Bookings:** the action cancels each place that the person holds.
 - **Text messages:** the action deletes the text messages and the send attempts.
@@ -86,6 +87,8 @@ For `QUEUED`, look at **Status** on the AutoSurvey Job record:
 | `QUEUED` | Jobs erase the rest. Look at **Apex Jobs** in Salesforce Setup. Run the action again for the address if the last of these jobs failed or was aborted, or if **Log History** has a warning `ERASURE_WINDOW_NOT_QUEUED`. |
 | `RUN AGAIN` | Records are left, and no job does the work. Run the action again for the address. |
 | `INCOMPLETE` | The action could not remove some items, for example a file. The sentence, or a Partial AutoSurvey Job record, names them. Do what the sentence says. |
+
+**Note** can also hold other sentences, for example about the Recycle Bin. Do what each sentence says.
 
 ## Inputs and outputs
 
