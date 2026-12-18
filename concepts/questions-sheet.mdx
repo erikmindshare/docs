@@ -7,7 +7,7 @@ description: "Every column on the Questions tab — what it does, whether it is 
     Structure is generated; the descriptions live in that script. Do not hand-edit. */}
 
 The **Questions** tab is where a survey is written: one row per question, per section heading, per
-page break. AutoSurvey reads **27** columns from it.
+page break. AutoSurvey reads **30** columns from it.
 
 <Note>
   **Order does not matter and extra columns are ignored.** AutoSurvey finds each column by its
@@ -24,7 +24,7 @@ page break. AutoSurvey reads **27** columns from it.
 
 | Column | Required | What it does | Also accepted as |
 | --- | --- | --- | --- |
-| `API Name` | **Yes** | The field name this question stores its answer in. Must be unique across the suite, and it is what Show If rules and reports refer to. | `Field Name` |
+| `API Name` | **Yes** | The field name this question stores its answer in. Must be unique in the survey, and it is what Show If rules and reports refer to. | `Field Name` |
 | `Question` | **Yes** | The question text the respondent reads. | `Prompt` |
 | `Display Type` | **Yes** | The control the respondent gets — text box, choice list, star rating. See [Display Types](/concepts/display-types). | — |
 
@@ -45,6 +45,8 @@ page break. AutoSurvey reads **27** columns from it.
 | `Allow Other` | No | Adds an "Other (please specify)" choice that reveals a free-text box. | — |
 | `Other Label` | No | Custom wording for that Other choice. | — |
 | `Default Value` | No | Pre-fills the answer. The respondent can change it. | — |
+| `Option Limits` | No | Limits how many respondents can choose each option. JSON, for example `{"A": 50}`. Each key is a Value of the option set. A blank cell means no limit. | `Option Limit` |
+| `Standard Question` | No | Links this row to a question from the Question Library, as `CODE@N` (for example `CES_01@2`). The library then sets the wording and the scale, and the answers count together across surveys. Leave it blank for an ordinary question. | `Standard Ref` |
 | `Data Type` | No | Has no effect. The storage type always comes from the Display Type. The column is accepted so that older sheets do not show a warning. | — |
 
 ## Behaviour
@@ -57,6 +59,7 @@ page break. AutoSurvey reads **27** columns from it.
 | `Help Text` | No | A line of guidance shown under the question. | — |
 | `Validation` | No | Constrains the answer — `3..200` for length, `range: 1..5` for a number, `regex: ^[A-Z]+$` for a pattern. | `Validation Regex`, `ValidationRegex`, `Validation Rules` |
 | `Error Message` | No | The message shown when Validation rejects an answer. Leave blank for the default. | — |
+| `Expected Answer` | No | Makes a choice question an attention check: the option that an attentive respondent picks. The respondent never sees it. The Fraud & Quality Shield counts a different answer as a failed check. | `Attention Check Answer` |
 
 ## Scales and images
 
