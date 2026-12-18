@@ -57,7 +57,7 @@ A file check value is stored on the attempt. It is not printed inside the file.
 
 ## Erasure
 
-`SurveyRespondentErasureService.eraseByEmail` deletes these records for a person:
+The Flow action **AutoSurvey: Erase Respondent Email** removes a person from AutoSurvey data. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
 
 - the requests (matched by Contact or Lead),
 - their items, attempts and events,
@@ -68,7 +68,7 @@ A file check value is stored on the attempt. It is not printed inside the file.
 The system scrubs a form submission made through a form item. It does not delete it. The erasure report holds counts only.
 
 <Note>
-There is **no screen** to start an erasure today. An administrator or developer runs it.
+AutoSurvey has no screen of its own to start an erasure. Make a Screen Flow for it. See [Make a Flow for erasure requests](/admin/erase-respondent-email#make-a-flow-for-erasure-requests).
 </Note>
 
 ## Reminders and email

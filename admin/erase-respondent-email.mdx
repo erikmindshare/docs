@@ -1,0 +1,122 @@
+---
+title: "Erase the data of a person"
+description: "Use the Flow action \"AutoSurvey: Erase Respondent Email\" to remove a person from AutoSurvey data: who can run it, what it removes, what it keeps, and how to know that it is complete."
+---
+
+A person can ask you to erase their data. AutoSurvey data about one person can be in many places: responses, invitations, bookings, text messages and document requests. The Flow action **AutoSurvey: Erase Respondent Email** finds these records by the email address and removes the person from them.
+
+In Flow Builder, the action is in the **AutoSurvey** category.
+
+<Warning>
+You cannot undo an erasure. Give the **Delete Submission** permission only to the users who handle erasure requests.
+</Warning>
+
+## What the action removes
+
+- **Registrations:** the email address and the links to the person.
+- **Invitations:** the email address, the phone number and the links to the person.
+- **Responses:** the identity of the respondent. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records.
+- **Earlier copies of answers:** the email address in review copies, and response PDFs that can hold it.
+- **Contacts and Leads:** the survey consent fields that AutoSurvey adds. The Contact or the Lead stays.
+- **Bookings:** the action cancels each place that the person holds.
+- **Text messages:** the action deletes the text messages and the send attempts.
+- **Document requests:** the action deletes the requests of the person, with their items and files.
+- **Reminder log:** the email address. The log row stays.
+- **Shield events:** the data about the browser and the text that AI wrote about the response. The event stays.
+
+After the erasure, the person can answer a one-response survey again.
+
+Capital letters, and spaces at the start or the end of the address, make no difference.
+
+## What the action keeps
+
+- **The email opt-out.** AutoSurvey never sends email to an address that opted out, also after an erasure. The erasure itself does not opt a person out.
+- **The Contact or Lead record,** with its Email field.
+- **The phone consent record** of a phone number, and its history.
+- **Rows that wait.** A text message or a reward with a send in progress stays. So does a text reply that waits for review. Run the action again after they finish.
+
+## Who can run the action
+
+The user who runs the Flow must meet both conditions:
+
+- The user is an internal Salesforce user.
+- The user has the **Delete Submission** custom permission. The permission set **AutoSurvey Support Permissions** (API name `Super_User`) includes it. You can also add it to your own permission set.
+
+If the Flow stops because the user has no access to the Apex class `AutoSurvey_EraseRespondentEmail`, add the class to a permission set of the user.
+
+The action refuses a site guest user, an Experience Cloud user, the Automated Process user and a scheduled job.
+
+## Make a Flow for erasure requests
+
+This Flow lets an admin type an email address and read the result.
+
+1. In Salesforce Setup, open **Flows** and make a new **Screen Flow**.
+2. Add a **Screen** element with a required **Text** input. Use the label `Email address`.
+3. Add an **Action** element. Search for **AutoSurvey: Erase Respondent Email**.
+4. Set the input **Email** to the value of `Email address`.
+5. Add a second **Screen** element. Show the outputs **Outcome**, **Message** and **Note**.
+6. Save the Flow and activate it.
+7. Give the Flow only to the users who have the **Delete Submission** permission.
+
+## Read the result
+
+Read **Outcome** first, then **Message** and **Note**.
+
+| Outcome | What it means | What to do |
+| --- | --- | --- |
+| `ERASED` | This run erased the records that it found. | Read **Note**. It tells you if more work is left. |
+| `QUEUED` | The person has many records, so a job does the erasure. It is not complete. | Open the **AutoSurvey Job** record from the link in **Message**. |
+| `BAD_EMAIL` | The input is not a valid email address. Nothing changed. | Correct the address. |
+| `REFUSED` | The action did not erase this address. **Message** gives the reason. | Do what **Message** says. |
+| `FAILED` | The erasure stopped with an error. Nothing changed for this address. | Run the action again. If it fails again, send the error type in **Message** to AutoSurvey support. |
+
+For `QUEUED`, look at **Status** on the AutoSurvey Job record:
+
+- `Success`: the erasure is complete.
+- `Partial`: the erasure is not complete. **Error Summary** says what stays, and if a new run helps.
+
+<Warning>
+`ERASED` does not always mean that all work is complete. Always read **Note**.
+</Warning>
+
+**Note** can hold one or more sentences. The first words tell you what to do:
+
+| Note starts a sentence with | What to do |
+| --- | --- |
+| `QUEUED` | Jobs erase the rest. Look at **Apex Jobs** in Salesforce Setup. Run the action again for the address if the last of these jobs failed or was aborted, or if **Log History** has a warning `ERASURE_WINDOW_NOT_QUEUED`. |
+| `RUN AGAIN` | Records are left, and no job does the work. Run the action again for the address. |
+| `INCOMPLETE` | The action could not remove some items, for example a file. The sentence, or a Partial AutoSurvey Job record, names them. Do what the sentence says. |
+
+## Inputs and outputs
+
+The action has one input, **Email**. It gives one result for each address, in the same order.
+
+Use the counts only when **Outcome** is `ERASED`. They are the counts of this run, not of the jobs that follow.
+
+| Output | What it holds |
+| --- | --- |
+| **Outcome** | `ERASED`, `QUEUED`, `BAD_EMAIL`, `REFUSED` or `FAILED` |
+| **Message** | The reason, or the link to the AutoSurvey Job record |
+| **Registrations Scrubbed** | Registrations that lost the email address |
+| **Invitations Scrubbed** | Invitations that lost the email address |
+| **Submissions Scrubbed** | Responses that lost the identity of the respondent |
+| **Contacts Scrubbed** | Contacts that lost the survey consent fields |
+| **Leads Scrubbed** | Leads that lost the survey consent fields |
+| **Bookings Released** | Booking places that the action cancelled |
+| **Text Rows Deleted** | Text messages and send attempts that the action deleted |
+| **Text Rows Deferred** | Text messages that wait for a send or a review |
+| **Document Requests Erased** | Document requests that the action deleted |
+| **Rewards Deferred** | Rewards that wait for a send |
+| **Marked Answers Blanked** | Answers to questions marked **Collects personal data** that are now blank |
+| **Marked Files Not Removed** | Files of those answers that are still in the org. **Note** names them |
+| **Note** | What is left to do, and other facts of this run |
+
+## Limits
+
+- One run erases 5 addresses at most. It can erase fewer when the addresses have many records. The other addresses get `REFUSED`. Run the action again for them.
+- Salesforce can put many interviews of one Flow in the same run. The limit applies to that run.
+
+## Related pages
+
+- [Security & Privacy](/admin/security-and-privacy)
+- [Document Request Security & Privacy](/document-request/security-and-privacy)
