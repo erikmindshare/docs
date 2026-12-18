@@ -1,14 +1,15 @@
 ---
 title: "Shield Rewards"
-description: "Pay a respondent a reward after the Fraud & Quality Shield accepts the response. Set up the Tremendous connection, a budget and a reward rule."
+description: "Pay a respondent a reward after the Fraud & Quality Shield accepts the response. Set up a budget and a reward rule, then pay the approved rewards with a payment file."
 ---
 
 A reward pays people for a complete answer. It helps when you ask strangers or a long survey. The
-reward needs payment approval. The first time, a short setup runs.
+first time, a short setup runs.
 
 A reward brings more answers, but it also brings people who answer many times to get paid. **Shield
-Rewards** pays a reward only after the **Fraud & Quality Shield** accepts the response. AutoSurvey
-sends each approved reward to Tremendous, and Tremendous delivers it.
+Rewards** lets you pay a reward only after the **Fraud & Quality Shield** accepts the response. You
+download the approved rewards in a payment file and pay them in your own payment tool. AutoSurvey
+pays nobody.
 
 ## Before you start
 
@@ -16,36 +17,33 @@ sends each approved reward to Tremendous, and Tremendous delivers it.
   Shield](/bot-check).
 - An admin turns on the card **Shield Rewards** in **Features** on the **Setup** tab. The feature
   is off until an admin turns it on.
-- You have a Tremendous account.
+- You have a payment tool that takes a file of recipients, for example a gift card service.
 - The reward roles are permission sets: **AutoSurvey Rewards Manager**, **AutoSurvey Rewards
-  Approver**, **AutoSurvey Rewards Corrector** and **AutoSurvey Rewards Worker**. The switch gives
-  **AutoSurvey Rewards Manager** to the AutoSurvey admins. An admin assigns the other sets.
+  Approver** and **AutoSurvey Rewards Corrector**. The switch gives **AutoSurvey Rewards Manager** to
+  the AutoSurvey admins. An admin assigns the other sets.
+- The person who pays needs **AutoSurvey Rewards Approver** and edit access to the budget.
 
 ## 1. Set up rewards
 
 Open the tab **Shield Settings** and go to **Rewards**. **Set up rewards** takes you through the steps.
-Payments stay stopped until you resume them. Nothing pays while you set up.
 
-1. Ask your Salesforce admin to put your Tremendous API key in the Tremendous external credential. Do
-   not paste the key in a survey, an email or a chat. Then click **Test the connection**.
-2. Choose **How Tremendous identifies a respondent**.
-3. In Tremendous, turn on W-9 collection. Then confirm it here. Tremendous collects the form.
-   AutoSurvey does not store tax data.
-4. Choose the **Org default for new reward rules**:
+1. Choose the **Org default for new reward rules**:
    - **Require approval for every payment**
-   - **Pay automatically up to an amount**
-   - **Pay automatically after response approval**
+   - **Approve automatically up to an amount**
+   - **Approve automatically after response approval**
 
-   You need the permission Rewards Approve Spend to change this mode.
-5. Add a budget.
+   An automatic mode approves a reward. It does not pay it. You need the permission Rewards Approve
+   Spend to change this mode.
+2. Add a budget.
+
+AutoSurvey does not store tax data.
 
 ## 2. Add a budget
 
-A budget is a spending allowance. It is not your Tremendous balance. If you raise a cap, no money
-goes to Tremendous.
+A budget is a spending allowance. It is not money in your payment tool.
 
 1. In **Budgets**, on the tab **Shield Settings**, click **New budget**.
-2. Enter the **Name**, the **Cap**, the **Start** date and the **End** date.
+2. Enter the **Name**, the **Cap (USD)**, the **Start** date and the **End** date.
 3. Enter **Alert at %**.
 4. Click **Review changes**, then save.
 
@@ -59,12 +57,10 @@ row of the form or survey.
 | Field | Meaning |
 | --- | --- |
 | **Reward amount (USD)** | The amount for one accepted response. |
-| **Tremendous campaign id** | The Tremendous campaign that delivers the reward. Click **Check campaign**. |
 | **Budget** | The budget that pays for this rule. |
 | **US residence question** | The survey question that says if the respondent lives in the US. |
-| **Approval** | How a payment gets approved. |
-| **Approve automatically up to (USD)** | AutoSurvey approves a payment up to this amount with no person. |
-| **Message to the respondent** | The text that goes with the reward. 200 characters at most. |
+| **Approval** | How a reward gets approved. |
+| **Approve automatically up to (USD)** | AutoSurvey approves a reward up to this amount with no person. |
 | **Notice text before the survey (optional)** | The text that the respondent reads before the survey. |
 
 Under **Cost**, enter the **Expected eligible responses**. The default is the count of responses in
@@ -73,12 +69,38 @@ offer**, with the version number, to start the rule.
 
 To stop a rule, click **Turn off rewards**.
 
+## 4. Pay with a payment file
+
+1. Open the tab **Shield Rewards**. The tile **Ready to pay** shows the approved rewards that are in no
+   payment file.
+2. Select the rewards and click **Make a payment file**.
+3. Choose the **Format**:
+   - **General file** has the reward number, name, email, amount, currency and country. Map the columns
+     in your payment tool.
+   - **Giftbit contact file** has the email and the name only. You get one file for each amount. You
+     enter the amount in Giftbit.
+4. Under **Open payment files**, click **Download**.
+5. Pay the file in your payment tool, one time only.
+6. If the tool did not pay a reward, click **Not paid…** and remove that reward from the file. You can
+   then put it in a new file.
+7. Click **Mark as paid**. Enter the **Payment date**, then confirm. You cannot undo this step.
+
+<Warning>
+  Pay each file one time only. If you remove a reward from a file, delete each old copy of that file.
+  An old copy can pay a person two times.
+  A payment file holds names and email addresses, so delete your copy after you pay.
+</Warning>
+
+A reward can be in one open payment file only. AutoSurvey asks you to confirm that nobody paid a reward
+before it goes in a second file.
+
 ## Stop all payments
 
-On the tab **Shield Settings**, in **Emergency stop**, click **Stop payments**. You can give a reason. AutoSurvey sends no reward
-while payments are stopped.
+On the tab **Shield Settings**, in **Emergency stop**, click **Stop payments**. You can give a reason.
+Nobody can make or download a payment file while payments are stopped. A file that a person downloaded
+before the stop still works in your payment tool.
 
-To start again, select "I checked why payments stopped. Approved rewards will go to Tremendous." and
+To start again, select "I checked why payments stopped. People can make payment files again." and
 click **Resume payments**.
 
 ## The rewards list
