@@ -96,7 +96,7 @@ Each survey sets **Identify the respondent** to `Off`, `Optional` or `Required`,
 
 | Value | What the respondent sees | What you get |
 | --- | --- | --- |
-| `Off` | Nothing. They answer and finish | No responder identity captured |
+| `Off` | Nothing. They answer and finish | No responder identity captured on a public link |
 | `Optional` | A step **after** they finish | Unlinked by default — a results subscription, not a link to their answers. The respondent may opt into linking on that step |
 | `Required` | A registration step **before** question 1 | Their answers are linked to them |
 
@@ -105,11 +105,15 @@ answers. The default is not to identify anyone. `Optional` and `Required` promis
 results report, so the survey needs a scheduled close date or a report cadence (on the Send tab)
 before you can turn them on.
 
-**Anonymous responses.** `Off` captures no responder name, no email and no record link. AutoSurvey
+**Anonymous responses.** On a public link, `Off` captures no responder name, no email and no record link. AutoSurvey
 still stores a session key on the response so a part-finished survey can be resumed. A resume also
 needs a separate secret that only the respondent's browser holds. That key
 identifies a session, not a person, and nothing joins it to a Contact, Lead or User unless you
 switch identification on.
+
+A personal invitation is different. On a Named survey, it links the response to the person who got the
+invitation, also when the value is `Off`. To remove the link between a finished response and its person,
+use an anonymous survey. See [Anonymous answers](/anonymous-surveys).
 
 ### The confidentiality note
 
@@ -148,8 +152,8 @@ Two custom metadata types let you make AutoSurvey's own defaults **stricter**, a
 
 | Setting | What it governs | Which direction you may move it |
 | --- | --- | --- |
-| `Survey_Disclosure_Policy__mdt` | The minimums that gate what any respondent-facing surface may disclose — minimum n, minimum cell, sensitive minimum n, margin floor | **More conservative only.** An override cannot lower a floor |
-| `Survey_Retention_Policy__mdt` | How long a respondent registration is kept before it is purged | **Shorter only.** An override cannot extend retention |
+| `Survey_Disclosure_Policy__mdt` | The minimums that gate what any respondent-facing surface may disclose — minimum n, minimum cell, sensitive minimum n, margin floor. The defaults are 50, 5, 100 and 5. | **More conservative only.** An override cannot lower a floor |
+| `Survey_Retention_Policy__mdt` | How long a respondent registration is kept before it is purged. By default, a registration that is not verified expires after 7 days. An expired or failed registration is purged after 30 days, and a verified one after 90 days. | **Shorter only.** An override cannot extend retention |
 
 The clamps run one way on purpose. A floor you could lower is not a floor, and a retention ceiling
 you could raise would defeat the purge.
@@ -187,14 +191,18 @@ Four optional features send the **text of respondent answers** to an AI model. E
 admin turns it on. AutoSurvey does not send answers over its own connection to OpenAI or Anthropic,
 or with your own AI key. It accepts only an Einstein model for answers. The answers go through
 Salesforce's Einstein Trust Layer. An Einstein model can be hosted by Salesforce or by an external
-partner, for example OpenAI or Anthropic. Your admin chooses the model.
+partner, for example OpenAI or Anthropic. Your admin chooses the model. Each feature also needs the box
+**AI reads the answers of this survey** on, on the **Settings** tab of the survey. The box is off by default.
 
 | Feature | When it sends | What it sends |
 | --- | --- | --- |
 | **AI reads answers** (translation of text answers) | Only while the switch **AI reads answers** is on. The default is off. AutoSurvey reads the switch again at each send. | The text answers to translate. |
 | **AI follow-up questions** | Only while **AI follow-up questions** and **AI reads answers** are both on. The default is off. | The survey question, the answer of the person, and the goal that the survey owner wrote. |
 | **Fraud & Quality Shield** AI review | Only when a Shield policy has AI review on and **AI reads answers** is on. The default is off. An hourly job sends the reviews. | The open-text answers of a response that the Shield reviews. |
-| **AI themes** of text answers | Only while **AI reads answers** is on and **AI reads the answers of this survey** is on for the survey. The default is off. | The survey question, its text answers and the themes of the question. |
+| **AI themes** of text answers | Only while **AI reads answers** is on and **AI reads the answers of this survey** is on for the survey. The default is off. A person starts it, or turns on **Theme new answers every hour** for a question. | The survey question, its text answers and the themes of the question. |
+
+Before AutoSurvey sends an answer, it hides email addresses and looks for numbers with 8 or more digits
+to hide. Names, dates, short phone numbers and other personal details can still go to Einstein.
 
 Analytics ("Insights") and export run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey

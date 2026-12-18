@@ -30,6 +30,13 @@ On a new install, the **Overview** tab has a **Finish Initial Setup** card with 
 
 The click does not assign your admin access. Assign the **AutoSurvey Full Admin** permission set group to your user one time. The **Setup Admin Access** row links to it.
 
+AI images need a public Documents folder. If your org has none:
+
+1. Open Salesforce Classic and go to the **Documents** tab.
+2. Click **Create New Folder** and name it **Survey Images**.
+3. Select **Read Only** and **This folder is accessible by all users**.
+4. Click **Save**.
+
 ### If Setup Home cannot load for you
 
 - **"AutoSurvey Setup needs access for your user."** Reload the page once. If the message stays, assign the **Setup Bootstrap** permission set, or the **AutoSurvey Full Admin** permission set group, to your user. Then reload again.
@@ -54,7 +61,7 @@ If a required check fails:
 
 Status badges are **PASS**, **FAIL**, **NOT TESTED**, and **UNKNOWN**. When a check passes, its button changes to **Re-verify**.
 
-A check named **Participant Link Keys**, **Slot Booking Guest Access**, **Feature Guest Access**, **Survey Base URL**, **AI Models** or **Google Sheet Links** is also a required check. It shows only when the product needs it. Read its detail on the page. **Slot Booking Guest Access** shows while **Program Slot Booking** is on. **Feature Guest Access** shows while **Text messages** or **Participant Request Center** needs a guest permission set. **Survey Base URL** is described in [Survey Base URL](#survey-base-url).
+The checks **Survey Base URL** and **AI Models** are also required checks, and they always show. A check named **Participant Link Keys**, **Fraud & Quality Shield**, **Slot Booking Guest Access**, **Feature Guest Access** or **Google Sheet Links** is also a required check. It shows only when the product needs it. Read its detail on the page, or see [Other required checks](#other-required-checks). **Slot Booking Guest Access** shows while **Program Slot Booking** is on. **Feature Guest Access** shows while **Text messages** or **Participant Request Center** needs a guest permission set. **Survey Base URL** is described in [Survey Base URL](#survey-base-url).
 
 ### Admin Access
 
@@ -150,7 +157,7 @@ In customer orgs this check is shown as **AutoSurvey Server Verification**.
 | Item | Details |
 | --- | --- |
 | **What it checks** | Whether AutoSurvey can sign in to this org as you, through its app **AutoSurvey Self Org JWT**. |
-| **Why it matters** | AutoSurvey uses this sign-in to add reporting fields when you release a survey. If it fails, the first release fails. **System Ready** waits for this check to pass. |
+| **Why it matters** | AutoSurvey uses this sign-in to add reporting fields when you release a survey. If it fails, the release dialog holds the release. You can select **Release without the response object for now**. AutoSurvey then saves each answer, but reports do not show the answers until the sign-in works and you repair the response object. **System Ready** waits for this check to pass. |
 | **How to fix** | Click **Authorize AutoSurvey**, then click **Allow** on the Salesforce page that opens. Each user who releases surveys does this once. If you do not have the **Self Org Access** permission set, the row first shows **Grant sign-in access**. Click it, then click **Authorize AutoSurvey**. If an admin set the app policy to "Admin approved users are pre-authorized", the row shows **Open External Client App Manager** instead. |
 | **Status values** | **NOT TESTED** until the sign-in answers. **PASS** = AutoSurvey signed in. **FAIL** = the detail says why. |
 
@@ -177,6 +184,18 @@ This check appears only when the hourly guest start cap refused respondents in t
 | **What it checks** | Which survey the cap closed, when, and for how many respondents. |
 | **Why it matters** | The cap closes the whole survey to anonymous respondents until the hour passes. |
 | **How to fix** | Click **Raise the cap in Setup** to raise **Max Guest Starts Per Hour**, or enter reCAPTCHA keys so a surge is challenged instead of refused. |
+
+### Other required checks
+
+| Check | Why it matters | How to fix |
+| --- | --- | --- |
+| **Survey Base URL** | AutoSurvey builds the survey link in each email invitation from this URL. Without it, **Send** stops with an error. | Enter the [Survey Base URL](#survey-base-url). |
+| **AI Models** | Each AI quality level needs an active model. Without one, AI survey generation does not run. | Click **Seed AI models**. |
+| **Google Sheet Links** | Shows when your org holds a Google Sheet of a survey. The link of a sheet ends after 30 days. Then the survey opens read-only, and **Copy to sheet** and **Update from sheet** stop. | Click **Reconnect sheets**. |
+| **Participant Link Keys** | Shows when the keys that protect survey links are missing or not complete. AutoSurvey then refuses new invitations, booking links and registration links. | Click **Create Link Keys**. If the check has no button, contact AutoSurvey support. |
+| **Fraud & Quality Shield** | Shows when a Shield policy is bound to a form or a survey. | Read the detail on the page, then click **Open Shield Settings**. |
+| **Slot Booking Guest Access** | Without the set **Slot Booking Guest Access** on the guest user of the survey site, each booking link shows an error. | Assign the set to the guest user of the site. |
+| **Feature Guest Access** | Texts through Twilio need the set **AutoSurvey Guest Text Webhook** on the guest user of the site. **Participant Request Center** needs **AutoSurvey Guest Request Center**. | Click **Give guest access**. If the check has no button, do the step in its detail. |
 
 <a id="permission-sets"></a>
 
@@ -209,7 +228,7 @@ Public links and QR codes run on an Experience Cloud site. Complete the steps in
 
 ### Survey Base URL
 
-Enter the **Base Survey URL** and click **Save URL**. This value builds the survey links in email invitations. The public link and the QR code use your Experience site.
+Enter the **Base Survey URL** and click **Save URL**. The URL must start with `https://` or `http://` and must not contain `#`. This value builds the survey links in email invitations. The public link and the QR code use your Experience site.
 
 <a id="experience-cloud-site-setup"></a>
 
@@ -315,7 +334,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Public and member surveys** | Collect responses from people outside Salesforce on an Experience site. Needs Digital Experiences. | Shows its readiness |
 | **Text messages** | Send survey invitations and reminders by text message, through Twilio. See [Text messages](/text-messages). | Off. On in an org that activated text sending before the switch existed. |
 | **WhatsApp messages** | Send survey invitations and reminders with approved WhatsApp templates through Twilio. Needs **Text messages**. | Off |
-| **Respondent self-service** | Let people finish a long survey later on this device, or from an emailed invitation link. Each survey can turn it off on its **Settings** tab. | On |
+| **Respondent self-service** | Let people finish a long survey later on this device, or from an emailed invitation link. An invited person can get a copy of the answers by email. Each survey can turn it off on its **Settings** tab. See [Let people finish later](/features/respondent-self-service). | On |
 
 ### Building surveys
 
@@ -324,7 +343,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Logic tools** | Edit a Show If rule with AND, OR and groups, see the survey logic as a map, and test the route of each set of answers. | On |
 | **Calculated values** | Add a row that adds up points from the answers, such as a score or a total. The respondent does not see or fill it. | On |
 | **Standard questions** | Keep a library of locked standard questions and insert them into any survey. See [Standard questions](/question-bank). | Off. On in an org that already uses the library. |
-| **Fast question entry** | Type a question and press Enter to add it. Respondents see no change. | On |
+| **Fast question entry** | Type a question and press Enter to add it. Type `/` to pick its type. Paste a list into an option to make one option per line. Use **Bulk edit** to change many questions at one time. Respondents see no change. | On |
 | **One question editor** | Edit questions in one view: outline, preview and settings together. | Off |
 | **Audiences and rounds** | A survey can have one form for each audience and each round. See [Audiences and Rounds](/concepts/matrix-programs). | Off |
 | **Multi-language surveys** | Translate a survey and its emails into other languages, and translate text answers back. See [Languages](/languages). | Off |
@@ -337,9 +356,9 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
 | **AI features** | Draft survey questions and artwork with an AI model. Turn this off to stop every new request to an AI provider. | On |
-| **Change with AI** | On the Review step of a new survey, mark questions and ask AI to propose changes. No respondent answer goes to the AI provider. | On |
+| **Change with AI** | On the Review step of a new survey, mark questions and ask AI to propose changes. No respondent answer goes to the AI provider. The switch gives access to the AutoSurvey admins and authors, so authors can use your AI credits. | On |
 | **Allow AI image generation** | Let authors make answer-choice pictures and the header, background and favicon with AI. The author sees the candidates for each picture and keeps one. | On |
-| **AI reads answers** | Send the text of survey answers to Einstein. While it is off, no answer text goes to an AI model. | Off |
+| **AI reads answers** | Send the text of survey answers to Einstein. Four features use it: translation of text answers, AI follow-up questions, the Shield AI review and AI themes of text answers. Each survey also needs **AI reads the answers of this survey** on, on its **Settings** tab. While the card is off, no answer text goes to an AI model. See [AI features](/admin/security-and-privacy#ai-features). | Off |
 | **AI follow-up questions** | Ask one short follow-up question after an open-text answer. Needs **AI reads answers**. See [AI follow-up questions](/ai-follow-ups). | Off |
 | **AI you control** | Turn this on to paste questions in your own words, request changes to a survey and check a survey. The card lists the AI actions that start with no click. See [Use your own AI provider key](/features/own-ai-key). | Off |
 
@@ -359,7 +378,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | --- | --- | --- |
 | **Intake to Record** | A submitted survey creates one record, such as a Lead or a Case, from the answers. Each survey picks the object and the field map in its **Settings** tab. | On |
 | **Record writes** | See which survey answers did not reach their Salesforce record, and try the update again. | On |
-| **Account and team views** | Show survey results for an Account on its record page, and the score of each team on the **CX Analytics** tab. | Off |
+| **Account and team views** | Show survey results for an Account on its record page, and the score of each team on the **CX Analytics** tab. A score shows only when enough people answered. To show it on an Account, add the **Survey Feedback** card to the Account record page in Lightning App Builder. See [Scores by account and team](/features/nps-by-account-and-team). | Off |
 
 ### Programs and participants
 
@@ -490,12 +509,23 @@ lands **hidden** until an admin shares it once.
 | **How to fix** | Click **Share with all internal users**. The button disappears once the folder is shared. |
 | **Status values** | **PASS** = folder shared with internal users. **NOT TESTED** / **FAIL** = still hidden. Click the share button. |
 
+### Other recommended checks
+
+The check **Salesforce Platform licence users** always shows. Each other check shows only when its condition is true.
+
+| Check | What it tells you | How to fix |
+| --- | --- | --- |
+| **Salesforce Platform licence users** | The users with a Salesforce Platform licence who hold a release role. They cannot release a survey. It also names the permission sets that Salesforce refuses to assign to these users. | Do what each row says. See [Salesforce Platform licenses](/features/platform-licenses). |
+| **AI Run Privacy** | The org-wide default of AI Generation is not Private. Each user with AutoSurvey author access can then read the prompt and the answer of every AI run. A package upgrade does not change this setting. | Click **Open Sharing Settings**. Click **Edit**, set AI Generation to **Private**, and click **Save**. |
+| **Old survey links** | Some survey links that an older version sent are not stored in the protected form. The links keep working. | Click **Convert old links**. |
+| **Old text links** | Some text links that an older version sent are not stored in the protected form. AutoSurvey corrects them every hour. The links keep working. | Click **Run now** to clear them now. |
+
 ## Scheduled Jobs
 
 AutoSurvey runs its background work from two shared jobs. The panel shows each job's state, last run, and next run.
 
 - **Essential jobs** run every hour. They are always on, because AutoSurvey needs them (for example survey reminders and scheduled close).
-- **Optional jobs** run every day at 02:00 (for example log cleanup and expired draft cleanup). Use the **Run the optional jobs** switch to turn them off or on.
+- **Optional jobs** run every day at 02:00, in the time zone of the user who owns the job (for example log cleanup and expired draft cleanup). Use the **Run the optional jobs** switch to turn them off or on.
 
 <a id="reporting-drift-repair"></a>
 
@@ -527,7 +557,7 @@ Copies a support bundle with check states and org configuration. Use this when c
 Open the tab **Uninstall**. The **Uninstall Preparation** card readies the org for uninstalling the AutoSurvey package. Clicking **Prepare for Uninstall** removes every removable AutoSurvey permission set and permission set group assignment for **all users in the org**, then scans for uninstall blockers it cannot clear for you (such as a custom object of yours with a relationship field pointing at an AutoSurvey object) and lists them with instructions.
 
 <Warning>
-This action is destructive and org-wide: it revokes AutoSurvey access for every user, not just you. And uninstalling the package afterward permanently deletes all survey response data stored in the package's objects. Export responses first. The card shows how many submissions are affected, and **Open the export screen** takes you to the export. The button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
+This action is destructive and org-wide: it revokes AutoSurvey access for every user, not just you. And uninstalling the package afterward permanently deletes all survey response data stored in the package's objects. Export responses first. The card shows how many submissions are affected, and **Open the export screen** takes you to the export. An export needs the **AutoSurvey: Raw Response Access** permission. AutoSurvey refuses a CSV export above 10,000 responses. It refuses a ZIP export above 500 responses or 2,000 answer rows. The **Prepare for Uninstall** button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
 </Warning>
 
 The result reports what was removed, any profile-owned assignments Salesforce requires you to clear manually, and remaining blockers to clear by hand before the uninstall will run. **Ready** means no known blockers remain. It is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.

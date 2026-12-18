@@ -3,9 +3,9 @@ title: Survey Settings
 description: Every card and control on a survey's Settings tab, what each one changes, and when the change reaches a respondent.
 ---
 
-Open a survey and click the **Settings** tab. It shows these cards: **How it runs**, **Answers**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
+Open a survey and click the **Settings** tab. It shows these cards: **How it runs**, **Answers**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. The card **Responses** shows only while **Capacity rules** is on in Setup. The box **AI reads answers** is below the card **The questions sheet**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
 
-Everyone who can see the survey can read the settings. A card opens only for a person with deploy access. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
+Everyone who can see the survey can read the settings. A card opens only for a person who has deploy access and can also edit the survey. A person with the **AutoSurvey Operator** role can read the settings but cannot open a card. To open the card **Responses**, the person also needs the **Close Survey** custom permission. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
 
 ## When a change reaches a respondent
 
@@ -17,6 +17,7 @@ Everyone who can see the survey can read the settings. A card opens only for a p
 | **Data › Record data in questions** | At the next release. |
 | **Data › Answers written to records** | At the next release. |
 | **Responses** | At once. |
+| **Respondent self-service** | At once. |
 | **Data › Response object** | At once, when you confirm the switch. |
 | **Data › Description** | At once (authors only; respondents never see it). |
 | **The questions sheet** | At once. |
@@ -38,7 +39,11 @@ The settings that apply "at the next release" are copied onto the release when y
 | --- | --- |
 | **Strict validation** | **On**: a long-text answer must fit its length limit, and a person who picks "Other" must type what they mean before they can continue. **Off**: those two checks do not run. Everything else — required questions, number ranges, formats — is always checked. |
 | **Skip validation while testing** | While you test, you can skip questions and leave required ones empty. This applies to previews and test runs only. It never reaches a released survey: a respondent is always validated. |
+| **Respondents can clear an answer** | **On**: an optional question shows a **Clear** link, so the person can remove an answer. **Off**: no question shows the link. A required question never shows it. A question that sets its own **Clear answer** value in its Display properties keeps that value. |
 | **Identify the respondent** | **Off**: no registration step. **Optional**: a registration step (name and email) shows after the person finishes, and they can skip it. **Required**: the person must register before the first question. Registered responses show the person on the submission. **Optional** and **Required** promise the person a results report, so the survey needs a delivery date first: a scheduled close date or a report cadence, both set on the Send tab. |
+| **Answers** | **Named**: each answer shows who gave it. **Anonymous**: a finished response keeps no link to a person. This control shows while **Anonymous surveys** is on in Setup, or when the survey is already Anonymous. See [Anonymous answers](/anonymous-surveys). |
+| **Minimum group size** | Shows with **Anonymous**. Results show no group with fewer answers than this. The minimum is 5 and the maximum is 445. A survey with more questions can release a smaller group only. |
+| **Who can read raw answers** | Shows with **Anonymous**. Click it to list the profiles and permission sets that can read raw answers. |
 
 ## Responses
 
@@ -47,9 +52,11 @@ This card shows while **Capacity rules** is on in **AutoSurvey Setup**, **Featur
 | Control | What it does |
 | --- | --- |
 | **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
-| **One response per** | Limits the survey to one response for each value of the rule you pick. Some rules ask for an **Email address question** or a **Link value name**. |
+| **One response per** | Limits the survey to one response for each value of the rule you pick. Some rules ask for an **Email address question** or a **Link value name**. The choices are **No limit**, **Email address question** and **Link value**. The rule does not verify who responds. It skips a missing link value or a blank optional email. It does not check imported responses, or responses submitted before you set the rule. A link value name has at most 40 characters. |
 
 ## Respondent self-service
+
+The card has one switch, **Respondents can finish later and get a copy of their answers**. Turn it off for a survey that people take on a shared device. See [Let people finish later](/features/respondent-self-service).
 
 This card is off for every survey while **Respondent self-service** is off in **AutoSurvey Setup**, **Features**.
 
@@ -69,17 +76,23 @@ This card decides when a response is marked negative or positive, and lists the 
 | **Turn off… / Turn on…** | Turns the copy to the response object off or on for this survey. You confirm first. **Off**: new responses are not copied, a release does not create or update the object, and the "Response object needs repair" warning stops. Nothing is deleted. **On**: the response object setup creates or updates the object, its fields and its permission sets (now on a released survey, else at the next release), and new responses are copied. Responses saved while it was off are not copied. |
 | **Record data in questions** | A question can show a value from the record the survey is about, with a tag such as `%%record.Account.Name%%`. Only the fields listed here can be shown; a field a respondent must not see stays off this list. Applies at the next release. |
 | **Answers written to records** | When a survey is about a record (a Case, a Contact), an answer or a score can be written onto that record when the response is submitted. Click **Add mapping**, then pick the **Source** (**Answer** or **Score**), the **Question** or **Score**, the object it is **Written to**, and the **Field**. Only a field you can edit yourself can be chosen. Click **Save** in this section to keep the mappings. Applies at the next release. |
-| **Description** | An authors' note. It is shown in the survey list and the sheet monitor. It is not shown to respondents. |
+| **Description** | An authors' note of up to 1,000 characters. Click **Save description** to keep it. It is shown in the survey list and the sheet monitor. It is not shown to respondents. |
+
+While **Intake to Record** is on in Setup, this card also has **Create a record from each response**. See [Answers to records](/records).
 
 ## The questions sheet
 
 | Control | What it does |
 | --- | --- |
-| **Sheet** | The Google Sheet of this survey, with the time of the last copy to the sheet (for example **Last copied** and a time). Click the sheet's name to open it. **Change sheet…** points the survey at another sheet. |
+| **Sheet** | The Google Sheet of this survey, with the time of the last copy to the sheet (for example **Last copied** and a time) and the person who made it. **Not copied yet** shows when there is no copy. Click the sheet's name to open it. **Change sheet…** points the survey at another sheet. |
 | **Who has access** | **See who has access** lists the people the sheet is shared with, and their role. |
 | **Share with someone** | **Share the sheet…** shares the sheet with a person. Google may otherwise ask them for access when they open it; sharing here removes that step. Applies at once. |
 
 A survey with no questions sheet says so; its questions are edited on the Questions tab. **Connect a sheet…** connects one. The Google Sheet is an advanced option: the **Sheet** button in the survey header and the **Sheet** group in the survey's **⋯** menu hold the other sheet actions, such as **Copy to sheet…** and **Update from sheet…**.
+
+## AI reads answers
+
+The box **AI reads the answers of this survey** lets AI read the text answers of this survey. It is off by default. AI reads no answer until the card **AI reads answers** is also on in **Setup**, **Features**. To turn the box on, you need the permission set **AutoSurvey AI Reads Answers**. The switch in **Features** gives that set to the AutoSurvey admins. See [AI features](/admin/security-and-privacy#ai-features).
 
 ## Languages
 

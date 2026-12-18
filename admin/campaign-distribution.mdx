@@ -34,12 +34,14 @@ order:
 
 | Row | What you do |
 | --- | --- |
-| **1. Survey** | Pick the survey form to send. Each member gets a unique link to this form. |
+| **1. Survey** | Pick the survey form to send. The list shows released surveys only. Each member gets a unique link to this form. |
 | **2. Delivery** | Turn on delivery. It is a safety switch. It is off on every new campaign, and while it is off, every send from this campaign is refused. You can turn it off at any time to stop more sends. |
 | **Allow retakes** (in row 2) | Turn it on to let a person who completed the survey open the same link and answer again. |
 | **3. Survey link** | Check that the row says **Ready** and names your site. **Details** opens [Survey link details](#survey-link-details). |
 | **4. Email** | Click **Write email**. Write the subject and the body, pick the From address, and click **Save email**. See [Write the email](#write-the-email). |
 | **5. Test** | Click **Send test** to send the email to yourself first. See [Test the email and the link](#test-the-email-and-the-link). |
+
+The survey list and the two switches save your choice at once.
 
 Then add the people and send:
 
@@ -67,10 +69,10 @@ invitation link for the selected form) and the completions. Click **Show details
 | **Completed** | Members who finished the survey. |
 | **Abandoned** | Drafts whose invitation expired before completion (partial answers are kept). |
 
-**View reports** opens the survey reports. Member-level status is on the **Members** tab.
+**View reports** opens the Reports home page. Member-level status is on the **Members** tab.
 
 For an anonymous survey, the card does not show the status counts, because one completed survey could
-name the person.
+name the person. It also does not show the status or the personal link of a member.
 
 ## Survey link details
 
@@ -91,9 +93,11 @@ What happens:
 - One `Survey_Invitation__c` is created per eligible member, each with its own single-use token and a 14‑day expiration.
 - Members are **skipped** when they:
   - Have **no Contact or Lead** identity on the campaign member.
-  - Have **opted out of email** (`HasOptedOutOfEmail`).
+  - Have **opted out of email** (`HasOptedOutOfEmail`), unless the campaign also sends texts.
   - Already have an **active invitation for the same form from another campaign** (duplicate suppression).
-- Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working.
+- Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working. If a link expired before the member completed the survey, the member keeps the same link for 14 more days.
+- One generate or one send can reach at most 9,000 members. Split a larger campaign.
+- For a large campaign, AutoSurvey makes some of the links in the background. The summary says how many.
 
 After generation, a summary shows how many invitations were **created, reused, suppressed,** and **opt-out skipped**.
 
@@ -110,13 +114,13 @@ When a respondent opens their link and clicks **Start**, AutoSurvey:
 2. Creates or resumes a single submission and links it to the invitation.
 3. Stamps the first-opened time and tracks status as **In Progress → Completed**.
 
-The moment a member completes the survey, the Campaign's **Total Completed**, **Completion Rate**, and **Last Sync** rollups are recomputed automatically. A nightly sync acts as a backstop for anything that refresh misses, and also rolls each member's status, completion time, and latest invitation up to the **Campaign Member**.
+The moment a member completes the survey, the Campaign's **Total Completed**, **Completion Rate**, and **Last Sync At** rollups are recomputed automatically. A nightly sync acts as a backstop for anything that refresh misses, and also rolls each member's status, completion time, and latest invitation up to the **Campaign Member**.
 
 <Note>
   The completion figures **on this card are calculated live**, so they are correct the moment a
   response lands. The same figures on **list views, reports and the Campaign record page** come
   from cached rollup fields — these refresh automatically within moments of each completion, with
-  the nightly sync as a backstop for anything the automatic refresh misses. **Last Sync** tells
+  the nightly sync as a backstop for anything the automatic refresh misses. **Last Sync At** tells
   you when they were last refreshed; in the rare case the cached figures lag the card, they
   catch up no later than the next nightly run.
 </Note>
@@ -166,6 +170,7 @@ Before you send:
 
 - Rows 1 to 4 of the checklist are done.
 - Org deliverability is **All email**.
+- The domain of the From address has an active DKIM key. Without it, AutoSurvey refuses the send.
 - The subscription is active. If it is not, the card shows **Renew to send campaigns.**
 
 ### Write the email
@@ -188,7 +193,10 @@ send** and use the **Manual send** section:
 
 - **Send Emails (N)** sends to the members who are ready.
 - **Send later** and **Schedule send** send the email at the time you choose. The email goes out within
-  about one hour after that time. **Cancel scheduled send** stops it.
+  about one hour after that time. **Cancel scheduled send** stops it. **Send later** sends email only.
+  See [Schedule a survey email](/features/schedule-a-send).
+- The text options show here while text messages are set up and you have permission to send them. See
+  [Text messages](/text-messages).
 
 Delivery visibility:
 
@@ -200,6 +208,9 @@ Delivery visibility:
   - first opened timestamp
   - expiration timestamp
   - last send error
+- The delivery log shows the newest 5,000 survey links.
+- The **Audience** line counts the members who cannot get an email now, and gives the reason: need links,
+  already sent, completed, expired, opted out, no identity, suppressed or missing email.
 - Use the filters **All**, **Sent**, **Not sent**, **Errors**, **Bounce reported** and **Completed**.
 - Row actions:
   - **Resend invitation**
@@ -227,6 +238,10 @@ Tracking fields:
 Important caveats:
 
 - Salesforce daily/org email limits still apply.
+- AutoSurvey also has its own limit. By default, it sends at most 1,000 emails in one day for the org,
+  and keeps 100 of them for one-time access codes. The day starts at 00:00 UTC. AutoSurvey does not
+  send an email above the limit, and nothing sends it later by itself. Send to the campaign again the
+  next day. Members who already got the email are skipped.
 - Opted-out members are excluded from send eligibility.
 - A member with no link gets no email until the link is made.
 - Targeted resend still skips invitations that are completed, opted out,
@@ -269,4 +284,4 @@ For the full data-handling model, see [Security and Privacy](/admin/security-and
 | **No Experience sites listed / all "Not configured"** | The site must be **Active** (publish and activate it in Experience setup — use the **Open Experience setup** link by the Experience Site Domain field), and the guest user must have `AutoSurvey_Guest_Access` assigned. Newly created sites are inactive until you activate them. See [Setup Home → Public Survey Access](/admin/setup). |
 | **"Link configuration needs attention"** | Check the listed issues: confirm a form is selected, that it (or its survey) has both a survey code and form code, and that the survey base URL is configured in Setup. Click **Re-check** after fixing an issue. |
 | **Card not visible on the Campaign** | Confirm you are in the **AutoSurvey** app, open the **Survey Send** tab, and check that you have the **AutoSurvey Operator** or the **AutoSurvey Full Admin** permission set group. |
-| **Counts look stale** | Cached rollups refresh within moments of each completion; check **Last Sync** on the Campaign. If a refresh was missed, the nightly sync catches it up — allow one nightly cycle to elapse. |
+| **Counts look stale** | Cached rollups refresh within moments of each completion; check **Last Sync At** on the Campaign. If a refresh was missed, the nightly sync catches it up — allow one nightly cycle to elapse. |

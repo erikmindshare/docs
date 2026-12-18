@@ -32,10 +32,10 @@ If the app is not in the App Launcher, open the tab by its name in the App Launc
     Open the **Template Builder** tab. Click **New template**. Choose **Start blank**.
   </Step>
   <Step title="Name the template">
-    Enter the **Name of the template**, for example "Family Support Intake". Click **Make a blank Draft**. The builder opens. The template is a Draft.
+    Enter the **Name of the template**, for example "Family Support Intake". Click **Make a blank Draft**. The builder opens. The template is a Draft. The permission set **Document Request Author** lets a user do this.
   </Step>
   <Step title="Fill in the fields">
-    Enter a **Code**, for example "FSS_INTAKE". Set **Due after (days)** to 14. Click **Save**.
+    Open **Timing and code**. Enter a **Code**, for example "FSS_INTAKE". Set **Due after (days)** to 14. Click **Save**.
   </Step>
 </Steps>
 
@@ -57,7 +57,9 @@ For each field, see [Template item fields](/document-request/admin-setup#templat
 
 ## Make the template Active
 
-In the builder, click **Review readiness**. Click **Activate**. You need the **Activate Document Request Templates** permission. Only an Active template can be sent.
+In the builder, click **Review readiness**. Click **Activate**. You need the **Activate Document Request Templates** permission. The permission set **Document Request Template Publisher** gives it. Only an Active template can be sent.
+
+An Active template is read-only. To change it later, click **Copy to draft**, change the Draft, and activate the Draft.
 
 The panel does not ask for a template. It uses the Active template with the code `DR_INTAKE`. If no Active template has that code, it uses the only Active template. Keep one template Active, or give your main template the code `DR_INTAKE`.
 

@@ -21,6 +21,9 @@ admin turns them on.
 
 ## Turn on follow-ups for a question
 
+For follow-ups that the AI writes, also turn on **AI reads the answers of this survey** on the **Settings**
+tab of the survey. While it is off, the survey asks a question from your list or the standard question.
+
 Follow-ups are a setting of each text or long-text question. Open the survey, open the question, and find the group
 **Follow-up questions** in the display properties.
 
@@ -38,6 +41,11 @@ The other five properties apply only when **Ask follow-ups** is on.
 ## Limits
 
 - A follow-up question that you write has no `;` in it. Use a comma.
+- One response gets 3 follow-up questions at most.
+- An answer of 25 words or more gets no follow-up, unless the low-score rule applies. An answer such as "No" or
+  "Nothing" also gets none.
+- In an anonymous survey, the AI does not write follow-ups. The survey asks a question from your list or the
+  standard question. The same applies to a question that is marked as collecting personal data.
 - **Ask follow-ups** works only while **AI follow-up questions** is on in Setup.
 
 ## Related

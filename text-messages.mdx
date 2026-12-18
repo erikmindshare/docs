@@ -78,7 +78,7 @@ In **Text rules**:
 | --- | --- |
 | **Contact field that means texting is OK** and **Lead field that means texting is OK** | The consent fields. AutoSurvey sends no text until you choose a field. |
 | **Do not text people marked Do Not Call** | AutoSurvey skips a person who has Do Not Call set. |
-| **Sending window (respondent's local time)** | The hours when a text can go out. The default is `Mon-Sat 0900-2000;Sun 1200-2000`. Set the window that your own rules require. |
+| **Sending window (respondent's local time)** | The hours when a text can go out. The default is `Mon-Sat 0900-2000;Sun 1200-2000`. Set the window that your own rules require. Outside the window, a text waits until the window opens. If the survey link expires before that, AutoSurvey does not send the text. |
 | **When the respondent's time zone is unknown** | **Use the org time zone**, or hold the text until the window is open in Eastern, Central, Mountain and Pacific time. |
 | **Default phone country (US or CA)** | The country for a number that has no `+`. |
 | **Default channel rule for sends** | **Email only**, **Text only**, **Email, else text** or **Text, else email**. |
@@ -105,8 +105,12 @@ arrive in a few minutes, check two things:
 
 ## 5. Send a survey by text
 
-When you send a survey to people or to a campaign, the send asks **How should we reach each person?**
-The choice shows when a sender is set up and you hold **Send Text Invitations**.
+When you send a survey to people, the review step shows **Try channels in this order**. The order at the
+start is Email, WhatsApp, SMS. It shows only the channels that you can use. Click **Change order** to change
+it for this send.
+
+When you send a survey to a campaign, open **Link details and manual send** on the **Survey Send** card.
+The manual send asks **How should we reach each person?** The choice shows when a sender is set up and you hold **Send Text Invitations**.
 
 | Choice | Who gets what |
 | --- | --- |
@@ -118,11 +122,20 @@ The choice shows when a sender is set up and you hold **Send Text Invitations**.
 Before you send, the send shows the number of texts, the number of segments and the estimated cost. You
 also tick a box that says the people agreed to receive texts.
 
+These limits apply:
+
+- One text has 3 segments at most, unless your admin changed the limit. AutoSurvey does not send a longer text.
+- AutoSurvey sends 1,000 texts in one day at most, unless your admin changed the limit. The day starts at midnight UTC.
+- A send to people that uses a text channel takes 800 people at most.
+- The text of a campaign has 255 characters at most.
+
 ## Opt-outs
 
-A person who replies STOP gets no more survey texts. AutoSurvey also accepts STOPALL, UNSUBSCRIBE,
+A person who replies STOP gets no more survey texts in that channel. A reply of STOP to an SMS stops SMS
+only. A reply of STOPALL stops SMS and WhatsApp. AutoSurvey also accepts STOPALL, UNSUBSCRIBE,
 CANCEL, END, QUIT, REVOKE and OPTOUT. The tab **Text Opt-outs** lists the numbers. You can add a
-number there with **Add to the list**, or import a CSV file.
+number there with **Add to the list**, or import a CSV file. One file has 5,000 rows
+at most. The tab shows the newest 1,000 numbers.
 
 <Note>
 If you remove a number from the list, Twilio continues to block it. Only a START reply from the

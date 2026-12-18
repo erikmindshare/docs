@@ -126,13 +126,15 @@ Look for these things in the sample:
 ## Manage audiences and rounds in the app
 
 Open the survey, then the ⋯ menu, then **Manage audiences and rounds…**. The window has two views: **Audiences and rounds** and **Questions & forms**.
+The survey does not need a Google Sheet for this.
 
 <a id="the-audiences--rounds-view"></a>
 ### The Audiences and rounds view
 
 This view shows the audiences, the rounds and the grid.
 
-* **Add, rename and remove** audiences and rounds.
+* **Add, rename and remove** audiences and rounds. A name has 80 characters at most. It cannot have an
+  underscore or a vertical bar.
 * **Create** a form in an empty cell. The new form starts with the questions of an existing form.
   Then change its questions in the other view. **Create all** creates a form in every empty cell.
 * **Disable** a form to stop its public link. Its responses stay, and **Restore** starts the link
@@ -171,6 +173,9 @@ mode.
 On the **Config** tab, set `Has Audiences` or `Has Rounds` to `TRUE`. Sheets that AutoSurvey exports
 set these keys for you. In a workbook that you build by hand, you must add them yourself. Without
 them, **Update from sheet** ignores the matrix and builds a single form from the `Active` column.
+
+**Update from sheet** shows a change of `Has Audiences` or `Has Rounds`, but it does not apply the
+change to the survey. To change these two settings, use **Manage audiences and rounds…** in the survey's **⋯** menu.
 
 ### 1. The Audience Round Matrix tab
 

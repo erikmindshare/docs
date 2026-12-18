@@ -4,7 +4,7 @@ description: "What the Results tab shows, how to browse and export every respons
 ---
 
 AutoSurvey shows your responses in three places. The **Results** tab of a survey gives a summary.
-The **Responses** page lists every response, with filters, Insights and Export. The **Response
+The **Responses** page lists every response, with filters and Export. The **Response
 Viewer** shows one response, answer by answer.
 
 ## The Results tab
@@ -15,12 +15,15 @@ In the **Surveys** tab, open a survey and click **Results**. It is the tab after
 ### The top of the tab
 
 The top of the tab has a short summary line, a period list and **Refresh**. The period list offers
-**Last 30 days**, **Last 90 days**, months and **All time**. Click **Refresh** to read the numbers
+**Last 30 days**, **Last 90 days**, up to 24 months and **All time**. Click **Refresh** to read the numbers
 again. A second click on the **Results** tab does the same.
 
 The card **The numbers** shows **Finished**, **Low scores** and **Last response**.
 The list **The low scores** shows the low-scoring responses of the period, with **Respondent**, **Score** and
 **Response**. It has a **Follow-up settings** link.
+The card **Contact requests** shows the people who asked you to contact them. It shows only when a person asked.
+
+A user who can see only the counts sees no respondents and no answers on this tab.
 
 <a id="answers-so-far"></a>
 ### The lower tabs
@@ -29,10 +32,13 @@ Below the numbers are three tabs:
 
 * **Questions** lists every question in survey order, with how many responses answered it and a
   short summary. NPS shows **Promoters**, **Passives** and **Detractors**. A question that was
-  removed shows **Not in the survey now**.
+  removed shows **Not in the survey now**. A choice question with more than 7 options shows the top 4.
+  With fewer than 20 answers, a choice question shows counts. From 20 answers, it shows percentages.
+  A number question shows the average, the lowest and the highest value. A date question shows the
+  earliest and the latest date. A text question shows the newest answers, and **Read all** shows more.
 * **All responses** lists the responses. The filters are **Channel** and **Order** (**Newest first**,
-  **Oldest first** or **Lowest score first**). Use **Back** and **Next** to page.
-* **Trends** shows the trend view. It also compares the answers of groups: see [Compare answers between groups](/features/compare-answers-between-groups).
+  **Oldest first** or **Lowest score first**). Use **Back** and **Next** to page. Each page has 25 responses.
+* **Trends** shows **Responses over time**, **Where people stop** and **Compare by**. It also compares the answers of groups: see [Compare answers between groups](/features/compare-answers-between-groups).
 
 A masked answer shows "••••••", never its value. You need raw response access to read text answers
 here.
@@ -60,10 +66,11 @@ Use the releases list to see one release only. The default is **All releases**.
 ### Links to more detail
 
 * **View full results →** opens the **Responses** page for this survey.
-* **Analyze:** **Insights** opens the same page with Insights open. **Export** opens it with finished,
+* **Analyze:** **Insights** opens the **Trends** tab. **Export** opens the **Responses** page with finished,
   real responses chosen, so the file matches the number you saw. **CX Analytics** opens the CX
   Analytics page, filtered to this survey.
-* **Reports:** **Submissions** and **Answers** open the reports for this survey.
+* **Reports:** **Submissions** and **Answers** open the reports for this survey. These links
+  show only when you have raw response access and the reports are installed.
 
 ### When there are no responses
 
@@ -84,10 +91,10 @@ record on the response object". It has **Add the N response records**, **Details
 **Responses** tab in the app opens the same page for all surveys.
 
 * **Filters** — **Status** (**All**, **Draft**, **Submitted**, **Invalid**), **Data Quality**
-  (**All**, **Live**, **Excluded**, **Test**, **Ignored**, **AI Flagged**, with counts),
+  (**All**, **Live**, **Excluded**, **Test**, **Ignored**, **Flagged**, with counts),
   **Activity** (**All**, **Today**, **7d**, **30d**, **90d**) and **Search** by name or code.
-  **More filters** adds **Form**, **Audience**, **Round**, **Release**, **Responder Type**,
-  **Latest responses only** and **Show empty drafts**.
+  **More filters** adds **Form**, **Audience**, **Round**, **Release**, **Respondent Type**,
+  **Record created**, **Latest responses only** and **Show empty drafts**.
 * **Chips** — each active filter shows as a chip, for example "Release: v2". Click its **×** to
   remove it. **Reset** clears all filters.
 * **Saved view** — the page remembers your filters for the next time you open it. A link from the
@@ -96,9 +103,8 @@ record on the response object". It has **Add the N response records**, **Details
   is **25**, **50** or **100**.
 * **Dates** — **Last Saved** and **Submitted** show in your Salesforce time zone.
 
-**Insights** shows totals, completion, submissions over time, drop-off by screen, choice
-distribution, Net Promoter Score, numeric questions (count, average, min, max) and free-text
-responses for one question at a time. It shows when a survey is chosen.
+When a survey is chosen, **Results of this survey** opens the **Results** tab of the survey. The summary
+of each question and the trends are there.
 
 **Export** offers **Submission List (CSV)**, **Responses — Long Format (CSV)**, **Responses — Wide
 Format (CSV)**, **Question Codebook (CSV)**, **Picklist Options (CSV)** and **Analysis Package
@@ -121,8 +127,8 @@ The menu at the end of each row has:
 
 The Response Viewer shows one response, screen by screen.
 
-* The title is the survey name. Click it to open that survey on its **Results** tab. **All
-  responses** opens the **Responses** page for the survey.
+* The title is the survey name. Click it to open that survey on its **Results** tab. **Open
+  the Responses page** opens the **Responses** page for the survey.
 * **Data Quality**, **Delete** and **Print** are at the top right, with the same permissions as on
   the **Responses** page.
 * A masked answer is hidden. A person with the **Reveal Masked Answers** permission sees **Reveal

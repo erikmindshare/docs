@@ -9,16 +9,20 @@ This page tells an administrator how to set up Document Request in an org that h
 
 | Permission set | What it gives |
 | --- | --- |
-| **Participant Requests User** (`Participant_Request_Center_User`) | Read access to the Document Request objects and the Participant Request Center objects. The custom permissions to review, to send, to manage the client link, to share a receipt and to decide a change that the client asked for. Access to the Apex classes for the panel, the review screen, the text invitation action, the signing screen and the verify card. The Document Requests, Document Request Templates and Document Review Queue tabs. |
+| **Participant Requests User** (`Participant_Request_Center_User`) | Read access to the Document Request objects and the Participant Request Center objects. The custom permissions to review, to send, to manage the client link, to share a receipt and to decide a change that the client asked for. Access to the Apex classes for the panel, the review screen, the text invitation action, the signing screen and the verify card. The Document Requests, Document Request Templates and Document Review Queue tabs. The app **AutoSurvey - Document Requests**. |
 | `AutoSurvey_Admin` | Read-only access to the Document Request objects and fields, and access to the verify card (Check now). **No** access to the panel or the review screen. **No** Review, Send or Waive permission. |
 | `Super_User` | Same as `AutoSurvey_Admin`. |
+| **Document Request Author** | Create, change and delete Draft templates on the **Template Builder** tab. Copy a template to a new Draft. It does not let the user activate a template. |
+| **Document Request Template Publisher** | Activate and retire templates. |
 
 Rules to remember:
 
 - **Participant Requests User** gives no create, edit or delete on the objects. Staff change data only through the screens. The screens do the work in Apex.
-- `AutoSurvey_Admin` and `Super_User` do not give the Document Request screens. A user with only these permission sets sees this message on the panel and the review screen: "You need the Document Request permission sets to use Document Requests. Ask your admin to assign them."
+- `AutoSurvey_Admin` and `Super_User` do not give the Document Request screens. A user with only these permission sets sees this message on the review screen and in the review queue: "You need the Document Request permission sets to use Document Requests. Ask your admin to assign them."
 - An administrator who must work requests assigns **Participant Requests User** to themself, in **Setup → Users →** their user **→ Permission Set Assignments**.
 - Staff do not need `AutoSurvey_App_Access` for the Document Request panel when the AutoSurvey Contact Record Page is the org default for Contact. Do this step one time. See [The Contact page](#the-contact-page). If you do not set the org default, the panel shows only in the AutoSurvey app, and staff then also need `AutoSurvey_App_Access`.
+- When an admin turns on **Participant Request Center**, AutoSurvey gives **Document Request Author** and **Document Request Template Publisher** to the AutoSurvey admins. It does not give them **Participant Requests User**.
+- To create a request, a user also needs Edit on the Contact, Lead or Case record, and Read on the person and the email address of the person.
 - The six objects are: Document Request, Document Request Item, Document Request Attempt, Document Request Event, Document Request Template and Document Request Template Item.
 
 <Warning>
@@ -29,26 +33,39 @@ A request is Private. The holder of **Participant Requests User** sees the reque
 
 | Custom permission | What it allows |
 | --- | --- |
-| `Review_Document_Requests` | Accept, Reject, Resend, Cancel, Reassign reviewer. Also Waive for an **optional** item. |
+| `Review_Document_Requests` | Accept, Reject, Resend, Ask for it again, Cancel, Reassign reviewer. Also Waive for an **optional** item. |
 | `Send_Document_Requests` | Create a request from a template. Hand a request to the client on the same device. End a hand-off. To list templates, the user also needs Read on the template object. |
 | `Waive_Required_Items` | Waive a **required** item. A reason is required. |
+| `Participant_Grant_Manage` | Issue, copy, reissue and revoke the client link, and change its expiry date. The user also needs Edit on the record of the link. |
+| `Participant_Access_Recover` | Give the link to an email address that is not the email address of the person. An identity check note is required. |
+| `Participant_Receipt_Share` | Share a file with the person under **Shared receipts**. |
+| `Participant_Self_Service_Decide` | Approve or decline a change of contact details that the person asked for. |
+| `Activate_Document_Request_Templates` | Activate and retire templates. It is in **Document Request Template Publisher**. |
 | `Reminders_Live` | A break-glass gate for real reminder email. It ships in `AutoSurvey_Admin` and `Deploy_Admin`. |
 
 `Waive_Required_Items` is in **no** shipped permission set. To use it, create your own permission set and add this custom permission. The waive action for a required item does not check the Review permission. See [Limits](/document-request/known-gaps).
+
+`Participant_Access_Recover` is also in no shipped permission set. Add it to your own permission set for the staff who can check who a person is.
+
+To hand a request to the client on the same device, a user needs `Send_Document_Requests`, `Participant_Grant_Manage` and Edit on the record.
 
 ## Templates
 
 A template is a reusable list of items. Create templates on the **Template Builder** tab, in the app **AutoSurvey - Document Requests**. Click **New template**. Choose **Start from an example**, **Start blank** or **Copy one of my templates**. Add the items in the builder with **Add an item**. For a walk-through, see [Quick Start](/document-request/quick-start).
 
+**Review readiness** lists the problems that stop **Activate**. Examples: the template has no item, an agreement text is empty, or a text is still the example text.
+
+An Active or Retired template is read-only. To change it, use **Copy to draft**, change the Draft, and activate the Draft. **Retire** stops new sends. The requests that you sent before continue to work. You cannot undo a retire.
+
 ### Template fields
 
 | Field | Meaning |
 | --- | --- |
-| Name, Code | The name and a short code. |
+| Name, Code | The name (80 characters at most) and a short code (40 characters at most). **Code** is under **Timing and code**. |
 | Status | Draft, Active or Retired. **Only Active templates can be sent.** |
-| Message to the client | Text at the top of the client page. |
-| Due after (days) | Days from today to the default due date. The staff panel uses 14 if this is empty. |
-| Reminder First Delay Days, Reminder Repeat Days, Reminder Max | When reminders start, how often they repeat, and the most reminders. The service defaults are every 3 days and at most 5. |
+| Message to the client | Text at the top of the client page. 2,000 characters at most. |
+| Due after (days) | Days from today to the default due date. If this is empty or 0, the request is due 7 days after today. The largest value is 999. The field is under **Timing and code**. |
+| Reminder First Delay Days, Reminder Repeat Days, Reminder Max | When reminders start, how often they repeat, and the most reminders. The service defaults are every 3 days and at most 5. The builder does not show these three fields. |
 | Staff can complete it on a staff device | Lets staff hand the request to a client on the same device. Off by default. |
 
 AutoSurvey sends Document Request messages by email. It does not send text messages for Document Request.
@@ -57,17 +74,25 @@ AutoSurvey sends Document Request messages by email. It does not send text messa
 
 | Field | Meaning |
 | --- | --- |
-| Label the client sees, Instructions | What the client sees. Use **Move up** and **Move down** to change the order of the items. |
+| Label the client sees, Instructions | What the client sees. Use **Move up** and **Move down** to change the order of the items. The label has 120 characters at most. The instructions have 2,000 characters at most. |
 | Kind of item | File upload, Acknowledgment, Short form, Scored instrument or Signed document. |
 | Required | A required item must be accepted or waived (with the right permission). |
 | Review | Staff review or Accept without review. |
-| Form | The form for a Short form or Scored instrument item. |
-| Largest file (MB) | The size limit for a File upload item. The service limit still applies when it is smaller. |
-| Check preset, Photo check, When the check fails | The device check of a File upload item. **Photo check** is No photo check, Document photo, Card photo or Any image. A check on the client device gives advice only. |
-| Agreement text | The text of a Signed document item. |
-| Document code, Document version | Printed on the signed document. |
+| Form | The form for a Short form or Scored instrument item. The list shows only active forms. A template can use each form one time only. |
+| Largest file (MB) | The size limit for a File upload item. On the client page, one file can have 2.8 MB at most, also when this value is blank or higher. |
+| Check preset, Photo check, When the check fails | The device check of a File upload item. **Photo check** is No photo check, Document photo, Card photo or Any image. The check presets are Photo ID, Insurance card, Proof of address and Proof of income. A Signed document or Acknowledgment item can use the preset Signature check. **When the check fails** sets what the client can do. See [When the check fails](#when-the-check-fails). |
+| Agreement text | The text of a Signed document item. 32,000 characters at most. |
+| Document code, Document version | Printed on the signed document. The two are required for a Signed document item. One code and version can have only one text. When you change the text, change the version. |
 | Allow a person to sign for someone else | Lets a person sign for someone else. See the [Client Guide](/document-request/client-guide#sign-for-someone-else). |
-| Expires after (days from signing) | The renewal offset for an annual renewal. |
+| Expires after (days from signing) | The renewal offset for an annual renewal. From 1 to 9,999 days. |
+
+### When the check fails
+
+| Choice | What the client can do |
+| --- | --- |
+| **Advise: show tips, the client can send at once** | The page shows tips. The client can send the file. |
+| **Ask to retake, then offer staff review** | The client must try again. After 2 failed checks, the client can send the file for staff review. You can set 1 to 5. |
+| **Require a clear result: no override** | The client cannot send a file that fails the check. |
 
 ### Agreement text
 
@@ -76,11 +101,11 @@ The agreement text can use these tokens: `{{RecipientName}}`, `{{SignerName}}`, 
 The signed document is a PDF. The PDF font cannot print every character. If the agreement text has a character that the font cannot print:
 
 - A Draft template accepts the text.
-- The template **cannot become Active**, and a Signed Document item under an Active template **cannot be saved**, until you remove the character.
+- The template **cannot become Active** until you remove the character.
 
 ### Seed templates
 
-The seed adds five templates: Intake, Annual Renewal, Insurance Update, Program Enrollment and Service Agreement. All five have reminders at 2, 3 and 5, Email on, Allow Staff Device off, and expiry of 30 days. The seed needs deploy access to run.
+The seed adds five templates: Intake, Annual Renewal, Insurance Update, Program Enrollment and Service Agreement. All five have a first reminder after 2 days, a repeat after 3 days, at most 5 reminders, and **Staff can complete it on a staff device** off. The seed needs deploy access to run. The templates stay Draft if the user who runs the seed does not have `Activate_Document_Request_Templates`.
 
 ## The Experience site page
 
@@ -106,8 +131,8 @@ The guest user of the site has no object access to the Document Request objects.
 - A reminder pass sends reminders to open requests that are due. It uses the same live-sending gate as other AutoSurvey reminders.
 - **Gate off (default):** the pass writes a dry-run log row and a "Reminder Skipped" event. No email leaves the org.
 - **Gate on:** one email per pass for each request. Live sending needs **both** the `Reminders_Live` custom permission and the org setting `Reminders_Live_Sending_Enabled`.
-- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, Awaiting Review, No Email Address, Send Failed, Link Unavailable.
-- Resend restarts reminders that stopped for Link Expired or Link Unavailable.
+- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, Awaiting Review, No Email Address, Send Failed, Link Unavailable, Update Failed.
+- **Reissue link** and **Change expiry** restart reminders that stopped for Link Expired.
 
 The essential scheduled jobs run the reminder pass each hour and the renewal pass one time each day, at 06:00. The passes run only while **Participant Request Center** is on. See [Scheduled Jobs](/admin/setup#scheduled-jobs). No button runs the reminder pass.
 
@@ -149,7 +174,7 @@ AutoSurvey does not send text messages for Document Request. Your own SMS tool c
 
 1. In Salesforce Setup, open the template Flow **AutoSurvey: Text a Document Request Link (Template)**.
 2. Click **Save As** and save your copy. A template cannot run.
-3. In the copy, replace the placeholder element with the send action of your SMS tool. Activate the copy.
+3. In the copy, replace the element **PLUG IN YOUR SMS PROVIDER HERE** with the send action of your SMS tool. Activate the copy.
 4. Call the copy as a subflow, for example when a request becomes Open.
 
-The Flow gets the link, the mobile number and the message text from AutoSurvey. It gets no link when the request is not Open, when the link expired, when the recipient opted out or when there is no phone number. Your SMS tool is responsible for the delivery and the opt-out list.
+The Flow gets the link, the mobile number and the message text from AutoSurvey. It gets no link when the request is not Open, when the link expired, when the recipient opted out or when there is no phone number. It also gets no link when the user who runs the Flow cannot copy the link. The message text has 480 characters at most. While live sending is off in AutoSurvey, the Flow does not reach the send element. Your SMS tool is responsible for the delivery and the opt-out list.
