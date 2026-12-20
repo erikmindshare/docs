@@ -14,7 +14,7 @@ You need the **Participant Requests User** permission set. Your administrator gi
     Open the Contact, Lead or Case record, for example the Contact Jordan Rivera. Find the panel **Participant Request Center**.
   </Step>
   <Step title="Choose the scope">
-    If the person has an enrollment, the panel has a **Scope** list. Choose the enrollment, or **No enrollment**.
+    If the person has an enrollment, the panel has a **Scope** list. Choose the enrollment, for example a Case, or **No enrollment**. The list shows the 20 newest Cases at most. Each scope has its own link.
   </Step>
   <Step title="Start a request">
     Select **New request for this enrollment**.
@@ -39,16 +39,28 @@ If you turn **Add to the participant's request center** off, AutoSurvey creates 
 
 ## Manage the link
 
-One link opens all the requests of the person. The person confirms the access email with a code.
+One link opens all the requests of the person in one scope. The person confirms the access email with a code.
 
 | Button | What it does |
 | --- | --- |
 | **Issue link** | Makes the link and emails it. A blank **Access email** means the email address of the person. A blank **Expiry date** gives 180 days. |
 | **Copy link** | Copies the link. AutoSurvey records the copy with your name. |
-| **Reissue link** | Makes a new link and emails it. The old link stops at once. |
+| **Reissue link** | Makes a new link and emails it. The old link stops at once. The expiry date stays the same. If the link had expired, the new link works for 180 days. Pages that the person added but did not send are deleted. |
 | **Change expiry** | Sets a new end date. The last date is one year after the link was issued. |
-| **Change access email** | Sets a new email address for the link and the codes. Write how you checked who the person is in **Identity check note**. |
+| **Change access email** | Sets a new email address for the link and the codes. Write how you checked who the person is in **Identity check note** (100 characters at most). You need the `Participant_Access_Recover` permission. |
 | **Revoke link** | Stops the link at once. Choose a reason. |
+
+A link for a Case ends after the Case closes.
+
+**Access log (last 20 events)** shows the actions on the link. You can also use **Copy link** and **Open link** on the request record.
+
+## Share a receipt
+
+Use **Shared receipts** in the panel to give the person a file. Select **Share**. A file has 5.6 MB at most. One link has 20 shared receipts at most. The person enters a code before the download.
+
+## Decide a change of contact details
+
+When a person asks for a change that needs approval, the panel shows it under **Self-service updates waiting for approval**. Select **Approve** or **Decline**. To decline, write a reason of 1 to 255 characters. A request that nobody decides expires after 14 days.
 
 ## Hand the device to the client
 
@@ -60,7 +72,7 @@ Use this procedure when the client is in the office and uses your tablet.
 4. The client sends the items. Then the client gives the device back.
 5. Select **End hand-off**.
 
-The button shows only when the request is Open and its template has **Staff can complete it on a staff device** on. A hand-off ends after 30 minutes. Work that the client did in a hand-off shows "Staff device" as where it was captured.
+The button shows only when the request is Open and its template has **Staff can complete it on a staff device** on. You also need the permissions to send requests and to manage the link, and Edit on the record. A hand-off ends after 30 minutes. Work that the client did in a hand-off shows "Staff device" as where it was captured.
 
 ## Reminders
 
@@ -74,6 +86,7 @@ Open the request record. Each item that waits for review shows the attempt.
 
 1. Select **Preview file** to open the file in the Salesforce file preview. Select **Download file** to save a copy. A badge "Not malware-scanned" shows. The system does not scan files.
    - An image file shows on the card. If the image cannot load, the card says "This file cannot be shown as an image. It can be damaged or not an image. Download the file to check it."
+   - If the item has more than one page, select **Previous** and **Next** to see each page.
 2. For a signed document, wait until finalization is done. Before that, the screen says "Accept is possible when finalization is done (status: …)".
 3. Select **Accept**. The screen says "Item accepted".
 
@@ -86,7 +99,7 @@ Open the request record. Each item that waits for review shows the attempt.
 
 If you do not choose a reason, the screen says "Choose a reason before you send the item back."
 
-The client sees "Staff asked for a new one:" followed by the reason, and can send a replacement. For a rejected attempt, **Compare with the rejected attempt** shows the old and the new side by side.
+The client sees "Staff asked for a new one:" followed by the reason, and can send a replacement. AutoSurvey also emails the reason to the client. For a rejected attempt, **Compare with the rejected attempt** shows the old and the new side by side.
 
 ### Waive
 
@@ -95,7 +108,11 @@ Select **Waive** and then **Waive item**. The reason field says "Reason (require
 - Waiving an optional item needs the Review permission.
 - Waiving a required item needs the `Waive_Required_Items` permission. A reason is required.
 
-A request with a waived item ends with "All done. Thank you." on the client page.
+The client page shows a waived item as "No longer needed".
+
+### The client does not have the document
+
+The client can answer "I do not have this document" for a file item. The review screen shows the reason of the client. You can waive the item, or select **Ask for it again**. Write a reason of 2 to 255 characters. The client sees this reason.
 
 ## Upload a signed paper copy
 
@@ -123,30 +140,32 @@ You need the Review permission. The button is hidden for Cancelled or Complete r
 2. Enter a reason if you want. The system keeps the first 255 characters.
 3. Select **Yes, cancel request**, or **Keep request** to go back.
 
-The screen says "Request cancelled". Cancel works on a Draft or Open request. It stops the client link, ends any hand-off, and stops reminders. The system records "Request Cancelled".
+The screen says "Request cancelled". Cancel works on a Draft or Open request. It takes the request off the client page, ends any hand-off, and stops reminders. The link continues to open the other requests of the person. The system records "Request Cancelled".
 
 ## Verify a signed document
 
 The request record has a card **Signed documents** in the sidebar.
 
 - Select **Check now** to run the check. The check only reads. It does not change data.
-- The card shows "Chain intact", "Chain break found" or "No finalized documents yet".
+- The card shows "Chain intact", "Chain break found", "Audit trail break found", "Some files were not checked" or "No finalized documents yet".
 - If the chain is broken, the card names the first document with a break.
 - The table lists each attempt: finalization state, Document ID, file and previous check values, chain link and the stored-file check (Matches, Does not match, Missing, Not checked).
 - The check reads again up to 25 stored files. The other files show "Not checked".
 - For a failed finalization (or one that stays pending for a long time), **Re-run** makes the file again. You need the Review permission.
 
-The **Event trail** table lists each event: Type, Occurred at, Actor and Detail. The Detail shows readable "Key: value" text separated by " · ", and the text wraps inside the card. Point to a Detail cell to see the full text. The review screen shows "Event chain verified" or "Event chain broken at sequence N" for the audit trail. The device facts come from the browser and are not verified. See [Security & Privacy](/document-request/security-and-privacy).
+The **Event trail** table lists each event: Type, Occurred at, Actor and Detail. The Detail shows readable "Key: value" text separated by " · ", and the text wraps inside the card. Point to a Detail cell to see the full text. The review screen shows "Event chain intact" or "Event chain broken at sequence N" for the audit trail. The device facts come from the browser and are not verified. See [Security & Privacy](/document-request/security-and-privacy).
 
 ## The review queue
 
 Open the tab **Document Review Queue**.
 
-- Choose "Awaiting my review" or "Awaiting review - all".
+- In **List**, choose **Awaiting review** or **The person does not have it**.
+- In **Show**, choose "Awaiting my review" or "Awaiting review - all".
 - Each row can show "Overdue" and "Not malware-scanned".
 - Use **Open**, **Preview file**, **Accept**, **Reject** and **Reassign reviewer**.
 - The refresh button is "Reload the queue".
-- If the queue is empty, it says "No items wait for review." For your own scope, it also tells you to choose "Awaiting review - all".
+- The queue shows 200 items at most. The oldest items come first.
+- If the queue is empty, it says "No items wait for review." For your own scope, it says "No items wait for your review." and tells you to choose "Awaiting review - all".
 
 You can also use the list views on the Document Request Item object. See [Admin Setup](/document-request/admin-setup#list-views).
 

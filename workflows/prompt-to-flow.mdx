@@ -17,7 +17,7 @@ links start the other ways:
 | | |
 | --- | --- |
 | **Paste them in the box** | You have the questions already. Paste the list in the box. The AI keeps your wording and suggests the answer types |
-| **import a file** | Paste or upload a questions table, and the answer options if you have them. The button reads **Review my questions** |
+| **import a file** | An exact copy, with no AI. Paste or upload a questions table (CSV or JSON), and the answer options if you have them. The button reads **Review my questions** |
 | **bring a survey** | Copy an existing survey word for word — see [Import an Existing Survey](/workflows/import-an-existing-survey) |
 | **start from a sample** | Open a sample to see what it asks, then click **Use this sample** |
 | **Bulk start in Google Sheet (advanced)** | Under **Options**. Creates the survey first, with a blank sheet — see [Sheets to Survey](/workflows/sheets-to-flow) |
@@ -31,7 +31,7 @@ until you click **Create survey** there.
   a survey that has a Google Sheet. They show these ways: **Describe it**, **Answer a few
   questions**, **Paste your questions**, **Import CSV/JSON**, **Bring your survey** and **Edit in
   Google Sheet (advanced)**. On the **Questions** tab, **Start over with new questions…** in the
-  **⋯** menu of the toolbar opens the same ways. If the survey has questions, AutoSurvey asks
+  **⋯** menu of the toolbar opens the same ways. It shows only before the first release, for a survey with a Google Sheet. If the survey has questions, AutoSurvey asks
   before it replaces them.
 </Note>
 
@@ -59,8 +59,9 @@ long-text question. The choice lists are built as reusable [Option Sets](/concep
 
 ## The AI level
 
-Under **Options**, the button **AI:** and a tier name shows the AI tier this draft uses. It starts
-at your own tier. Click it to pick another tier that your org offers. Each tier lists its models.
+Under **Options**, **AI:** and a tier name shows the AI tier this draft uses. It starts
+at your own tier. If you have the **Choose AI Models** permission, click it to pick another tier that
+your org offers. Each tier lists its models.
 
 * **Custom** — shows only if you have the **Choose AI Models** permission. You pick the model for
   each step, for this survey only. The next survey starts from your tier again.
@@ -76,7 +77,9 @@ at your own tier. Click it to pick another tier that your org offers. Each tier 
 
 ## What happens to the result
 
-Click **Write my survey**. The AI usually takes under a minute. Then **Review your survey** opens.
+Click **Write my survey**. The AI usually takes under a minute. Some runs take up to 2 minutes. On
+the highest AI tier, with an Anthropic model, a draft that takes over 2 minutes finishes in the background.
+Then **Review your survey** opens.
 Nothing goes live because it was generated.
 
 On the Review screen:
@@ -95,10 +98,11 @@ On the Review screen:
   You can change the look later on the Design page.
 * **Written in:** names the language of the questions. **Change** lets you pick another.
 
-The description and the response object have defaults. You can change them later on the
-**Settings** tab.
+The description has a default. You can change it later on the **Settings** tab. The **Response object**
+name also has a default. You cannot change the name after you create the survey.
 
-Click **Create survey**. AutoSurvey creates the survey and opens its **Questions** tab. From there
+Click **Create survey**. AutoSurvey creates the survey and opens its **Questions** tab, in **Preview**. If the
+survey has a Google Sheet, AutoSurvey copies the questions to it in the background. From there
 it is an ordinary survey: edit, add and move questions on the Questions tab, then release it.
 
 <Tip>

@@ -33,7 +33,7 @@ To turn a rule on, choose **Mark negative responses** or **Mark positive respons
 
 Notes on the threshold:
 
-- Leave the threshold empty and only the band counts. An empty threshold never fires.
+- The threshold is a whole percent from 0 to 100. If you tick the average, you must enter it.
 - The negative signal is strictly below: a threshold of 40 does not fire at exactly 40.
 - The positive signal is strictly above: a threshold of 85 does not fire at exactly 85.
 - Choose **Do nothing** on a rule to turn it off: no mark and no follow-up.
@@ -58,19 +58,29 @@ AutoSurvey ships three follow-up Flows. Their names end in **(Template)** in Set
 | Flow | Starts when | What it does |
 | --- | --- | --- |
 | **AutoSurvey: Negative Feedback Recovery Case (Template)** | Is negative response is true, the survey is not about a Case, and the response has a contact. | Opens a Case for the contact and sends the contact's owner an in-app notification. |
-| **AutoSurvey: Negative Case Feedback Follow-Up (Template)** | Is negative response is true. | For a survey sent about a Case (the survey's record is a Case, or the invitation is related to one): adds a Task on that Case and notifies the Case owner. It does nothing when no Case is found, and it does not add a second Task while an open follow-up Task exists. |
-| **AutoSurvey: Promoter Review Request (Template)** | Is positive response is true and the response has a contact. | Creates a Task, emails the person a request for a public review, and notifies the contact's owner. |
+| **AutoSurvey: Negative Case Feedback Follow-Up (Template)** | Is negative response is true. | For a survey sent about a Case (the survey's record is a Case, or the invitation is related to one): adds a Task on that Case and notifies the Case owner. The Task goes to the Case owner. If a queue owns the Case, it goes to the person who created the Case. It does nothing when no Case is found, and it does not add a second Task while an open follow-up Task exists. |
+| **AutoSurvey: Promoter Review Request (Template)** | Is positive response is true and the response has a contact. | Creates a Task, emails the person a request for a public review, and notifies the contact's owner. It does nothing when the contact has no email address. |
+
+The Flows do not start for imported past responses.
 
 ### The Flows ship as templates
 
 All three Flows are installed **inactive** (in Draft). Nothing happens on a mark until an admin activates a copy:
 
-1. On the Settings card, find **Templates you can start from** and click **Set up**. The template opens in Flow Builder.
+For the two negative templates:
+
+1. On the Settings card, find **Templates you can start from** and click **Make a copy for this survey**. The copy acts only on the responses of this survey.
+2. Click **Open in Flow Builder**. Check who gets its email and its email text.
+3. Test it, then click **Activate**.
+
+For **AutoSurvey: Promoter Review Request (Template)**:
+
+1. Click **Set up**. The template opens in Flow Builder.
 2. Click **Save As** and save a new Flow.
 3. Check its start condition, its recipients and its email text.
 4. Test it, then click **Activate**.
 
-A Flow can act on the responses of any survey in the org. Before you make a copy, check the list **Active Flows on survey responses** for a copy that exists.
+A Flow that you save with **Save As** can act on the responses of any survey in the org. Before you make a copy, check the list **Active Flows on survey responses** for a copy that exists.
 
 Before you activate a copy of **AutoSurvey: Promoter Review Request (Template)**, replace the placeholder review link in its email with your own review page. The template ships with a placeholder link on purpose.
 
@@ -78,5 +88,5 @@ Before you activate a copy of **AutoSurvey: Promoter Review Request (Template)**
 
 ## Related
 
-- [Survey Settings](/admin/survey-settings) — the other four cards on the Settings tab.
+- [Survey Settings](/admin/survey-settings) — the other cards on the Settings tab.
 - [Data and Reporting](/concepts/data-and-reporting) — reporting on responses and their scores.

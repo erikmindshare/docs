@@ -9,7 +9,8 @@ Read these limits before you use Document Request with clients.
 
 - AutoSurvey does **not** scan files for malware. The review screens show "Not malware-scanned".
 - AutoSurvey does not use AI to read the files.
-- The file limit is never above 3.5 MB. The field **Largest file (MB)** of a template item can set a lower limit. It cannot set a higher one.
+- On the client page, one file can have 2.8 MB at most. A scan of a signed paper copy that staff add can have 3.5 MB at most. The field **Largest file (MB)** of a template item can set a lower limit. It cannot set a higher one.
+- A File upload item takes 5 pages at most.
 - The picture checks on the client device help the client to take a clear picture. They do not prove that a document is real.
 - If the photo check of an item is set to **Require a clear result: no override**, the client can send only a photo that passes the check. A PDF, or a photo that the page cannot check, goes through. Choose **Ask to retake, then offer staff review** if staff must be able to see a photo that fails.
 
@@ -22,14 +23,20 @@ Read these limits before you use Document Request with clients.
 
 - To waive a required item, a user needs `Waive_Required_Items`. The action does not check the Review permission. A user with only the waive permission can waive a required item. Give this permission only to people who can make that decision.
 - `Waive_Required_Items` is in no shipped permission set.
+- `Participant_Access_Recover` is in no shipped permission set. Without it, staff cannot change the access email of a link.
 
 ## Staff screens
 
 - The request center of a person shows 10 requests at most. Remove a request before you add another one.
+- The request center shows 105 items of one request at most.
+- The **Scope** list shows the 20 newest Cases of a person at most.
+- The review queue shows 200 items at most. It shows the oldest items first.
 - The Document Request panel shows in other apps (Sales, Service and your own apps) only after an administrator sets the AutoSurvey Contact Record Page as the org default for Contact. The package cannot do this at install. Until then, a user who has the Document Request permission sets but not `AutoSurvey_App_Access` sees no panel. See [Admin Setup: The Contact page](/document-request/admin-setup#the-contact-page).
 - The panel creates Open requests. It does not create a Draft request.
+- The panel does not let you choose a template or a due date, or write a message. These values come from the template.
+- The Template Builder does not show the reminder fields of a template.
 - An attempt has no record page of its own. Staff read the attempts on the review screen.
-- There is no screen to erase a person. An administrator or developer runs the erasure. See [Erasure](/document-request/security-and-privacy#erasure).
+- AutoSurvey has no screen of its own to erase a person. An administrator runs the erasure in a Flow. See [Erase the data of a person](/admin/erase-respondent-email).
 
 ## Client page
 

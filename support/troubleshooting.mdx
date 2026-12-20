@@ -15,8 +15,8 @@ AutoSurvey checks your survey **twice**, in two places, and they are not two run
 
 <Warning>
   **A green sidebar is not a promise that Update from sheet will succeed — and a sidebar error does not always
-  mean that Update from sheet would refuse.** Of the errors AutoSurvey can raise, 22 come only from the sidebar,
-  39 come only from Update from sheet, and just 5 are raised by both. Update from sheet sees things the sidebar
+  mean that Update from sheet would refuse.** Of the errors AutoSurvey can raise, most come only from Update from sheet,
+  some come only from the sidebar, and a few are raised by both. Update from sheet sees things the sidebar
   structurally cannot, like whether a screen is reachable or whether a Show If points forward in
   time. Always run **Update from sheet** before you consider a survey validated.
 </Warning>
@@ -133,20 +133,21 @@ Metric errors are the ones most likely to import cleanly and produce wrong numbe
   applies to **every** form containing that question.
 - `MULTIPLE_METRICS_NO_PRIMARY` *(advisory)* — no primary marked, so AutoSurvey picks one by
   fallback priority: NPS, then CSAT, then CES, then Rating. Mark one with `*` if that isn't what you
-  want.
+  want. A multi-select question gives no score, so it cannot be the primary metric.
 - `PRIMARY_REQUIRES_SCORED_METRIC` / `INVERSE_REQUIRES_SCORED_METRIC` — the marker needs a Metric
   Type on the question.
 - `INVALID_NPS_SCALE` — NPS is a fixed 0–10 scale. Leave Scale Min/Max blank.
 
 ## Everything else
 
-The complete list — all 66 errors, what each means, and which check raises it — is the
+The complete list — all 92 errors, what each means, and which check raises it — is the
 [Error Reference](/support/error-reference).
 
 In Salesforce, **Update from sheet** lists each error with its message, the tab, the row and the
 column, for example *Questions tab, row 5, column Display Type*. Each error has an **Error** pill and
 an **Open the sheet** link that takes you to it. **Apply** stays off until you fix the errors in the
-sheet. Then click **Read the sheet again**.
+sheet. Then click **Read the sheet again**. The review shows the message, not the error
+code, so find the message text in the Error Reference.
 
 If you're still stuck, [support@autosurvey.app](mailto:support@autosurvey.app). Send the error text
 itself, with the row it names.

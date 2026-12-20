@@ -7,8 +7,11 @@ description: "What releasing actually does, why your survey goes live before the
 Creating or importing a survey never makes it live. **Releasing** does — and it takes effect immediately.
 
 Open your survey from the **Surveys** tab. The survey header shows its state: **Draft** before the
-first release, then **vN · Accepting responses** (or **Not accepting responses**, **Paused** or
-**Closed**). When the draft has changes that are not live, the header shows a **Release** button. It
+first release, then **vN · Live**. It shows **Paused** when the release is not live, and **Live · public
+link paused** when only the public link is paused. It shows **Opens on** and a date before the open time.
+It shows **Done** after you stop accepting responses.
+
+When the draft has changes that are not live, the header shows a **Release** button. It
 reads **Release v1** before the first release, then **Release 1 change** or **Release N changes**.
 
 ## Step 1 — See what will change
@@ -20,7 +23,7 @@ does, in three groups:
 | --- | --- |
 | **For respondents** | What changes for respondents — for example questions and screens that are added, changed or removed |
 | **In the survey** | Changes to the survey's own settings |
-| **In Salesforce** | What the release changes in your org — for example *This release adds N answer fields*, or *No new answer fields needed* |
+| **In Salesforce** | What the release changes in your org — for example *Release adds N answer fields.*, or *No changes. No approval is necessary.* **View Salesforce changes** opens the full list |
 
 A survey with more than one form also shows **Forms in this release**, with each form's version now
 and after the release.
@@ -30,8 +33,8 @@ and after the release.
 
 <Tip>
   If the new-field count looks higher than you expect, check the Questions tab for accidental extra
-  rows before you release — each question row mints exactly one answer field, so stray rows
-  inflate the count. That number is the cheapest early warning the dialog gives you.
+  rows before you release — each new question adds an answer field, so stray rows
+  inflate the count. A question that allows Other adds one more field, for the Other text. That number is the cheapest early warning the dialog gives you.
 </Tip>
 
 ## Step 2 — The response object
@@ -41,9 +44,9 @@ reports: each completed survey creates a record on it, and each question gets an
 
 | What **In Salesforce** says | What happens |
 | --- | --- |
-| *This release creates the response object.* | Your first release creates it |
-| *No new answer fields needed.* | Nothing changes in the org |
-| *This release adds N answer fields.* | This release adds N fields |
+| *Release creates the … object, the response object of this survey.* | Your first release creates it |
+| *No changes. No approval is necessary.* | Nothing changes in the org |
+| *Release adds N answer fields.* | This release adds N fields |
 
 The **Data** card on the survey's **Settings** tab shows the response object. Its name is set when
 the survey is created and cannot change. You can turn the response object off and on there.
@@ -57,7 +60,7 @@ release makes. Then click
 The dialog then shows **Version N is released**, and a toast confirms it — on a first release:
 *The survey is accepting responses.* The success view lists the **Ways to reach respondents**: the
 internal link, the public link and email invitations, each with its next action. **Try version N**
-opens the live version and **Go to Send** opens the Send tab. **Close** closes the dialog. If the
+opens the live version and **Go to Send** opens the Send tab. **Done** closes the dialog. If the
 survey is closed, the release still happens and collection stays closed.
 
 <Note>
@@ -80,14 +83,16 @@ and starts provisioning again.
 
 ## Step 4 — Share it
 
-Go to the survey's **Send** tab. **Who can respond** says who can answer now, for example *Now:
-anyone with the public link can respond.* Before the first release it says *Nobody yet*.
+Go to the survey's **Send** tab. The line under **Share a link** shows the released version,
+for example *Released v2 · Accepting responses · No message is sent.* Before the first release, the tab
+says *Nobody yet. The survey has no released version.*
 
 The **Send** tab has two sections.
 
-In **Share a link**, the **Public link** row gives you the link: a **Copy link** button, a **QR
-code** menu with **Download PNG** and **Copy image**, and a **Start at** picklist that makes the
-link open at a chosen question. **Pause public link…** stops new visits through the link until you
+In **Share a link**, the **Public link** row is for people with no Salesforce login. Below the rows are the
+**Copy link** button and the **QR code** menu with **Download PNG** and **Copy image**. Open the row for
+the **Start at** picklist, which makes the link open at a chosen question. **Pause public link…** in
+the same row stops new visits through the link until you
 resume it. The **In-app** row has **Open in app** and **Copy internal link**, for people who sign in
 to Salesforce. The **Site members** row has **Set up member access**, **Copy link** and **Assign
 members…**.
@@ -124,8 +129,8 @@ before anything sends.
   permission.** Granting it to anyone else changes nothing — the check is on the scheduled job's
   running user. Without it the schedule still works and **Send now** still runs — but it only writes
   a dry-run record and emails nobody. The reminders line shows **Dry-run mode** whenever live
-  sending is off. If
-  reminders "aren't arriving", check that permission first. See
+  sending is off. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. If
+  reminders "aren't arriving", check the permission and this setting first. See
   [Installation & Permissions](/admin/installation-and-permissions).
 </Warning>
 
@@ -150,9 +155,9 @@ Whether a respondent who leaves mid-survey can pick up where they were depends o
 
 ## Verifying a release
 
-1. The survey header shows **vN · Accepting responses** with the new version number.
-2. **Release history** (in the survey's **⋯** menu, or the release-state menu) lists the new
-   version.
+1. The survey header shows **vN · Live** with the new version number.
+2. **History** (a tab of the survey, also in the survey's **⋯** menu and the release-state menu) lists
+   the new version.
 3. Open **Try it ▾** and pick **As yourself** or **As a guest on your site**. Test runs are not
    counted in results.
 4. For a real check, open the live link in a private window and submit one response.
@@ -164,12 +169,12 @@ Edit the questions or the design, or update from the sheet. On the **Questions**
 is not in the live release yet shows **New**, and a question that differs from it shows **Edited**.
 **Undo** on a row restores the released version of that question, and **Revert all changes… (N)**
 drops all draft changes. The header shows **Release N changes** again. Release when you are ready.
-Earlier versions stay in **Release history**.
+Earlier versions stay in **History**.
 
 ## Stopping collection
 
 **Stop accepting responses…** (in the release-state menu or the **⋯** menu) closes the survey. The
-header then shows **Closed**, and **Reopen collection…** opens it again. AutoSurvey does not retire a
+header then shows **Done**, and **Reopen collection…** opens it again. AutoSurvey does not retire a
 survey from the app; a closed survey can always reopen.
 
 <Note>

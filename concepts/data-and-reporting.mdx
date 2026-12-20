@@ -31,8 +31,8 @@ the app, the **response object**), so you pick the grain that suits the question
 Your answers are always saved in AutoSurvey. The Response Object is an extra copy for Salesforce
 reports. Each survey shows its state on **Settings** › **Data**, under **Response object**:
 
-* **On** — "Responses are also copied to" the object "for reports".
-* **Off** — "Responses are not copied to" the object. Use **Turn off…** if you do not report on it.
+* **On** — "Each response also gets a record on" the object.
+* **Off** — "New responses get no record on" the object. Use **Turn off…** if you do not report on it.
   Your answers stay saved, and the **Results** tab still shows them. If you turn it on again, new
   responses are copied; responses saved while it was off are not.
 
@@ -42,6 +42,7 @@ A copy can fail or wait. When it does:
 * The **Results** tab shows the item "Responses have no record on the response object". It lists each
   response that has no record, with the reason and a **Retry** button. **Add the N response
   records** adds them. **Details** shows the support code.
+* If the response object itself has a problem, the **Results** tab shows the button **Repair response object**.
 * A response that is only waiting says "You do not need to do anything."
 
 <Note>
@@ -53,7 +54,7 @@ A copy can fail or wait. When it does:
 
 ### Report types
 
-Five custom report types, so you can build your own without joining anything by hand:
+These custom report types ship, so you can build your own without joining anything by hand:
 
 | Report type | Grain |
 | --- | --- |
@@ -62,14 +63,20 @@ Five custom report types, so you can build your own without joining anything by 
 | **AutoSurvey CX Submissions (Scored)** | One row per submission with its stamped score, band, type, channel and program |
 | **Survey Invitations with Campaign and Form** | The distribution funnel, by invitation |
 | **Campaigns with Campaign Members and Survey Status** | Campaign funnel, with member survey rollups |
+| **Responses with Reviews** | One row per review seat, with its response |
+| **AutoSurvey Shield Events** | One row per response that Shield scored, with the decision, the risk score and the review status |
+| **AutoSurvey Shield Rewards** | One row per reward, with the status, the amount and the budget |
+| **Slot Booking attendance** | Attendance for appointments and cohorts, with the booking and the session |
 
 ### Reports and a dashboard
 
 | Folder | Contains |
 | --- | --- |
-| **AutoSurvey Survey Reports** | Completion by suite, submission status summary, answers in long format, campaign member status |
+| **AutoSurvey Survey Reports** | Completion by suite, submission status summary, answers in long format, campaign member status, approval summary by survey, and invitations with a bounce report |
 | **AutoSurvey CX Analytics** | Average NPS by channel, average NPS by month, NPS band distribution, and a detractor worklist — plus the **CX Analytics Overview** dashboard built on them |
 | **AutoSurvey Raw Response Reports** | Suite submissions and suite answers, at the individual-response level |
+| **AutoSurvey Shield Reports** | Shield decisions by form, events by form and day, the age of the hold queue, and rewards by budget, by status and by email |
+| **Program Slot Booking** | Slot attendance roster |
 
 <Warning>
   The **Raw Response Reports** folder is deliberately restricted. It shows individual, unaggregated

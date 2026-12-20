@@ -26,8 +26,9 @@ answers. The person sees each value and can change it.
 
 - The action fills text, number, true/false, single-choice and NPS questions. For a choice question, give
   the option value.
-- It refuses matrix, ranking, file, signature, multi-select, date, time, star and slider questions.
-- One call fills 50 questions at most.
+- It refuses matrix, ranking, file, signature, consent, multi-select, date, time, star and slider questions.
+- One call fills 50 questions at most. A text value has at most 5,000 characters.
+- It does not work for an anonymous survey.
 - It does not change a question that has a saved answer.
 - If one value is not valid, the action writes nothing.
 - For a Flow on a public site, give the guest profile access to the action. **AutoSurvey Guest Access**

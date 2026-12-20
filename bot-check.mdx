@@ -49,7 +49,7 @@ A policy holds the rules and the limits. Open **Shield Settings**.
    | Field | Meaning |
    | --- | --- |
    | **Monitor only** | On: Shield records each decision and blocks nothing. Off: Shield applies the decisions. |
-   | **Flag at** | The score at which Shield flags a response. |
+   | **Flag at** | The score at which Shield flags a response. **Flag at**, **Hold at** and **Block at** go from 1 to 100. |
    | **Hold at** | The score at which Shield holds a response for review. It must be more than **Flag at**. |
    | **Block at** | The score at which Shield blocks a response. It must be more than **Hold at**. |
    | **Challenge provider** | reCAPTCHA v2, reCAPTCHA v3 or Cloudflare Turnstile. |
@@ -57,7 +57,7 @@ A policy holds the rules and the limits. Open **Shield Settings**.
    | **Most runs per email per form** | The most responses from one email address for one form. |
    | **Most runs per email per day** | The most responses from one email address in one day. |
    | **Most runs per device per form** | The most responses from one device for one form. |
-   | **AI review** | **On**: Einstein reads the open-text answers and adds a risk score and a quality score. It needs **AI reads answers** on in Setup. It does not run until **Test Einstein** passes. |
+   | **AI review** | **On**: Einstein reads the open-text answers and adds a risk score and a quality score. It needs **AI reads answers** on in Setup and **AI reads the answers of this survey** on in the **Settings** tab of the survey. It does not run until **Test Einstein** passes. |
    | **Einstein may raise the decision to** | **Do not raise**, **Flag** or **Hold**. It needs **AI review** on. |
 
 3. In **Rules**, set **On**, **Weight** and **Hard** for each rule. The column **What it measures**
@@ -65,7 +65,7 @@ A policy holds the rules and the limits. Open **Shield Settings**.
    HONEYPOT_FILLED finds a bot that fills in a field that people cannot see.
 4. Click **Save policy**.
 
-To see what a change does before you rely on it, enter the **Replay days** and click **Replay these
+To see what a change does before you rely on it, enter the **Replay days** (1 to 365) and click **Replay these
 settings**. Shield shows the past decisions beside the decisions "With these settings".
 
 ### Protect a survey

@@ -20,26 +20,28 @@ A respondent who chose *Standing Desk* reads *"And what did you like most about 
 | Help text | ✅ |
 | Option labels | ✅ |
 | `DisplayText` rows | ✕ |
-| Welcome, completion and closed screens | ✕ |
+| Completion screen: headline, message and button label | ✅ |
+| Welcome and closed screens | ✕ |
 
 <Note>
-  `DisplayText` rows and the welcome, completion and closed screens accept formatted text, so they
-  do not support piping. Mixing a respondent's own words into formatted content is a security risk
-  we deliberately don't take.
+  `DisplayText` rows and the welcome and closed screens do not support piping. The import gives the
+  warning `PIPE_UNSUPPORTED_TARGET` for a token in a `DisplayText` row, and the survey removes the
+  token.
 
-  Help text can carry simple formatting, such as **bold** and *italic*, and it still supports
-  piping. A piped value in help text always shows as plain text. It can never add formatting or
+  Help text and the completion message can carry simple formatting, such as **bold** and *italic*, and
+  they still support piping. A piped value there always shows as plain text. It can never add formatting or
   markup to the page.
 </Note>
 
 ## The rules
 
 **Only earlier questions.** A pipe can reference a question the respondent has already reached. A
-reference to a later question, or to itself, is left on screen exactly as you typed it.
+reference to a later question, or to itself, stops the import and the release
+(`PIPE_FORWARD_REFERENCE` or `PIPE_SELF_REFERENCE`).
 
-**A mistake is visible, not silent.** If a token can't be resolved — a misspelled API name, a
-forward reference — the survey shows the raw `%%Token%%` rather than quietly rendering nothing. You
-will see it immediately in preview.
+**A mistake is visible, not silent.** A misspelled API name also stops the import
+(`PIPE_UNKNOWN_REFERENCE`). In preview, a token that can't be resolved shows as the raw `%%Token%%`
+rather than quietly rendering nothing. On the live completion screen, such a token is removed.
 
 **An unanswered question pipes as blank.** A token that resolves correctly but has no answer yet —
 skipped, or hidden by a Show If — collapses to nothing rather than showing an error.
@@ -84,7 +86,8 @@ Answers are shown the way a respondent would recognise them, not as stored:
 
 <Warning>
   **Some question types cannot be piped:** `Masked Text`, `Text Area (Rich)`, `FileUpload`,
-  `Signature` and `Matrix`. A token pointing at one of these is left on screen literally. Masked
+  `Signature` and `Matrix`. A token that points at one of these stops the import
+  (`PIPE_DENIED_SOURCE`). Masked
   Text is on that list deliberately — a masked answer must not be echoed back in plain text.
 </Warning>
 
@@ -96,14 +99,16 @@ You can also pipe a field from the Salesforce record a survey is about:
 How did we do resolving case %%record.CaseNumber%%?
 ```
 
-Related fields work too — `%%record.Owner.Name%%`.
+Related fields work too — `%%record.Owner.Name%%`. Write `record.` in lower case, and write the field
+name with the same capital letters as in the list of allowed fields.
 
 <Note>
   **You choose which fields a survey may show.** CRM merge fields are allowlisted per survey on the
   survey's **Settings** tab, in the **Data** card, under **Record data in questions**. They are
-  resolved on the server, and a change applies at the next release. A field you have not published is not available to the
-  survey, whatever the question text asks for — so an author cannot reach a field by guessing at its
-  name.
+  resolved on the server, and a change applies at the next release. A field that is not on the list stops the import
+  (`PIPE_RECORD_FIELD_NOT_ALLOWED`), whatever the question text asks for — so an author cannot reach a field by guessing at its
+  name. The first import of a new survey has no list, so it gives only the warning
+  `PIPE_RECORD_FIELD_UNCHECKED`. Add the field to the list before you release, or the release stops.
 </Note>
 
 ## A respondent can't create a pipe

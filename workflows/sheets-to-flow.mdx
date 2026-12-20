@@ -13,7 +13,8 @@ whole survey on one screen.
 
 ## Where the sheet comes from
 
-* **Create survey** can make a questions sheet for the new survey and copy the survey to it.
+* **Create survey** can make a questions sheet for the new survey and copy the survey to it. If AutoSurvey
+  cannot get a sheet, it creates the survey with no sheet. You can connect one later.
 * The start way **Bulk start in Google Sheet (advanced)** in **New Survey** creates the survey
   first, with a blank sheet. You name the Google accounts that can open it, comma-separated. Click
   **Create with a blank sheet**, then click **Open the sheet**.
@@ -37,7 +38,7 @@ questions sheet** shows the sheet, with **See who has access** and **Share the s
 
 ## The tabs
 
-AutoSurvey reads five tabs:
+AutoSurvey reads six tabs:
 
 | Tab | What it holds |
 | --- | --- |
@@ -46,6 +47,7 @@ AutoSurvey reads five tabs:
 | **Display Types** | The controls the `Display Type` dropdown offers, and their type-level defaults. A fresh workbook starts with a common subset of the [full list](/concepts/display-types) |
 | **Config** | Survey-level settings |
 | **Audience Round Matrix** | Optional. Which audiences get which rounds. [Matrix programs](/concepts/matrix-programs) |
+| **Translations** | Optional. The translated texts of the survey. **Copy to sheet** writes it. [Languages](/languages) |
 
 <Note>
   AutoSurvey reads only these tabs. It ignores any other tab in the workbook.
@@ -68,7 +70,7 @@ A few keys are yours:
 | --- | --- |
 | `Survey Title` | The survey's name |
 | `Response Object Api Name` | The Salesforce object responses are stored on |
-| `Has Audiences` / `Has Rounds` | Whether this survey runs as a [matrix program](/concepts/matrix-programs) |
+| `Has Audiences` / `Has Rounds` | Whether this survey runs as a [matrix program](/concepts/matrix-programs). **Update from sheet** does not change these two. Use **Manage audiences and rounds…** in the survey's **⋯** menu |
 | `Auto Fix Validation` | Whether the sidebar may apply its own fixes |
 
 ## The loop
@@ -108,8 +110,14 @@ sheet holds the present survey.
   If the survey has changes that are not in the sheet, **Update from sheet** can show **Keep the
   survey version** and **Use the sheet version** for a value. **Copy to sheet** asks before it
   overwrites a sheet that holds edits that are not in the survey: click **Overwrite the sheet** to
-  continue.
+  continue, or click **Update from sheet first** to keep the edits.
 </Note>
+
+## Limits
+
+* A survey can have up to **400** questions and **6,000** question placements. A question on 3 forms is 3
+  placements.
+* One **Apply** takes up to **1,000** translations. Tick fewer, apply them, then apply the rest.
 
 ## Updating never goes live
 

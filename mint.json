@@ -123,6 +123,7 @@
         "admin/installation-and-permissions",
         "admin/objects-permissions-layouts",
         "admin/security-and-privacy",
+        "admin/erase-respondent-email",
         "features/platform-licenses",
         "features/own-ai-key",
         "features/workspace-environments",

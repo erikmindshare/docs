@@ -41,7 +41,7 @@ Click **Customer Satisfaction (demo)** in the list on the left.
   <img src="/images/quickstart/02-seeded-survey.png" alt="The AutoSurvey Surveys tab with Coffee CSAT (tone demo) and Customer Satisfaction (demo) in the survey list, 2 surveys below the list, and a Select a survey panel on the right." />
 </Frame>
 
-The survey opens with its name, **v1 · Accepting responses**, and **Public link active** in the
+The survey opens with its name, **v1 · Live**, and **Public link active** in the
 header. Below the header are six tabs: **Questions**, **Design**, **Send**, **Results**,
 **Settings** and **History**.
 
@@ -58,7 +58,8 @@ app.
   <img src="/images/quickstart/03-preview.png" alt="The Questions tab in Preview, showing screen 1 of 4 of Customer Satisfaction (demo) with five answer choices." />
 </Frame>
 
-Then open the **Send** tab. In **Share a link**, the **Public link** row shows **Active**.
+Then open the **Send** tab. In **Share a link**, the **Public link** row shows **Active**. Before
+the first visit it shows **Waiting for the first visitor**, and the link works.
 Anyone with this link can answer, with no sign-in. Click **Copy link** to copy it, or click
 **QR code** for a QR code.
 
@@ -162,13 +163,14 @@ Check three fields at the top:
 | --- | --- |
 | **Title** | The survey name. You can rename it later. |
 | **Workspace** | Where the survey goes. You can move it later. |
-| **Survey ID** | Part of the public link — the hint shows how your link ends. It cannot change after you create the survey. |
+| **Survey ID** | Part of the public link — the hint shows how your link ends. Click **Change** to edit it: capital letters, digits and _ only, up to 40 characters. It cannot change after you create the survey. |
 
 Below them, **Look** names the theme and the palette that AutoSurvey chose. Click **Change** to pick
-others. You can change the look any time on the **Design** tab. The description and the response
-object have defaults. You can change them later on the **Settings** tab.
+others. You can change the look any time on the **Design** tab. The description has a default. You
+can change it later on the **Settings** tab. The **Response object** is the Salesforce object that gets one
+record for each response. Its name has a default. You cannot change the name after you create the survey.
 
-Click **Create survey**. The survey opens on its **Questions** tab.
+Click **Create survey**. The survey opens on its **Questions** tab, in **Preview**.
 
 ### Change one thing, and try it
 
@@ -203,8 +205,8 @@ survey is live immediately, and its public link goes live with it. The dialog th
 
 ### Answer your own survey
 
-Open the **Send** tab. In **Share a link**, the **Public link** row has a **Copy link** button and
-a **QR code** button. If the row says **Not set up**, click **Set up…** and follow the steps.
+Open the **Send** tab. In **Share a link**, the **Copy link** and **QR code** buttons are below the
+rows. If the **Public link** row says **Not set up**, click **Set up…** and follow the steps.
 
 <Warning>
   **Open it in a private window.** A link from inside Salesforce (In-app, or **Try it ▾ → As
