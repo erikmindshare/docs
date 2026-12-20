@@ -195,19 +195,27 @@ admin turns it on. AutoSurvey does not send answers over its own connection to O
 or with your own AI key. It accepts only an Einstein model for answers. The answers go through
 Salesforce's Einstein Trust Layer. An Einstein model can be hosted by Salesforce or by an external
 partner, for example OpenAI or Anthropic. Your admin chooses the model. Each feature also needs the box
-**AI reads the answers of this survey** on, on the **Settings** tab of the survey. The box is off by default.
+**AI reads the answers of this survey** on, on the **Settings** tab of the survey. The box is off by default. A form in a Document Request is
+also a survey, so these rules apply to its answers too. No answer of a survey with an Anonymous release
+is sent.
 
 | Feature | When it sends | What it sends |
 | --- | --- | --- |
 | **AI reads answers** (translation of text answers) | Only while the switch **AI reads answers** is on. The default is off. AutoSurvey reads the switch again at each send. | The text answers to translate. |
 | **AI follow-up questions** | Only while **AI follow-up questions** and **AI reads answers** are both on. The default is off. | The survey question, the answer of the person, and the goal that the survey owner wrote. |
 | **Fraud & Quality Shield** AI review | Only when a Shield policy has AI review on and **AI reads answers** is on. The default is off. An hourly job sends the reviews. | The open-text answers of a response that the Shield reviews. |
-| **AI themes** of text answers | Only while **AI reads answers** is on and **AI reads the answers of this survey** is on for the survey. The default is off. A person starts it, or turns on **Theme new answers every hour** for a question. | The survey question, its text answers and the themes of the question. |
+| **AI themes** of text answers | Only while **AI reads answers** is on and **AI reads the answers of this survey** is on for the survey. The default is off. A person starts it, or turns on **Theme new answers every hour** for a question. | The survey question, a sample of its text answers, the score group of each of those responses (negative, middle, positive or none), and the names and descriptions of the current themes. |
 
 Before AutoSurvey sends an answer, it hides email addresses and looks for numbers with 8 or more digits
 to hide. Names, dates, short phone numbers and other personal details can still go to Einstein.
 
-Analytics ("Insights") and export run inside your org with no AI. In
+If a question collects personal data, turn on **Collects personal data** for that question. All four
+features then leave out the answers to it. A mark on any version of the question counts for all its
+versions, and also for answers that people gave before you set the mark. The mark does not remove
+what Einstein received before that, or themes that are already saved. A person can also type personal
+data in the answer to a question with no mark, and that answer can be sent.
+
+Export and all other analytics ("Insights") run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey
 uses our managed key and meters token usage through the AutoSurvey server.
 
