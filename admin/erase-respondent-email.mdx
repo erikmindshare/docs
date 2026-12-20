@@ -87,6 +87,7 @@ For `QUEUED`, look at **Status** on the AutoSurvey Job record:
 | `QUEUED` | Jobs erase the rest. Look at **Apex Jobs** in Salesforce Setup. Run the action again for the address if the last of these jobs failed or was aborted, or if **Log History** has a warning `ERASURE_WINDOW_NOT_QUEUED`. |
 | `RUN AGAIN` | Records are left, and no job does the work. Run the action again for the address. |
 | `INCOMPLETE` | The action could not remove some items, for example a file. The sentence, or a Partial AutoSurvey Job record, names them. Do what the sentence says. |
+| `NOT CHECKED` | The action did not search the answer options that a Flow saved. See [Limits](#limits). If no Flow of your org uses **AutoSurvey: Set Record Answer Options** with email addresses, do nothing. |
 
 **Note** can also hold other sentences, for example about the Recycle Bin. Do what each sentence says.
 
@@ -118,6 +119,7 @@ Use the counts only when **Outcome** is `ERASED`. They are the counts of this ru
 
 - One run erases 5 addresses at most. It can erase fewer when the addresses have many records. The other addresses get `REFUSED`. Run the action again for them.
 - Salesforce can put many interviews of one Flow in the same run. The limit applies to that run.
+- A Flow can set the answer options of a question with **AutoSurvey: Set Record Answer Options**. If an option holds an email address, that address can stay in the saved options of another person's response. The erasure does not find it there. Check those responses by hand, or do not use email addresses as options.
 
 ## Related pages
 
