@@ -3,7 +3,7 @@ title: Survey Settings
 description: Every card and control on a survey's Settings tab, what each one changes, and when the change reaches a respondent.
 ---
 
-Open a survey and click the **Settings** tab. It shows these cards: **How it runs**, **Answers**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. The card **Responses** shows only while **Capacity rules** is on in Setup. The box **AI reads answers** is below the card **The questions sheet**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
+Open a survey and click the **Settings** tab. It shows these cards: **How it runs**, **Answers**, **Self-registrations**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. The card **Responses** shows only while **Capacity rules** is on in Setup. The box **AI reads answers** is below the card **The questions sheet**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
 
 Everyone who can see the survey can read the settings. A card opens only for a person who has deploy access and can also edit the survey. A person with the **AutoSurvey Operator** role can read the settings but cannot open a card. To open the card **Responses**, the person also needs the **Close Survey** custom permission. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
 
@@ -16,6 +16,7 @@ Everyone who can see the survey can read the settings. A card opens only for a p
 | **Scoring & alerts** | At the next release. |
 | **Data › Record data in questions** | At the next release. |
 | **Data › Answers written to records** | At the next release. |
+| **Self-registrations** | At once. |
 | **Responses** | At once. |
 | **Respondent self-service** | At once. |
 | **Data › Response object** | At once, when you confirm the switch. |
@@ -40,10 +41,51 @@ The settings that apply "at the next release" are copied onto the release when y
 | **Strict validation** | **On**: a long-text answer must fit its length limit, and a person who picks "Other" must type what they mean before they can continue. **Off**: those two checks do not run. Everything else — required questions, number ranges, formats — is always checked. |
 | **Skip validation while testing** | While you test, you can skip questions and leave required ones empty. This applies to previews and test runs only. It never reaches a released survey: a respondent is always validated. |
 | **Respondents can clear an answer** | **On**: an optional question shows a **Clear** link, so the person can remove an answer. **Off**: no question shows the link. A required question never shows it. A question that sets its own **Clear answer** value in its Display properties keeps that value. |
-| **Identify the respondent** | **Off**: no registration step. **Optional**: a registration step (name and email) shows after the person finishes, and they can skip it. **Required**: the person must register before the first question. Registered responses show the person on the submission. **Optional** and **Required** promise the person a results report, so the survey needs a delivery date first: a scheduled close date or a report cadence, both set on the Send tab. |
+| **Identify the respondent** | **Off**: no registration step. **Optional**: a registration step (email address) shows after the person finishes, and they can skip it. **Required**: the person must register before the first question. Registered responses show the person on the submission. **Optional** and **Required** promise the person a results report, so the survey needs a delivery date first: a scheduled close date or a report cadence, both set on the Send tab. |
 | **Answers** | **Named**: each answer shows who gave it. **Anonymous**: a finished response keeps no link to a person. This control shows while **Anonymous surveys** is on in Setup, or when the survey is already Anonymous. See [Anonymous answers](/anonymous-surveys). |
 | **Minimum group size** | Shows with **Anonymous**. Results show no group with fewer answers than this. The minimum is 5 and the maximum is 445. A survey with more questions can release a smaller group only. |
 | **Who can read raw answers** | Shows with **Anonymous**. Click it to list the profiles and permission sets that can read raw answers. |
+
+## Self-registrations
+
+People who register on a public survey can be new to you. This card decides if AutoSurvey creates a Lead or a Contact for them. The card starts with **Nothing**, so a registration creates no record until you change it.
+
+<Frame caption="The open card. Nothing is the first choice. The note shows because Identify the respondent is Off on this survey.">
+  <img src="/images/survey-settings/01-self-registrations.png" alt="The Self-registrations card, open. A note says that Identify the respondent is Off in the Answers card. Below it are the buttons Nothing, Lead and Contact, with Nothing selected, a help text, and the buttons Cancel and Save." />
+</Frame>
+
+### Create a Lead or a Contact
+
+1. On the **Answers** card, set **Identify the respondent** to **Optional** or **Required**. Click **Save**, then release the survey.
+2. Click the **Self-registrations** card.
+3. Under **Create a Lead or Contact from a self-registration**, click **Lead** or **Contact**.
+4. If you click **Contact**, choose the **Account for new Contacts**. AutoSurvey puts each new Contact on this Account.
+5. Click **Save**. The choice applies at once.
+
+### What happens when a person registers
+
+The person registers to link their response, then confirms their email address with the link in the email. AutoSurvey then looks for that email address, first in your Contacts and then in your unconverted Leads.
+
+| What AutoSurvey finds | What it does |
+| --- | --- |
+| One person | It links the registration to that person. It does this with each choice, also with **Nothing**. |
+| More than one person | It creates no record and links no person. |
+| Nobody, and the choice is **Nothing** | It creates no record. |
+| Nobody, and the choice is **Lead** | It creates a Lead with the email address, the last name "Survey Respondent", the company "Unknown" and the consent that the person gave. |
+| Nobody, and the choice is **Contact** | It creates a Contact on the Account that you chose, with the email address, the last name "Survey Respondent" and the consent that the person gave. |
+
+- The same choice must be in effect when the person registers and when the person confirms the email address. If you change the choice between these two times, AutoSurvey creates no record.
+- A test run creates no Lead and no Contact.
+- Your duplicate rules apply. If a rule blocks the new record, AutoSurvey creates no record.
+- If the Account is deleted, the card says that no Account is set. AutoSurvey creates no Contact until you choose a different Account.
+
+<Warning>
+When registration is on, each person who can open the public link can register. A survey on a public page can create records for people that you do not know.
+</Warning>
+
+### The note about Identify the respondent
+
+The open card shows a note when **Identify the respondent** is **Off**. A release that you make with **Off** does not let people register. Change it on the **Answers** card, then release the survey.
 
 ## Responses
 
