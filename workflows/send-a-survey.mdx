@@ -110,8 +110,9 @@ A Salesforce admin adds the value one time:
 ### In-app
 
 The **In-app** row is for people in your Salesforce org. They take the survey inside the app.
-The count reads, for example, *3 with access*: the people who hold the permission set of the
-survey. Releasing gives that access to the person who releases.
+The count reads, for example, *3 assigned*: the active people in your org who have an assignment to
+the survey in **Manage assignments**. Releasing gives the person who releases access to the survey,
+but that person has no assignment, so the count does not include them.
 
 **Assign in-app…** gives access to the people you choose. It sends no email: the survey shows in
 their Salesforce app. **Open in app** opens the survey. Open the row for **Copy internal link** and
@@ -211,7 +212,7 @@ tab.
 Below it, three tabs list the detail:
 
 * **Sends** — each send, with its channel, people, status and cost.
-* **Respondents** — each person, with the channel and the status. People who only have in-app access are
+* **Respondents** — each person, with the channel and the status. People who are assigned in-app are
   not in this list. The **In-app** row counts them.
 * **Registrations** — people who registered through the public link.
 
