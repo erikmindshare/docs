@@ -14,7 +14,7 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 ## What the action removes
 
 - **Registrations:** the email address and the links to the person.
-- **Invitations:** the email address, the phone number and the links to the person.
+- **Invitations:** the email address, the phone number and the links to the person. The invitation link stops at once. The email send records lose the address.
 - **Responses:** the identity of the respondent. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records.
 - **Earlier copies of answers:** the email address in review copies, and response PDFs that can hold it.
 - **Response reviews:** the comment, the note, the request message and the copy of the earlier answers. The review record stays.
@@ -23,7 +23,8 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 - **Text messages:** the action deletes the text messages and the send attempts.
 - **Document requests:** the action deletes the requests of the person, with their items and files.
 - **Reminder log:** the email address. The log row stays.
-- **Shield events:** the data about the browser and the text that AI wrote about the response. The event stays.
+- **Shield events:** the data about the browser, the hashes of the email, the browser key and the answers, and the text that AI wrote about the response. The reason that a reviewer typed is also removed. The event stays.
+- **Rewards:** the email addresses, the notes of the reward history, and the links to the person and the response. The reward stays with its amounts and dates, for the tax record.
 
 After the erasure, the person can answer a one-response survey again.
 
@@ -35,6 +36,9 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 - **The Contact or Lead record,** with its Email field.
 - **The phone consent record** of a phone number, and its history.
 - **Rows that wait.** A text message or a reward with a send in progress stays. So does a text reply that waits for review. Run the action again after they finish.
+- **AI results that quote an answer.** A saved Text Insight result or a theme description can quote an answer that the action blanked. **Note** tells you about them with a sentence that starts with `INCOMPLETE`. Delete these **Survey Text Insight** records by hand. Empty the **Description** field of these **Survey Theme** records.
+- **Answer options that a Flow saved.** A Flow of your org can save an email address in the answer options of the response of a different person. The action does not search these options. Check those responses by hand.
+- **The invitation status.** A completed invitation stays **Completed**. Its **Completed At** time can still match the time of a response.
 
 ## Who can run the action
 
@@ -43,7 +47,7 @@ The user who runs the Flow must meet both conditions:
 - The user is an internal Salesforce user.
 - The user has the **Delete Submission** custom permission. The permission set **AutoSurvey Support Permissions** (API name `Super_User`) includes it. You can also add it to your own permission set.
 
-If the Flow stops because the user has no access to the Apex class `AutoSurvey_EraseRespondentEmail`, add the class to a permission set of the user.
+No AutoSurvey permission set gives access to the Apex class `AutoSurvey_EraseRespondentEmail`. If the Flow stops because the user has no access to this class, add the class to a permission set of the user.
 
 The action refuses a site guest user, an Experience Cloud user, the Automated Process user and a scheduled job.
 
@@ -73,6 +77,7 @@ Read **Outcome** first, then **Message** and **Note**.
 
 For `QUEUED`, look at **Status** on the AutoSurvey Job record:
 
+- `Pending` or `Running`: the job still runs. Look again later.
 - `Success`: the erasure is complete.
 - `Partial`: the erasure is not complete. **Error Summary** says what stays, and if a new run helps.
 
@@ -84,9 +89,10 @@ For `QUEUED`, look at **Status** on the AutoSurvey Job record:
 
 | Note starts a sentence with | What to do |
 | --- | --- |
-| `QUEUED` | Jobs erase the rest. Look at **Apex Jobs** in Salesforce Setup. Run the action again for the address if the last of these jobs failed or was aborted, or if **Log History** has a warning `ERASURE_WINDOW_NOT_QUEUED`. |
+| `QUEUED` | Jobs erase the rest. A failed job runs again one time. Look at **Apex Jobs** in Salesforce Setup. Run the action again for the address if the last of these jobs failed or was aborted. Also run it again if a `Partial` AutoSurvey Job has an **Error Summary** that starts with `INCOMPLETE`, or if **Log History** has a warning `ERASURE_WINDOW_NOT_QUEUED`. |
 | `RUN AGAIN` | Records are left, and no job does the work. Run the action again for the address. |
 | `INCOMPLETE` | The action could not remove some items, for example a file. The sentence, or a Partial AutoSurvey Job record, names them. Do what the sentence says. |
+| `NOT CHECKED` | The action cannot search answer options that a Flow of your org saved. If a Flow saves email addresses as answer options, check those responses by hand. |
 
 **Note** can also hold other sentences, for example about the Recycle Bin. Do what each sentence says.
 
@@ -118,6 +124,19 @@ Use the counts only when **Outcome** is `ERASED`. They are the counts of this ru
 
 - One run erases 5 addresses at most. It can erase fewer when the addresses have many records. The other addresses get `REFUSED`. Run the action again for them.
 - Salesforce can put many interviews of one Flow in the same run. The limit applies to that run.
+
+## Erase a phone number
+
+The Flow action **AutoSurvey: Erase Text Phone** removes a mobile number from AutoSurvey invitations. It deletes the text messages and the send attempts of that number. In Flow Builder, the action is in the **AutoSurvey** category.
+
+The user who runs the Flow must meet the same two conditions as for **AutoSurvey: Erase Respondent Email**. No AutoSurvey permission set gives access to the Apex class `AutoSurvey_EraseTextPhone`.
+
+1. Set the input **Phone** to the number. A number with no country code uses the default country of the text setup.
+2. Read **Outcome**: `ERASED`, `BAD_NUMBER`, `REFUSED` or `FAILED`. **Message** gives the reason when the number was not erased.
+3. Read **Invitations Scrubbed**, **Text Rows Deleted** and **Text Rows Deferred**.
+4. If **Text Rows Deferred** is more than 0, run the action again after the sends and the reviews finish.
+
+One run erases 8 numbers at most. The other numbers get `REFUSED`. Run the action again for them.
 
 ## Related pages
 

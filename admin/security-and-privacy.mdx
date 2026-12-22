@@ -44,8 +44,8 @@ Reporting is handled through read-only permission sets, not by opening runtime o
 
 ### 6) Limits on public survey starts
 
-- Each public survey accepts a limited number of anonymous starts per hour (200 by default). One browser that starts the same survey again and again is refused sooner (10 starts per hour by default), while the survey stays open to everyone else.
-- A refused respondent reads that the refusal is temporary and about how many minutes to wait.
+- Each public survey accepts a limited number of anonymous starts per hour (200 by default). An Anonymous survey accepts 10 times that number (2,000 by default). One browser that starts the same survey again and again is refused sooner (10 starts per hour by default), while the survey stays open to everyone else.
+- A refused respondent reads that the refusal is temporary. The message usually tells about how many minutes to wait.
 - When anonymous starts reach 80% of the hourly limit, and again when the limit is hit, the survey owner and the AutoSurvey admins get a Salesforce notification (bell) and an email. A respondent refused at the limit reads that the owner has been told.
 - Setup Home shows a **Guest Start Cap** check when a survey hit its limit in the last 24 hours.
 - A survey's CAPTCHA mode is **Auto** (the default), **Always** or **Never**. **Auto** shows a reCAPTCHA challenge to anonymous respondents only when the survey gets a sudden burst of starts. Without reCAPTCHA keys, **Auto** never challenges, and the hourly limit protects the survey. While a public link is active on a survey whose mode is not **Never**, Setup Home has a required **CAPTCHA Keys** check.
@@ -115,6 +115,11 @@ needs a separate secret that only the respondent's browser holds. That key
 identifies a session, not a person. For a person who is not signed in, nothing joins it to a Contact,
 Lead or User unless you switch identification on.
 
+The browser also keeps a random browser key. AutoSurvey uses it to limit repeated starts. On a survey
+that is not Anonymous, a public response and a registration store a hash of this key. The hash is
+different for each survey, so it cannot join the responses of two surveys. Responses from one browser
+to one survey have the same hash. The hash does not name a person.
+
 If the person is signed in to your org or your Experience site, the response keeps the user, also when
 the value is `Off`.
 
@@ -145,10 +150,11 @@ Masked Answers** custom permission.
 
 <Warning>
   A masked answer is **not encrypted** and is **not stored masked**. AutoSurvey stores the value as
-  plain text in the Survey Answer object (field `Value_Text_Short__c`). A user with Read access to
-  that field can read the value in a report, a list view or the API, with no Reveal Masked Answers
-  permission. The **AutoSurvey Reporting Permissions** and **AutoSurvey Admin** permission sets grant that Read
-  access. Masking is a display control, not a permission boundary. Do not collect a secret, for
+  plain text in the Survey Answer object, in the field `Value_Text_Short__c`, or in `Value_Text__c`
+  when the answer is longer than 255 characters or has a line break. A user with Read access to
+  these fields can read the value in a report, a list view or the API, with no Reveal Masked Answers
+  permission. The **AutoSurvey Reporting Permissions**, **AutoSurvey Admin** and **AutoSurvey Support
+  Permissions** permission sets grant that Read access for all answers. Masking is a display control, not a permission boundary. Do not collect a secret, for
   example a password or a card number, in a Masked Text question. For encryption at rest, map the
   answer to a reporting field that you encrypt with Salesforce Shield Platform Encryption.
 </Warning>
@@ -220,6 +226,14 @@ uses our managed key and meters token usage through the AutoSurvey server.
 Salesforce, Inc. (control-plane hosting), Google LLC (Sheets/Drive hosting), OpenAI, L.L.C. and
 Anthropic, PBC (AI authoring). See the DPA for the maintained list.
 
+Some features that you turn on exchange data with an outside service:
+
+- Text and WhatsApp messages go through your own Twilio account. Twilio gets the phone number and
+  the text of each message.
+- A CAPTCHA check uses Google reCAPTCHA or Cloudflare Turnstile. The browser of the respondent loads
+  the check from that service.
+- An import reads the survey from Typeform, SurveyMonkey, GetFeedback or Google Forms.
+
 ### On uninstall
 
 Uninstalling the managed package removes AutoSurvey's managed response objects and their data per
@@ -234,7 +248,8 @@ object. They are stored values, not formulas, so they survive the uninstall:
 - **When, and what state** — status, started at, submitted at, last saved at, session key.
 - **Who answered** — responder name and email as frozen text, plus Contact, Lead and User lookups.
   The text copies stay readable even if the Contact is later deleted.
-- **Every answer** — `Survey Answers JSON`, the complete answer set as one payload, up to 32 KB.
+- **Every answer** — **Survey Answers (JSON)**, the answer set as one payload, up to 32 KB. A longer
+  set is cut and marked `...[truncated]`.
   It keeps multi-select and matrix answers that the per-question columns flatten.
 
 A stamp is skipped only where one of your own questions already claims that field name.

@@ -9,7 +9,7 @@ When AutoSurvey fails in your org, support cannot see why. With Secure Telemetry
 
 - Open the **Setup** tab, open **Features**, and find the card **Secure Telemetry**. It is in the group **Administration**. The default is **Off**. Nothing is sent until an admin turns it on.
 - You need the **Deploy Surveys** custom permission to change the switch.
-- You also need the permission set **PBO Service Access**. It is in the **AutoSurvey Admin** group. Without it, Setup refuses to turn the card on.
+- You also need the permission set **PBO Service Access**. The permission set groups **AutoSurvey Full Admin**, **AutoSurvey Author**, **AutoSurvey Operator** and **AutoSurvey Support** include it. Without it, Setup refuses to turn the card on.
 - The switch gives no permission set to anyone. You do not need the Salesforce permission Assign Permission Sets.
 - The org must have an active connection to the AutoSurvey server. Without it, the job sends nothing.
 
@@ -37,7 +37,7 @@ A report holds these fields, and no others:
 | `namespacePrefix`, `packageVersion` | The package namespace and the package version |
 | `errorCode` | A code made from the class name and the error type. It starts with `T-` |
 | `component` | The class and method where the error occurred, for example `Foo.bar` |
-| `operation` | Always empty |
+| `operation` | Not sent. A report does not hold this field |
 | `severity` | `ERROR` |
 | `occurredAt` | The time of the error, in GMT |
 | `exceptionType` | The type name of the error, for example `System.DmlException` |
