@@ -112,17 +112,14 @@ it is an ordinary survey: edit, add and move questions on the Questions tab, the
 
 ## Large surveys
 
-AutoSurvey generates up to **500 questions** in one go.
+The size of the first draft depends on your AI tier.
 
-Anything over about 150 questions is automatically moved to a background job — you don't have to do
-anything, the progress panel says it's working in the background, and you get a notification when
-it's done. Very large surveys need a higher AI tier:
-
-| Survey size | Runs | Tier needed |
-| --- | --- | --- |
-| Up to ~120 questions | Immediately | Any |
-| ~120–350 questions | In the background | Advanced or Premium |
-| ~350–500 questions | In the background | Premium |
+- **The highest AI tier, with an Anthropic model:** a brief for more than 40 questions runs in the
+  background. The progress panel says so, and you get a notification when the draft is done. A brief
+  for more than about 700 questions is refused. Split it into smaller surveys.
+- **The other tiers:** the first draft holds at most 40 questions, or 90 on a Sonnet or Haiku model.
+  The AI writes the most important questions. The draft notes say that you can add the rest after
+  **Create survey**.
 
 ## Before your first generation
 
