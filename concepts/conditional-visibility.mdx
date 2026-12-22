@@ -35,13 +35,17 @@ You can also build a rule in the app. On the survey's **Questions** tab, open a 
   **is not blank**.
 * **Value**, or **Values** for a list (comma-separated).
 
-Click **Apply**. The app builder also writes one condition per rule, and it does not offer the
-numeric comparisons. To write those, use the sheet.
+Click **Apply**.
+
+With the feature **Logic tools** on (the default), the window also offers **is less than**, **is at
+most**, **is more than** and **is at least**. **Add a condition** and **Add a group** join more than one
+condition, with **all of these are true (and)** or **any of these is true (or)**. **Show NOT and
+groups** adds `NOT`.
 
 When a question already has a rule, the window opens on that rule. If you click **Apply** and change
-nothing, the rule stays as it is. A rule that the window cannot edit — for example one with `AND`,
-`OR`, `NOT` or `>=` — opens read-only, with **Close** and no **Apply**. Change that rule in the
-**Show If** cell of the sheet.
+nothing, the rule stays as it is. If an admin turns **Logic tools** off in AutoSurvey Setup, the window
+edits one condition. A rule with more than one condition, a group or `NOT` then opens read-only, with
+**Close** and no **Apply**. Change that rule in the **Show If** cell of the sheet.
 
 The question shows its rule as a sentence, for example *Shown when "Overall, how satisfied are you
 with us?" is Very dissatisfied or Dissatisfied*, with the raw rule under it. In the question list, a

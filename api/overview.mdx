@@ -33,7 +33,7 @@ a single copy can fail. If your integration must see every response, read Survey
 | --- | --- |
 | Pull responses on a schedule | REST or Bulk API against the response object |
 | React the moment a response lands | A record-triggered Flow, or Platform Events / Change Data Capture on the response object |
-| Push a survey invitation from another system | Create the Campaign Member and let AutoSurvey's [campaign distribution](/admin/campaign-distribution) issue the link |
+| Push a survey invitation from another system | Create the Campaign Member, then start the send from the **Survey Send** card ([campaign distribution](/admin/campaign-distribution)), or call the **Send AutoSurvey Invitation** action from a Flow |
 | Report inside Salesforce | You don't need an integration — see [Data & Reporting](/concepts/data-and-reporting) |
 
 <Tip>
