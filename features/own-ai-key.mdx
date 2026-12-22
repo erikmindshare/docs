@@ -9,6 +9,7 @@ By default, AutoSurvey AI uses the key of AutoSurvey, and your monthly allowance
 
 - You are an AutoSurvey admin with deploy access.
 - The org is on the Enterprise plan, or on a trial. On other plans the choice is saved, but the message says: "AI calls still use AutoSurvey's key: your own AI key needs the Enterprise plan or a trial."
+- The AutoSurvey subscription of the org is active. If it is not, the choice is saved, but the message says: "The choice is saved, but AutoSurvey does not use your own AI key: the AutoSurvey subscription of this org is not active."
 - You have an API key from OpenAI, from Anthropic, or from both. A key for each provider that your tiers use is needed. The tiers can use both providers.
 - In **AutoSurvey Setup**, open the **AI Models & Tiers** tab.
 
@@ -34,7 +35,7 @@ Your own calls are not counted against the monthly allowance.
 ## See what each AI feature sends
 
 1. In the **AI Models & Tiers** tab, find **AI and your data**. It shows only when the card **AI you control** is **On** in the **Features** tab. An admin with deploy access can open it.
-2. Read **What each AI feature sends**. Each row has the columns Feature, How it starts, Model, Provider, Where the data goes, Data sent, and On or Off.
+2. Read **What each AI feature sends**. Each row has the columns **Feature**, **How it starts**, **Slots**, **Model**, **Fallback**, **Provider**, **Where the data goes**, **Data sent** and **On or Off**.
 3. Read **Stored prompts and replies** and **The last 20 AI generations**.
 
 The column **Where the data goes** says one of these:

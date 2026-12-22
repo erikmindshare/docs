@@ -7,7 +7,7 @@ Languages let people answer in their own language. AutoSurvey translates the sur
 each translation. People who use one language never see the choice.
 
 Your respondents do not all read the same language. With **Multi-language surveys**, you write the
-survey one time. AutoSurvey translates the survey with your AI provider. You can review each
+survey one time. AutoSurvey translates the survey and its emails with your AI provider. You can review each
 translation before you release it.
 
 ## Before you start
@@ -21,10 +21,17 @@ translation before you release it.
 
 1. Open the survey.
 2. Open the **Settings** tab and find the card **Languages**.
-3. Check **Written in**. This is the language of your questions. Reports use it. You cannot change
-   it after the first release.
-4. Select a language in the list and click **Add language**. AutoSurvey translates the survey.
-   While it works, the card shows "A translation runs…".
+3. Check **Written in**. This is the language of your questions. Reports use it. To change it, click
+   **Change**. You cannot change it after the first release.
+4. Click **Add a language**. Then select a language in the list and click **Add language**.
+   AutoSurvey translates the survey. While it works, the card shows "A translation runs…". The
+   other settings of the card show after the first translation.
+
+You can add these 34 languages: English, English (UK), Spanish, Spanish (Mexico), French, French
+(Canada), German, Portuguese (Brazil), Portuguese (Portugal), Chinese (Simplified), Chinese
+(Traditional), Japanese, Korean, Bulgarian, Croatian, Czech, Danish, Dutch, Finnish, Greek,
+Hungarian, Indonesian, Italian, Norwegian, Polish, Romanian, Russian, Slovak, Slovenian, Swedish,
+Thai, Turkish, Ukrainian and Vietnamese.
 
 Each language shows as a row with its status and its counts. **Remove** takes a language off the
 survey. **Add again** puts it back.
@@ -72,6 +79,9 @@ Three switches must be on:
    default. While it is off, AutoSurvey translates no answer.
 2. On the **Settings** tab of the survey, turn on **AI reads the answers of this survey**. It is off by default.
 3. On the card **Languages**, turn on **Translate text answers**. It is off by default.
+
+An admin also chooses an Einstein model and sets the monthly AI answer limit on the card **AI reads
+answers**. Until then, AutoSurvey translates no answer. See [Answer themes](/features/answer-themes#before-you-start).
 
 When the three switches are on, AutoSurvey sends free-text answers to a Salesforce Einstein
 model for translation. The model can be hosted by Salesforce or by an external partner.

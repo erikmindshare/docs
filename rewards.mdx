@@ -22,6 +22,11 @@ pays nobody.
   Approver** and **AutoSurvey Rewards Corrector**. The switch gives **AutoSurvey Rewards Manager** to
   the AutoSurvey admins. An admin assigns the other sets.
 - The person who pays needs **AutoSurvey Rewards Approver** and edit access to the budget.
+- In **Who records a payment**, on the tab **Shield Settings**, you can select **A different person
+  records the payment**. Then the person who approved the spend of a reward cannot record its
+  payment. The box is clear until you select it.
+- A reward is only for a respondent who lives in the United States. Each amount is in US dollars
+  (USD). A respondent who is not in the US gets no reward, and the reward shows **Not in the US**.
 
 ## 1. Set up rewards
 
@@ -38,6 +43,13 @@ Open the tab **Shield Settings** and go to **Rewards**. **Set up rewards** takes
 
 AutoSurvey does not store tax data.
 
+In **Email claim step**, you can select **Ask the respondent to confirm the email before the
+payment**. Then the respondent gets an email with a link, and the reward cannot be paid until the
+respondent clicks the link. Set the **Claim window in days** from 1 to 30. The default is 6. If
+nobody clicks the link in the claim window, AutoSurvey cancels the reward and the amount goes back
+to the budget. Set an organization-wide email address first, or the claim email can fail. The box
+is clear until you select it.
+
 ## 2. Add a budget
 
 A budget is a spending allowance. It is not money in your payment tool.
@@ -48,6 +60,11 @@ A budget is a spending allowance. It is not money in your payment tool.
 4. Click **Review changes**, then save.
 
 Add a budget before you turn on a reward rule.
+
+**Annual finance-review threshold** sets when finance must review the total of one person in one
+year. The United States value is $2,000.00 a year. You can enter a lower value in **Your US
+threshold in USD (lower only)**. When a person reaches the threshold, the next reward waits and
+shows **Annual threshold reached**.
 
 ## 3. Make a reward rule
 
@@ -70,6 +87,12 @@ offer**, with the version number, to start the rule.
 To stop a rule, click **Turn off rewards**.
 
 ## 4. Pay with a payment file
+
+With **Require approval for every payment**, a person approves each reward before you can pay it.
+Open the tab **Shield Rewards** and click **Needs you**. A reward with the next action **Approve
+the spend** waits for a person who has **AutoSurvey Rewards Approver**. Select the rewards and
+click **Approve spend**. With an automatic mode, AutoSurvey approves the rewards that the mode
+covers, and only the other rewards wait.
 
 1. Open the tab **Shield Rewards**. The tile **Ready to pay** shows the approved rewards that are in no
    payment file.

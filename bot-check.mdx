@@ -4,8 +4,9 @@ description: "Protect a public survey from bots and low-quality answers. Use sta
 ---
 
 The bot check keeps robots out. A hidden check (a "honeypot") is a box that people do not see. A
-person leaves it empty. A robot fills it in, and AutoSurvey rejects the answer. A tick box (a
-"captcha") is a short test that only a person can pass. Google runs it.
+person leaves it empty. A robot fills it in, and AutoSurvey rejects the answer. A "captcha" is
+a short test that only a person can pass. Google reCAPTCHA runs it. A Shield policy can use
+Cloudflare Turnstile in its place.
 
 A public link lets all people answer, and it lets bots answer too. AutoSurvey has two layers of
 protection:
@@ -47,11 +48,15 @@ A policy holds the rules and the limits. Open **Shield Settings**.
    | **Block at** | The score at which Shield blocks a response. It must be more than **Hold at**. |
    | **Challenge provider** | reCAPTCHA v2, reCAPTCHA v3 or Cloudflare Turnstile. |
    | **Challenge when** | **Never**, **Always** or **When the risk goes up**. |
-   | **Most runs per email per form** | The most responses from one email address for one form. |
+   | **Lowest v3 score** | For reCAPTCHA v3. A response with a score below this value gets a risk signal. The value goes from 0 to 1. |
+   | **Email window (days)** | The number of days in which Shield counts the responses of one email address or one device for one form. |
+   | **Most runs per email per form** | The most responses from one email address for one form, in the email window. |
    | **Most runs per email per day** | The most responses from one email address in one day. |
-   | **Most runs per device per form** | The most responses from one device for one form. |
+   | **Most runs per device per form** | The most responses from one device for one form, in the email window. |
+   | **Keep orphan events (days)** | How many days Shield keeps an event that has no response. If you leave it blank, Shield keeps it 365 days. |
    | **AI review** | **On**: Einstein reads the open-text answers and adds a risk score and a quality score. It needs **AI reads answers** on in Setup and **AI reads the answers of this survey** on in the **Settings** tab of the survey. It does not run until **Test Einstein** passes. |
    | **Einstein may raise the decision to** | **Do not raise**, **Flag** or **Hold**. It needs **AI review** on. |
+   | **Wait for the Einstein check** | An Allow or Flag response waits for the Einstein check before the Flow gets the decision. If the check does not finish in 2 hours, the response gets at least Flag. It needs **AI review** on. |
 
 3. In **Rules**, set **On**, **Weight** and **Hard** for each rule. The column **What it measures**
    explains each rule. The rules HONEYPOT_FILLED and CHALLENGE_FAILED are always on.
@@ -65,7 +70,8 @@ settings**. Shield shows the past decisions beside the decisions "With these set
 
 A policy does nothing until it protects a form or a survey. Below the policy, find the section that
 starts with **Protected forms and surveys**. Click **Protect a form or survey**. In **Find a form or
-survey**, find the form or the survey. Select **On** and click **Save binding**.
+survey**, find the form or the survey. Leave **Email question code** blank to use the email question
+of the survey. Select **On** and click **Save binding**.
 
 ### Add the challenge keys
 

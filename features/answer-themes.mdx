@@ -12,6 +12,11 @@ Two switches must be on. If one is off, no answer text goes to AI.
 1. **Org switch.** Open the **Setup** tab and open **Features**. Turn on the card **AI reads answers**. The default is **Off**. The card sends the text of survey answers to Einstein. The switch gives the permission set **AutoSurvey AI Reads Answers** to the AutoSurvey admins.
 2. **Survey switch.** Open the survey, open the **Settings** tab, and find the box **AI reads the answers of this survey**. The default is off. Only a user with the permission set **AutoSurvey AI Reads Answers** can change it.
 
+An admin also does two steps on the card **AI reads answers**. Until the two steps are done, no run starts.
+
+- Choose an Einstein model in **Model for AI reads answers**. Only an Einstein model can read answers. If the org has no Einstein model, open the **AI Models & Tiers** tab and click **Set up Einstein models** first.
+- Below **Monthly AI answer limit**, enter a number in **Answers each month** and click **Save**. Use a whole number from 1 to 100,000,000. Themes and the translation of text answers use the same limit. With no limit set, the two are paused.
+
 The person who runs the analysis also needs:
 
 - The permission set **AutoSurvey AI Reads Answers**.
@@ -46,7 +51,7 @@ These answers never go:
 3. Click **Read the answers**. The screen says how many answers the run sends and how many AI requests it makes.
 4. Click **Run**. The run takes about a minute.
 
-If a run needs more than half of the AI answers left this month, the screen asks you to confirm. A run does not start when 80% of the monthly AI answer limit is used.
+If a run needs more than half of the AI answers left this month, the screen asks you to confirm. A run does not start when the monthly AI answer limit is used up, or when no limit is set. Runs start again on the first day of the next month, or when an admin raises the limit. At 80% and at 100% of the limit, the AutoSurvey admins get a notice.
 
 ## What you see
 

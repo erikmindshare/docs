@@ -19,6 +19,10 @@ admin turns them on.
    Einstein model. The model can be hosted by Salesforce or by an external partner. While it is off, no answer text goes to an AI model.
 2. **AI follow-up questions**. You cannot turn it on while **AI reads answers** is off.
 
+On the card **AI reads answers**, an admin also chooses an Einstein model in **Model for AI reads
+answers**. Only an Einstein model can read answers. Until a model is chosen, the AI writes no
+follow-up.
+
 ## Turn on follow-ups for a question
 
 For follow-ups that the AI writes, also turn on **AI reads the answers of this survey** on the **Settings**
@@ -47,6 +51,11 @@ The other five properties apply only when **Ask follow-ups** is on.
 - In an anonymous survey, the AI does not write follow-ups. The survey asks a question from your list or the
   standard question. The same applies to a question that is marked as collecting personal data.
 - **Ask follow-ups** works only while **AI follow-up questions** is on in Setup.
+- One survey gets 500 follow-up questions from the AI in a calendar month, and 50 in one hour. After that,
+  the survey asks a question from your list or the standard question.
+- A respondent can select **Do not ask me follow-up questions**. Then that response gets no more follow-ups.
+- A survey that has an encrypted question sends no answer to the AI. The survey asks a question from your
+  list or the standard question.
 
 ## Related
 
