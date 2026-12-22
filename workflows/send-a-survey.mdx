@@ -139,14 +139,27 @@ settings in AutoSurvey Setup. See [Text messages](/text-messages).
 
 ## Set up email
 
-The **Set up email invitations** panel has two tasks:
+The **Set up email invitations** panel has seven numbered steps. Each step shows its state: **Done**,
+**To do** or **Could not check**. A line above the steps gives the count, for example *2 of 7 steps
+done.*
 
-1. **Add a verified send-from address** — the steps, and **Open Org-Wide Email Addresses in Setup**.
-2. **Verify your email domain with DKIM** — the steps, and **Open DKIM Keys in Setup**. The panel
-   does not show this task when it is done. AutoSurvey can check the DKIM key. It cannot check SPF
-   and DMARC.
+| Step | Link in the step |
+|---|---|
+| 1. **Add a send-from address** | **Open Organization-Wide Addresses in Setup** |
+| 2. **Set a no-reply address** | **Open Organization-Wide Addresses in Setup** |
+| 3. **Let people use the address** | **Open Organization-Wide Addresses in Setup** |
+| 4. **Verify the address** | **Open Organization-Wide Addresses in Setup** |
+| 5. **Sign your email domain with DKIM** | **Open DKIM Keys in Setup** |
+| 6. **Set the survey base URL** | **Open AutoSurvey Setup** |
+| 7. **Check that Salesforce can send your email** | **Open Deliverability in Setup** |
 
-Below the tasks, **Bounce data** has the steps that let Salesforce report a bounced email.
+If you have no send-from address, do steps 1 to 3 in one pass of the Add form in Salesforce Setup.
+**Show steps** opens the instructions of a step, and **Hide steps** closes them. The first step that
+is not done opens by itself. A done step stays in the list as one line. AutoSurvey can check the
+DKIM key. It cannot check SPF and DMARC. If a step shows **Could not check**, look at it in Setup
+yourself. Then click **I checked this**. AutoSurvey does not save this mark.
+
+Below the steps, **Bounce data** has the steps that let Salesforce report a bounced email.
 
 **Check again** reads the email setup again. When the panel finds a verified address, the chip on
 the Email row changes with no page reload. You need permission to change Setup. If you do not have
