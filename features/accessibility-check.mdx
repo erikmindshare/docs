@@ -16,12 +16,12 @@ The check compares numbers. A pass does not say that the survey meets WCAG, or a
 ## Read the result on the Design page
 
 1. Open the survey and open the **Design** tab.
-2. Find the badge in the top bar. It says **Text contrast and alt text pass ✓**, **Text contrast passes ✓ · Alt text not checked**, or a count such as **2 issues — fix**.
+2. Find the badge in the top bar. It says **Question and answer text and alt text pass ✓**, **Question and answer text pass ✓ · Alt text not checked**, or a count such as **2 issues — fix**.
 3. Click the badge. The panel **Accessibility checks · this survey** lists each issue.
 4. For a text colour, click **Use #hex** to take the nearest colour that passes.
 5. Find the list **Colour contrast** on the page. It shows each pair of colours with its ratio and "Passes" or "Fails".
 
-The list has these pairs and minimums. A pair is left out when AutoSurvey does not know one of its colours.
+The table gives the main pairs and their minimums. The list on the Design page also has other pairs, for example the line colours, the error mark and the focus ring. A pair is left out when AutoSurvey does not know one of its colours.
 
 | Pair | Minimum ratio |
 | --- | --- |
@@ -51,7 +51,7 @@ If **Stop a release that fails the accessibility check** is on, a problem stops 
 ## What the check does not see
 
 - It compares colours. It does not look at a picture, so it does not check text over a background image.
-- The release dialog checks two pairs: question text and answer text. The other four pairs show only on the Design page.
+- The release dialog lists every pair, but only question text and answer text can stop a release.
 - For an `Image` row with no `altText`, a screen reader reads the question text. The check still reports the row as an issue.
 - It does not check the text label of a picture choice, a keyboard, a screen reader, the language or the reading level.
 - The alt text check reads only the questions that you imported. It checks nothing when the survey has no `Image` question.

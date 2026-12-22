@@ -33,7 +33,7 @@ A request is Private. The holder of **Participant Requests User** sees the reque
 
 | Custom permission | What it allows |
 | --- | --- |
-| `Review_Document_Requests` | Accept, Reject, Resend, Ask for it again, Cancel, Reassign reviewer. Also Waive for an **optional** item. |
+| `Review_Document_Requests` | Accept, Reject, Ask for it again, Cancel, Reassign reviewer. Also Waive for an **optional** item. |
 | `Send_Document_Requests` | Create a request from a template. Hand a request to the client on the same device. End a hand-off. To list templates, the user also needs Read on the template object. |
 | `Waive_Required_Items` | Waive a **required** item. A reason is required. |
 | `Participant_Grant_Manage` | Issue, copy, reissue and revoke the client link, and change its expiry date. The user also needs Edit on the record of the link. |
@@ -159,7 +159,7 @@ In a sandbox or a scratch org with email sending off, no email leaves the org. T
 - A reminder pass sends reminders to open requests that are due. It uses the same live-sending gate as other AutoSurvey reminders.
 - **Gate off (default):** the pass writes a dry-run log row and a "Reminder Skipped" event. No email leaves the org.
 - **Gate on:** one email per pass for each request. Live sending needs **both** the `Reminders_Live` custom permission and the org setting `Reminders_Live_Sending_Enabled`.
-- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, Awaiting Review, No Email Address, Send Failed, Link Unavailable, Update Failed.
+- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, No Email Address, Send Failed, Link Unavailable, Update Failed. Reminders pause while the request is Awaiting Review: no item waits for the client.
 - **Reissue link** and **Change expiry** restart reminders that stopped for Link Expired.
 
 The essential scheduled jobs run the reminder pass each hour and the renewal pass one time each day, at 06:00. The passes run only while **Participant Request Center** is on. See [Scheduled Jobs](/admin/setup#scheduled-jobs). No button runs the reminder pass.
