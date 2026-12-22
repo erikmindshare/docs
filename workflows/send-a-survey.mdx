@@ -51,6 +51,11 @@ close it, this browser remembers your choice for all surveys.
 A short summary shows the state of all channels, for example *All 6 channels ready*.
 **Check again** reads the state of a channel again.
 
+The tab shows a full row only for a channel that the survey used, or a channel that needs you, is
+in progress or is paused. If no channel shows a full row, the **Public link** row shows. The other
+channels show in one line, **Other ways to send:**, each with a status dot. Click **Show** to see
+all rows. Click **Show fewer** to fold them again. This browser remembers your choice.
+
 Each row has a status chip:
 
 | Chip | Meaning |
@@ -60,6 +65,8 @@ Each row has a status chip:
 | **Needs you** | A setup step is not done, or a channel has a problem. Open the row to see it. |
 | **Not set up** | The channel is not set up. |
 | **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. Sending starts again at midnight UTC. |
+| **Setup needed** | The **Email** row only. The daily email limit is 0, so no email goes out. |
+| **Checking…** | AutoSurvey reads the state of the channel. |
 | **Paused** | You paused the public link. |
 | **Done** | Collection for the survey is closed. |
 
@@ -83,8 +90,7 @@ Open the row (the **▾** chevron) to see more:
   **Previous** there. Required questions before it are still asked before the survey can be
   submitted.
 * The full link, and an **Embed** snippet with **Copy snippet**. The QR code and the snippet use
-  the same link as **Copy link**, so they follow **Start at** too. If your org was upgraded to 2.2, see
-  [Embedded surveys in an upgraded org](#embedded-surveys-in-an-upgraded-org). If another web site shows an
+  the same link as **Copy link**, so they follow **Start at** too. If another web site shows an
   empty box, your Experience site does not let other web sites show it in a frame. Follow the steps that the
   row shows, then publish the site.
 * **Pause public link…** — a new visitor sees a paused message and cannot start. Anyone already
@@ -93,20 +99,6 @@ Open the row (the **▾** chevron) to see more:
 The release dialog has a **Public link** view too: it says what the link is, whether it works now,
 and what to do next.
 
-#### Embedded surveys in an upgraded org
-
-In an org that was upgraded to 2.2, a survey that is embedded in a web page can show the first question
-and then a message that says "Please refresh the page and try again." No response is made. The cause is
-that the upgrade did not add the value Embed to the **Source** field of Survey Submission. Links and QR
-codes operate. A new install of 2.2 has the value.
-
-A Salesforce admin adds the value one time:
-
-1. In Setup, open **Object Manager**, then **Survey Submission**, then **Fields & Relationships**, then
-   **Source**.
-2. Under **Values**, click **New**.
-3. Enter `Embed` and click **Save**. The value must be exactly `Embed`.
-
 ### In-app
 
 The **In-app** row is for people in your Salesforce org. They take the survey inside the app.
@@ -114,8 +106,9 @@ The count reads, for example, *3 assigned*: the active people in your org who ha
 the survey in **Manage assignments**. Releasing gives the person who releases access to the survey,
 but that person has no assignment, so the count does not include them.
 
-**Assign in-app…** gives access to the people you choose. It sends no email: the survey shows in
-their Salesforce app. **Open in app** opens the survey. Open the row for **Copy internal link** and
+**Assign in-app…** gives access to the people you choose. The assignment sends no message: the
+survey shows in their Salesforce app. After you assign, the dialog offers **Notify in-app now**,
+**email the invitation** and **set up recurring reminders**. **Open in app** opens the survey. Open the row for **Copy internal link** and
 the setup checks. If the survey still needs its in-app access, **Set up** shows on the row in place of
 **Assign in-app…**.
 
@@ -184,22 +177,34 @@ needed.
    * **Paste** — paste email addresses, phone numbers or a CSV.
 3. Click **Review N people**. AutoSurvey checks each person, the channel and the cost. To try the
    channels in a different order, click **Change order**.
-4. Write the **Subject** and the **Body**. If the send has texts, write the **SMS message** too.
+4. Write the **Subject** and the **Body**. To show the first question in the email, tick **Embed the
+   first question in the email (one-touch response)**. If the order has SMS, write the **SMS
+   message** too. If the order has WhatsApp, choose the **WhatsApp template**.
 5. Choose the **From** address.
 6. Click **Send me a test**. AutoSurvey sends this email, from this address, to you only. Its link
    opens a test run, which does not count in results.
 7. If you changed the message, click **Update review**.
 8. Tick the statement that these people gave you permission to email them. For texts, also tick the
    statement that they agreed to receive texts.
-9. Click **Send N invitations**.
+9. If the send has many texts, type the number of texts to confirm.
+10. Click **Send N invitations**.
+
+If some pasted addresses have no Contact or Lead that you can see, the review offers **Also create
+Leads for the N addresses with no record you can see**. Tick it to make Leads for follow-up, and
+enter the **Lead source**. The responses stay linked to the email address only.
+
+AutoSurvey keeps a **Survey Send Authorization** record of each send: who ticked the statement, when,
+the email text and the number of people. A user cannot change or delete it. It records your
+statement. It is not proof that each person agreed.
 
 **Back** returns to your picked people.
 
 Limits of a send:
 
 * One send takes at most 7,000 people by email, or 800 people when it has a text channel.
-* A person whose invitation to this survey still works shows as *Already invited* and gets no second
-  invitation. Send a reminder instead.
+* A person who got an invitation to this survey shows as *Already invited* and gets no second
+  invitation, also after they finished. Send a reminder instead. If the link of a person ended
+  before they finished, the send uses that invitation again. On an anonymous survey, it does not.
 * Colleagues get email only.
 * If the list needs more emails than the daily limit of AutoSurvey has left, nothing is sent. See
   [Campaign Survey Distribution](/admin/campaign-distribution) for the limit.
@@ -225,7 +230,10 @@ tab.
 
 Below it, three tabs list the detail:
 
-* **Sends** — each send, with its channel, people, status and cost.
+* **Sends** — each send, with its channel, people, status and cost, and the counts **Survey opened**,
+  **Responded**, **Opted out** and **Bounce reported**. **Responded** counts the people who finished
+  the survey. A person counts once, on the last send that reached them, for example a reminder.
+  **Survey opened** includes the people who responded.
 * **Respondents** — each person, with the channel and the status. People who are assigned in-app are
   not in this list. The **In-app** row counts them.
 * **Registrations** — people who registered through the public link.
@@ -235,6 +243,8 @@ Below it, three tabs list the detail:
 The **Follow-up reminders:** line shows after the first send, or when the survey has a saved schedule. It
 shows **On** or **Off**, and **Edit schedule…**. When reminders are on, it also shows **Turn off**. When
 they are off, it shows **Turn on**. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
+Live sending is off in a new org. An admin turns on **Send reminder email for real** in the
+AutoSurvey settings, on the tab **Org / System**.
 See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-people-who-havent-answered).
 
 ## When the survey is closed

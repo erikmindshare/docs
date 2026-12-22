@@ -5,7 +5,7 @@ description: The Campaign link topic of Interview Mode. What the choices do, and
 
 Link the answers to a Salesforce Campaign. A campaign link ties each answer to a Salesforce Campaign. You can then see the survey results with your campaign results. After Create, a Set up next card helps you select the campaign.
 
-Each person who answers becomes a campaign member with the status "Responded". Campaign reports then show who answered.
+When a campaign member finishes the survey from the member's campaign invitation link, AutoSurvey sets the member status to **Responded**. Campaign reports then show who answered. AutoSurvey does not add a person to the campaign.
 
 <Note>
 You can add the survey to a campaign with no interview. See [Campaign distribution](/admin/campaign-distribution).
@@ -35,7 +35,12 @@ The question is: **Link the answers to a Salesforce campaign?** The screen has n
 
 ## What the campaign link does
 
-When a person who is a campaign member answers, AutoSurvey sets the member status to **Responded**. See [Campaign distribution](/admin/campaign-distribution).
+When a campaign member finishes the survey from the member's campaign invitation link, AutoSurvey sets the member status to **Responded**. AutoSurvey does not add a person to the campaign. These answers do not change a member status:
+
+- An answer from the public link.
+- An answer to an anonymous survey.
+
+AutoSurvey also does not change a member status that your org made, for example **Nurturing**. See [Campaign distribution](/admin/campaign-distribution).
 
 ## Limits
 

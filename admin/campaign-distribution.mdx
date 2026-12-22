@@ -123,6 +123,10 @@ The moment a member completes the survey, the Campaign's **Total Completed**, **
   the nightly sync as a backstop for anything the automatic refresh misses. **Last Sync At** tells
   you when they were last refreshed; in the rare case the cached figures lag the card, they
   catch up no later than the next nightly run.
+
+  The nightly sync is one of the optional jobs. They run by default. If an admin turns off **Run
+  the optional jobs** on the **Scheduled Jobs** card of AutoSurvey Setup, the cached figures can stay
+  old. For an anonymous survey, the cached figures change only at the nightly run.
 </Note>
 
 ## Test the email and the link
@@ -155,10 +159,11 @@ AutoSurvey sends campaign invitation emails directly from the **Survey Send** ca
 an external email tool or Salesforce List Email.
 
 <Note>
-  Emails sent to a list carry an **unsubscribe link** automatically — insert it with
-  `%%UNSUBSCRIBE%%`. The page it lands on asks the recipient to confirm before anything happens, so
-  a corporate mail scanner that follows links in the background cannot unsubscribe someone by
-  accident. Recipients who unsubscribe are skipped by later sends.
+  The campaign email has no **unsubscribe link** at first. To add one, type `%%UNSUBSCRIBE%%` in
+  the email body. An email that you send with **Choose people** on the **Send** tab has this link at
+  the end of the body by default. The page that the link opens asks the person to confirm, so a
+  mail scanner that opens links cannot unsubscribe a person. Later sends skip a person who
+  unsubscribed.
 
   `%%UNSUBSCRIBE%%` uses the same `%%…%%` delimiters as
   [answer piping](/concepts/piping), but it is a different mechanism — an email token, not a
@@ -238,8 +243,10 @@ Tracking fields:
 Important caveats:
 
 - Salesforce daily/org email limits still apply.
-- AutoSurvey also has its own limit. By default, it sends at most 1,000 emails in one day for the org,
-  and keeps 100 of them for one-time access codes. The day starts at 00:00 UTC. AutoSurvey does not
+- AutoSurvey also has its own limit: at most 1,000 emails in one day for the org. It keeps 10% of the
+  limit (100 of 1,000) for one-time access codes. An admin can set a lower limit, not a higher one. The
+  setting is in Setup, in **Custom Metadata Types**, **AutoSurvey Config**, record **Default**, field
+  **Max Daily Sends**. A value of 0 stops all survey email. The day starts at 00:00 UTC. AutoSurvey does not
   send an email above the limit, and nothing sends it later by itself. Send to the campaign again the
   next day. Members who already got the email are skipped.
 - Opted-out members are excluded from send eligibility.
