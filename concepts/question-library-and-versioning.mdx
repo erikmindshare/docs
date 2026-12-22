@@ -71,12 +71,12 @@ Three things get snapshotted, and they are not the same thing:
 
 | | What it snapshots |
 | --- | --- |
-| **Import Version** | Your sheet's content at the moment you imported it |
+| **Import Version** | The questions of the survey. Each save on the **Questions** tab and each **Update from sheet…** writes into the newest version until a release freezes it. **Create survey** and an import make a new one |
 | **Config Version** | Your survey's settings at that moment |
 | **Publish Release** | A named, live combination of an Import Version and a Config Version |
 
 ```
-Google Sheet
+Questions tab, import, or Update from sheet…
     ↓
 Import Version  +  Config Version
     ↓
@@ -84,9 +84,9 @@ Publish Release   ← the live, shareable thing
 ```
 
 <Note>
-  **Importing mints versions; releasing is what points the live survey at them.** That is why an
-  import always shows as changes waiting in the draft, and why importing repeatedly is safe — the
-  released survey does not move until you release.
+  **A save writes a version. A release points the live survey at it.** That is why a change always
+  shows as waiting in the draft, and why a save or an import is safe. The released survey does not
+  change until you release. A release freezes its version, so the next save makes a new one.
 </Note>
 
 On the **Questions** tab, each question is compared with the live release. A question that is not in

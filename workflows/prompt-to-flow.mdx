@@ -66,6 +66,10 @@ your org offers. Each tier lists its models.
 * **Custom** — shows only if you have the **Choose AI Models** permission. You pick the model for
   each step, for this survey only. The next survey starts from your tier again.
 * **Manage tiers and models in Setup** — shows only if you can change the tiers.
+* **Reuse questions from this org's question bank when they fit** — shows only when you describe the
+  survey in the box, not when you paste questions. It is off by default. When you tick it, the AI
+  can reuse the wording of up to 40 recent questions from the surveys of your org. It does not read
+  the **Question Library** of [Standard questions](/question-bank).
 
 <Note>
   The **Populate questions…** / **Change questions…** path for an existing survey has its own
@@ -124,11 +128,10 @@ The size of the first draft depends on your AI tier.
 ## Before your first generation
 
 <Warning>
-  **AI generation needs the AI model catalog seeded first.** If it hasn't been, the AI ways under
+  **The package loads the AI models at install.** If the models are missing, the AI ways under
   **Populate questions…** / **Change questions…** are disabled and show an **AI generation is not
-  available** warning that explains why. The fix is the **Seed AI models** button in **AI Models &
-  Tiers** on the **Setup** tab — running setup again does *not* seed it.
-  See the [Setup Home Guide](/admin/setup).
+  available** warning that explains why. To load the models again, open the **Setup** tab, go to
+  **AI Models & Tiers**, and click **Seed AI models**. See the [Setup Home Guide](/admin/setup).
 </Warning>
 
 ## Related

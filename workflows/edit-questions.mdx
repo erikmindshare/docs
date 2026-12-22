@@ -133,6 +133,10 @@ On a released survey, you cannot remove a question that has answers. Test runs f
 count as answers. AutoSurvey does not save the change and shows **This change would break the survey —
 it was not saved:** with the reason: *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* A survey that was never released has no such limit.
 
+On an anonymous survey, AutoSurvey also refuses to remove a released question while responses wait
+for their release. The reason then says that the anonymous survey has responses that wait, so its
+released questions cannot be removed.
+
 <Tip>
   If you close the browser tab while an edit has not saved yet, the browser asks before it leaves the
   page.
