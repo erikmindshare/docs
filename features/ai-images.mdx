@@ -52,15 +52,15 @@ The setting **Pictures for new surveys** has the choices **Let AI decide** (the 
 
 ## Where a picture is stored
 
-AutoSurvey keeps the candidates as Files in your org. When you save a picture, AutoSurvey stores it as a Document in the public Documents folder, and deletes the candidate Files. The Document is set to public, so anyone who has its link can open it. The name of the Document starts with "AutoSurvey brand asset". The picture stays there until someone deletes the Document.
+AutoSurvey keeps the candidates as Files in your org. When you save a picture, AutoSurvey stores it as a Document in the public Documents folder, and the survey uses that Document. A daily job deletes the candidate Files that you did not keep when they are more than 7 days old. The Document is set to public, so anyone who has its link can open it. The name of the Document starts with "AutoSurvey brand asset". A header, background, icon or submitted page picture stays there until someone deletes the Document. A weekly job can delete a choice picture that is more than 7 days old and that no survey or release uses.
 
 ## Limits
 
 - One request makes at most 12 pictures at a time and at most 36 candidates. You pick 1 to 5 candidates for each picture.
 - One image job runs at a time for the org. The panel says: "Another image job is running. Try again in a minute."
 - A picture to keep is at most 1,500,000 bytes.
-- The text of a picture is at most 255 characters. A request that names a logo, a trademark, a celebrity or a known character is refused.
-- The sizes are Square, Wide and Tall. A choice picture is square.
+- AutoSurvey uses the first 255 characters of each text that you write for a picture, the style included. A request that names a logo, a trademark, a celebrity or a known character is refused.
+- The sizes are Square, Wide and Tall. For choice pictures, you pick the **Image size**. The start value is Square. An icon is square. A header, a background and a submitted page picture are wide.
 - A Picklist question shows no option pictures.
 
 ## Related
