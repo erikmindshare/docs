@@ -15,10 +15,16 @@ in a survey.
 - An admin turns on the feature. Open the **Setup** tab, open **Features**, and turn on
   the card **Program Slot Booking**. The feature is off until an admin turns it on.
 - The switch gives **AutoSurvey Slot Booking Admin** to the AutoSurvey admins. This set shows only the
-  tab **Slot Booking**.
+  tab **Slot Booking**. Admins who use the board also need **Slot Booking Staff**.
 - An admin assigns **Slot Booking Staff** to the staff, and **Slot Booking Guest Access** to the guest
   user of the Experience site. Without the guest set, a booking link does not open.
 - **Setup health** at the top of the tab shows each check.
+- AutoSurvey logs booking emails as dry runs by default. It sends no email.
+  Assign **Slot Booking Notice Sender** to one integration user. Use the account that runs the booking notice trigger.
+  On the **Surveys** tab, open the **Settings** menu. Choose **Settings…**. Open **Org / System**.
+  Turn on **Send reminder email for real**. You need **Reminders Live** to turn it on.
+  This switch also controls reminder emails across the org.
+  To pause booking emails, turn on **Hold slot booking notices** on the same tab.
 
 ## Add times
 
@@ -46,17 +52,34 @@ in a survey.
 | Publish one time | **Publish** |
 | Close one time | **Close** |
 | Change how many people can book a time | **Edit places**, enter the **Total places**, then **Save** |
-| Cancel a time that has bookings | **Cancel time**, enter the **Reason for the cancellation**, then **Cancel this time** |
+| Cancel a time with or without bookings | **Cancel time**. Enter the **Reason for the cancellation**. Click **Cancel this time**. |
 | Change all times of one series | **Publish series**, **Unpublish series** or **Close series** |
-| Stop or start all booking for the program | **Close program** or **Open program** |
+| Stop booking for the program | **Close program**. Confirm with **Close the program**. |
+| Start booking again | **Open program**. Confirm with **Open the program**. |
+
+<Warning>
+Closing a program keeps existing bookings. It removes up to 5,000 people from the interest list without a message.
+Opening the program again does not restore the removed entries.
+</Warning>
+
+If you can see the times but cannot change them, ask the program owner for edit access.
 
 ## Send a booking link
 
-1. In **Booking link**, select the **Contact**.
-2. Enter the **Name shown on the page**.
+1. In **Booking link**, select the person in **Contact**. The list shows up to 50 contacts and 50 unconverted leads.
+2. You can leave **Name shown on the page** blank. The board then uses the first word of the person's name.
 3. Click **Create booking link**. Send the link to the person.
 
 The link works until 7 days after the last published time of the program. It works for at least 30 days.
+
+You can also create a link on the AutoSurvey record page for a Contact, Lead or Case.
+A Case must have a Contact.
+
+1. In **Program bookings**, click **Invite to book**.
+2. In **Program**, select a published program that you can edit.
+3. Click **Create link**. Click **Copy link**. Send the link to the person.
+
+For an appointment or session, you can also use **Move** or **Cancel booking** in this panel.
 
 ## What the person sees
 
@@ -70,7 +93,9 @@ click **Ask staff to contact me if a time opens**. This does not book a time.
 ## The roster
 
 The tab **Roster** shows the people who booked the sessions of one **Day**. Mark each person
-**Attended**, **No-show** or **Excused**. You can also use **Move**, **Cancel booking** and **Withdraw**.
+**Attended**, **No-show** or **Excused**. You can mark all unmarked people in the session as **Attended** in one step.
+This leaves existing marks unchanged.
+For a cohort, use **Withdraw**. For an appointment or session, use **Move** or **Cancel booking**.
 **Download roster (CSV)** saves the list of one session.
 
 ## The interest list
@@ -79,17 +104,18 @@ The tab **Interest list** shows the people who asked staff to contact them if a 
 
 - **Book a time** books an open time for a person on the list.
 - **Remove from the list** takes a person off the list.
-- **Close the interest list** closes the list. AutoSurvey asks you to confirm. Each person on the list gets one message that booking has closed.
+- **Close the interest list** closes the list. AutoSurvey asks you to confirm. It queues one notice per person that booking has closed.
 
 ## Notices that did not send
 
-The tab **Notices** lists each notice that did not send after every attempt. Click **Try again** for
-one notice or **Try all again** for all.
+The **Notices** tab lists failed notices. It also lists notices that AutoSurvey skipped because the email address was missing or on the suppression list.
+Click **Try again** for one failed notice. Click **Try all again** for all failed notices in the list.
+You cannot retry a row that says **No notice sent**.
 
 ## Limits
 
-- The **Program** list shows the first 1000 programs. Close or archive old programs to see the rest.
-- The board shows the first 500 times of a program.
+- The **Program** list shows up to 1000 programs in name order. It includes closed programs.
+- The board shows up to 500 times per program. It gives priority to times that have not ended. It fills any remaining space with the most recent past times.
 - The names under the times show the first 1000 bookings. The counts include every booking.
 - The interest list shows 500 people at most.
 - The roster shows 200 sessions and 2000 people of one day at most.

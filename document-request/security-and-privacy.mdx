@@ -11,9 +11,10 @@ This page describes what the feature does. It is not a security review by an ind
 
 - The link holds a random token. One link opens the requests that staff added to the request center of the person.
 - The link alone does not show a request. The person must also enter a 6-digit code that AutoSurvey sends to the access email.
-- A code works for 10 minutes and for 5 tries. AutoSurvey sends at most 5 codes for one link in 60 minutes.
+- A code works for 10 minutes and for 5 tries. The person must wait 60 seconds between codes. AutoSurvey sends at most 5 codes for one link in 60 minutes.
+- After 20 wrong codes in one day, AutoSurvey blocks code requests and checks for that link until midnight GMT. After 100 consecutive wrong codes, the person needs a replacement link.
 - A link works for 180 days, or until the expiry date that staff choose. The longest time is one year. A hand-off link works for 30 minutes.
-- After the person enters the code, the page works for 15 minutes. It stays open longer while the person works, for 2 hours at most. Then the person needs a new code.
+- One link allows up to 2 open sessions. After the person enters the code, the page works for 15 minutes. It stays open longer while the person works, for 2 hours at most. Then the person needs another code.
 - A link that is wrong, expired, replaced or revoked shows "This link is no longer valid." The page gives no more detail.
 - The guest user of the site has **no** object access to the Document Request objects. A client cannot open the requests of a different person.
 - A repeated send with the same key makes one attempt only.
@@ -37,7 +38,7 @@ A hand-off also ends when staff select **End hand-off**, **Reissue link** or **R
 - Each request has an audit trail of events (for example Request Opened, Item Accepted, Request Cancelled). Each event links to the event before it with a SHA-256 value. The review screen says "Event chain intact" or names the first break.
 - The panel has its own **Access log (last 20 events)**. It shows the actions on the link, for example a copy or a reissue.
 - Events do not hold email addresses.
-- Each attempt records where it was captured: Recipient device or Staff device. For a hand-off, events record the staff member who started it.
+- Each attempt records **Recipient device**, **Staff device** or **Paper copy, staff upload**. For a hand-off, events record the staff member who started it.
 - The client device reports the "auto check" result for a picture. The server does not verify it.
 - The system does **not** scan files for malware. Review screens show "Not malware-scanned".
 
@@ -47,9 +48,9 @@ When a client signs:
 
 1. The system stores the signature image and the agreement text hash.
 2. It builds a PDF with a certificate page. The certificate has the Document ID, the agreement text hash, the signer's name and relationship, the consent to sign, the times, where it was captured, the device summary and the hash of the signature image. The line "IP address" says "Not captured".
-3. Each signed document links to the signed document before it in the same request. The first link starts from a value made from the request ID. Each link is a SHA-256 of the previous link, the attempt key, the Document ID, the snapshot hash and the signature hash.
+3. Each signed document links to the signed document before it in the same request. The first link starts from a value made from the request ID. Each link is a SHA-256 of these values: the SHA-256 of the previous signed PDF in the request, the attempt key, the Document ID, the snapshot hash and the signature hash.
 
-The **Check now** button on the verify card reads the chain. It reads again up to 25 stored files and compares their hash. It names the first break. It changes nothing.
+**Check now** requires **Review Document Requests**. AutoSurvey reads the chain, checks the hashes of up to 25 stored files and names the first break. It records the result as a **Verification Checked** event in the audit trail.
 
 The device facts come from the browser. The office does not verify them. When a person signs for someone else, the office does not check identity or authority. The certificate says "Not verified".
 
@@ -59,11 +60,14 @@ A file check value is stored on the attempt. It is not printed inside the file.
 
 The Flow action **AutoSurvey: Erase Respondent Email** removes a person from AutoSurvey data. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
 
-- the requests (matched by Contact or Lead),
+- the requests of a Contact or Lead with the email address, and the requests that a survey response of the person started,
 - their items, attempts and events,
 - the codes, the shared receipts and the requests to change contact details,
 - the invitation and the reminder log rows,
-- every linked file, including the finished PDF.
+- every linked file, including the finished PDF,
+- the client link of the person and each hand-off link. The link stops at once.
+
+The access log of the link stays, with no link to the person, so the event chain stays intact. For a long access log, a background job removes the person from the log and then deletes the link.
 
 The system scrubs a form submission made through a form item. It does not delete it. The erasure report holds counts only.
 
@@ -73,7 +77,7 @@ AutoSurvey has no screen of its own to start an erasure. Make a Screen Flow for 
 
 ## Reminders and email
 
-Live reminder email is off by default. It needs the `Reminders_Live` permission and the org setting. When it is off, the system only writes a dry-run log. The system does not send a reminder to an address that has opted out.
+Live reminder email is off by default. It needs the **Reminders Live** permission and the org switch **Send reminder email for real**. When it is off, AutoSurvey logs a dry run and sends no reminder. The system does not send a reminder to an address that has opted out.
 
 ## Access for staff
 

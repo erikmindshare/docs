@@ -16,7 +16,7 @@ Read these limits before you use Document Request with clients.
 
 ## Reminders and text messages
 
-- **Live reminder email** needs the `Reminders_Live` custom permission and the org setting. Without the two, a reminder pass writes a log and sends no email.
+- **Live reminder email** needs the **Reminders Live** permission and the org switch **Send reminder email for real**. Without both, AutoSurvey logs a dry run and sends no reminder.
 - AutoSurvey does not send text messages for Document Request. Your own SMS tool can send the link. See [Text message flow](/document-request/admin-setup#text-message-flow).
 
 ## Permissions
@@ -31,7 +31,7 @@ Read these limits before you use Document Request with clients.
 - The request center shows 105 items of one request at most.
 - The **Scope** list shows the 20 newest Cases of a person at most.
 - The review queue shows 200 items at most. It shows the oldest items first.
-- The Document Request panel shows in other apps (Sales, Service and your own apps) only after an administrator sets the AutoSurvey Contact Record Page as the org default for Contact. The package cannot do this at install. Until then, a user who has the Document Request permission sets but not `AutoSurvey_App_Access` sees no panel. See [Admin Setup: The Contact page](/document-request/admin-setup#the-contact-page).
+- The **Participant Request Center** panel appears on the AutoSurvey record pages for Contact, Lead and Case. To use these pages in apps that use org defaults, assign each page as the default for its object. See [The Contact page](/document-request/admin-setup#the-contact-page) and [Lead and Case pages](/document-request/admin-setup#lead-and-case-pages).
 - The panel creates Open requests. It does not create a Draft request.
 - The panel does not let you choose a template or a due date, or write a message. These values come from the template.
 - The Template Builder does not show the reminder fields of a template.
