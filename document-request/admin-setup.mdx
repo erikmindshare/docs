@@ -141,7 +141,7 @@ A client types a 6-digit code before the client can open a request. AutoSurvey s
     If this step says **To do**, click **Turn on email sending**. Click **Confirm**. This switch also enables survey reminders, request invitations and notices for the whole org.
   </Step>
   <Step title="Have a verified send-from address that the site can use">
-    The panel has a link to **Organization-Wide Addresses** in Salesforce Setup. Salesforce must verify the address. The address must allow all profiles, or the profile of the site guest user. The domain of the address must have an active DKIM key.
+    The panel has a link to **Organization-Wide Addresses** in Salesforce Setup. Salesforce must verify the address. The address must allow all profiles, or the profile of the site guest user. If the address allows all profiles, each user of the org can send email from it. To limit this, allow only the profile of the site guest user and the profiles of the admins who use this panel. The domain of the address must have an active DKIM key.
   </Step>
   <Step title="Turn on code mail">
     Turn on the **Code mail** switch.

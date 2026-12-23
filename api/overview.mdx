@@ -73,10 +73,22 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 
 ## Permissions for an integration user
 
-Give the integration user read access through the reporting permission sets rather than opening the
-objects directly. **AutoSurvey Reporting Permissions** grants read-only access, with View All Records, across the
-packaged reporting objects — Survey Submission and Survey Answer — so individual, unaggregated
-responses are queryable there with it alone.
+Give the integration user the least access that it needs. Use the reporting permission sets. Do not
+open the objects directly.
+
+- **An integration that reads one survey.** Assign the reporting permission set of that survey.
+  AutoSurvey creates this permission set together with the response object of the survey. It gives
+  read access to that response object.
+- **An integration that reads all surveys.** **AutoSurvey Reporting Permissions** grants read-only
+  access, with View All Records, across the packaged reporting objects — Survey Submission and Survey
+  Answer — so individual, unaggregated responses are queryable there with it alone.
+
+<Warning>
+  **AutoSurvey Reporting Permissions reads the responses of each survey in the org.** It also reads the
+  stored text of a masked answer, because masking is a display control. See
+  [Masking an answer](/admin/security-and-privacy#masking-an-answer). Assign it only when the
+  integration needs all surveys, and get the approval of the owner of the data first.
+</Warning>
 
 <Note>
   **AutoSurvey Reporting Permissions does not cover your generated response objects.** It is part of the managed
