@@ -15,14 +15,14 @@ A person can tick **Contact me** in a survey. Then sales must call them. AutoSur
 ## See the list
 
 1. Open the survey and open the **Results** tab.
-2. Find the card **Contact requests**.
+2. Find the card that says how many people ticked **Contact me**.
 
-The card shows a line such as "3 people ticked Contact me. The newest first." Each row has three parts:
+The card shows a line such as "3 people ticked Contact me. The newest first." Each row has three parts, from left to right:
 
-| Column | What it shows |
+| Part | What it shows |
 | --- | --- |
-| **Person** | The name, with a link to the Contact or Lead, and the account name. |
-| **In Salesforce** | **Lead already in Salesforce**, **Contact already in Salesforce**, **New Lead**, or **No record yet**. |
+| **Person** | The name, with a link to the Contact or Lead, and the account name. If you cannot read the record, the row says so. If no record exists, the row tells you to open the response. |
+| **In Salesforce** | **Lead already in Salesforce**, **Contact already in Salesforce**, **Salesforce user**, **New Lead**, **New Contact**, **No record yet**, **No record**, or **No record: the intake did not make one**. |
 | **Response** | The date of the response. Click it to read all the answers. |
 
 The card lists live, submitted responses. It shows the first 5 rows. Click **Show all** to see the rest. A survey with no contact request shows no card.
@@ -42,14 +42,14 @@ Use this when you send named invitations to people who are already Contacts or L
 For each new response where the invitation names a Contact or a Lead and the person ticked **Contact me**, AutoSurvey makes one Task:
 
 - **Subject:** "Contact request: " and the survey name.
-- **Name:** the Contact or Lead.
+- **Name:** the Contact or Lead. If the Lead was converted, its Contact.
 - **Due date:** the day that AutoSurvey makes the Task.
-- **Assigned to:** the owner of the Contact or Lead.
+- **Assigned to:** the owner of that Contact or Lead.
 - **Description:** the survey name and a link to the response. The Task holds no answer.
 
 If the owner is a queue or is not an active user, the Task goes to the user in **Owner of created records**. If no active user exists, AutoSurvey makes no Task.
 
-A person who answers from a public link gets a new Lead from the intake. That person gets no Task. The list shows the new Lead.
+A person who answers from a public link gets a new record from the intake: a Lead or a Contact, the **Object** that you chose. That person gets no Task. The list shows the new record.
 
 ## Limits
 
