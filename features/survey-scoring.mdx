@@ -11,7 +11,7 @@ This page is about a score that you build from points. For how an NPS, CSAT or C
 
 - Open the **Setup** tab, open **Features** and find the card **Calculated values**. It is **On** by default. If an admin turned it off, no one can add or change a calculation. A calculation that is already released keeps running.
 - The switch gives the permission set **AutoSurvey Calculated Values** to the AutoSurvey admins. An author needs the custom permission **Author Calculated Values**, which that set holds. Give the set to each author who writes calculations.
-- The row can read a Number, Currency, Percent or Rating question, a slider or a scale. It can read a choice question whose options have scores. It can read a yes/no question. It can read an earlier **Calculated value**.
+- The row can read a Number, Currency, Percent or Rating question, a slider or a scale. It can read a choice question whose options have scores. It can read a yes/no question. It can read an earlier **Calculated value**. It can compare a text answer with text that you enter.
 
 ## Add a calculated value
 
@@ -41,14 +41,15 @@ A survey asks "How many late payments?" and "How many years have you been a cust
 
 ## Write with AI
 
-If the card **Change with AI** is on, **Write with AI** shows in the box **Expression**. You type one sentence that says what the value is. AutoSurvey sends the sentence and the names and labels of the questions to the AI model. It sends no answer. The sentence has at most 500 characters.
+If the card **Change with AI** is on, **Write with AI** shows in the box **Expression**. You type one sentence that says what the value is. AutoSurvey sends the sentence and the names and labels of the questions to the AI model. It sends no answer. The sentence has at most 500 characters. It does not work for a survey with more than 200 questions.
 
 ## Limits
 
 - An expression has at most 2,000 characters and 200 parts.
+- A survey has at most 25 calculated values, with at most 2,000 parts in total.
 - A value keeps 4 decimal places at most.
 - A calculation that reads no scored question can run in the respondent's browser. The respondent can then read it. Do not put an answer key in it.
-- A calculated value goes only into a Number, Currency or Percent field when you map it to a record field.
+- A calculated value goes only into a Number, Currency or Percent field when you map it to a record field. The field must keep as many decimal places as the value, which has 4 unless you round it. For a field with 2 decimal places, use ROUND in the expression, for example `ROUND(Age__c / 3, 2)`.
 
 ## Related
 
