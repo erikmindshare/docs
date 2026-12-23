@@ -35,7 +35,7 @@ The button text follows the language of the survey.
 - AutoSurvey stores one answer row with every value column blank. It has no text, no number and no option. It has the response state `not_applicable`.
 - The answer counts as an answer for a required question. The respondent can go on.
 - A calculated value reads the answer as blank.
-- A record write that maps the question writes a blank. It writes no text and no `false`.
+- A record write that maps the question does not change the field. The record keeps the value that it had. It writes no text and no `false`.
 
 ## How reports show it
 
