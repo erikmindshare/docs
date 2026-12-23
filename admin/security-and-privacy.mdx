@@ -115,10 +115,11 @@ needs a separate secret that only the respondent's browser holds. That key
 identifies a session, not a person. For a person who is not signed in, nothing joins it to a Contact,
 Lead or User unless you switch identification on.
 
-The browser also keeps a random browser key. AutoSurvey uses it to limit repeated starts. On a survey
-that is not Anonymous, a public response and a registration store a hash of this key. The hash is
+The browser also keeps a random browser key. On a survey that is not Anonymous, AutoSurvey uses it to
+limit repeated starts, and a public response and a registration store a hash of this key. The hash is
 different for each survey, so it cannot join the responses of two surveys. Responses from one browser
-to one survey have the same hash. The hash does not name a person.
+to one survey have the same hash. The hash does not name a person. An Anonymous survey stores no hash
+of the key, and only the per-form limit on starts applies to it.
 
 If the person is signed in to your org or your Experience site, the response keeps the user, also when
 the value is `Off`.

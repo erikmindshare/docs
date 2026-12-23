@@ -67,7 +67,7 @@ The Flow action **AutoSurvey: Erase Respondent Email** removes a person from Aut
 - every linked file, including the finished PDF,
 - the client link of the person and each hand-off link. The link stops at once.
 
-The access log of the link stays, with no link to the person, so the event chain stays intact. For a long access log, a background job removes the person from the log and then deletes the link.
+The access log of the link stays, with no link to the person, so the event chain stays intact. For a long access log, a background job removes the person from the log and then deletes the access grant.
 
 The system scrubs a form submission made through a form item. It does not delete it. The erasure report holds counts only.
 
