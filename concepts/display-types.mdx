@@ -70,7 +70,7 @@ These render your **Option Set** as the choices:
 | `Picklist` *(aliases `Dropdown`, `Choice`, `Select`)* | Dropdown | One |
 | `Radio` | Radio buttons | One |
 | `Likert5` *(alias `Likert`)* | A 1–5 agreement scale | One |
-| `MultiPicklist` | Multi-select picklist | Many |
+| `MultiPicklist` | A list of checkboxes | Many |
 | `Multi` | Multi-select | Many |
 | `Checkbox` *(with an Option Set)* | Checkbox group ("select all that apply") | Many |
 | `RadioHorizontal` · `RadioVertical` · `CheckboxHorizontal` · `CheckboxVertical` | Legacy spellings of `Radio` and `Checkbox` with a fixed layout | One / Many |
@@ -106,7 +106,7 @@ See [Display Properties](/concepts/display-properties).
 
 | Display Type | Collects | Notes |
 | --- | --- | --- |
-| `NPS` | 0–10 Net Promoter scale | No Option Set needed; powers the Suite Insights NPS tile |
+| `NPS` | 0–10 Net Promoter scale | No Option Set needed. See **Results** or **CX Analytics** for NPS. |
 | `Star` | 1..N stars | Set the count (and half-stars) in Display Properties |
 | `Slider` *(alias `Scale`)* | A number on a track | Set min / max / step in Display Properties |
 | `Ranking` | The respondent's preferred **order** of the options | **Needs an Option Set.** Drag to reorder |
@@ -156,9 +156,9 @@ Set the wording and the link in Display Properties:
 ```
 
 <Warning>
-  **A `Consent` question is always mandatory.** Unlike an ordinary yes/no question — where "no" is a
-  valid answer — an unticked consent blocks submission whether or not you mark the row Required.
-  There is no way for a respondent to finish without agreeing.
+  An unticked `Consent` box blocks submission even if you leave **Required** off.
+  The one exception is the contact consent question that Interview Mode adds (`Contact_Consent__c`).
+  Respondents can leave that box unticked and submit if **Required** is off.
 </Warning>
 
 <Tip>
@@ -174,6 +174,8 @@ Set the wording and the link in Display Properties:
 | `Section` | Groups questions inside a screen under a heading or card |
 | `DisplayText` *(alias `Label`)* | Static text shown to the respondent — instructions, headings. Shown as a heading; set `textSize` to `body` to show it at the size of question text |
 | `Image` | A picture shown to the respondent. Collects no answer. It has no Required, Scoring or Default Value. In the question editor, set the picture with **Image URL** in the **Content** group |
+| `Documents` *(in the editor)* | The **Documents** step asks for files listed in a request template. It collects no survey answer. Before release, turn on **Participant Request Center** in **Features** on the **Setup** tab. See [Collect documents](/features/collect-documents). |
+| `Calculated` *(in the editor)* | A **Calculated value** row adds up points from answers. Respondents do not see the row. Authors need the **Author Calculated Values** permission. See [Calculate a score](/features/survey-scoring). |
 | `Matrix` *(alias `Radio Matrix`)* | A "multiple-choice grid": `Matrix` rows sharing one column Option Set. On a one-question-per-screen survey, set `oneRowPerScreen` to show each row on its own screen. See [Matrix programs](/concepts/matrix-programs) |
 | `Terminal Screen` | **Ends the survey here**, and records whether they finished or were screened out |
 

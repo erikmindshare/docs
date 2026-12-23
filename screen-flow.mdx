@@ -17,20 +17,22 @@ The question is: **Show one question on each screen, or a page of questions?** T
 
 | Choice | What you see | What AutoSurvey changes |
 | --- | --- | --- |
-| **Adapt to device** (recommended) | Phones show one question at a time. Desktops show pages. | **Screen Flow Mode** = **Adapt to device**. |
-| **One question per screen** | Every device shows one question at a time. | **Screen Flow Mode** = **One per screen**. |
-| **Pages** | Every device shows a page of questions. | **Screen Flow Mode** = **Grouped pages**. |
+| **Adapt to device** (recommended) | Phones show one question at a time. Desktops show pages. | **Screen flow** = **Adapt to device**. |
+| **One question per screen** | Every device shows one question at a time. | **Screen flow** = **One per screen**. |
+| **Pages** | Every device shows a page of questions. | **Screen flow** = **Grouped pages**. |
 
 ## Auto-advance
 
-After a person picks a single answer, the next question shows with no click on Next. It works best for short surveys with single-choice questions.
+The survey's **Auto-advance** setting works only when the survey shows one question at a time. A rating, a scale value or a single choice opens the next question automatically. For a text answer or **Other (please specify)**, the person clicks **Next**.
+
+With **Adapt to device**, this setting works only in the phone layout. In the desktop layout, the person clicks **Next**. A radio question on its own page has a separate setting, [**Auto-advance on desktop pages**](/concepts/display-properties) (`desktopAutoAdvance`).
 
 The interview asks this question when the survey shows one question at a time and most questions have one answer to pick. The question is: **Go to the next question after a click?** The screen selects the recommended choice first. You can click a different choice.
 
 | Choice | What you see | What AutoSurvey changes |
 | --- | --- | --- |
-| **Yes, move on after a click** (recommended) | The survey goes to the next question after the person picks one answer. | **Auto-advance** = on. |
-| **No, wait for Next** | The person presses Next each time. | **Auto-advance** = off. |
+| **Yes, move on after a click** (recommended) | In the one-question layout, a rating, a scale value or a single choice opens the next question. | **Auto-advance** = on. |
+| **No, wait for Next** | The person presses **Next** after each question in this layout. | **Auto-advance** = off. |
 
 At **Finish**, each change shows as a change card with a **Keep** box. **Apply** makes only the kept changes. If the survey already has the value, no card shows. Before Create, the value waits on the draft, and Create writes it to the survey. After Create, **Apply** writes it to the survey.
 
