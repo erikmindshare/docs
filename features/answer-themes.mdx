@@ -9,13 +9,14 @@ A survey with 200 text answers is hard to read one by one. AutoSurvey can ask Sa
 
 Two switches must be on. If one is off, no answer text goes to AI.
 
-1. **Org switch.** Open the **Setup** tab and open **Features**. Turn on the card **AI reads answers**. The default is **Off**. The card sends the text of survey answers to Einstein. The switch gives the permission set **AutoSurvey AI Reads Answers** to the AutoSurvey admins.
+1. **Org switch.** Open the **Setup** tab and open **Features**. Turn on the card **AI reads answers**. The default is **Off**. The card sends the text of survey answers to Einstein. The switch gives the permission set **AutoSurvey AI Reads Answers** to the AutoSurvey admins. On the same card, choose the **Model for AI reads answers**. Under **Monthly AI answer limit**, enter **Answers each month** and click **Save**. No run starts without a limit.
 2. **Survey switch.** Open the survey, open the **Settings** tab, and find the box **AI reads the answers of this survey**. The default is off. Only a user with the permission set **AutoSurvey AI Reads Answers** can change it.
 
 The person who runs the analysis also needs:
 
 - The permission set **AutoSurvey AI Reads Answers**.
-- The permission set **AutoSurvey Raw Response Access**. A person without it cannot read the answers. That person sees only the counts of each theme.
+- The permission set **AutoSurvey Raw Response Access**. A person without it cannot read the answers. That person sees only the counts, under the headings "Theme 1", "Theme 2" and so on.
+- Edit access to the survey.
 
 The question needs at least 10 text answers. Your org can set a higher minimum. It is never lower.
 
@@ -25,7 +26,7 @@ A run sends one request that holds:
 
 - The text of the question.
 - The label and description of each current theme.
-- The newest answers to the question, with the score group of each answer (low, middle, high or none).
+- A sample of the newest answers, with the score group of each answer (low, middle, high or none). The sample takes answers from each score group in turn. If AutoSurvey translated an answer, the run sends the translation.
 
 AutoSurvey adds no Salesforce Id, no name of the respondent and no email address of the respondent to the request. But a person can type a name in an answer. AutoSurvey does not hide names, so that name goes to Einstein.
 
@@ -37,7 +38,8 @@ These answers never go:
 
 - Answers to a question that the author marked **Collects personal data**.
 - Answers from a survey that has an Anonymous release.
-- Answers that are not submitted, answers to a masked or encrypted question, and file, multi-select and ranking answers.
+- Answers that are not submitted, answers to a masked or encrypted question, and file, multi-select, ranking, email, phone and URL answers.
+- Replies to AI follow-up questions, and responses marked **Test** or **Ignored**.
 
 ## Run the analysis
 
@@ -46,24 +48,24 @@ These answers never go:
 3. Click **Read the answers**. The screen says how many answers the run sends and how many AI requests it makes.
 4. Click **Run**. The run takes about a minute.
 
-If a run needs more than half of the AI answers left this month, the screen asks you to confirm. A run does not start when 80% of the monthly AI answer limit is used.
+If a run needs more than half of the AI answers left this month, the screen asks you to confirm. A run does not start when the monthly AI answer limit is used.
 
 ## What you see
 
 - A list of themes. Each theme has a label, a description, a count and a share.
-- A summary of 2 to 4 sentences. Click the quote mark on a sentence to see the answer that it quotes.
+- A summary of up to 4 sentences. AutoSurvey removes a sentence when its quote is not in the answer. Click the quote mark on a sentence to see the answer that it quotes.
 - A bar for each theme that shows how the people in it scored the survey. This bar uses the score that each person gave. It is not an AI sentiment score.
 - A footer that says how many answers the run read, and how many fit no theme.
 
 Click a theme to read its answers. AI can be wrong, so check a theme before you use it.
 
-To change themes, click **Edit themes**. You can rename a theme, **Accept** or **Hide** it, and use **Merge into…**. **Export CSV** saves the themes.
+To change themes, click **Edit themes**. You can rename a theme, **Accept** or **Hide** it, and use **Merge into…**. **Export CSV** saves two files: the themes, and the answers in each theme.
 
 To theme new answers every hour, select **Theme new answers every hour**. The default is off. The hourly job puts new answers only into the themes that exist. It stops while the survey switch is off.
 
 ## When small groups are hidden
 
-A theme with fewer than 10 answers shows no count. Its answers join the group **Other**. The footer says that groups of fewer than the minimum are in **Other**. A score group with fewer than the minimum number of people has no bar. You cannot change a theme that has fewer answers than the minimum. If no safe split exists, the page shows no themes.
+A theme with fewer answers than the minimum does not show in the list. Its answers join the group **Other**, which shows no count. The footer says that groups of fewer than the minimum are in **Other**. A score group with fewer than the minimum number of people has no bar. You cannot change a theme that has fewer answers than the minimum. If no safe split exists, the page shows no themes.
 
 ## Limits
 
