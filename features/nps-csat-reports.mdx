@@ -30,13 +30,13 @@ To keep related surveys together, click **Manage survey groups**. The button sho
 | Part | What it shows |
 | --- | --- |
 | Headline tile | **NPS**: the percent of Promoters minus the percent of Detractors, from -100 to 100. **CSAT (top-2-box)**: the percent of Satisfied responses. **CES (% low effort)**: the percent of Low effort responses. |
-| **vs prior** | The change from the period before. It has the same length as the range. It shows for a range that has a start and an end date. |
+| **vs prior** | The change from the previous period of the same length. **This year** compares the same dates last year. The comparison needs data for both periods and disappears when **Account and team views** is on. |
 | **Positive scores** | The share of Promoters, Satisfied or Low effort responses, for example "3 of 6 responses". |
 | **Responses** | The number of responses in the range. |
 | Negative tile | The number of Detractors, Dissatisfied or High effort responses. The tile says "close-the-loop candidates". |
 | **Score breakdown** | The count and percent of each band. |
 | **Trend by month** | The score of each month. |
-| **By channel**, **By audience**, **By country** | The score and the number of responses ("n=") of each part. |
+| **By channel**, **By survey**, **By audience**, **By country** | The score and the number of responses ("n=") of each part. |
 
 The bands are the same as in [Scoring and alerts](/admin/scoring-and-alerts).
 
@@ -48,7 +48,8 @@ You choose the survey "Support follow-up", **NPS** and **Last 90 days**. The til
 
 - CX Analytics shows one survey at a time. With no survey chosen, the page says "Select a survey to see its scores." It lists each survey in **By survey** and adds no total.
 - An NPS needs at least 20 responses. With fewer, the tile says "Not enough data".
-- The page does not count anonymous responses, Test runs, Ignored runs, or responses that Shield holds, rejects or marks as duplicate.
+- The page does not count **Test** or **Ignored** runs, or responses that Shield holds, rejects or marks as duplicate.
+- By default, CX Analytics counts responses from an **Anonymous** survey only after AutoSurvey releases them. When **Account and team views** is on, CX Analytics excludes all anonymous responses.
 - A response that a script or an import wrote has no saved score, so the page leaves it out. The empty-state text names the Flow action **Recalculate Submission Score** for this case.
 - While the card **Account and team views** is on, **Date range** offers only **Last 30 days**, **Last 90 days** and **Last 12 months**. Small groups are hidden. See [NPS and CSAT by account and team](/features/nps-by-account-and-team).
 

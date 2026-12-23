@@ -39,9 +39,10 @@ reports. Each survey shows its state on **Settings** › **Data**, under **Respo
 A copy can fail or wait. When it does:
 
 * The survey header shows **Response object: N responses have no record**. Click it to open the **Results** tab.
-* The **Results** tab shows the item "Responses have no record on the response object". It lists each
-  response that has no record, with the reason and a **Retry** button. **Add the N response
-  records** adds them. **Details** shows the support code.
+* If copies fail, the **Results** tab shows **N responses have no record on the response object.**
+  **Add the N response records** tries to copy them again. **Show the N responses** lists the most
+  recent failures. **Details** shows the support code if there is one. If a row shows **Retry**,
+  click it to copy that response again.
 * If the response object itself has a problem, the **Results** tab shows the button **Repair response object**.
 * A response that is only waiting says "You do not need to do anything."
 
@@ -72,18 +73,27 @@ These custom report types ship, so you can build your own without joining anythi
 
 | Folder | Contains |
 | --- | --- |
-| **AutoSurvey Survey Reports** | Completion by suite, submission status summary, answers in long format, campaign member status, approval summary by survey, and invitations with a bounce report |
+| **AutoSurvey Survey Reports** | **Submission Completion by Suite**, **Submission Status Summary**, **Submitted Responses Context** (one row per submitted response), **Campaign Survey Member Status**, **Approval Summary by Survey** and **Survey invitations with a bounce report** |
 | **AutoSurvey CX Analytics** | Average NPS by channel, average NPS by month, NPS band distribution, and a detractor worklist — plus the **CX Analytics Overview** dashboard built on them |
 | **AutoSurvey Raw Response Reports** | Suite submissions and suite answers, at the individual-response level |
 | **AutoSurvey Shield Reports** | Shield decisions by form, events by form and day, the age of the hold queue, and rewards by budget, by status and by email |
 | **Program Slot Booking** | Slot attendance roster |
 
+After the install, only admins see the **AutoSurvey Survey Reports** folder. To give all internal
+users view access, open the AutoSurvey **Setup** tab. Select **Recommended Checks**.
+Under **Share the Survey Reports folder**, click **Share with all internal users**.
+This button shares only that folder. Share other folders separately in Salesforce **Reports**.
+
 <Warning>
-  The **Raw Response Reports** folder is deliberately restricted. It shows individual, unaggregated
-  responses, so it needs the **Raw Response Access** permission — see
-  [Installation & Permissions](/admin/installation-and-permissions). Aggregate reporting doesn't
-  require it. With that access, a survey's **Results** tab also shows a **Reports** menu that opens
-  its **Submissions** and **Answers** reports.
+  The **AutoSurvey Raw Response Reports** folder shows individual, unaggregated responses.
+  Share this folder only with authorized users in Salesforce **Reports**. Give those users the
+  **AutoSurvey Raw Response Access** permission set for raw exports and report links.
+  The permission set alone does not share the folder. The **Share the raw-response report folder**
+  check counts users who can export raw responses. **PASS** does not confirm folder access.
+  On the **Results** tab, **Reports ▾** appears when at least one report link is available
+  (**Submissions** or **Answers**).
+  Aggregate reports do not need this permission set. See
+  [Installation & Permissions](/admin/installation-and-permissions).
 </Warning>
 
 ## Two things worth doing early

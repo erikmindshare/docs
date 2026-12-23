@@ -19,6 +19,7 @@ An admin also does two steps on the card **AI reads answers**. Until the two ste
 
 The person who runs the analysis also needs:
 
+- Permission to edit the survey.
 - The permission set **AutoSurvey AI Reads Answers**.
 - The permission set **AutoSurvey Raw Response Access**. A person without it cannot read the answers. That person sees only the counts of each theme.
 
@@ -62,7 +63,11 @@ If a run needs more than half of the AI answers left this month, the screen asks
 
 Click a theme to read its answers. AI can be wrong, so check a theme before you use it.
 
-To change themes, click **Edit themes**. You can rename a theme, **Accept** or **Hide** it, and use **Merge into…**. **Export CSV** saves the themes.
+To start another analysis, click **Run again**. Check the number of answers and requests. Click **Run**. Look under **Suggested themes from the last run** for suggestions you can **Accept** or **Hide**.
+
+If you can edit the survey and read raw answers, click **Edit themes**. The table shows **Theme**, **Status**, **AI reading** and **Change**. **AI reading** shows the tone Einstein assigns to the theme (**Positive**, **Negative**, **Mixed** or **Neutral**). You can rename a theme, **Accept** or **Hide** it, and use **Merge into…**. **Export CSV** saves the themes.
+
+To split a theme while you edit, open it in the main list. Select at least the minimum number of answers. Enter a label in **Label of the new theme**. Click **Move to a new theme**.
 
 To theme new answers every hour, select **Theme new answers every hour**. The default is off. The hourly job puts new answers only into the themes that exist. It stops while the survey switch is off.
 

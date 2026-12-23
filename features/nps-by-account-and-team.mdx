@@ -37,7 +37,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 
 ## What you see
 
-- The Account card shows one line, for example "NPS +40 · 12 responses · 8 people". Below it are the 20 newest responses, with the date, the respondent, the form and the score.
+- The Account card shows one line, for example "NPS +40 · 20 responses · 8 people". Below it are the 20 newest responses, with the date, the respondent, the form and the score.
 - **My team** shows **Team score**, **People**, **Rank** and **Lowest Account**. A table lists each **Owner** with **People** and **Score**.
 - **My team** covers the Accounts that the viewer owns and the Accounts of users in roles below the viewer in the role hierarchy. A user with no role sees only their own Accounts.
 - **Rank** shows, for example, "2nd of 6 teams". A peer team is a team of a sibling role, with the roles below it.
@@ -45,6 +45,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 ## How small groups are hidden
 
 - The minimum is 5 people. AutoSurvey counts different people, not responses. A higher minimum in the org's privacy policy applies. Nobody can set it lower than 5.
+- Even when enough people answer, NPS needs at least 20 responses. With fewer, the Account card shows **An NPS shows from 20 responses. This period has N.** The nightly update leaves the Account NPS field blank. A team with fewer than 20 responses has no NPS or rank.
 - A group under the minimum shows no score. The Account card says "No score yet". A team row shows "Fewer than 5" and "—".
 - When one row is hidden, the **People** tile shows "Hidden". A hidden row adds nothing to **Team score**.
 - A month or an Account can also be hidden when a wider window, minus this window, would leave a small group.

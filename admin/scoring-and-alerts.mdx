@@ -61,7 +61,9 @@ AutoSurvey ships three follow-up Flows. Their names end in **(Template)** in Set
 | **AutoSurvey: Negative Case Feedback Follow-Up (Template)** | Is negative response is true. | For a survey sent about a Case (the survey's record is a Case, or the invitation is related to one): adds a Task on that Case and notifies the Case owner. The Task goes to the Case owner. If a queue owns the Case, it goes to the person who created the Case. It does nothing when no Case is found, and it does not add a second Task while an open follow-up Task exists. |
 | **AutoSurvey: Promoter Review Request (Template)** | Is positive response is true and the response has a contact. | Creates a Task, emails the person a request for a public review, and notifies the contact's owner. It does nothing when the contact has no email address. |
 
-The Flows do not start for imported past responses.
+All three Flows skip imported past responses and runs with **Data Quality** set to **Test** or **Ignored**.
+They also skip responses with **Shield Review Status** set to **Pending**, **Awaiting_AI**, **Rejected** or **Duplicate**.
+**AutoSurvey: Negative Case Feedback Follow-Up (Template)** also skips responses with **Source** set to **Internal**.
 
 ### The Flows ship as templates
 

@@ -9,7 +9,8 @@ Your team opens a Contact or a Lead and cannot see which surveys the person answ
 
 - This feature has no card in **Features**. It has no switch.
 - You need a Lightning record page for Contact or Lead that you can edit in **Lightning App Builder**.
-- The people who read the card need the **Raw Response Access** custom permission. The permission set **AutoSurvey Raw Response Access** gives it. They also need access to the Apex class of the card. The permission sets **AutoSurvey Admin** and **Super User** give that access.
+- Readers need the **AutoSurvey: Raw Response Access** custom permission and access to the Apex class for the card. **AutoSurvey Admin** and **AutoSurvey Support Permissions** each give both permissions for both cards.
+- **AutoSurvey Operator Permissions** gives Apex access for the Lead card only. Operators also need the custom permission, which **AutoSurvey Raw Response Access** grants.
 - Without these, the card shows an error sentence and no rows.
 
 ## Add the card

@@ -1,17 +1,12 @@
 ---
 title: "Integrating with AutoSurvey"
-description: "AutoSurvey has no API of its own — and does not need one. Your responses are Salesforce records, so you integrate with Salesforce."
+description: "Use Salesforce APIs to read survey responses and AutoSurvey actions to run surveys in your Flows."
 ---
 
 
-**AutoSurvey does not expose its own API, and that is the point.**
-
-Survey tools that live outside your CRM need one: their data is somewhere else, so you integrate to
-get it back. AutoSurvey writes responses directly into your Salesforce org as records. There is no
-second system to reach into, and no sync to keep honest.
-
-So you integrate with AutoSurvey by integrating with **Salesforce**, using the APIs your org already
-has and your team already knows.
+**AutoSurvey saves responses as Salesforce records.** Use Salesforce APIs to read them.
+AutoSurvey has no separate REST API for responses. To run a survey or read an answer in a Flow,
+use the [Flow actions](#flow-actions).
 
 ## What to point your integration at
 
@@ -42,6 +37,32 @@ a single copy can fail. If your integration must see every response, read Survey
   no polling, no credentials to manage.
 </Tip>
 
+## Flow actions
+
+AutoSurvey adds these actions to Flow Builder. Use them to call AutoSurvey from your own Flows.
+To use Shield, turn on **Fraud & Quality Shield** under **Setup** › **Features**.
+The switch starts off. See [Bot check and Shield](/bot-check) to set up a policy.
+For a Flow that sends texts, see [Text messages](/text-messages).
+
+| Action | What it does |
+| --- | --- |
+| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. |
+| **AutoSurvey: Start Survey** | Starts a response before the first survey screen in your Flow. |
+| **AutoSurvey: Prefill Answers** | Fills in answers that the respondent can edit. See [Fill in what you know](/prefill). |
+| **AutoSurvey: Set Record Answer Options** | Sets the options of one choice question from record data. See [Use Salesforce records as answer choices](/features/records-as-choices). |
+| **AutoSurvey: Set Record Answer Options on Invitation** | Sets choices from record data before the respondent opens the invitation. Only internal Flows can use this action. |
+| **AutoSurvey: Get Answer** | Reads the answer to one question in a response. |
+| **AutoSurvey: Get Score** | Returns a question's score and its band based on your low and high limits. |
+| **AutoSurvey: Evaluate Route** | Reads a score answer and returns one route label for a Flow **Decision**. |
+| **AutoSurvey: Submit Survey** | Checks for missing required answers and marks the response **Submitted** if the check passes. |
+| **Recalculate Submission Score** | Updates the primary score and band from the saved answer, for example after an import. |
+| **AutoSurvey: Shield Evaluate** | Checks a response against the Shield policy. If no policy applies, it returns **Allow**. |
+| **AutoSurvey: Shield Is Eligible** | Tells if a response counts for analytics and rewards under Shield. |
+| **AutoSurvey: Record Text Opt-Out** | Records that a phone number opted out of AutoSurvey texts, or opted back in. |
+| **AutoSurvey: Record Text Delivery** | Records the delivery status of a text that your sender Flow sent. |
+| **AutoSurvey: Erase Respondent Email** | Removes an email address from AutoSurvey records. See [Erase the data of a person](/admin/erase-respondent-email). |
+| **AutoSurvey: Erase Text Phone** | Removes a mobile number from AutoSurvey invitations. |
+
 <Note>
   Your generated response object is created in your org **without** a namespace prefix — query it by
   the API name shown in Setup, e.g. `Customer_Feedback__c`, and its fields follow the same rule. The
@@ -65,9 +86,12 @@ responses are queryable there with it alone.
   the package and can be assigned normally.
 </Note>
 
-**AutoSurvey Raw Response Access** grants the **AutoSurvey: Raw Response Access** custom permission,
-which unlocks the restricted raw-response report folder and raw CSV/ZIP exports inside Salesforce.
-It also grants Read on Survey Submission (`atsv__Survey_Submission__c`) and read-only field access to
+**AutoSurvey Raw Response Access** grants the **AutoSurvey: Raw Response Access** custom permission.
+This permission allows raw CSV and ZIP exports and controls access to report links on **Results**.
+The permission set does not share the **AutoSurvey Raw Response Reports** folder.
+Share that folder separately with authorized users in Salesforce **Reports**.
+
+The permission set also grants Read on Survey Submission (`atsv__Survey_Submission__c`) and read-only field access to
 seven of its fields: Data Quality, Shield Held, Shield Review Status and the four identity fields **Survey Responder Email**,
 **Responder Contact**, **Responder Lead** and **Responder User**. So a user with this set can read
 who answered. Assign it only to people who may see respondent identity. An API integration user

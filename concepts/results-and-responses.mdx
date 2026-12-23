@@ -9,19 +9,24 @@ Viewer** shows one response, answer by answer.
 
 ## The Results tab
 
-In the **Surveys** tab, open a survey and click **Results**. It is the tab after **Send**.
+In the **Surveys** tab, open a survey. Click **Results**, the tab next to **Send**.
+Users who can only write surveys do not see the **Send** and **Results** tabs.
 
 <a id="responses"></a>
 ### The top of the tab
 
-The top of the tab has a short summary line, a period list and **Refresh**. The period list offers
-**Last 30 days**, **Last 90 days**, up to 24 months and **All time**. Click **Refresh** to read the numbers
-again. A second click on the **Results** tab does the same.
+The top of the tab has a short summary line, a period list and **Refresh**. The list offers
+**Last 90 days** (the default), **Last 30 days**, individual months and **All time**.
+It lists up to 24 completed months, newest first, back to the month of the first response.
+Click **Refresh** to read the numbers again. A second click on the **Results** tab does the same.
 
 The card **The numbers** shows **Finished**, **Low scores** and **Last response**.
-The list **The low scores** shows the low-scoring responses of the period, with **Respondent**, **Score** and
-**Response**. It has a **Follow-up settings** link.
-The card **Contact requests** shows the people who asked you to contact them. It shows only when a person asked.
+The list of low scores shows responses for the period, newest first. Each row shows the
+respondent, score, date and first words of the response when available. The list has a
+**Follow-up settings** button.
+
+If anyone ticked **Contact me**, a separate list shows the
+[contact requests](/features/contact-requests).
 
 A user who can see only the counts sees no respondents and no answers on this tab.
 
@@ -31,14 +36,23 @@ A user who can see only the counts sees no respondents and no answers on this ta
 Below the numbers are three tabs:
 
 * **Questions** lists every question in survey order, with how many responses answered it and a
-  short summary. NPS shows **Promoters**, **Passives** and **Detractors**. A question that was
-  removed shows **Not in the survey now**. A choice question with more than 7 options shows the top 4.
+  short summary. NPS shows **Promoters**, **Passives** and **Detractors**. An NPS score needs at
+  least 20 answers. With fewer, the question shows **NPS: not enough data**.
+  A question that the author removed shows **Not in the survey now**.
+  A choice question with more than 7 options shows the top 4.
   With fewer than 20 answers, a choice question shows counts. From 20 answers, it shows percentages.
   A number question shows the average, the lowest and the highest value. A date question shows the
   earliest and the latest date. A text question shows the newest answers, and **Read all** shows more.
-* **All responses** lists the responses. The filters are **Channel** and **Order** (**Newest first**,
-  **Oldest first** or **Lowest score first**). Use **Back** and **Next** to page. Each page has 25 responses.
-* **Trends** shows **Responses over time**, **Where people stop** and **Compare by**. It also compares the answers of groups: see [Compare answers between groups](/features/compare-answers-between-groups).
+* **All responses** lists finished responses for the period. **All** and **Low score** filter the
+  list and show counts when available. **Not on the response object** appears when responses lack
+  a record on the response object. You can also filter by channel and choose **Newest first**,
+  **Oldest first** or **Lowest score first**. Use **Back** and **Next** to page through 25 responses at a time.
+* **Trends** shows **Responses over time**, **Where people stop** and **Compare by**.
+  See [Compare answers between groups](/features/compare-answers-between-groups).
+
+For a date range with 1 to 4 finished responses, **Questions** and **Trends** ask for a longer
+period. **Trends** shows **Not enough data. This period has too few responses to show.
+Choose a longer period.**
 
 A masked answer shows "••••••", never its value. You need raw response access to read text answers
 here.
@@ -58,10 +72,12 @@ Below the sends line, a band shows **All time, by channel and release**:
 * **finished**, **started**, and the percentage "of those who started finished".
 * **Primary score**, with "n = N" beside it. This shows only when the survey has a primary score
   question. **Combined score** shows when a combined score exists.
-* **Channel results** — how many responses each channel started. **Show 30 days** widens the chart.
-  **Show 14 days** narrows it.
+* The daily chart shows the last 14 days. Click **Show 30 days** to extend the chart.
+  Click **Show 14 days** to return to the shorter period.
+* **Channel results** shows how many responses people started through each channel.
 
-Use the releases list to see one release only. The default is **All releases**.
+For a survey with two or more releases, choose one release in **Show the responses of**.
+The default is **All releases**.
 
 ### Links to more detail
 
@@ -69,8 +85,8 @@ Use the releases list to see one release only. The default is **All releases**.
 * **Analyze:** **Insights** opens the **Trends** tab. **Export** opens the **Responses** page with finished,
   real responses chosen, so the file matches the number you saw. **CX Analytics** opens the CX
   Analytics page, filtered to this survey.
-* **Reports:** **Submissions** and **Answers** open the reports for this survey. These links
-  show only when you have raw response access and the reports are installed.
+* **Reports ▾** lists the available reports for this survey (**Submissions** or **Answers**).
+  The links need raw response access and [access to the report folder](/concepts/data-and-reporting#reports-and-a-dashboard).
 
 ### When there are no responses
 
@@ -81,8 +97,10 @@ Until the first response, the tab says "The first response shows here." It shows
   Test runs are not counted. The **Test runs** line at the bottom has a **See test runs** link.
 </Note>
 
-If some responses have no record on the response object, the tab shows the item "Responses have no
-record on the response object". It has **Add the N response records**, **Details** and **Retry**. See
+If AutoSurvey cannot copy responses to the response object, the tab shows
+**N responses have no record on the response object.**
+**Add the N response records** tries to copy them again. Click **Show the N responses** to see
+the most recent failures. Look for **Details** and **Retry** on each row where they apply. See
 [Data & Reporting](/concepts/data-and-reporting#the-response-object-is-a-copy).
 
 ## The Responses page
@@ -90,9 +108,13 @@ record on the response object". It has **Add the N response records**, **Details
 **View full results →** opens the **Responses** page, titled "Responses · *survey name*". The
 **Responses** tab in the app opens the same page for all surveys.
 
+* **Salesforce List View** opens the Salesforce list of **Survey Submission** records.
+* **Records created from responses** shows counts by status for surveys that create records from
+  responses. Click a count to filter the list. Click it again to clear the filter.
 * **Filters** — **Status** (**All**, **Draft**, **Submitted**, **Invalid**), **Data Quality**
   (**All**, **Live**, **Excluded**, **Test**, **Ignored**, **Flagged**, with counts),
-  **Activity** (**All**, **Today**, **7d**, **30d**, **90d**) and **Search** by name or code.
+  **Activity** (**All**, **Today**, **7d**, **30d**, **90d**) and **Search** by respondent, survey,
+  response number or the start of a survey or form code.
   **More filters** adds **Form**, **Audience**, **Round**, **Release**, **Respondent Type**,
   **Record created**, **Latest responses only** and **Show empty drafts**.
 * **Chips** — each active filter shows as a chip, for example "Release: v2". Click its **×** to

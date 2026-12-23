@@ -14,18 +14,20 @@ A person can tick **Contact me** in a survey. Then sales must call them. AutoSur
 
 ## See the list
 
-1. Open the survey and open the **Results** tab.
-2. Find the card **Contact requests**.
+1. Open the **Results** tab of the survey.
+2. Look for a line such as **3 people ticked Contact me. The newest first.**
 
-The card shows a line such as "3 people ticked Contact me. The newest first." Each row has three parts:
+The list has no visible column headings. Each row has three parts.
 
-| Column | What it shows |
+| Part | What it shows |
 | --- | --- |
-| **Person** | The name, with a link to the Contact or Lead, and the account name. |
-| **In Salesforce** | **Lead already in Salesforce**, **Contact already in Salesforce**, **New Lead**, or **No record yet**. |
-| **Response** | The date of the response. Click it to read all the answers. |
+| Person | The name links to the record if you can read the name. The account name appears when available. |
+| Salesforce status | **Lead already in Salesforce**, **Contact already in Salesforce**, **Salesforce user** or the type of record AutoSurvey created, such as **New Lead**. |
+| Response date | Click the date to read the answers. |
 
-The card lists live, submitted responses. It shows the first 5 rows. Click **Show all** to see the rest. A survey with no contact request shows no card.
+If the person has no record, the status can indicate that intake is pending. **No record** means intake does not require one. **No record: the intake did not make one** means intake failed or a rule blocked it.
+
+The list shows the first 5 live, submitted responses with contact requests. Click **Show all N** to see the rest of the requests on the page. A survey with no contact requests shows no list.
 
 ## Make a follow-up Task
 
@@ -53,7 +55,7 @@ A person who answers from a public link gets a new Lead from the intake. That pe
 
 ## Limits
 
-- The card loads 50 contact requests at a time, newest first. While more exist, the head line says "The newest" and the number loaded. Click **Show all**, then **Show older requests** to load more.
+- The list loads 50 contact requests at a time, newest first. When more requests exist, the first line shows **The newest** and the number of requests on the page. Click **Show all N**. Click **Show older requests** to load more.
 - AutoSurvey makes one Task for each response. It makes no second Task when the intake runs again.
 - A person who does not tick **Contact me** gets no Task.
 
