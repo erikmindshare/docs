@@ -29,18 +29,22 @@ found before the survey is created.
 </Note>
 
 <Note>
-  **A SurveyMonkey survey with more than one page needs your account.** The public link reads a survey
-  with one page. Connect your account to read the questions from all pages.
+  **For a SurveyMonkey survey with more than one page, connect your account.** The account reads the
+  questions from all pages and sends no answers. The public link reads the first page. It can read a
+  later page only if you let AutoSurvey send test answers to the survey (see the warning below). The
+  import stops if SurveyMonkey does not open the next page.
 </Note>
 
 <Warning>
   **The box "This SurveyMonkey survey is mine" lets AutoSurvey send test answers to the survey.** The
   screen shows this box when you paste a public SurveyMonkey link. If you tick it and the survey has
   more than one page, AutoSurvey can send test answers to the required questions of a page, to open the
-  next page. The test values are fixed marks, for example "AUTOSURVEY IMPORT TEST — please disregard",
-  `AutoSurvey Test` and `import-test@autosurvey.invalid`. AutoSurvey does not send the last page. Your
-  SurveyMonkey results can then show one incomplete response. Tick the box only for a survey that is
-  yours. With no tick, AutoSurvey sends no answers.
+  next page. The test values are the same each time. A text field gets a mark, for example
+  "AUTOSURVEY IMPORT TEST — please disregard", `AutoSurvey Test` or `import-test@autosurvey.invalid`.
+  A choice, rating or matrix question gets its first choice. A number question gets a fixed number,
+  and a date question gets a fixed date. AutoSurvey does not send the last page. Each time
+  AutoSurvey reads the link, it can leave one incomplete response in your SurveyMonkey results. Tick the box only for a survey
+  that is yours. With no tick, AutoSurvey sends no answers.
 </Warning>
 
 <Note>

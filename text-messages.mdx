@@ -70,9 +70,11 @@ The wait starts again each time you save new Twilio credentials.
   users of your org, and no AutoSurvey screen shows the token again. Twilio signs each reply and each
   delivery report with this token, so AutoSurvey needs the token itself.
 
-  **To change the token**, change the primary Auth Token in Twilio. Enter the new token in **Auth Token** and
-  click **Save and verify**. When a delivery report arrives with the new token, click **Stop accepting
-  the previous token**. Change the token when a person who knows it leaves your team.
+  **To change the token**, change the primary Auth Token in Twilio. Then enter the new token in
+  **Auth Token** and click **Save and verify** immediately. Until you do, AutoSurvey refuses each reply
+  and each delivery report that Twilio signs with the new token, and that includes a STOP reply. When
+  a delivery report arrives with the new token, click **Stop accepting the previous token**. Change
+  the token when a person who knows it leaves your team.
 </Note>
 
 ### Your own Flow
@@ -96,7 +98,7 @@ In **Text rules**:
 | **Brand name in texts** | The name that the text shows. 40 characters at most. |
 | **Ask to type the count above this many segments** | Above this size, the sender must type the number of texts to confirm the send. |
 | **Estimated cost per segment (USD)** | AutoSurvey uses it for the cost estimate that the sender sees. |
-| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. Leave it off unless such automation must send texts. See [the daily limit](#5-send-a-survey-by-text). |
+| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. See [the daily limit](#5-send-a-survey-by-text). With the setting off, a Flow that runs as a site guest or as a community user cannot send a text and cannot record a text opt-out. A STOP reply through Twilio still records the opt-out. |
 | **Survey link base (https)** | The address of your survey site, or a branded domain for it. The survey link in each text uses it. Click **Check link** to test it. |
 | **Answer to a HELP text** | The answer to a person who texts HELP or INFO, when Twilio did not answer. 160 characters at most. Blank: no answer. |
 | **Reviewer of text replies** | The user who reviews replies. |
