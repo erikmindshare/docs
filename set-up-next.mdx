@@ -3,18 +3,20 @@ title: Set up next
 description: After the interview, the Set up next list shows the steps that you must do yourself. This page tells you how to do each step.
 ---
 
-Some choices in the interview need work that the interview cannot do. After **Create**, the survey builder shows the **Set up next** list above the questions. Each card names one step. This page tells you how to do each step.
+After **Create**, the **Set up next** list shows which interview choices need more work. Each card gives a step or a suggestion.
 
 ## How to read a card
 
-Each card shows:
+A card can show:
 
 - A state, a title, and what to do and why.
-- **Who does it**: **You, or an admin**, **An admin** or **AutoSurvey**.
-- **Steps**: click it to see the numbered steps. They are the same steps as on this page.
+- **Who does it** with the value **You, or an admin** or **An admin**. Some cards omit this line or name the person to ask.
+- Click **Steps** to see the numbered steps for that card.
 - A button that opens the page where you do the step. Some pages open with the survey. Other pages tell you which survey to pick.
 - **How to do it**: a link to the help page of the topic.
-- **Dismiss** and **Don't suggest this again**. **Don't suggest this again** also stops the suggestion in your next surveys, and the interview does not ask about the topic again. For a card with no interview topic, it applies to this survey only. Some cards also have **Mark as done**.
+- **Dismiss** closes the card. **Don't suggest this again** also stops the suggestion in your next surveys and removes the topic from the interview. If the card has no interview topic or your list of muted topics is full, this applies only to this survey.
+- **Got it** replaces both buttons on a suggestion.
+- **Mark as done** appears on three cards. They are **Send when a case closes**, **Recovery case after a complaint** and **Choose the questions for each round**. To reopen a step you marked done, click **Mark as not done**.
 
 | State | What it means |
 | --- | --- |
@@ -26,10 +28,43 @@ Each card shows:
 | **After release** | The step is done. It starts when you release the survey. |
 | **Marked done** | You clicked **Mark as done**. AutoSurvey cannot check this step. |
 | **Feature is off** | The step needs a feature that is turned off in your org. |
+| **Suggestion** | The card is advice. It asks for no step. **Got it** closes it. |
 
-When a card shows **Feature is off**, an admin opens the **Setup** tab, opens **Features** and turns the feature on. If you cannot turn on features, the card gives you a message to copy for your admin.
+The list shows **Needs you** and **Suggestion** first, then completed steps. **Needs an admin** and **Feature is off** come last.
 
-The sections below are in the order of the cards.
+## From the interview
+
+**Who:** You, or an admin
+
+**Why:** **From the interview** shows the status of your close date, finish page address, reminders and languages. The list omits separate cards for the steps in this group.
+
+**Steps:**
+
+1. Check the status of each choice.
+2. For **Needs you**, use the button or link for that choice. For example, **Add Spanish and translate** starts the translation.
+3. For **Needs an admin**, click **Copy the message** if it appears. Send the message to the admin.
+
+- If AutoSurvey saves a reminder schedule and leaves it off, click **Turn on** on the **Send** tab. An active schedule can show **Turn off the reminders**.
+- If **Multi-language surveys** is off, an admin can turn it on under **Features** in AutoSurvey Setup.
+
+**More:** [Close date](#set-the-close-date), [Finish page address](#type-the-finish-page-address), [Reminders](#set-the-reminders), [Languages](#add-the-languages)
+
+## Cards for a feature that was off
+
+**Who:** An admin turns on the feature for the whole org. You then apply the setting to your survey.
+
+**Why:** AutoSurvey keeps your choice when a feature is off. The card names the setting and shows **Feature is off**.
+
+**Steps:**
+
+1. If you cannot turn on the feature, ask an admin. You can use **Copy the message** or **Copy a message to your admin** when the card offers it.
+2. If you have access, use the button for the feature. For example, click **Turn on Fraud & Quality Shield…**. Check what changes. To confirm, click **Turn on for the org**.
+3. To use Setup instead, click **Open it in Setup** or **Open AutoSurvey Setup**. Under **Features**, set the switch for that feature to **On**.
+4. Return to the survey. When the card shows **Needs you**, click the button for your setting. For example, **Set the bot check** applies your choice.
+
+- If you deferred the topic without a choice, the card can show **Suggestion**. Click **Got it** to close it.
+
+**More:** [AutoSurvey Setup](/admin/setup)
 
 ## Low-score alert
 
@@ -187,10 +222,10 @@ The sections below are in the order of the cards.
 3. Set Object to Lead, then use Add fixed value for fields that every Lead needs, for example Company.
 4. Choose the Owner of created records.
 5. Tick Use the org's assignment rules if your org has an active Lead rule, then click Save.
-6. Or, on the card, click Keep: leads go to me or Use the org's assignment rules.
+6. Or keep the owner on the card. If you are the owner, click **Keep: leads go to me**. For another owner, the button names that person, for example **Keep: leads go to Jordan Rivera**.
 
 - The card lists the answers that go to Lead fields, the Company and the lead owner.
-- The card shows **Done** when the survey uses the org's assignment rules, or when you click **Keep: leads go to me**.
+- The card shows **Done** when you keep the owner or the survey uses the org's assignment rules.
 - The card button **Use the org's assignment rules** shows only when the org has an active Lead assignment rule. AutoSurvey does not make the Lead assignment rules. Salesforce does.
 - The **Create a record from each response** section shows only when the **Intake to Record** switch is on in AutoSurvey Setup.
 - On a released survey, a change applies at the next release.
@@ -298,6 +333,28 @@ The sections below are in the order of the cards.
 - **Stop accepting responses…** shows only on a released survey that accepts responses. It is also in the ⋯ menu of the survey.
 
 **More:** [Close date](/close-date)
+
+## Connect a Google Sheet
+
+**Who:** You, or an admin
+
+**Why:** If your survey has this card, you can connect a sheet for the survey questions. AutoSurvey does not copy answers to the sheet.
+
+<Warning>
+Before you replace a sheet, click **Update from sheet…**. Apply the edits you want to keep. If no other survey uses the old sheet, you cannot reconnect it.
+</Warning>
+
+**Steps:**
+
+1. Click **Open the survey settings**.
+2. Open **The questions sheet**.
+3. Click **Connect a sheet…**. If the survey already has a sheet, click **Change sheet…**.
+4. In **Google Sheet URL or ID**, paste the address or ID of a sheet AutoSurvey made for this org.
+5. Click **Connect Sheet**. If AutoSurvey asks you to replace the sheet, confirm the change.
+
+- The card shows **Done** when you connect the sheet.
+
+**More:** [Google Sheets: copy and update](/google-sheets-sync)
 
 ## Choose the questions for each round
 
