@@ -5,7 +5,7 @@ description: The Close date topic of Interview Mode. What the choices do, and wh
 
 A close date stops the survey from taking answers after that day. If the survey is about one event, select Close on a date, then select a date a few days after the event, so that people who answer late can still answer. A survey that runs all the time needs no close date.
 
-After the close date, the link shows "This survey is closed". Nobody can start the survey after that date. A person who already started has 60 minutes to finish.
+After the close date, the link shows **This survey is closed and is no longer accepting responses. Thank you for your interest.** A person who already started has 60 minutes to finish.
 
 <Note>
 You can set the close date with no interview. Click **Stop accepting responses…**, select **Schedule close** and enter **Close at**. **Stop accepting responses…** is in the release-state menu and the **⋯** menu. See [Release & Share](/workflows/deploy-and-verify).
@@ -13,22 +13,25 @@ You can set the close date with no interview. Click **Stop accepting responses�
 
 ## When the interview asks
 
-The interview asks this question when your brief names an event date or a deadline.
+The interview can ask this question when your brief names an event date or a deadline. It also asks when the brief suggests no settings beyond the design.
 
-The question is: **When should the survey stop taking answers?** The screen selects the recommended choice first. You can click a different choice.
+**When should the survey stop taking answers?** If AutoSurvey can calculate a future close date from your brief, it selects that date. Otherwise, it selects **Do not close**. You can change the selection.
 
 ## The choices
 
 | Choice | What you see | What AutoSurvey changes |
 | --- | --- | --- |
-| **Close on a date** (recommended) | The screen has the boxes **Date** and **Time**. The survey stops taking answers after the date and time that you pick. | When AutoSurvey creates the survey, it sets this close date, when your account can do it. If not, the card **Set the close date** shows. You can change the date on the **Results** tab. |
+| **Close on** followed by a date | AutoSurvey recommends 23:59 on the deadline or 23:59 seven days after the event. | AutoSurvey tries to set the recommended date when it creates the survey. |
+| **Close on another date** or, without a recommendation, **Close on a date** | Choose **Date** and **Time**. | AutoSurvey tries to set your date when it creates the survey. |
 | **Do not close** | The survey stays open until you close it. | Nothing. |
+
+You need the **Close Survey** permission to set a close date. If AutoSurvey cannot set the date, the **Set the close date** card shows what to do. You can change the date on the **Results** tab.
 
 ## The Set up next card
 
 | Card part | Value |
 | --- | --- |
-| Text on the card | You chose to close the survey after the event. Set the close date, so late answers stop. |
+| Text on the card | If AutoSurvey has a date to apply, the card shows it. It explains how to set the date on the **Results** tab after release. |
 | **Who** | You, or an admin |
 | **Link** | **Open the Results tab**. It opens the survey workspace with this survey. |
 | **Done** | When the survey has a close date. |

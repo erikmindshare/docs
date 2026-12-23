@@ -17,7 +17,7 @@ This topic belongs to the feature **Anonymous surveys**. An admin turns it on in
 
 ## When the interview asks
 
-The interview asks this question when your brief is about staff, health or a confidential topic, or when it says that you know the people who answer.
+The interview can ask this question about staff, health or confidential topics, or when you know the people who answer. With **Anonymous surveys** on, it can also ask when the brief suggests no settings beyond the design.
 
 The question is: **Ask for a name or email, and link the answers to the person?** The screen has no choice selected at the start. Click a choice.
 
@@ -30,7 +30,10 @@ The question is: **Ask for a name or email, and link the answers to the person?*
 
 ## The Set up next card
 
-The card **Share the results with care** shows when you chose **Do not ask for a name or email** and your brief names staff, employees, team members, colleagues, workers or personnel.
+The **Share the results with care** card has two conditions.
+
+- Your brief or interview settings request anonymous answers. For example, you choose **Do not ask for a name or email**.
+- Your brief, survey title or interview answers mention staff, employees, team members, colleagues, workforce, workers or personnel.
 
 | Card part | Value |
 | --- | --- |
@@ -51,16 +54,16 @@ A survey can keep its answers anonymous. In the **Settings** tab, open the **Ans
 - The status history of a response keeps the signed-in person who finished it and the time after the link to the person is removed, but it keeps no answers.
 - A public link does not limit a person to one response, so one person, or an admin, can send almost all of the responses in a released group.
 - If a finished response cannot be made anonymous, it stays linked to its person, beside its answers, for up to 30 days, and then it is deleted.
-- Each invitation shows who finished and when, and results are released in nightly batches, so a released group can be only the people who finished on one day.
+- The invitation shows who finished. AutoSurvey clears the completion status after 90 days. It counts from the expiry date or, if there is none, from the creation date. AutoSurvey releases results in nightly batches, so a group can include only people who finished on the same day.
 
 - An unfinished response stays linked to its person, with its answers, until the person finishes it or AutoSurvey deletes it. AutoSurvey deletes it 30 days after its last change if the person was signed in, and 90 days after its last change for all others.
-- Anonymous mode does not protect against the Salesforce administrators of your org.
+- Salesforce administrators and people with access to raw answers can read them even in anonymous mode. On the **Answers** card, click **Who can read raw answers** to see which profiles and permission sets grant access.
 
 Tell the people who answer about these limits when they matter for your survey.
 
 ## When you can see the results
 
-The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Minimum group size** of responses is released. Results show no group with fewer answers than this size. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, and you can raise it on the **Answers** card.
+The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Minimum group size** of responses is released. Results show no group with fewer answers than this size. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it on the **Answers** card, up to the maximum that the card shows.
 
 AI does not read the answers of an anonymous survey for themes, translations, follow-up questions or the Shield review.
 
@@ -68,7 +71,8 @@ AI does not read the answers of an anonymous survey for themes, translations, fo
 
 AutoSurvey refuses to release an anonymous survey that has one of these:
 
-- **Identify respondent** set to a value other than **Off**.
+- **Identify the respondent** set to a value other than **Off**.
+- A **Minimum group size** above the maximum that the **Answers** card shows. The nightly release cannot release a larger group in one step.
 - A question that asks for an email, a phone number, a name or a signature.
 - A file question or a Documents step.
 - Answers that are written to records, or record data in questions.

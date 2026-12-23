@@ -9,7 +9,7 @@ A survey can stay open too long, or open too soon. With Capacity rules, you set 
 
 - Open the **Setup** tab, open **Features**, and find the card **Capacity rules**. The default is **On**.
 - The switch gives the permission set **AutoSurvey Capacity Rules** to the AutoSurvey admins. Do not assign it by hand.
-- You need deploy access to the survey to change these settings.
+- To edit **Responses**, you need deploy access, permission to edit the survey and the **Close Survey** custom permission. You also need **Close Survey** to change close conditions.
 - With the card **Off**, the card **Responses** and the field **or after this many responses** do not show. Open times and limits do not apply.
 
 ## Set when the survey opens
@@ -19,9 +19,11 @@ A survey can stay open too long, or open too soon. With Capacity rules, you set 
 3. In **Opens at**, pick a date and time. Leave it empty to open when you release.
 4. Click **Save open time**.
 
-The change applies at once. Before this time, the survey link shows "This survey opens on …". You can still preview the survey before it opens.
+The change applies at once. Before this time, the survey link shows "This survey opens on …". As an author, you can still look at the survey before it opens.
 
 ## Close on a date or after a number of responses
+
+Release the survey before you use the menu. You can set close conditions only while the survey is active.
 
 1. Click **Stop accepting responses…** in the release-state menu or the **⋯** menu. See [Close date](/close-date).
 2. Select **Schedule close**.
@@ -29,15 +31,15 @@ The change applies at once. Before this time, the survey link shows "This survey
 4. In **or after this many responses**, enter a whole number. Leave it blank for no response limit.
 5. Click **Save close conditions**.
 
-You can set the date, the number, or both. **Remove scheduled close** removes the saved conditions.
+You can set the date, the number, or both. **Remove scheduled close** appears when you save a close date. It removes only the date. To remove the limit, clear **or after this many responses**. Click **Save close conditions**.
 
 ## What you see after it
 
-- At the close time or at the limit, the survey stops taking new starts. The link shows "This survey is closed".
+- At the close time or the response limit, nobody else can start the survey. The link shows **This survey is closed and is no longer accepting responses. Thank you for your interest.**
 - A person who already started has 60 minutes after the close to finish.
-- The survey owner gets a notification and an email when responses reach 80% of the limit, and again at 100%. If the owner is not an active user, the active AutoSurvey admins get them.
+- The survey owner gets a notification and an email at 80% and 100% of the response limit and each option limit. AutoSurvey sends each notice once per limit. If one response reaches both thresholds, AutoSurvey sends only the 100% notice. If the owner is not an active user, the active AutoSurvey admins get the notices.
 
-To open the survey again, use **Reopen survey**. A reopen of a survey that reached its limit removes the limit. You can set a new limit after the survey is open.
+To open the survey again, click **Reopen collection…** in the release-state menu. Click **Reopen survey**. If the survey reached its limit, reopening removes the limit. You can set another limit after the survey opens.
 
 ## What counts as a response
 
@@ -54,7 +56,7 @@ On a choice question, the question editor has the box **Limit each option**. Ent
 
 ## Limits
 
-- The response limit is a whole number of 1 or more.
+- The response limit must be a whole number of 1 or more. Enter a limit higher than the number of responses the survey already counts.
 - The final count can exceed the limit. Many people can finish at the same time.
 - An option limit is a whole number from 1 to 99,999,999.
 - **One response per** is on the same card **Responses**. See [Survey settings](/admin/survey-settings).

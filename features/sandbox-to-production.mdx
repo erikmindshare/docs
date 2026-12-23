@@ -25,7 +25,7 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 
 1. In the target org, open the page that has the component in **install** mode.
 2. Under **Survey file (.json)**, choose the file.
-3. Read the table **Fix these first**. For each row, choose a value in the list **Pick one**. A row can ask for a user, a site, a workspace or a survey group of this org.
+3. If **Fix these first** appears, read **What to do**. For rows without a list, follow the instructions in the target org. After you change the org, choose the file again. Select a value in each **Pick one** list. **Install** stays off until you resolve all the rows.
 4. Read the table **Changes**. It compares the file with the survey in this org that has the same code.
 5. Click **Install**.
 6. Under **Settings to set up in this org**, do what each row says. A row can have the button **Apply this change**.
@@ -37,7 +37,9 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 - The settings of the survey in the source org: the username and email address of the owner, the intake owner, the default account name, the Google Sheet ID, the intake field values and the survey texts.
 - The username and email address of the user who scheduled the close, if there is one.
 - The name of the source org.
-- Images, up to the limits below. People, sites, workspaces and survey groups go by name, not by Id.
+- Images, up to the limits below.
+- AutoSurvey matches users by username. If it finds no match, it can suggest users with the same email address.
+- AutoSurvey matches sites by name and URL path prefix, workspaces by key and survey groups by name.
 
 Share the file only with people who may see these values.
 
@@ -61,7 +63,8 @@ Share the file only with people who may see these values.
 | Image data | 1,300,000 bytes |
 | File size | 1,900,000 characters |
 
-- A protected survey cannot be downloaded.
+- You cannot download a protected survey or replace one in the target org.
+- Use PNG, JPEG, GIF, WebP, BMP or ICO for images in the file. An SVG image blocks the download.
 - A survey that is Anonymous needs the card **Anonymous surveys** on in the target org.
 
 ## Related

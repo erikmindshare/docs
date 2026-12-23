@@ -32,19 +32,32 @@ Two consequences, and they run in opposite directions:
 It also means a survey *shows* as using a theme only while its values still match that theme
 exactly. Change one colour and it becomes your own design — which is correct, not a bug.
 
+## Looks
+
+On the **Design** tab, choose a look under **Looks** to apply a theme and a palette together.
+The groups are **Everyday**, **Dark**, **Bold colour** and **One at a time**.
+The badge **One question per screen** identifies looks that show each question on a separate screen.
+
+Click **Undo** to return to the previous design. If your accent colour has too little contrast,
+AutoSurvey can offer **Use the look's accent** to replace it with the colour from the look.
+Open **Customize this look** to change the theme or palette. For a selected look,
+the palette heading shows **Colours for** and the name of the look.
+
 ## Themes
 
-These themes ship, and they differ in structure as much as colour — how questions are framed,
-how much air there is, how the page is anchored:
+Themes set the spacing and shape of the questions. Under **Customize this look**, choose a collection
+in **Theme**. If you have more than one collection, choose **All** to see all your themes.
+AutoSurvey supplies these collections.
 
-| | |
+| Collection | Themes |
 | --- | --- |
-| **Card-based** | Clean Card, Soft Cards, Open Cards, Signature Tint |
-| **Editorial** | Editorial, Warm Editorial, Boxed Serif |
-| **Spacious** | Easy Read, Conversational, Full Bleed, Edge to Edge |
-| **Compact** | Dense, Field Grid, Plain Rhythm |
-| **One at a time** | Focus |
-| **Other** | Bold Modern, Clean Neutral, Night, Washed, Boxed |
+| **Built-in** | **Bold Modern**, **Clean Card**, **Clean Neutral**, **Conversational**, **Dense**, **Editorial**, **Night**, **Warm Editorial**, **Washed** |
+| **By purpose** | **Easy Read**, **Field Grid**, **Signature Tint** |
+| **One at a time** | **Focus** |
+| **GetFeedback** | **Soft Cards** |
+| **Google Forms** | **Boxed**, **Boxed Serif** |
+| **SurveyMonkey** | **Plain Rhythm** |
+| **Typeform** | **Open Cards**, **Full Bleed**, **Edge to Edge** |
 
 Adopt one from a survey's **Design** tab. The **Theme Library** tab is a different thing: it is the
 org-level shelf. It shows the themes and palettes **In this org** and those **New from
@@ -74,6 +87,10 @@ Like a theme, a palette is a shortcut — it writes the values and lets go.
   keep.
 </Note>
 
+Under **Colour**, use **Appearance** to choose how the survey displays your colours.
+**As designed** keeps your colours. **Force dark** makes a dark look from them.
+**Follow device** uses each respondent's device setting. An already dark look stays dark with any setting.
+
 ## Your brand
 
 Set your **logo** and **favicon** on the Design tab under **Header & text** — logo size and
@@ -102,17 +119,16 @@ Save button. The **Help text style** control also shows the survey's own setting
 
 | | |
 | --- | --- |
-| **Respondent preview** | The right side of the Design tab shows your draft as a respondent sees it, one screen at a time. Answers you type there are not saved. If your draft has changes that the preview does not show yet, **Update preview** brings them in |
+| **Respondent preview — draft** | See the survey as a respondent sees it, one screen at a time. AutoSurvey does not save your answers here. A note names empty screens and screens that a rule hides. |
 | **Save draft** | Saves the theme, layout and style to the draft. **Release** publishes them to respondents |
+| **↻ Reload** | Reads the saved design again. If you have unsaved changes, **Discard and reload** removes them. **Keep editing** cancels the reload. |
 | **Restore your settings** | Put everything back to how it stood before you started trying themes this session |
 | **Share this design** | Take a design out — **Download .json** or **Copy** — then **Apply this design** on another survey |
 | **Save theme** | Name a design you've built and it appears in your themes, ready to apply to any other survey |
 
 <Note>
-  **The preview shows the draft.** Its heading reads **Respondent preview — draft**, with the live
-  version number when one exists. Before the first release, a **Not published yet** note sits above
-  the preview: the preview shows what a respondent will see, and a release is what makes it
-  reachable.
+  Before the first release, a note explains that respondents cannot open the survey.
+  After release, the heading shows the live version number. Release your changes to show them to respondents.
 </Note>
 
 If you switch to another survey or leave the tab with unsaved design changes, the Design tab asks
@@ -126,5 +142,5 @@ first. You can save, discard, or keep editing.
 ## Related
 
 * [Display Properties](/concepts/display-properties) — per-question tuning that sits on top of the design
-* [The Questions Sheet](/concepts/questions-sheet) — content lives in the sheet, design does not
+* [The Questions Sheet](/concepts/questions-sheet) — columns for importing and exporting survey questions
 * [Release & Share](/workflows/deploy-and-verify) — design changes reach respondents when you release

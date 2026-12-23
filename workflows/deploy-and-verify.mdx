@@ -121,7 +121,7 @@ tab, not per survey.)
 
 For surveys sent to people inside your org, the **Follow-up reminders:** line on the Send tab
 shows the reminder schedule — one per survey, with its own cadence, audience and copy.
-**Edit schedule…** opens it, and **Turn off** stops it. You can preview exactly who is due right now
+**Edit schedule…** opens it, and **Turn off** stops it. You can see exactly who is due right now
 before anything sends.
 
 <Warning>
@@ -140,13 +140,15 @@ Whether a respondent who leaves mid-survey can pick up where they were depends o
 
 * **Signed in to your org or site** — yes. Coming back to the survey finds their in-progress draft
   and offers to continue rather than restarting.
-* **Personal invitation link** — yes. The invite link itself carries what's needed to resume, so
-  reopening the same link continues where they left off.
+* **Personal invitation link** — the link usually opens the last saved screen. Earlier answers
+  show only if **Respondent self-service** is on and the original browser still has the key.
+  Some **Show If** rules prevent the person from continuing in another browser.
+  See [Save and come back](/save-return).
 * **The public link, with no sign-in** — only on the same device and in the same browser, while
   **Respondent self-service** is on. The browser then keeps a key to the unfinished response until
   the person submits. On a shared device, the next person who opens the link sees the saved answers,
   so turn the feature off for such a survey. When it is off, each visit starts a new response.
-  An Anonymous survey never keeps a key on the device. Each visit to it starts a new response.
+  An Anonymous survey keeps no key to the unfinished response on the device. Each visit to it starts a new response. The browser still keeps a random browser key that limits repeated starts. The response of an Anonymous survey does not store this key.
 
 <Note>
   Worth knowing when you read your completion numbers: a partly-finished response already exists as a

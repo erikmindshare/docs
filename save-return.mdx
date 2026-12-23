@@ -13,7 +13,7 @@ person can continue later.
 | How the person opens the survey | Can continue later |
 | --- | --- |
 | Signed in to your org or to your Experience site | Yes. The survey finds the draft and offers to continue. |
-| A personal invitation link | Yes. The same link opens the survey where the person stopped, also on a different device. While Respondent self-service is off, the earlier answers do not show. |
+| A personal invitation link | The link usually opens the last saved screen. Earlier answers show only if **Respondent self-service** is on and the original browser still has the key. A different browser or device does not show them. |
 | The public link, with no sign-in | On the same device and in the same browser only, while Respondent self-service is on. In a different browser, or when the feature is off, each visit starts a new response. |
 
 AutoSurvey saves a step when the person clicks **Next**. Changes on a step that is not saved are lost.
@@ -22,7 +22,9 @@ When Respondent self-service is on, a survey with more than 3 screens shows the 
 people who are not signed in. With an invitation, the person can click **Email me a link** there. See
 [Let people finish later and get a copy of their answers](/features/respondent-self-service).
 
-To let people continue later on any device, send the survey by invitation or ask them to sign in.
+A **Show If** rule can prevent a person from continuing in another browser. This can happen
+if the rule uses a record field or the survey has saved answers. With **Respondent self-service**
+on, AutoSurvey asks the person to reopen the invitation link in the original browser.
 
 <Warning>
 For a public link, the browser keeps a key to the unfinished response until the person submits. On a

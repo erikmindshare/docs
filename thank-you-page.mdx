@@ -5,7 +5,7 @@ description: The Thank-you page and redirect topic of Interview Mode. What each 
 
 The welcome text opens the survey. The thank-you text shows at the end. You can also send people to a web page after they finish. Use a redirect only when you have a page to show.
 
-The thank-you page shows after Submit. You can add a short text and a link. Or you can send the person to a web page instead.
+After **Submit**, the thank-you page can show a headline, a message and a button that opens a web page. The web page opens only when the person clicks the button. If a rule screens the person out, the button does not appear.
 
 <Note>
 You can set the thank-you text and the redirect with no interview. Open the survey **Design** tab, section **Ending content**. See [Themes and design](/concepts/themes-and-design).
@@ -23,7 +23,7 @@ The question is: **What should people see at the start, and after they press Sub
 | --- | --- | --- |
 | **Use the default text** (recommended) | The survey keeps its current welcome and thank-you text. You can change it in Design. | Nothing. The survey keeps its current texts. |
 | **Write my own text** | You type the welcome and thank-you text in Design after Create. | Nothing. |
-| **Send people to a page** | People go to the page you name when they finish. A Set up next card opens Design, where you type the address. | No setting changes. After Create, the card **Type the finish page address** shows. |
+| **Send people to a page** | A **Set up next** card opens **Design**, where you enter the address for the button. | The choice adds the **Type the finish page address** card. |
 
 ## The Set up next card
 
@@ -38,7 +38,14 @@ The choice **Send people to a page** adds this card.
 
 ## Change it later
 
-On the Design page, open the ending. There you set the **Message**, the **Redirect URL** and the **Redirect link label**. A redirect address starts with http:// or https:// and has 255 characters at most. See [Themes and design](/concepts/themes-and-design).
+1. On the **Design** tab, select **Submitted** or an ending with a flag ⚑. If the survey has no ending screen, **Ending content** already shows.
+2. In **Ending content**, enter the **Headline** and **Message**.
+3. To add a button, enter a web address in **Redirect URL**. Start with `https://` or `http://`. Use at most 255 characters without spaces.
+4. In **Redirect link label**, enter up to 80 characters for the button. Leave it empty to use **Continue**.
+5. Click **Save ending**.
+6. Release the survey to show the changes to respondents.
+
+See [Themes and design](/concepts/themes-and-design).
 
 ## Limits
 
