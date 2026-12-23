@@ -14,7 +14,7 @@ After installing AutoSurvey, open the **AutoSurvey** app and click the **Setup**
 
 The page runs automated checks and shows what is ready and what still needs attention. The summary at the top reads **System Ready**, **Setup Incomplete**, or **Action Required**, and counts the required checks that pass.
 
-When a check needs attention, the summary lists it under **Needs attention**. Click a name in that list to go to the check. Each failing check has one action: a button that runs the fix, a link that opens the Salesforce Setup page where you make the fix, or a button that opens the part of this page that holds the fix.
+The summary lists failed checks under **Needs attention**. Click a name in that list to go to the check. A button or link can run a repair or take you to the settings you need.
 
 A list of tabs is on the left, in three groups. **Get ready** holds **Overview**, **Required Checks**, **Roles & Permissions**, **Public Survey Access** and **Server Security**. **Add more** holds **Features**, **Question Library**, **AI Models & Tiers**, **Optional Integrations**, **Text Messaging** and **Confidentiality Note**. **Maintain** holds **Recommended Checks**, **Scheduled Jobs**, **Response Objects**, **Content Library**, **Diagnostics** and **Uninstall**. The **Question Library** tab shows only while the card **Standard questions** is on. A dot on a tab means that the tab needs attention.
 
@@ -23,9 +23,10 @@ A list of tabs is on the left, in three groups. **Get ready** holds **Overview**
 On a new install, the **Overview** tab has a **Finish Initial Setup** card with a **Complete Setup** button. Opening Setup Home changes nothing in your org. Only the click does. The click:
 
 - Creates or repairs the internal connection and the Guest Response Queue.
-- Assigns you the **Self Org Access** and **Self Org JWT Access** permission sets.
+- Assigns you the **Self Org Access** permission set.
+- Assigns **AutoSurvey Guest Access** to guest users of up to 25 active sites if you have **Manage Profiles and Permission Sets**.
 - Adds the sample surveys.
-- Gives the AutoSurvey admins the permission sets of the features that start **On** in **Features**, unless an admin already turned that feature on or off.
+- Gives AutoSurvey admins the permission sets for features that start **On** if you have **Assign Permission Sets**. It skips features that an admin already turned on or off.
 - Tests the connection to the AutoSurvey server, and connects the org to the server if it is not connected yet. When the server asks for proof, Salesforce first asks you to verify the org.
 
 The click does not assign your admin access. Assign the **AutoSurvey Full Admin** permission set group to your user one time. The **Setup Admin Access** row links to it.
@@ -59,7 +60,7 @@ If a required check fails:
 - The progress indicator reflects it.
 - A repair action appears.
 
-Status badges are **PASS**, **FAIL**, **NOT TESTED**, and **UNKNOWN**. When a check passes, its button changes to **Re-verify**.
+Status badges are **PASS**, **FAIL**, **ACTION NEEDED**, **NOT TESTED** and **UNKNOWN**. A required check with **ACTION NEEDED** must pass before the summary shows **System Ready**. Use **Re-verify** where it appears to run a check again.
 
 The checks **Survey Base URL** and **AI Models** are also required checks, and they always show. A check named **Participant Link Keys**, **Fraud & Quality Shield**, **Slot Booking Guest Access**, **Feature Guest Access** or **Google Sheet Links** is also a required check. It shows only when the product needs it. Read its detail on the page, or see [Other required checks](#other-required-checks). **Slot Booking Guest Access** shows while **Program Slot Booking** is on. **Feature Guest Access** shows while **Text messages** or **Participant Request Center** needs a guest permission set. **Survey Base URL** is described in [Survey Base URL](#survey-base-url).
 
@@ -71,7 +72,7 @@ Shown on Setup Home as **Setup Admin Access**.
 | --- | --- |
 | **What it checks** | Whether your user holds the **AutoSurvey Full Admin** permission set group, or all four sets in it: **AutoSurvey Admin**, **AutoSurvey App Access**, **PBO Service Access** and **Self Org Access**. With only **Setup Bootstrap** or the **Deploy Surveys** custom permission, the check asks you to assign the group. |
 | **Why it matters** | Without admin permissions, you cannot configure surveys, release them, or manage settings. |
-| **How to fix** | A System Administrator assigns **AutoSurvey Full Admin** (recommended) or **Setup Bootstrap** (minimal) in Setup. **Verify Setup Admin Access** checks again. It does not assign anything. |
+| **How to fix** | With only **Setup Bootstrap** or **Deploy Surveys**, the row shows **ACTION NEEDED**. Use **Open the Full Admin group** if the link appears. Ask a System Administrator to assign the **AutoSurvey Full Admin** permission set group. **Verify Setup Admin Access** checks again. It does not assign anything. |
 | **Note** | The AutoSurvey Server Connection check needs **PBO Service Access**. The Full Admin, Author, Operator and Support groups and **Setup Bootstrap** contain it. The **AutoSurvey Admin** set alone does not. |
 
 ### Internal Connection
@@ -137,7 +138,7 @@ In customer orgs this check is shown as **AutoSurvey Server Verification**.
 | --- | --- |
 | **What it checks** | Whether the **AutoSurvey Response Owners** queue exists and can own every guest-written survey object. |
 | **Why it matters** | Public (guest / Experience Cloud) survey responses are owned by this queue so anonymous visitors cannot read each other's data. Queues cannot ship inside a managed package, so it is created at setup time. Without it, guest survey saves fail. |
-| **How to fix** | Click **Create Response Owner Queue**. The action is safe to run again. It also repairs a queue that exists but is missing objects. |
+| **How to fix** | If the queue is missing, click **Create Response Owner Queue**. If the queue exists but cannot own some objects, click **Repair Response Owner Queue**. |
 | **Status values** | **PASS** = queue exists and owns all guest survey objects. **FAIL** = queue is missing, or exists but cannot own some objects (the detail lists which). |
 
 <a id="sample-library"></a>
@@ -158,8 +159,19 @@ In customer orgs this check is shown as **AutoSurvey Server Verification**.
 | --- | --- |
 | **What it checks** | Whether AutoSurvey can sign in to this org as you, through its app **AutoSurvey Self Org JWT**. |
 | **Why it matters** | AutoSurvey uses this sign-in to add reporting fields when you release a survey. If it fails, the release dialog holds the release. You can select **Release without the response object for now**. AutoSurvey then saves each answer, but reports do not show the answers until the sign-in works and you repair the response object. **System Ready** waits for this check to pass. |
-| **How to fix** | Click **Authorize AutoSurvey**, then click **Allow** on the Salesforce page that opens. Each user who releases surveys does this once. If you do not have the **Self Org Access** permission set, the row first shows **Grant sign-in access**. Click it, then click **Authorize AutoSurvey**. If an admin set the app policy to "Admin approved users are pre-authorized", the row shows **Open External Client App Manager** instead. |
+| **How to fix** | If the row shows **Grant sign-in access**, click it to get **Self Org Access**. For individual approval, click **Authorize AutoSurvey**. Click **Allow** on the Salesforce page. If an admin manages approvals, use **Open External Client App Manager** to check the policy or ask your admin. |
 | **Status values** | **NOT TESTED** until the sign-in answers. **PASS** = AutoSurvey signed in. **FAIL** = the detail says why. |
+
+If you can manage external client apps, the row offers **Approve for all users** before **Authorize AutoSurvey**. To approve users through a policy, follow these steps.
+
+1. Click **Approve for all users** to open the **External Client App Manager**.
+2. Select **AutoSurvey Self Org JWT**.
+3. Open **Policies**.
+4. Click **Edit**.
+5. Set **Permitted Users** to **Admin approved users are pre-authorized**.
+6. Add profiles or permission sets from your org that cover all AutoSurvey users, including yourself. Salesforce refuses AutoSurvey package permission sets.
+
+Only users in the policy can sign in through the app. A previous **Allow** click no longer grants access.
 
 <a id="captcha-keys"></a>
 
@@ -245,7 +257,7 @@ To support guest respondents:
    6. In Experience Builder, open **Settings → General**. Under **Public Access**, select **Guest users can see and interact with the site without logging in**.
    7. Click **Publish**.
    8. On Setup Home, click **Check again** below the site list. Your site shows in the list.
-2. Give the site guest user the **AutoSurvey Guest Access** permission set. **Complete Setup** does this for each active site. For a site that you make later, click **Give guest access** on the row of the site.
+2. Check that the site guest user has the **AutoSurvey Guest Access** permission set. If the set is missing, click **Give guest access** on the site row. You need **Manage Profiles and Permission Sets**.
 3. Release your survey and share its live link. Guests can respond without signing in once the site is ready.
 
 If Digital Experiences is not turned on in your org, Setup Home says so and links to the Digital Experiences settings.
@@ -348,8 +360,8 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Audiences and rounds** | A survey can have one form for each audience and each round. See [Audiences and Rounds](/concepts/matrix-programs). | Off |
 | **Multi-language surveys** | Translate a survey and its emails into other languages, and translate text answers back. See [Languages](/languages). | Off |
 | **Brand tools** | Use one brand look on your surveys. | Off |
-| **Accessibility checks** | Check every survey for colour contrast. The setting **Images need alt text** adds a check of alt text, and it is off until you turn it on. See [Check the accessibility of a survey](/features/accessibility-check). | On |
-| **Qualtrics import** | Lets AutoSurvey read a Qualtrics .qsf export file into a new draft. No screen has an upload control for the file, so you cannot import a .qsf file. To bring a Qualtrics survey, paste its questions. See [Import an Existing Survey](/workflows/import-an-existing-survey). | Off |
+| **Accessibility checks** | Check colour contrast on the **Design** page. When the card is on, it shows **Images need alt text** and **Stop a release that fails the accessibility check**. Both settings start off. See [Check the accessibility of a survey](/features/accessibility-check). | On |
+| **Qualtrics import** | Leave this card off. No screen accepts a Qualtrics `.qsf` file. To bring a Qualtrics survey into AutoSurvey, paste its questions. See [Import an Existing Survey](/workflows/import-an-existing-survey). | Off |
 
 ### AI
 
@@ -379,6 +391,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Intake to Record** | A submitted survey creates one record, such as a Lead or a Case, from the answers. Each survey picks the object and the field map in its **Settings** tab. | On |
 | **Record writes** | See which survey answers did not reach their Salesforce record, and try the update again. | On |
 | **Account and team views** | Show survey results for an Account on its record page, and the score of each team on the **CX Analytics** tab. A score shows only when enough people answered. To show it on an Account, add the **Survey Feedback** card to the Account record page in Lightning App Builder. See [Scores by account and team](/features/nps-by-account-and-team). | Off |
+| **Surveys in Salesforce** | Add **Survey Runner (LWC)** to a Contact, Account, Case or Opportunity record page. Select **Link each response to this record** to link staff responses to that record. This checkbox starts off. AutoSurvey does not link anonymous responses. | Off |
 
 ### Programs and participants
 
@@ -394,6 +407,13 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Workspace environments** | Mark each workspace as Draft, Demo, Test or Production, and filter the workspace switcher by environment. | Off |
 | **Move surveys between orgs** | Download a released survey as one file in a sandbox, and install it in production. Responses never move. | Off |
 | **Secure Telemetry** | Send error codes to AutoSurvey support. No answers, record values or secrets leave your org. | Off |
+
+### Survey language and interview depth
+
+Below the feature cards, AutoSurvey saves each change as you make it.
+
+- Under **Language of new surveys**, set **Default survey language**. The default is **English**. With this default and the language choice off, AI can follow the language of the description. Select **Show a language choice when I create a survey** to let authors choose a language for each survey.
+- Under **Interview depth**, set **Default interview depth**. The default is **Standard**. Select **Quick: only the facts the survey needs** for a shorter interview. The depth does not change the AI model.
 
 ### Email opt-out list
 
@@ -412,12 +432,14 @@ The tab shows only while the card **Standard questions** is on. See
 
 - **Hosted AI allowance**: shows how much hosted AI this org has left this month. If the org uses its own key, no allowance applies.
 - **AI provider**: choose **Hosted** (AutoSurvey's key, metered against this org's monthly allowance) or **Your own AI key** (this org's own OpenAI or Anthropic key, no allowance). With **Your own AI key**, enter each provider's key here and click **Save key** (or **Replace key**).
+- Under **Salesforce Einstein**, click **Set up Einstein models** if the button appears. AutoSurvey creates one prompt template per Einstein model. The template names start with `AsChat`. The templates stay in your org after you uninstall AutoSurvey. You can delete them in **Setup** under **Prompt Builder**.
+- When you turn on **AI you control** in **Features**, AutoSurvey admins see **Choose how AutoSurvey picks AI models**. Click this link under **AI Models & Tiers**. Click **Open the tier editor** to set the model for each tier.
 - **Default Tiers**: choose which AI model each tier runs on. Authors pick a tier when they generate a survey. Only admins change what a tier means.
 - **Model updates from the AutoSurvey server**: shows when AutoSurvey last checked for new models, and has a switch to **Apply new model catalogs automatically**.
 
 ## Optional Integrations
 
-Connections to other tools show here when they are ready.
+This tab has no integration to connect. To use your own OpenAI or Anthropic key, click **Go to AI Models & Tiers**.
 
 ### Your own AI keys (OpenAI and Anthropic)
 
@@ -441,6 +463,23 @@ An org-wide confidentiality policy controlling whether surveys open with a soft 
 | **Required** | The note is seeded **and enforced**: every survey always shows the confidentiality note on its welcome screen, even if an author clears or replaces the welcome. |
 
 The wording is an editable org-wide default (up to 255 characters); leave it blank to use the built-in text. Click **Save Policy** to save. The note is a soft reassurance respondents see once. It is not a legal guarantee and not a substitute for a Consent question.
+
+## Org-wide settings outside Setup Home
+
+As an AutoSurvey admin, click the **Settings** gear above the list of surveys. Select **Settings…**. Open **Org / System**.
+
+| Setting | What it does |
+| --- | --- |
+| **Send reminder email for real** | Off by default. While off, AutoSurvey logs dry runs and sends no reminder email. Both the admin who turns it on and the person who schedules reminders need **Reminders Live**. |
+| **Hold slot booking notices** | Off by default. Turn it on to pause booking emails. When you turn it off, AutoSurvey processes waiting notices and skips reminders for appointments that have started. |
+| **Store AI prompt/response history** | On by default. AutoSurvey saves AI prompts and responses for the **History** tab. |
+| **Style rules for proposed surveys** | The box starts empty. Enter up to 255 characters to guide how AI writes surveys for your org. |
+| **Log level** | Choose how much detail AutoSurvey logs. The default is **INFO**. |
+| **AI key** | Shows where AutoSurvey gets its AI key and whether it can use the key. To change the provider, open [AI Models & Tiers](#ai-models). |
+
+To set the invitation language by respondent, turn on **Multi-language surveys** in **Features**. Enable a translation for a survey. Return to **Org / System**. Under **Language of a respondent**, select the field that holds the language code. Click **Save**.
+
+To change your own **AI Tier**, open **New Surveys**. The default is **Advanced**. You need **Choose AI Models** to change it.
 
 ## Recommended Checks
 
@@ -537,6 +576,12 @@ The card **Check that each live survey matches its response object** finds live 
 
 Click **Check surveys** to list the surveys that do not match. After the first check, the button says **Check again**. **Review & repair** shows you exactly which fields and permissions will change before the repair runs the response object setup again for that survey.
 
+## Content Library
+
+The tab shows how many **Survey samples** and **Document request examples** your org has. **Get latest** is disabled.
+
+Click **Restore the shipped examples** to restore document request examples. AutoSurvey adds missing examples and refreshes package examples. It leaves authors' templates and examples from the AutoSurvey server unchanged. To restore survey samples, use [Samples and Reminders](#samples-and-reminders).
+
 ## Diagnostics
 
 ### System details
@@ -554,10 +599,12 @@ Copies a support bundle with check states and org configuration. Use this when c
 
 ## Uninstall
 
-Open the tab **Uninstall**. The **Uninstall Preparation** card readies the org for uninstalling the AutoSurvey package. Clicking **Prepare for Uninstall** removes every removable AutoSurvey permission set and permission set group assignment for **all users in the org**, then scans for uninstall blockers it cannot clear for you (such as a custom object of yours with a relationship field pointing at an AutoSurvey object) and lists them with instructions.
+Open the tab **Uninstall**. Under **Find what stops the uninstall**, click **Find uninstall blockers**. The scan changes nothing. Use **Back** and **Next step** to review the blockers in the order you need to clear them. After you clear a step, click **Scan again**.
+
+You need **Assign Permission Sets** to run **Prepare for Uninstall** on the **Uninstall Preparation** card. This action stops AutoSurvey scheduled jobs and removes up to 2,000 AutoSurvey permission set and group assignments per click. It lists remaining blockers. If AutoSurvey reports more removable assignments, click **Prepare for Uninstall** again.
 
 <Warning>
-This action is destructive and org-wide: it revokes AutoSurvey access for every user, not just you. And uninstalling the package afterward permanently deletes all survey response data stored in the package's objects. Export responses first. The card shows how many submissions are affected, and **Open the export screen** takes you to the export. An export needs the **AutoSurvey: Raw Response Access** permission. AutoSurvey refuses a CSV export above 10,000 responses. It refuses a ZIP export above 500 responses or 2,000 answer rows. The **Prepare for Uninstall** button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
+**Prepare for Uninstall** can remove AutoSurvey access for **all users in the org**, including you. When you uninstall the package, Salesforce permanently deletes the records in **Survey Submission** and **Survey Answer**. Export responses first. The card shows how many submissions the uninstall affects. Click **Open the export screen** to go to the export. An export needs the **AutoSurvey: Raw Response Access** permission. AutoSurvey refuses a CSV export above 10,000 responses. It refuses a ZIP export above 500 responses or 2,000 answer rows. The **Prepare for Uninstall** button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
 </Warning>
 
 The result reports what was removed, any profile-owned assignments Salesforce requires you to clear manually, and remaining blockers to clear by hand before the uninstall will run. **Ready** means no known blockers remain. It is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.

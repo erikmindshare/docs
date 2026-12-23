@@ -39,9 +39,10 @@ roles and checks your access. It does not assign a role. See
 
 There are three exceptions. None of them gives you a role.
 
-- **Complete Setup** assigns the two sign-in sets, **Self Org Access** and **Self Org JWT Access**, to
-  the admin who clicks it. It also gives the AutoSurvey admins the sets of the features that are on by
-  default.
+- **Complete Setup** assigns **Self Org Access** to the admin who clicks it. If you have **Assign Permission Sets**,
+  it also gives AutoSurvey admins the sets for features that start on by default.
+  If you have **Manage Profiles and Permission Sets**, it grants **AutoSurvey Guest Access** to guest
+  users of up to 25 active sites.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
   who clicks it.
 - A switch on a card in **Features** gives the set of the feature to the AutoSurvey admins. The
@@ -60,8 +61,9 @@ AutoSurvey signs in to your org as the user who releases a survey, to add the re
 the survey.
 
 1. The user holds **Self Org Access**. The Full Admin, Operator and Support groups contain it.
-2. The user clicks **Authorize AutoSurvey** one time on the **AutoSurvey Sign-In** row, then clicks
-   **Allow**. Until then, the release dialog holds the release. The user can select **Release without
+2. The app policy must include the user if an admin pre-authorizes users. Otherwise, the user clicks
+   **Authorize AutoSurvey** on the **AutoSurvey Sign-In** row. The user then clicks **Allow**.
+   Without approval, the release dialog holds the release. The user can select **Release without
    the response object for now**. AutoSurvey then saves each answer, but reports do not show the answers
    until the sign-in works and you repair the response object. The row is in two places:
    - A Full Admin uses the row on Setup Home. See [Setup Home](/admin/setup#self-org-sign-in).
@@ -160,6 +162,7 @@ Each optional feature has a card on the **Setup** tab, in **Features**. See
 | **Qualtrics import** | **AutoSurvey Qualtrics Import** | None |
 | **Move surveys between orgs** | **AutoSurvey Suite Move** | None |
 | **Account and team views** | **AutoSurvey Team Views** | None |
+| **Surveys in Salesforce** | **AutoSurvey In-App Surveys Admin** | Give staff who answer on record pages **Runtime User** through **AutoSurvey Respondent**. They also need read access to the record. |
 
 ## Custom permissions for one action
 
@@ -169,7 +172,7 @@ Each optional feature has a card on the **Setup** tab, in **Features**. See
 | **Close Survey**, **Pause Collection**, **Retire Survey** | Change the state of a survey. |
 | **Send Invitations**, **Assign Recipients** | Send a survey and choose who gets it. |
 | **Send Text Invitations** | Send a survey by text message. The person also needs **Send Invitations**. |
-| **Reminders Live** | Let reminder schedules send email. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. Until then, reminders run as a dry run. |
+| **Reminders Live** | Both the admin who enables reminder email and the person who schedules reminders need this permission. As an admin, click the **Settings** gear above the list of surveys. Select **Settings…**. Open **Org / System**. Turn on **Send reminder email for real**. Otherwise, AutoSurvey logs dry runs and sends no reminder email. |
 | **Author Surveys** | Open the Workspace, and create and edit surveys. |
 | **Copy Campaign Links** | Copy or export the personal survey links of campaign members. |
 | **Choose AI Models** | Choose the AI model for each step of one survey build. It does not change the tiers of the org. |

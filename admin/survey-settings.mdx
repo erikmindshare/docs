@@ -3,7 +3,7 @@ title: Survey Settings
 description: Every card and control on a survey's Settings tab, what each one changes, and when the change reaches a respondent.
 ---
 
-Open a survey and click the **Settings** tab. It shows these cards: **How it runs**, **Answers**, **Self-registrations**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, it also shows the card **Languages**. The card **Responses** shows only while **Capacity rules** is on in Setup. The box **AI reads answers** is below the card **The questions sheet**. Each card shows its current values on one line. Click anywhere on a card to open it, change its controls, then click **Save** (or **Cancel**). One card is open at a time. Each card has a **Learn more** link to its guide.
+Open a survey. Click the **Settings** tab. The cards include **How it runs**, **Answers**, **Self-registrations**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, the tab also shows **Languages**. **Responses** shows only while **Capacity rules** is on in Setup. The **Review** section appears before **Respondent self-service** if **Response Review** is on and you have **Request Response Review**. The box **AI reads answers** is below the card **The questions sheet**. Click a card to open it. Change its controls. Click **Save** or **Cancel**. One card is open at a time. Use **Learn more** to open a card's guide.
 
 Everyone who can see the survey can read the settings. A card opens only for a person who has deploy access and can also edit the survey. A person with the **AutoSurvey Operator** role can read the settings but cannot open a card. To open the card **Responses**, the person also needs the **Close Survey** custom permission. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
 
@@ -13,6 +13,7 @@ Everyone who can see the survey can read the settings. A card opens only for a p
 | --- | --- |
 | **How it runs** | At the next release. |
 | **Answers** | At the next release. |
+| **Review** | At the next release. |
 | **Scoring & alerts** | At the next release. |
 | **Data › Record data in questions** | At the next release. |
 | **Data › Answers written to records** | At the next release. |
@@ -96,15 +97,17 @@ This card shows while **Capacity rules** is on in **AutoSurvey Setup**, **Featur
 | **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
 | **One response per** | Limits the survey to one response for each value of the rule you pick. Some rules ask for an **Email address question** or a **Link value name**. The choices are **No limit**, **Email address question** and **Link value**. The rule does not verify who responds. It skips a missing link value or a blank optional email. It does not check imported responses, or responses submitted before you set the rule. A link value name has at most 40 characters. |
 
+## Review
+
+An admin turns on **Response Review** in **AutoSurvey Setup** under **Features**. The **AutoSurvey Response Review Admin** permission set gives you **Request Response Review**.
+
+Turn on **Send each submitted response to a reviewer**. Under **Reviewer**, select a user with the **AutoSurvey Response Reviewer** permission set. Click **Save review setting**. The next release uses this setting. See [Approve or reject a survey response](/features/response-review).
+
 ## Respondent self-service
 
 The card has one switch, **Respondents can finish later and get a copy of their answers**. Turn it off for a survey that people take on a shared device. See [Let people finish later](/features/respondent-self-service).
 
 This card is off for every survey while **Respondent self-service** is off in **AutoSurvey Setup**, **Features**.
-
-## Review
-
-This section shows while **Response Review** is on in **AutoSurvey Setup**, **Features**. It sends each submitted response to one reviewer. See [Approve or reject a survey response](/features/response-review).
 
 ## Scoring & alerts
 
