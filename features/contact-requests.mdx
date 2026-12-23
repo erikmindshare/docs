@@ -22,7 +22,7 @@ The card shows a line such as "3 people ticked Contact me. The newest first." Th
 | Part | What it shows |
 | --- | --- |
 | Person | The name, with a link to the record, and the account name when it has one. If you cannot read the name, the row says so. If no record exists, the row tells you to open the response. |
-| In Salesforce | **Lead already in Salesforce**, **Contact already in Salesforce**, **Salesforce user**, **New Lead**, **New Contact**, **No record yet**, **No record**, or **No record: the intake did not make one**. |
+| In Salesforce | **Lead already in Salesforce**, **Contact already in Salesforce** or **Salesforce user**: the person was in Salesforce before. **New Lead** or **New Contact**: the intake made the record. **No record yet**, **No record** or **No record: the intake did not make one**: no record exists. |
 | Response | The date of the response. Click the date to read the answers. |
 
 If the person has no record, the status can indicate that intake is pending. **No record** means intake does not require one. **No record: the intake did not make one** means intake failed or a rule blocked it.
@@ -51,7 +51,7 @@ For each new response where the invitation names a Contact or a Lead and the per
 
 If the owner is a queue or is not an active user, the Task goes to the user in **Owner of created records**. If no active user exists, AutoSurvey makes no Task.
 
-A person who answers from a public link gets a new record from the intake: a Lead or a Contact, the **Object** that you chose. That person gets no Task. The list shows the new record.
+A person who answers from a public link gets a new record from the intake. The record is a Lead or a Contact, the **Object** that you chose. The intake never uses a record that exists. If a duplicate rule of your org stops the new record, the intake makes none. That person gets no Task. The list shows the new record.
 
 ## Limits
 
