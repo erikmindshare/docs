@@ -35,11 +35,11 @@ A marked question shows only the choices that the Flow sets. It never shows choi
    | **Resume Secret** | The resume secret from **AutoSurvey: Start Survey**. |
    | **Question API Name** | The API name of the marked question. |
    | **Option Values** | The stored value of each choice. |
-   | **Option Labels** | The text that the person sees. It pairs with **Option Values** by position. |
+   | **Option Labels** | The text that the person sees. It pairs with **Option Values** by position, so both lists have the same number of entries. No entry is blank. |
 
 6. Read the outputs **Success**, **Option Count** and **Error Message**.
 
-For an invitation that nobody has opened, use the action **AutoSurvey: Set Record Answer Options on Invitation**. It takes **Invitation Id**, **Question API Name**, **Option Values** and **Option Labels**. Only an internal user can run it.
+For an invitation that nobody has opened, use the action **AutoSurvey: Set Record Answer Options on Invitation**. It takes **Invitation Id**, **Question API Name**, **Option Values** and **Option Labels**. Only an internal user who can edit the invitation can run it. It refuses an invitation that has expired.
 
 ## Example
 

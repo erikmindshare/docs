@@ -40,16 +40,17 @@ An account manager wants the survey score of one Account. A sales manager wants 
 - The Account card shows one line, for example "NPS +40 · 20 responses · 8 people". Below it are the 20 newest responses, with the date, the respondent, the form and the score.
 - **My team** shows **Team score**, **People**, **Rank** and **Lowest Account**. A table lists each **Owner** with **People** and **Score**.
 - **My team** covers the Accounts that the viewer owns and the Accounts of users in roles below the viewer in the role hierarchy. A user with no role sees only their own Accounts.
-- **Rank** shows, for example, "2nd of 6 teams". A peer team is a team of a sibling role, with the roles below it.
+- **Rank** shows, for example, "2nd of 6 teams". A peer team is a team of a sibling role, with the roles below it. **Rank** shows only when at least 5 teams have a score, your own team included.
 
 ## How small groups are hidden
 
 - The minimum is 5 people. AutoSurvey counts different people, not responses. A higher minimum in the org's privacy policy applies. Nobody can set it lower than 5.
 - Even when enough people answer, NPS needs at least 20 responses. With fewer, the Account card shows **An NPS shows from 20 responses. This period has N.** The nightly update leaves the Account NPS field blank. A team with fewer than 20 responses has no NPS or rank.
 - A group under the minimum shows no score. The Account card says "No score yet". A team row shows "Fewer than 5" and "—".
+- An NPS also needs at least 20 responses. With fewer, the Account card says "An NPS shows from 20 responses", and a team row shows "—" as the score. CSAT and CES do not have this rule.
 - When one row is hidden, the **People** tile shows "Hidden". A hidden row adds nothing to **Team score**.
 - A month or an Account can also be hidden when a wider window, minus this window, would leave a small group.
-- In **All results**, small groups join one row, **Other**. The page says "The scores are hidden in this view." when it cannot show a safe number.
+- **All results** shows no total score until you select a survey in the **Survey** filter. In this tab, small groups join one row, **Other**. The page says "The scores are hidden in this view." when it cannot show a safe number.
 - Anonymous surveys never count. A response from an Anonymous release is left out of every score, row and rank. Test and Ignored runs do not count.
 - The list of the 20 newest responses on the Account card is not hidden by the minimum. It shows only responses that the user can open, and never an Anonymous response.
 
@@ -59,7 +60,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 - **Surveys that count** lists the first 200 surveys by name. A save with more than 200 chosen surveys is refused.
 - A team view that is too large to read says "Your team is larger than this page can read. Use a report for this team."
 - A user who cannot read the contact details that **My team** counts sees "You do not have access to the contact details that this view counts."
-- The nightly Account fields are blank for a group under the minimum.
+- The nightly Account fields are blank for a group under the minimum. The NPS field is also blank with fewer than 20 responses.
 
 ## Related
 

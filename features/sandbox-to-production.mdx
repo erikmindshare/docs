@@ -25,10 +25,10 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 
 1. In the target org, open the page that has the component in **install** mode.
 2. Under **Survey file (.json)**, choose the file.
-3. If **Fix these first** appears, read **What to do**. For rows without a list, follow the instructions in the target org. After you change the org, choose the file again. Select a value in each **Pick one** list. **Install** stays off until you resolve all the rows.
+3. If the table **Fix these first** shows, read each row. If a row has the list **Pick one**, choose a user or a survey group of this org. Each other row names something to fix, for example a missing site, workspace, object or field. Fix it, then choose the file again. **Install** is not available until every row is done.
 4. Read the table **Changes**. It compares the file with the survey in this org that has the same code.
 5. Click **Install**.
-6. Under **Settings to set up in this org**, do what each row says. A row can have the button **Apply this change**.
+6. Under **Settings to set up in this org**, do what each row says. The row for **Allow Retakes** can have the button **Apply this change**. That change takes effect at once, also on a released survey.
 7. Click **Open the draft survey**. Check it, and release it.
 
 ## What the file holds
@@ -37,9 +37,7 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 - The settings of the survey in the source org: the username and email address of the owner, the intake owner, the default account name, the Google Sheet ID, the intake field values and the survey texts.
 - The username and email address of the user who scheduled the close, if there is one.
 - The name of the source org.
-- Images, up to the limits below.
-- AutoSurvey matches users by username. If it finds no match, it can suggest users with the same email address.
-- AutoSurvey matches sites by name and URL path prefix, workspaces by key and survey groups by name.
+- Images, up to the limits below. People, sites, workspaces and survey groups go by name, not by Id.
 
 Share the file only with people who may see these values.
 
@@ -50,7 +48,7 @@ Share the file only with people who may see these values.
 
 ## After the install
 
-- A new survey is made when no survey in the target org has the same code. Otherwise the install replaces the draft of that survey. AutoSurvey keeps a copy of the old draft.
+- A new survey is made when no survey in the target org has the same code. Otherwise the install replaces the draft of that survey. AutoSurvey keeps a copy of the old draft. That survey also keeps its owner, site, workspace and survey group.
 - The install changes no release and deletes nothing.
 - If the draft changed after you compared, the install stops with "The draft changed after you compared. Compare again." Click **Compare again**.
 
@@ -63,8 +61,7 @@ Share the file only with people who may see these values.
 | Image data | 1,300,000 bytes |
 | File size | 1,900,000 characters |
 
-- You cannot download a protected survey or replace one in the target org.
-- Use PNG, JPEG, GIF, WebP, BMP or ICO for images in the file. An SVG image blocks the download.
+- A protected survey cannot be downloaded.
 - A survey that is Anonymous needs the card **Anonymous surveys** on in the target org.
 
 ## Related
