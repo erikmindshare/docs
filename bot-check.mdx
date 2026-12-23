@@ -4,9 +4,10 @@ description: "Protect a public survey from bots and low-quality answers. Use sta
 ---
 
 The bot check keeps robots out. A hidden check (a "honeypot") is a box that people do not see. A
-person leaves it empty. A robot fills it in, and AutoSurvey rejects the answer. A "captcha" is
-a short test that only a person can pass. Google reCAPTCHA runs it. A Shield policy can use
-Cloudflare Turnstile in its place.
+person leaves it empty. A robot fills it in, and AutoSurvey rejects the answer. A tick box (a
+"captcha") is a short test that only a person can pass. Google runs it.
+
+The captcha service is Google reCAPTCHA. A Shield policy can use Cloudflare Turnstile in its place.
 
 A public link lets all people answer, and it lets bots answer too. AutoSurvey has two layers of
 protection:
