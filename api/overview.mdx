@@ -46,7 +46,7 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 
 | Action | What it does |
 | --- | --- |
-| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. |
+| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. The output **Survey URL** (`surveyUrl`) gives the link of the person. |
 | **AutoSurvey: Start Survey** | Starts a response before the first survey screen in your Flow. |
 | **AutoSurvey: Prefill Answers** | Fills in answers that the respondent can edit. See [Fill in what you know](/prefill). |
 | **AutoSurvey: Set Record Answer Options** | Sets the options of one choice question from record data. See [Use Salesforce records as answer choices](/features/records-as-choices). |
@@ -62,6 +62,33 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 | **AutoSurvey: Record Text Delivery** | Records the delivery status of a text that your sender Flow sent. |
 | **AutoSurvey: Erase Respondent Email** | Removes an email address from AutoSurvey records. See [Erase the data of a person](/admin/erase-respondent-email). |
 | **AutoSurvey: Erase Text Phone** | Removes a mobile number from AutoSurvey invitations. |
+
+### Access to the actions
+
+No AutoSurvey permission set gives access to the Apex classes of these ten actions. If a Flow stops
+because the user has no access to the class, add the class to a permission set of that user. Give it
+only to the users who run the Flow.
+
+| Action | Apex class |
+| --- | --- |
+| **Send AutoSurvey Invitation** | `AutoSurveySendInvitationAction` |
+| **AutoSurvey: Set Record Answer Options** | `AutoSurvey_SetRecordOptions` |
+| **AutoSurvey: Set Record Answer Options on Invitation** | `AutoSurvey_SetRecordOptionsInvite` |
+| **Recalculate Submission Score** | `SurveyScoreRecalculateAction` |
+| **AutoSurvey: Shield Evaluate** | `AutoSurvey_ShieldEvaluate` |
+| **AutoSurvey: Shield Is Eligible** | `AutoSurvey_ShieldIsEligible` |
+| **AutoSurvey: Record Text Opt-Out** | `AutoSurvey_RecordTextOptOut` |
+| **AutoSurvey: Record Text Delivery** | `AutoSurvey_RecordTextDelivery` |
+| **AutoSurvey: Erase Respondent Email** | `AutoSurvey_EraseRespondentEmail` |
+| **AutoSurvey: Erase Text Phone** | `AutoSurvey_EraseTextPhone` |
+
+### The survey link in your own email or Flow
+
+For a new invitation, the Campaign Member field **Survey Link** (`Survey_Link__c`) is blank. The
+field **Survey URL** (`Survey_URL__c`) of the invitation does not hold a working link. Do not use
+these fields in an email template or a Flow. In a Flow, use the output **Survey URL** (`surveyUrl`)
+of the action **Send AutoSurvey Invitation**. With **Send Channel** set to `LinkOnly`, the action
+makes the link and sends nothing, so your own tool can send it.
 
 <Note>
   Your generated response object is created in your org **without** a namespace prefix — query it by
