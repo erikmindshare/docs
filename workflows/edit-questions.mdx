@@ -170,7 +170,8 @@ You can undo each change.
 | **Set already** | What you or the AI set, with a way to change it. |
 | **Skipped** | The steps that you skipped. |
 
-No respondent answer goes to the AI provider for these changes. An admin can turn off **Change with AI** or **AI features** in
+The AI also reads the description, the questions and the choices when you open a survey that was never released, and when
+you open **Refine**. It uses them to put the steps in a good order. No respondent answer goes to the AI provider. An admin can turn off **Change with AI** or **AI features** in
 [Setup](/admin/setup).
 
 ## The save status
@@ -182,10 +183,10 @@ The right end of the line with the tabs tells you what happened to your last cha
 | **Draft saved** | The change is in the draft. The released survey does not change. |
 | **Not saved** | The save failed. Your change is still on the screen. Click **Retry**, or **Open help**. |
 
-AutoSurvey keeps the changes of two people when they change different words. If another person changed the
-same words, a window shows **Saved now** and **Your version**. Choose a version for each change, then click
-**Save these versions**. If the window names no such words, click **Keep my changes** or **Use the survey
-version**.
+AutoSurvey keeps the changes of two people when they change different questions or settings. If another person changed
+the same text, a window shows **Saved now** and **Your version**. Choose a version for each change, then click
+**Save these versions**. If the window names no such text, click **Keep my changes** or **Use the survey
+version**. The window also opens when you moved, added or removed a question while another person changed the survey.
 
 ## Look at an older version
 
@@ -193,10 +194,11 @@ After the first release, a chip beside the **Release** button shows the version,
 Click it and select a version. You can read an older version, but you cannot change it.
 
 * **Back to the draft** goes back to your work.
-* **Make this the draft** copies the version to your draft. If the draft has changes, AutoSurvey asks
+* **Make this the draft** replaces your draft with a copy of the version. If the draft has changes, AutoSurvey asks
   first. You can undo this.
 
-The same menu compares two versions and opens **History**.
+The same menu compares a version with the version before it, and it opens **History**. These two need the right to
+release the survey.
 
 ## Replace all questions
 

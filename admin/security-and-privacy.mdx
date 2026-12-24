@@ -219,6 +219,11 @@ partner, for example OpenAI or Anthropic. Your admin chooses the model. Each fea
 Before AutoSurvey sends an answer, it hides email addresses and looks for numbers with 8 or more digits
 to hide. Names, dates, short phone numbers and other personal details can still go to Einstein.
 
+The survey editor sends other data. While **Change with AI** is on, it sends the description, the questions, the choices
+and some settings of a survey to the AI provider of your org. This can happen with no click, when an author opens a
+survey that was never released or opens the tab **Refine**. It sends no answers of respondents. To stop it, turn off
+**Change with AI** in [Setup](/admin/setup#features).
+
 Analytics ("Insights") and export run inside your org with no AI. In
 **BYOK** mode, AI calls go directly from your org to your provider; in **hosted** mode AutoSurvey
 uses our managed key and meters token usage through the AutoSurvey server.
