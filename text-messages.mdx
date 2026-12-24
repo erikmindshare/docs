@@ -82,6 +82,9 @@ The wait starts again each time you save new Twilio credentials.
 1. In Salesforce Setup, copy the template Flow **AutoSurvey: Text Sender (Template)**.
 2. Add the action of your SMS vendor to the copy. Activate the copy.
 3. In **Sender Flow**, enter the **Flow API name** of the copy. Click **Save Flow**.
+4. Make a Flow that handles the replies. When a person replies STOP, your SMS vendor gets the reply and
+   AutoSurvey does not. This Flow must call the action **AutoSurvey: Record Text Opt-Out**. If it does not,
+   AutoSurvey keeps sending texts to that person.
 
 ## 3. Set the text rules
 
@@ -90,7 +93,7 @@ In **Text rules**:
 | Setting | What it does |
 | --- | --- |
 | **Contact field that means texting is OK** and **Lead field that means texting is OK** | The consent fields. AutoSurvey sends no text until you choose a field. |
-| **Do not text people marked Do Not Call** | AutoSurvey skips a person who has Do Not Call set. |
+| **Do not text people marked Do Not Call** | AutoSurvey sends no text to a mobile number when a Contact or Lead with that number has Do Not Call set. This can be another person with the same number. If AutoSurvey cannot finish this check, the text waits. |
 | **Sending window (respondent's local time)** | The hours when a text can go out. The default is `Mon-Sat 0900-2000;Sun 1200-2000`. Set the window that your own rules require. Outside the window, a text waits until the window opens. If the survey link expires before that, AutoSurvey does not send the text. |
 | **When the respondent's time zone is unknown** | **Use the org time zone**, or hold the text until the window is open in Eastern, Central, Mountain and Pacific time. |
 | **Default phone country (US or CA)** | The country for a number that has no `+`. |
@@ -144,7 +147,8 @@ These limits apply:
 
 ## Opt-outs
 
-A person who replies STOP gets no more survey texts in that channel. A reply of STOP to an SMS stops SMS
+With Twilio, a person who replies STOP gets no more survey texts in that channel. With your own sender
+Flow, see [Your own Flow](#your-own-flow). A reply of STOP to an SMS stops SMS
 only. A reply of STOPALL stops SMS and WhatsApp. AutoSurvey also accepts STOPALL, UNSUBSCRIBE,
 CANCEL, END, QUIT, REVOKE and OPTOUT, and the Spanish and French words ALTO, PARAR, BAJA and
 ARRÊT (also ARRET). On WhatsApp, AutoSurvey also accepts PARE, SAIR, CANCELAR, STOPP and ARRÊTER (also

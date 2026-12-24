@@ -54,7 +54,7 @@ A record field reads as blank when:
 
 A blank field acts like an unanswered question. `=` and `IN` are false. `!=` and `NOT IN` are true. `ISBLANK` is true.
 
-AutoSurvey reads the record with system access. The respondent does not need access to the record or to the field.
+For a survey link, AutoSurvey reads the record with system access. The respondent does not need access to the record or to the field. When a user of your org answers in a Flow or on a record page, AutoSurvey reads the record as that user. A field that the user cannot read is blank.
 
 ## What the checks say
 

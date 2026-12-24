@@ -46,7 +46,7 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 
 | Action | What it does |
 | --- | --- |
-| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. The output **Survey URL** (`surveyUrl`) gives the link of the person. |
+| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. It refuses a Lead that was converted: send to the Contact. The output **Survey URL** (`surveyUrl`) gives the link of the person. |
 | **AutoSurvey: Start Survey** | Starts a response before the first survey screen in your Flow. |
 | **AutoSurvey: Prefill Answers** | Fills in answers that the respondent can edit. See [Fill in what you know](/prefill). |
 | **AutoSurvey: Set Record Answer Options** | Sets the options of one choice question from record data. See [Use Salesforce records as answer choices](/features/records-as-choices). |
@@ -72,6 +72,10 @@ only to the users who run the Flow.
 Some actions need one more permission:
 
 - The two erase actions need the custom permission **Delete Submission**.
+- **Send AutoSurvey Invitation** needs the custom permission **Send Invitations** when a system calls it
+  directly through the Salesforce REST API. The same rule applies to a REST batch request
+  (`composite/batch`), also when the batch starts a Flow with this action. A text also needs **Send Text
+  Invitations**. Without them, the action returns `NOT_AUTHORIZED` and sends nothing.
 - **AutoSurvey: Record Text Delivery** needs the custom permission **Send Text Invitations**.
 - **AutoSurvey: Record Text Opt-Out** can record an opt-in only for an internal user with deploy access,
   and the Flow must give a reason.
