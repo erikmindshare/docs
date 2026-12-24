@@ -161,7 +161,7 @@ In a sandbox or a scratch org with email sending off, no email leaves the org. T
 
 - A reminder pass sends reminders to open requests that are due. It uses the same live-sending gate as other AutoSurvey reminders.
 - **Gate off (default):** the pass writes a dry-run log row and a "Reminder Skipped" event. No email leaves the org.
-- With the gate on, AutoSurvey sends one email per pass for each request due for a reminder. The user who runs the job needs **Reminders Live**. On the **Surveys** tab, open the **Settings** menu. Choose **Settings…**. Open **Org / System**. Turn on **Send reminder email for real**. **Turn on email sending** in the **Code mail** panel changes the same switch.
+- With the gate on, AutoSurvey sends one email per pass for each request due for a reminder. The user who runs the job needs **Reminders Live**. [Open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings). Open **Org / System**. Turn on **Send reminder email for real**. **Turn on email sending** in the **Code mail** panel changes the same switch.
 - A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, No Email Address, Send Failed, Link Unavailable, Update Failed. Reminders pause while the request is Awaiting Review: no item waits for the client.
 - **Reissue link** and **Change expiry** restart reminders that stopped for Link Expired.
 

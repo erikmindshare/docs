@@ -1,9 +1,9 @@
 ---
 title: "Separate draft, demo, test and production surveys"
-description: "Organize surveys in Salesforce: mark each workspace Draft, Demo, Test or Production, and filter the workspace list. The mark is a label only."
+description: "Organize surveys in Salesforce: mark each workspace Draft, Demo, Test or Production. The mark is a label only."
 ---
 
-Your org holds surveys in different states: ideas, demos, tests and live surveys. With Workspace environments, you mark each workspace with one of four labels. You can then filter the workspace list by label. This helps you keep survey sandbox testing apart from live surveys.
+Your org holds surveys in different states: ideas, demos, tests and live surveys. With Workspace environments, you mark each workspace with one of four labels. This helps you keep survey sandbox testing apart from live surveys.
 
 ## Before you start
 
@@ -15,14 +15,19 @@ Your org holds surveys in different states: ideas, demos, tests and live surveys
 ## Mark a workspace
 
 1. Turn the card **Workspace environments** on in **Features**.
-2. Open the survey workspace page.
-3. Open **Settings**, then open the **Workspaces** tab.
+2. [Open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings).
+3. Open the **Workspaces** tab.
 4. Find the workspace. Use the list next to its name.
 5. Pick **Draft**, **Demo**, **Test** or **Production**. Pick **None** to remove the mark.
 
 The change saves at once. A user without edit access to the field **Environment** on the workspace gets a refusal.
 
 ## What you see after it
+
+The **Workspaces** tab of the settings shows the mark of each workspace. The list **Workspace** of the new survey editor shows the
+names only.
+
+If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the marks also show above the survey list:
 
 - The workspace switcher shows the mark as a badge next to the name of the current workspace.
 - The menu of the switcher shows the badge on each workspace row.
