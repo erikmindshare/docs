@@ -15,29 +15,36 @@ Below these parts, **What got sent** shows the sends you made.
 You must release the survey before you can send it. To release, see
 [Release & Share](/workflows/deploy-and-verify).
 
+This page describes the tab with the new survey editor, which is on from the start. If an admin turned off
+**New survey editor** in [Setup](/admin/setup#features), see [In the older editor](#in-the-older-editor).
+
+## Plan the send
+
+You can set these lines before and after the release. Nothing goes out before you release the survey and send it.
+
+| Line | What you choose |
+| --- | --- |
+| **How people get it** | Only people you invite, a link that you share, or both. |
+| **Campaign** | The Salesforce Campaign whose members get the survey. You can choose it after the first release. See [Campaign link](/campaign-link). |
+| **Close date** | When the survey stops taking answers. See [Close date](/close-date). |
+| **Reminders** | If invited people who have not answered get a reminder. See [Reminders](/reminders). |
+| **Open at a set time** | When the survey starts to take answers. See [Response limits](/features/response-limits). |
+
+On a released survey, a change of these lines works at once. You see the lines only if you can edit the survey.
+
 ## Who can respond
 
-A line at the top of the tab tells you when something limits who can answer the survey now.
+**How people get it** says who can answer. After a release, these things can also show at the top of the tab:
 
-* Before the first release, it says: *Nobody yet. The survey has no released version.*
-* If the public link is paused or has no address, it says that only people you send the survey to can
-  respond.
-* If the survey needs an invitation, it says that only people with an invitation can respond.
 * If you changed the survey after the release, a note says which version a send uses, and that your
   draft changes are not included.
-* When collection is closed, it says that links show a closed message, and that a response in
-  progress can finish. A link sends you to Results to reopen collection.
-
-When the public link is ready and open to all, and there are no draft changes, there is no line.
-
-After a release, the line under **Share a link** shows the version, for example *Released v2 · Accepting
-responses · No message is sent.*
+* When the survey is closed, a line above the page says so, with **Reopen**.
 
 ### When a control is off
 
 When **Choose people** is off, the reason shows as text next to the button, not in a tooltip. Before
 the first release it says *Release version 1 first. Then you can send.* On a closed survey it says
-*Collection is closed. Reopen collection to send.*, or that you need permission to reopen.
+*Reopen the survey to send.*, or that you need permission to reopen.
 
 ## Help me choose
 
@@ -241,9 +248,8 @@ Below it, three tabs list the detail:
 
 ## Follow-up reminders
 
-The **Follow-up reminders:** line shows after the first send, or when the survey has a saved schedule. It
-shows **On** or **Off**, and **Edit schedule…**. When reminders are on, it also shows **Turn off**. When
-they are off, it shows **Turn on**. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
+Set the reminders on the line **Reminders**. See [Reminders](/reminders). After the release, a line at the end of
+**Invite people** shows the day of the next reminder. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
 Live sending is off in a new org. An admin turns on **Send reminder email for real** in the
 AutoSurvey settings, on the tab **Org / System**.
 See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-people-who-havent-answered).
@@ -252,8 +258,17 @@ See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-p
 
 When collection is closed, the **Public link**, **In-app** and **Site members** rows show **Done**
 in place of **Active**. A row with a problem keeps its own chip. **Choose people** is off.
-The reminders line does not show. To open the survey again, see
+To open the survey again, see
 [Stopping collection](/workflows/deploy-and-verify#stopping-collection).
+
+## In the older editor
+
+If an admin turned off **New survey editor**, these things are different:
+
+* The lines of [Plan the send](#plan-the-send) do not show. The settings are on the **Settings** tab.
+* A line at the top says when something limits who can answer. For example, the public link is paused, or only people with an invitation can respond.
+* After a release, the line under **Share a link** shows the version, for example *Released v2 · Accepting responses · No message is sent.*
+* The line **Follow-up reminders:** shows **On** or **Off**, **Edit schedule…**, and **Turn on** or **Turn off**. It shows after the first send, or when the survey has a saved schedule.
 
 ## Related
 
