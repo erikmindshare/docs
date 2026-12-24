@@ -58,13 +58,13 @@ A file check value is stored on the attempt. It is not printed inside the file.
 
 ## Erasure
 
-The Flow action **AutoSurvey: Erase Respondent Email** removes a person from AutoSurvey data. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
+The Flow action **AutoSurvey: Erase Respondent Email** removes most personal data of a person from AutoSurvey data. Some links to the person can stay. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
 
 - the requests of a Contact or Lead with the email address, and the requests that a survey response of the person started,
 - their items, attempts and events,
 - the codes, the shared receipts and the requests to change contact details,
 - the invitation and the reminder log rows,
-- every linked file, including the finished PDF,
+- every linked file, including the finished PDF (the Recycle Bin can keep a deleted file until Salesforce removes it),
 - the client link of the person and each hand-off link. The link stops at once.
 
 The access log of the link stays, with no link to the person, so the event chain stays intact. For a long access log, a background job removes the person from the log and then deletes the access grant.

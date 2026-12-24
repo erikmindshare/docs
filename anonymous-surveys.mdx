@@ -3,7 +3,7 @@ title: Anonymous answers
 description: The Anonymous answers topic of Interview Mode. What the two choices change, and what an anonymous survey does not do.
 ---
 
-AutoSurvey can run an anonymous survey. An admin turns on "Anonymous surveys" in AutoSurvey Setup. Then set Answers to Anonymous in the Settings tab of the survey. An anonymous response keeps no link to a person. A Named survey that you send by personal invitations links each answer to the person, and you can see who answered.
+AutoSurvey can run an anonymous survey. An admin turns on "Anonymous surveys" in AutoSurvey Setup. Then set Answers to Anonymous in the Settings tab of the survey. A finished anonymous response loses its link to the person after a background job runs. A Named survey that you send by personal invitations links each answer to the person, and you can see who answered.
 
 An anonymous answer has no name and no email. The survey does not ask for them, and the answer has no link to a record. A linked answer shows who answered, so you can follow up.
 
@@ -37,7 +37,7 @@ The **Share the results with care** card has two conditions.
 
 | Card part | Value |
 | --- | --- |
-| Text on the card | The survey does not ask for a name or email. Until **Answers** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. Share only summary results, so nobody can find who gave an answer. |
+| Text on the card | The survey does not ask for a name or email. Until **Answers** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. The card also tells you to share only summary results. This makes it harder to find who gave an answer. |
 | **Who** | You, or an admin |
 | **Link** | **Open the results**. It opens the survey workspace with this survey. |
 
@@ -50,6 +50,7 @@ The **Share the results with care** card has two conditions.
 
 A survey can keep its answers anonymous. In the **Settings** tab, open the **Answers** card and set **Answers** to **Anonymous**. Anonymous mode removes the link from a finished response to its person. It does not hide everything. These are its limits:
 
+- After a signed-in person finishes a response, the response keeps that user until a background job removes the link.
 - For 72 hours after a signed-in person finishes a response, a person who can subscribe to Salesforce events and has the AutoSurvey admin, super user, runtime or guest access can see who sent it and when, but not the answers.
 - The status history of a response keeps the signed-in person who finished it and the time after the link to the person is removed, but it keeps no answers.
 - A public link does not limit a person to one response, so one person, or an admin, can send almost all of the responses in a released group.
@@ -63,7 +64,7 @@ Tell the people who answer about these limits when they matter for your survey.
 
 ## When you can see the results
 
-The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Minimum group size** of responses is released. Results show no group with fewer answers than this size. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it on the **Answers** card, up to the maximum that the card shows.
+The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Minimum group size** of responses is released. Results show no group with fewer answers than this size. This makes it harder to find who answered, but it does not make it impossible. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it on the **Answers** card, up to the maximum that the card shows.
 
 AI does not read the answers of an anonymous survey for themes, translations, follow-up questions or the Shield review.
 

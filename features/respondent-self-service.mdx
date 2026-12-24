@@ -34,9 +34,10 @@ After a person submits a survey that they opened from an invitation, the last sc
 - It leaves out answers that the survey logic hid, cleared answers and answers marked not applicable.
 - A **Masked Text** answer shows `••••••`, not the value. A signature shows "Signature captured". A documents answer shows "In the document request". A file answer shows the file name.
 - Every other answer is in the email as the person gave it. The email leaves Salesforce, so do not use the feature on a survey that collects secrets in other question types.
-- AutoSurvey sends no copy for an anonymous survey, for a response with no invitation, or for an address on the opt-out list, the suppression list or the bounce list.
+- AutoSurvey sends no copy for an anonymous survey, for a response with no invitation, or for an address on the opt-out list or the suppression list. It also sends no copy to an address with a bounce mark that it can read.
+- An erasure does not remove a copy that AutoSurvey sent before by email.
 
-While the feature is on, AutoSurvey also stores a PDF file of each response that a person submits from an invitation. The file is private. The Automated Process user owns it, and the file is not shared on the response record. No screen opens the file. AutoSurvey deletes the file when it deletes the response.
+While the feature is on, AutoSurvey also stores a PDF file of each response that a person submits from an invitation. The file is private. The Automated Process user owns it, and the file is not shared on the response record. No screen opens the file. AutoSurvey deletes the file when it deletes the response. The Recycle Bin can keep the file until Salesforce removes it.
 
 ## Limits
 

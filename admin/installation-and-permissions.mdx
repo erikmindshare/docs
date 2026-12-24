@@ -42,7 +42,7 @@ There are three exceptions. None of them gives you a role.
 - **Complete Setup** assigns **Self Org Access** to the admin who clicks it. If you have **Assign Permission Sets**,
   it also gives AutoSurvey admins the sets for features that start on by default.
   If you have **Manage Profiles and Permission Sets**, it grants **AutoSurvey Guest Access** to guest
-  users of up to 25 active sites.
+  users of up to 25 active sites. This includes a site that has no survey. Remove the set where no survey runs.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
   who clicks it.
 - A switch on a card in **Features** gives the set of the feature to the AutoSurvey admins. The
@@ -106,7 +106,7 @@ people whom you trust with that.
 | Who | Assign |
 | --- | --- |
 | Members who are signed in to your Experience site | **Member Runtime** |
-| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the site |
+| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the survey site. **Complete Setup** also gives it to the guest user of each other active site, up to 25 sites |
 | People who open a booking link | **Slot Booking Guest Access**, on the guest user of the site, only when **Program Slot Booking** is on |
 | People who reply to a text message that goes through Twilio | **AutoSurvey Guest Text Webhook**, on the guest user of the site |
 | People who open a participant request link | **AutoSurvey Guest Request Center**, on the guest user of the site, only when **Participant Request Center** is on |

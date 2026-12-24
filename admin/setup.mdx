@@ -33,7 +33,7 @@ On a new install, the **Overview** tab has a **Finish Initial Setup** card with 
   **A site that must not run surveys.** After the click, open the guest user of that site and remove
   each of these permission sets that it has: **AutoSurvey Guest Access**, **AutoSurvey Guest Text
   Webhook** and **AutoSurvey Guest Request Center**. Each later click on **Complete Setup** assigns them
-  again, and **Give guest access** on the site row does the same. Check that guest user after each
+  again, and **Give guest access** on the site row does the same for that site. Check that guest user after each
   click. Two sites can share one guest user. If they do, the removal also stops the surveys of the
   other site.
 </Warning>
@@ -216,7 +216,7 @@ This check appears only when the hourly guest start cap refused respondents in t
 | **Participant Link Keys** | Shows when the keys that protect survey links are missing or not complete. AutoSurvey then refuses new invitations, booking links and registration links. | Click **Create Link Keys**. If the check has no button, contact AutoSurvey support. |
 | **Fraud & Quality Shield** | Shows when a Shield policy is bound to a form or a survey. | Read the detail on the page, then click **Open Shield Settings**. |
 | **Slot Booking Guest Access** | Without the set **Slot Booking Guest Access** on the guest user of the survey site, each booking link shows an error. | Assign the set to the guest user of the site. |
-| **Feature Guest Access** | Texts through Twilio need the set **AutoSurvey Guest Text Webhook** on the guest user of the site. **Participant Request Center** needs **AutoSurvey Guest Request Center**. | Click **Give guest access**. If the check has no button, do the step in its detail. |
+| **Feature Guest Access** | Texts through Twilio need the set **AutoSurvey Guest Text Webhook** on the guest user of the site. **Participant Request Center** needs **AutoSurvey Guest Request Center**. | First remove **AutoSurvey Guest Access** from the guest user of each site that has no survey, because the feature sets go to each site guest user that has it. Then click **Give guest access**. If the check has no button, do the step in its detail. |
 
 <a id="permission-sets"></a>
 
@@ -275,7 +275,7 @@ If Digital Experiences is not turned on in your org, Setup Home says so and link
 
 Setup automatically detects active sites and their readiness:
 - **Ready**: The guest user has the required access, and the site is live.
-- **Not configured**: The guest user still needs access. Click **Give guest access**. If AutoSurvey cannot do it, the row shows the steps to do it by hand.
+- **Not configured**: The guest user has no access. The list shows every active site. Click **Give guest access** only on the row of a site that runs surveys. If AutoSurvey cannot do it, the row shows the steps to do it by hand.
 - **Default**: The site AutoSurvey uses by default.
 
 If a site has the access and is not live, the row shows its Network status, for example **Under construction** or **Down for maintenance**. Click **Check again** to read the list again.
@@ -388,7 +388,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
 | **Capacity rules** | Close a survey after a number of responses, and limit how many people can choose an option. | On |
-| **Anonymous surveys** | Mark a survey Anonymous: answers keep no link to a person, and results hide small groups. | Off |
+| **Anonymous surveys** | Mark a survey Anonymous: a finished answer loses its link to a person, and results hide small groups. Admins can still read the answers. | Off |
 | **Fraud & Quality Shield** | Score each response for fraud and low quality, and hold or flag the risky ones for review. See [Bot check and Shield](/bot-check). | Off |
 | **Shield Rewards** | Pay respondents a reward after the Shield accepts their response. Needs **Fraud & Quality Shield**. See [Shield Rewards](/rewards). | Off |
 | **Response Review** | Send a submitted response to one reviewer. The reviewer approves it, or rejects it with a comment. | Off |
@@ -527,8 +527,8 @@ Setup Home shows one card for each packaged CRM record page: **Contact Record Pa
 Shown on Setup Home as **Share the raw-response report folder**.
 
 Raw-response reports and CSV/ZIP exports show **individual** survey responses. Aggregate Insights apply
-disclosure floors so small groups can't be re-identified; individual responses have no such floor, so
-they are gated to authorized **raw-response administrators** only.
+disclosure floors, which hide small groups. This makes it harder to find who answered, but it does not
+make it impossible. Individual responses have no such floor, so they are gated to authorized **raw-response administrators** only.
 
 | Item | Details |
 | --- | --- |

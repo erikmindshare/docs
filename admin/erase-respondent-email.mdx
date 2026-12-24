@@ -1,9 +1,9 @@
 ---
 title: "Erase the data of a person"
-description: "Use the Flow action \"AutoSurvey: Erase Respondent Email\" to remove a person from AutoSurvey data: who can run it, what it removes, what it keeps, and how to know that it is complete."
+description: "Use the Flow action \"AutoSurvey: Erase Respondent Email\" to remove a person from AutoSurvey data: who can run it, what it removes, what it keeps, and how to read the result."
 ---
 
-A person can ask you to erase their data. AutoSurvey data about one person can be in many places: responses, invitations, bookings, text messages and document requests. The Flow action **AutoSurvey: Erase Respondent Email** finds these records by the email address and removes the person from them.
+A person can ask you to erase their data. AutoSurvey data about one person can be in many places: responses, invitations, bookings, text messages and document requests. The Flow action **AutoSurvey: Erase Respondent Email** finds these records by the email address and removes most personal data from them. Some links to the person can stay, and copies that left Salesforce stay. See [What the action keeps](#what-the-action-keeps).
 
 In Flow Builder, the action is in the **AutoSurvey** category.
 
@@ -15,16 +15,16 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 
 - **Registrations:** the email address and the links to the person.
 - **Invitations:** the email address, the phone number and the links to the person. The invitation link stops at once. The email send records lose the address.
-- **Responses:** the identity of the respondent. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records.
-- **Earlier copies of answers:** the email address in review copies, and response PDFs that can hold it.
+- **Responses:** the identity of the respondent. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records of your org.
+- **Earlier copies of answers:** the email address in review copies, and response PDFs that can hold it. The Recycle Bin can keep a deleted PDF until Salesforce removes it.
 - **Response reviews:** the comment, the note, the request message and the copy of the earlier answers. The review record stays.
 - **Contacts and Leads:** the survey consent fields that AutoSurvey adds. The Contact or the Lead stays.
 - **Bookings:** the action cancels each place that the person holds.
 - **Text messages:** the action deletes the text messages and the send attempts.
 - **Document requests:** the action deletes the requests of the person, with their items and files.
 - **Reminder log:** the email address. The log row stays.
-- **Shield events:** the data about the browser, the hashes of the email, the browser key and the answers, and the text that AI wrote about the response. The reason that a reviewer typed is also removed. The event stays.
-- **Rewards:** the email addresses, the notes of the reward history, and the links to the person and the response. The reward stays with its amounts and dates, for the tax record.
+- **Shield events:** the data about the browser, the hashes of the email, the browser key and the answers, and the text that AI wrote about the response. The reason that a reviewer typed is also removed. The event stays. If the person typed the address in the survey, the hash of that email can stay.
+- **Rewards:** the email addresses, the notes of the reward history, and the lookups to the person and the response. The reward stays with its amounts and dates, for the tax record. Its key stays, and the key can link the response to the person at the payment provider.
 
 After the erasure, the person can answer a one-response survey again.
 
@@ -32,6 +32,8 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 
 ## What the action keeps
 
+- **Copies outside Salesforce.** An answer copy that AutoSurvey sent before by email stays in the mailbox.
+- **Upload rows.** The action deletes the file. The row of the upload stays, without the file name.
 - **The email opt-out.** AutoSurvey never sends email to an address that opted out, also after an erasure. The erasure itself does not opt a person out.
 - **The Contact or Lead record,** with its Email field.
 - **The phone consent record** of a phone number, and its history.
@@ -78,7 +80,7 @@ Read **Outcome** first, then **Message** and **Note**.
 For `QUEUED`, look at **Status** on the AutoSurvey Job record:
 
 - `Pending` or `Running`: the job still runs. Look again later.
-- `Success`: the erasure is complete.
+- `Success`: the queued work ended. Read **Note** for what is left to do. Copies outside Salesforce stay.
 - `Partial`: the erasure is not complete. **Error Summary** says what stays, and if a new run helps.
 
 <Warning>
@@ -118,7 +120,7 @@ Use the counts only when **Outcome** is `ERASED`. They are the counts of this ru
 | **Rewards Deferred** | Rewards that wait for a send |
 | **Marked Answers Blanked** | Answers to questions marked **Collects personal data** that are now blank |
 | **Marked Files Not Removed** | Files of those answers that are still in the org. **Note** names them |
-| **Note** | What is left to do, and other facts of this run |
+| **Note** | What is left to do in your org, and other facts of this run. It does not name copies outside Salesforce |
 
 ## Limits
 
