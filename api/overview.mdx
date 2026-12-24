@@ -69,6 +69,12 @@ No AutoSurvey permission set gives access to the Apex classes of these ten actio
 because the user has no access to the class, add the class to a permission set of that user. Give it
 only to the users who run the Flow.
 
+Some actions need one more permission:
+
+- The two erase actions need the custom permission **Delete Submission**.
+- **AutoSurvey: Record Text Delivery** needs the custom permission **Send Text Invitations**.
+- **Recalculate Submission Score** needs Edit access to the response (Survey Submission).
+
 | Action | Apex class |
 | --- | --- |
 | **Send AutoSurvey Invitation** | `AutoSurveySendInvitationAction` |
@@ -89,6 +95,8 @@ field **Survey URL** (`Survey_URL__c`) of the invitation does not hold a working
 these fields in an email template or a Flow. In a Flow, use the output **Survey URL** (`surveyUrl`)
 of the action **Send AutoSurvey Invitation**. With **Send Channel** set to `LinkOnly`, the action
 makes the link and sends nothing, so your own tool can send it.
+
+Each link belongs to one person. Send each link only to that person.
 
 <Note>
   Your generated response object is created in your org **without** a namespace prefix — query it by

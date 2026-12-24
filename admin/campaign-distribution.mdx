@@ -272,7 +272,8 @@ Each link belongs to one person. Send each link only to the person in its row.
 <Warning>
   Do not use the campaign member field **Survey Link** in a Salesforce List Email template. AutoSurvey
   stores the links in a protected form, so this field is blank for new invitations and the email would have no link. In a Flow, use the
-  output **Survey URL** of the action **Send AutoSurvey Invitation**. See
+  output **Survey URL** of the action **Send AutoSurvey Invitation**. That invitation does not belong
+  to the campaign, so the campaign does not count it. See
   [The survey link in your own email or Flow](/api/overview#the-survey-link-in-your-own-email-or-flow).
 </Warning>
 
