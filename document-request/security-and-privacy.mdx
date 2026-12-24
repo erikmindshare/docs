@@ -61,7 +61,7 @@ A file check value is stored on the attempt. It is not printed inside the file.
 The Flow action **AutoSurvey: Erase Respondent Email** removes most personal data of a person from AutoSurvey data. Some links to the person can stay. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
 
 - the requests of a Contact or Lead with the email address, and the requests that a survey response of the person started,
-- the requests of a deleted Contact or Lead, when a client link of the request has this email address. The action leaves such a request if it also has a link for another address, or if the link for this address was replaced. The result names each request that it leaves,
+- the requests of a deleted Contact or Lead, when a client link that was not replaced has this email address, and no such link has another address. If the request has only a replaced link for this address, or also has a current link for another address, it stays. The result names each request that stays for these reasons. The action does not find a request when no client link has this address now,
 - their items, attempts and events,
 - the codes, the shared receipts and the requests to change contact details,
 - the invitation and the reminder log rows,
