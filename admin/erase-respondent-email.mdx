@@ -136,7 +136,9 @@ The Flow action **AutoSurvey: Erase Text Phone** removes a mobile number from Au
 The user who runs the Flow must meet the same two conditions as for **AutoSurvey: Erase Respondent Email**. No AutoSurvey permission set gives access to the Apex class `AutoSurvey_EraseTextPhone`.
 
 1. Set the input **Phone** to the number. A number with no country code uses the default country of the text setup.
-2. Read **Outcome**: `ERASED`, `BAD_NUMBER`, `REFUSED` or `FAILED`. **Message** gives the reason when the number was not erased.
+2. Read **Outcome**: `ERASED`, `BAD_NUMBER`, `REFUSED` or `FAILED`. **Message** gives the reason when the number was not erased. With `ERASED`, read **Message** too:
+   - `RUN AGAIN` or `INCOMPLETE`: run the action again for this number, as the message says.
+   - `QUEUED`: a job still removes the number from the other records.
 3. Read **Invitations Scrubbed**, **Text Rows Deleted** and **Text Rows Deferred**.
 4. If **Text Rows Deferred** is more than 0, run the action again after the sends and the reviews finish.
 
