@@ -46,36 +46,33 @@ When **Choose people** is off, the reason shows as text next to the button, not 
 the first release it says *Release version 1 first. Then you can send.* On a closed survey it says
 *Reopen the survey to send.*, or that you need permission to reopen.
 
-## Help me choose
+## Which way?
 
-After the first release, click **Help me choose** to open a card that asks how to send the survey and recommends a channel.
+After the first release, click **Which way?** to open a card that asks how to send the survey and recommends a channel.
 If that channel is not set up, the card tells you to fix it first. Click the button again to close
-the card. At first, the card is open when the survey has no sends and no responses. After you open or
-close it, this browser remembers your choice for all surveys.
+the card.
 
 ## The channel rows
 
-A short summary shows the state of all channels, for example *All 6 channels ready*.
-**Check again** reads the state of a channel again.
-
 The tab shows a full row only for a channel that the survey used, or a channel that is broken, in
 progress or paused. A folded channel that needs you shows an amber dot. If no channel shows a full row, the **Public link** row shows. The other
-channels show in one line, **Other ways to send:**, each with a status dot. Click **Show** to see
+channels show in one line, **Other ways:**, each with a status dot. Click **Show** to see
 all rows. Click **Show fewer** to fold them again. This browser remembers your choice.
 
-Each row has a status chip:
+Each row has a status chip. To read the state again, open the **Public link**, **In-app**, **Site members** or **Email** row and click **Check again**.
 
 | Chip | Meaning |
 | --- | --- |
-| **Active** / **Ready** | The channel works. |
-| **Waiting for the first visitor** | The public link is set up, and nobody has opened it. |
-| **Needs you** | A setup step is not done, or a channel has a problem. Open the row to see it. |
-| **Not set up** | The channel is not set up. |
+| **Live** | The public link works, and anyone with the link can answer. |
+| **Invite only** | The public link takes answers only from people with an invitation. |
+| **Opens later** | The survey has an opening time, and the public link does not take answers before it. |
+| **Ready** | The channel works. |
+| **Set up first** | A setup step is not done, or a channel has a problem. Open the row to see it. |
 | **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. Sending starts again at midnight UTC. |
-| **Setup needed** | The **Email** row only. The daily email limit is 0, so no email goes out. |
 | **Checking…** | AutoSurvey reads the state of the channel. |
+| **Unknown** | AutoSurvey could not read who can answer. Click **Check again**. |
 | **Paused** | You paused the public link. |
-| **Done** | Collection for the survey is closed. |
+| **Closed** | The survey is closed. |
 
 ### Public link
 
@@ -84,7 +81,7 @@ without signing in. The link runs on an Experience site in your org, so the org 
 first. If the link is not set up, the row shows **Set up…** and, when you open it, **What’s missing**
 with each check that is not done. See [Setup Home Guide](/admin/setup).
 
-When the link is ready, the buttons below the rows give you:
+When the link is ready, the row has:
 
 * **Copy link**, and **QR code** with a picture of the code, **Download PNG** and **Copy image**.
 
@@ -169,7 +166,7 @@ it, send the steps to your Salesforce administrator.
 
 <Warning>
   Email also needs the **survey base URL**, set on Setup Home in the **Public Survey Access**
-  section. Without it, an email invitation has no survey link. **Help me choose** blocks email until
+  section. Without it, an email invitation has no survey link. The card **Which way?** blocks email until
   the base URL is set.
 </Warning>
 
@@ -256,8 +253,8 @@ See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-p
 
 ## When the survey is closed
 
-When collection is closed, the **Public link**, **In-app** and **Site members** rows show **Done**
-in place of **Active**. A row with a problem keeps its own chip. **Choose people** is off.
+When collection is closed, the **Public link**, **In-app** and **Site members** rows show **Closed**.
+A row with a problem keeps its own chip. **Choose people** is off.
 To open the survey again, see
 [Stopping collection](/workflows/deploy-and-verify#stopping-collection).
 
@@ -266,6 +263,10 @@ To open the survey again, see
 If an admin turned off **New survey editor**, these things are different:
 
 * The lines of [Plan the send](#plan-the-send) do not show. The settings are on the **Settings** tab.
+* A short summary above the rows shows the state of all channels, for example *All 6 channels ready*.
+* **Copy link** and **QR code** are below the rows.
+* The chips have other names. **Active** is a public link, an in-app link or a site members link that works. **Waiting for the first visitor** is a public link that nobody opened. **Needs you**, **Not set up** and **Setup needed** are channels to set up or correct.
+* The card of **Which way?** is open at first when the survey has no sends and no responses. After you open or close it, this browser remembers your choice for all surveys.
 * A line at the top says when something limits who can answer. For example, the public link is paused, or only people with an invitation can respond.
 * After a release, the line under **Share a link** shows the version, for example *Released v2 · Accepting responses · No message is sent.*
 * The line **Follow-up reminders:** shows **On** or **Off**, **Edit schedule…**, and **Turn on** or **Turn off**. It shows after the first send, or when the survey has a saved schedule.
