@@ -230,8 +230,9 @@ Anthropic, PBC (AI authoring). See the DPA for the maintained list.
 
 Some features that you turn on exchange data with an outside service:
 
-- Text and WhatsApp messages go through your own Twilio account. Twilio gets the phone number and
-  the text of each message.
+- Text and WhatsApp messages go through your own Twilio account. Twilio gets the mobile number and
+  the message text, which can include a survey link and the first name. For WhatsApp, Twilio also gets
+  the template ID and its values, and passes the message to Meta (WhatsApp).
 - A CAPTCHA check uses Google reCAPTCHA or Cloudflare Turnstile. The browser of the respondent loads
   the check from that service.
 - An import reads the survey from Typeform, SurveyMonkey, GetFeedback or Google Forms.

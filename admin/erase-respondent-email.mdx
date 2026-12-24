@@ -126,6 +126,7 @@ Use the counts only when **Outcome** is `ERASED`. They are the counts of this ru
 
 - One run erases 5 addresses at most. It can erase fewer when the addresses have many records. The other addresses get `REFUSED`. Run the action again for them.
 - Salesforce can put many interviews of one Flow in the same run. The limit applies to that run.
+- The action also refuses an address if the run already read more than 5,000 rows or changed more than 1,000 rows. Use the action in a Flow run of its own.
 
 ## Erase a phone number
 
