@@ -55,7 +55,7 @@ the card.
 ## The channel rows
 
 The tab shows a full row only for a channel that the survey used, or a channel that is broken, in
-progress or paused. A folded channel that needs you shows an amber dot. If no channel shows a full row, the **Public link** row shows. The other
+progress or paused. A folded channel that you must set up first shows an empty circle. If no channel shows a full row, the **Public link** row shows. The other
 channels show in one line, **Other ways:**, each with a status dot. Click **Show** to see
 all rows. Click **Show fewer** to fold them again. This browser remembers your choice.
 
@@ -70,7 +70,8 @@ Each row has a status chip. To read the state again, open the **Public link**, *
 | **Set up first** | A setup step is not done, or a channel has a problem. Open the row to see it. |
 | **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. Sending starts again at midnight UTC. |
 | **Checking…** | AutoSurvey reads the state of the channel. |
-| **Unknown** | AutoSurvey could not read who can answer. Click **Check again**. |
+| **Finishing setup…** | The **In-app** row only. AutoSurvey completes the setup of the channel. |
+| **Unknown** | AutoSurvey could not read who can answer. Click **Try again** in the row. |
 | **Paused** | You paused the public link. |
 | **Closed** | The survey is closed. |
 
@@ -253,8 +254,8 @@ See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-p
 
 ## When the survey is closed
 
-When collection is closed, the **Public link**, **In-app** and **Site members** rows show **Closed**.
-A row with a problem keeps its own chip. **Choose people** is off.
+When collection is closed, the **Public link** row shows **Closed**. The **In-app** and **Site members** rows show it too,
+but a row with a problem keeps its own chip. **Choose people** is off.
 To open the survey again, see
 [Stopping collection](/workflows/deploy-and-verify#stopping-collection).
 
@@ -263,6 +264,7 @@ To open the survey again, see
 If an admin turned off **New survey editor**, these things are different:
 
 * The lines of [Plan the send](#plan-the-send) do not show. The settings are on the **Settings** tab.
+* A folded channel that needs you shows an amber dot.
 * A short summary above the rows shows the state of all channels, for example *All 6 channels ready*.
 * **Copy link** and **QR code** are below the rows.
 * The chips have other names. **Active** is a public link, an in-app link or a site members link that works. **Waiting for the first visitor** is a public link that nobody opened. **Needs you**, **Not set up** and **Setup needed** are channels to set up or correct.
