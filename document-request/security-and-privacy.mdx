@@ -35,7 +35,7 @@ A hand-off also ends when staff select **End hand-off**, **Reissue link** or **R
 
 ## What the system records
 
-- Each request has an audit trail of events (for example Request Opened, Item Accepted, Request Cancelled). Each event links to the event before it with a SHA-256 value. The review screen says "Event chain intact" or names the first break.
+- Each request has an audit trail of events (for example Request Opened, Item Accepted, Request Cancelled). Each event links to the event before it with a SHA-256 value. The review screen says "Event chain intact" or names the first break. The value covers the order, the type, the time and the detail of each event.
 - The panel has its own **Access log (last 20 events)**. It shows the actions on the link, for example a copy or a reissue.
 - Events do not hold email addresses.
 - Each attempt records **Recipient device**, **Staff device** or **Paper copy, staff upload**. For a hand-off, events record the staff member who started it.
