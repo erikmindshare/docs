@@ -6,35 +6,56 @@ description: "What releasing actually does, why your survey goes live before the
 
 Creating or importing a survey never makes it live. **Releasing** does — and it takes effect immediately.
 
-Open your survey from the **Surveys** tab. The survey header shows its state: **Draft** before the
-first release, then **vN · Live**. It shows **Paused** when the release is not live, and **Live · public
-link paused** when only the public link is paused. It shows **Opens on** and a date before the open time.
-It shows **Done** after you stop accepting responses.
+Open your survey from the **Surveys** tab. A survey that was never released shows the button
+**Release version 1**. After the first release, a chip beside the button shows the state:
 
-When the draft has changes that are not live, the header shows a **Release** button. It
-reads **Release v1** before the first release, then **Release 1 change** or **Release N changes**.
+| Chip | Meaning |
+| --- | --- |
+| **vN · Live** | Version N takes answers. |
+| **Draft · N changes** | The draft has changes that respondents do not see. The released version stays live. |
+| **Opens on** and a date | The survey does not take answers before this time. |
+| **Paused** | The release is not live. |
+| **Closed** | You closed the survey. Nobody can start a response. |
+
+Click the chip to see the versions, to compare two versions, to open **History**, to set up the public link
+and to close the survey.
+
+When the draft has changes, the button reads **Release version N** with the number of changes. When there is
+nothing to release, the button does not show. If the button says that something needs a fix, click it to see
+the list.
+
+If you can edit a survey but not release it, the header says so. A person with the right to release must do it.
 
 ## Step 1 — See what will change
 
-Click the **Release** button. The **Release version N** dialog opens. It lists what this release
-does, in three groups:
+Click the **Release** button. The window first shows a line for each check:
 
-| | |
+| Line | What it says |
 | --- | --- |
-| **For respondents** | What changes for respondents — for example questions and screens that are added, changed or removed |
-| **In the survey** | Changes to the survey's own settings |
-| **In Salesforce** | What the release changes in your org — for example *Release adds N answer fields.*, or *No changes. No approval is necessary.* **View Salesforce changes** opens the full list |
+| **What changes** | **Everything is new** for the first version. Later, the number of changes. |
+| **Questions and settings** | **Ready**, or the number of things to fix or to look at. |
+| **Design** | If the colors are easy to read. |
+| **Time to answer** | The minutes that the survey takes, and your goal if you set one. |
+| **Salesforce** | If the release changes objects, fields or access, and if you must approve it. |
 
-A survey with more than one form also shows **Forms in this release**, with each form's version now
-and after the release.
+Below the lines, **Things to check** lists each problem with a link to the place where you correct it. A problem
+that says **This stops the release** must go away first. The other lines are advice.
 
-**Try draft** opens the draft in a new tab, so you can answer it before anyone else sees it.
-**Keep editing** closes the dialog and changes nothing.
+The next part is different for the first release and for a later one.
+
+* **The first release** shows **For the people who answer**: who can answer, if names show, the close date
+  and other settings. Click **Change** in a line to change it. **Names** cannot change after the first release.
+* **A later release** shows **What changes**, with the old and the new value. **When you release** says what
+  happens to the people who already started. **Show the survey settings** shows the settings of the survey.
+
+A survey with more than one form also shows a table of the forms. Tick the forms that get the new version.
+
+**Try it** opens the draft, so you can answer it before anyone else sees it. **Cancel** closes the window and
+releases nothing.
 
 <Tip>
-  If the new-field count looks higher than you expect, check the Questions tab for accidental extra
-  rows before you release — each new question adds an answer field, so stray rows
-  inflate the count. A question that allows Other adds one more field, for the Other text. That number is the cheapest early warning the dialog gives you.
+  Read the number of new fields before you approve. Each question adds an answer field, so a question that you
+  added by mistake makes the number too high. A question that allows Other adds one more field, for the Other text.
 </Tip>
 
 ## Step 2 — The response object
@@ -42,26 +63,28 @@ and after the release.
 AutoSurvey always saves every answer. The **response object** is an extra copy for Salesforce
 reports: each completed survey creates a record on it, and each question gets an answer field.
 
-| What **In Salesforce** says | What happens |
-| --- | --- |
-| *Release creates the … object, the response object of this survey.* | Your first release creates it |
-| *No changes. No approval is necessary.* | Nothing changes in the org |
-| *Release adds N answer fields.* | This release adds N fields |
+In the window of the first release, find **In Salesforce** and the switch **Keep a Salesforce record of each
+response**.
 
-The **Data** card on the survey's **Settings** tab shows the response object. Its name is set when
-the survey is created and cannot change. You can turn the response object off and on there.
+* **On**: the release makes the object, its fields and its access. You can change the name of the object before
+  this release. The name cannot change later.
+* **Off**: the answers stay in AutoSurvey. The release makes no object and no field. You can turn the switch on later in
+  the survey's **Settings** tab.
+
+A later release shows **This release changes Salesforce** only when it adds fields or access. Click **Show the
+fields** to read the list.
+
+Under **Who can read the answers in Salesforce**, tick the permission sets that get access to the answers. An
+admin gives a set to people.
 
 ## Step 3 — Release
 
-When the release changes your org, tick the **I approve …** box. It names the org changes that this
-release makes. Then click
-**Release version N** (or **Release version N to M forms**). The new version is live immediately.
+When the release changes your org, tick the **I approve …** box above the buttons. It names the changes that this
+release makes. Then click **Release version N**. The new version is live immediately.
 
-The dialog then shows **Version N is released**, and a toast confirms it — on a first release:
-*The survey is accepting responses.* The success view lists the **Ways to reach respondents**: the
-internal link, the public link and email invitations, each with its next action. **Try version N**
-opens the live version and **Go to Send** opens the Send tab. **Done** closes the dialog. If the
-survey is closed, the release still happens and collection stays closed.
+The window then says **Version N is live.** After the first release, it shows the link with **Copy**, and the
+next steps: **Send invitations** and **Try it as a respondent**. No invitation goes out by itself. If the survey
+is closed, the release still happens and the survey stays closed. Click **Reopen** to take answers again.
 
 <Note>
   **Going live never waits on the response object setup.** The release is live the moment you click the
@@ -83,11 +106,18 @@ and starts provisioning again.
 
 ## Step 4 — Share it
 
-Go to the survey's **Send** tab. The line under **Share a link** shows the released version,
-for example *Released v2 · Accepting responses · No message is sent.* Before the first release, the tab
-says *Nobody yet. The survey has no released version.*
+Go to the survey's **Send** tab. You can plan the send there before the first release. Nothing goes out before you
+release the survey and send it. The plan has these settings, before and after the release:
 
-The **Send** tab has two sections.
+| Setting | What it does |
+| --- | --- |
+| **How people get it** | **Only people you invite**, **A link that you share**, or **Invitations and a shared link**. |
+| **Campaign** | Links the survey to a Campaign. You can link one after the first release. |
+| **Close date** | The survey stops taking answers at this time. |
+| **Reminders** | Reminds invited people who have not answered. |
+| **Open at a set time** | The link does not work before this time. |
+
+After the first release, the tab also has two sections.
 
 In **Share a link**, the **Public link** row is for people with no Salesforce login. Below the rows are the
 **Copy link** button and the **QR code** menu with **Download PNG** and **Copy image**. Open the row for
@@ -106,30 +136,28 @@ record** to send to a Campaign.
 Most surveys go to people outside your org. The **Public link** row's readiness checks cover
 everything a public link needs — an Experience site bound, the runner page reachable on it, guest
 access granted, and this survey serving a live release — and **What’s missing** names each piece
-that the link still needs. **Public link setup…** in the release-state menu of the survey header is where
+that the link still needs. **Public link setup…**, in the menu of the version chip in the survey header, is where
 you pick the Experience site that serves the link. (CAPTCHA is configured org-wide on the **Setup**
 tab, not per survey.)
 
 <Warning>
-  **Test what the respondent gets, not what you get.** A link from inside Salesforce (In-app, or
-  **Try it ▾ → As yourself**) needs a Salesforce login. For people outside your org, send the
-  **Public link**, and test it in a private window. Use the **Public link** row's readiness
-  checks, or use **Try it ▾ → As a guest on your site**, before you send it to anyone.
+  **Test what the respondent gets, not what you get.** The **In-app** link needs a Salesforce login. For people
+  outside your org, send the **Public link**, and test it in a private window. Read the readiness checks of the
+  **Public link** row before you send it to anyone. You can also click **Try it**, then **Real test run**, then
+  **As a guest of the site**.
 </Warning>
 
 ## Nudging people who haven't answered
 
-For surveys sent to people inside your org, the **Follow-up reminders:** line on the Send tab
-shows the reminder schedule — one per survey, with its own cadence, audience and copy.
-**Edit schedule…** opens it, and **Turn off** stops it. You can see exactly who is due right now
-before anything sends.
+**Reminders** on the **Send** tab sets the reminder schedule. There is one schedule for each survey. Select
+**One time, 3 days after the invitation**, **Two times, after 3 and 7 days**, **Other days** or **None**. **Other
+days** opens the full schedule, with its days, its audience and its text. See [Reminders](/reminders).
 
 <Warning>
   **Reminders don't actually send until the user the reminder job runs as has the Reminders Live
   permission.** Granting it to anyone else changes nothing — the check is on the scheduled job's
   running user. Without it the schedule still works and **Send now** still runs — but it only writes
-  a dry-run record and emails nobody. The reminders line shows **Dry-run mode** whenever live
-  sending is off. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. If
+  a dry-run record and emails nobody. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. If
   reminders "aren't arriving", check the permission and this setting first. See
   [Installation & Permissions](/admin/installation-and-permissions).
 </Warning>
@@ -158,26 +186,28 @@ Whether a respondent who leaves mid-survey can pick up where they were depends o
 ## Verifying a release
 
 1. The survey header shows **vN · Live** with the new version number.
-2. **History** (a tab of the survey, also in the survey's **⋯** menu and the release-state menu) lists
-   the new version.
-3. Open **Try it ▾** and pick **As yourself** or **As a guest on your site**. Test runs are not
+2. **History**, in the menu of that chip and in the survey's **⋯** menu, lists the new version. It also lists who
+   changed what, and when.
+3. Click **Try it**, then **Real test run**. The survey opens in a new tab. The run is saved as a test and is not
    counted in results.
 4. For a real check, open the live link in a private window and submit one response.
 5. Confirm the record on the response object.
 
 ## Releasing again after changes
 
-Edit the questions or the design, or update from the sheet. On the **Questions** tab, a question that
-is not in the live release yet shows **New**, and a question that differs from it shows **Edited**.
-**Undo** on a row restores the released version of that question, and **Revert all changes… (N)**
-drops all draft changes. The header shows **Release N changes** again. Release when you are ready.
-Earlier versions stay in **History**.
+Edit the questions, the design or the settings, or update from the sheet. On the **Questions** tab, a question that
+is not in the last release shows **New**, and a question that changed after it shows **Edited**. To drop the changes
+to the questions, open the survey's **⋯** menu and select **Revert question changes…**. The **Release** button shows
+again with the number of changes. Release when you are ready.
+
+Each earlier version stays. Select it in the menu of the version chip to read it. **Make this the draft** copies it to
+your draft. There is no undo for a release. To go back, copy the earlier version to the draft and release again.
 
 ## Stopping collection
 
-**Stop accepting responses…** (in the release-state menu or the **⋯** menu) closes the survey. The
-header then shows **Done**, and **Reopen collection…** opens it again. AutoSurvey does not retire a
-survey from the app; a closed survey can always reopen.
+Click the version chip in the survey header and select **Close the survey…**. The chip then shows **Closed**, and
+**Reopen the survey…** in the same menu opens it again. A survey with more than one form shows **Close all forms…** and
+**Reopen all forms…**. To close the survey at a later time, set **Close date** on the **Send** tab.
 
 <Note>
   Releasing again on a survey that already has responses is safe. Existing responses keep the fields

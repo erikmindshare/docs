@@ -24,7 +24,7 @@ sync. AutoSurvey doesn't have that seam:
 
 ## Ways to start
 
-Click **New Survey** on the **Surveys** tab. The dialog opens on **What do you want to learn?**
+Click **+ New survey** on the **Surveys** tab. The dialog opens on **What do you want to learn?**
 You can start in these ways:
 
 <CardGroup cols={3}>
@@ -40,10 +40,9 @@ You can start in these ways:
 </CardGroup>
 
 You can also paste a list of questions in the box, **import a file**, or use **Bulk start in Google
-Sheet (advanced)** under **Options**. Every way except the Google Sheet way ends on **Review your
-survey**, where you check the questions before you create the survey. After that you edit the survey
-on its **Questions** tab, and you **Release** it when it is ready. The Google Sheet is an advanced
-option for bulk edits: you copy the survey to the sheet and update the survey from the sheet. See
+Sheet (advanced)** under **Options**. The survey then opens in the editor, where you change the questions, the
+design and the settings. Nothing is sent to anyone. You **Release** the survey when it is ready. The Google Sheet is an
+advanced option for bulk edits: you copy the survey to the sheet and update the survey from the sheet. See
 [Sheets to Survey](/workflows/sheets-to-flow).
 
 ## What appears in your org
@@ -51,7 +50,7 @@ option for bulk edits: you copy the survey to the sheet and update the survey fr
 Nothing is created in your schema until you **release**. Creating or importing a survey never
 touches your schema.
 
-On the first release of a survey, AutoSurvey creates:
+If you keep a Salesforce record of each response, the first release of a survey creates:
 
 | | |
 | --- | --- |
@@ -62,8 +61,8 @@ On the first release of a survey, AutoSurvey creates:
 Later releases only ever **add** answer fields. They never remove one, so a report built last
 quarter keeps working.
 
-Each survey can turn its response object off on its **Settings** tab, in the **Data** card. AutoSurvey
-still saves every response when the response object is off.
+The switch is **Keep a Salesforce record of each response**. It shows in the window of the first release, and later on the
+survey's **Settings** tab. AutoSurvey still saves every response when the switch is off.
 
 <Note>
   Your survey goes live the moment you release it. The response object setup runs in the background

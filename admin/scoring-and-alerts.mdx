@@ -3,11 +3,11 @@ title: Scoring and Alerts
 description: How a response gets its score, when it is marked negative or positive, and exactly what happens next.
 ---
 
-The **Scoring & alerts** card on a survey's **Settings** tab decides when a response is marked **negative** or **positive**, and shows the follow-up Flows that act on that mark. The rules apply at the next release; the marks are written when a response completes.
+A low score needs a quick answer from a person. **Low-score alert** on a survey's **Settings** tab says which answers mark a response as **negative**, and who gets a Task. **All alert settings** beside it opens the **Scoring & alerts** card. The card has the two rules, for negative and for positive responses, and the follow-up Flows. The rules apply at the next release; the marks are written when a response completes.
 
 ## How a response gets its score
 
-A response is scored from its **NPS**, **CSAT** and **CES** questions. An author sets a question's type in its Display properties (**Metric type**) and marks one question as the **Primary metric**. Each type has its own scale and its own bands:
+A response is scored from its **NPS**, **CSAT** and **CES** questions. An author selects the question on the **Questions** tab and sets **Use this answer as a score**. **This is the main score** marks the main question. Each type has its own scale and its own bands:
 
 | Type | Default scale | Bands |
 | --- | --- | --- |
@@ -19,10 +19,32 @@ A question can set its own scale maximum; the bands scale with it. A plain **Rat
 
 Two values drive the rules:
 
-- **The main score** — the band of the response's Primary metric question.
+- **The main score** — the band of the question that is the main score.
 - **The average** — the mean of the NPS, CSAT and CES answers, as a percentage of their scales. A response with no NPS, CSAT or CES answer has no average.
 
+## Set the low-score alert
+
+1. Open the survey's **Settings** tab, and find **Low-score alert** in the group **How it goes out**.
+2. Choose which answers mark a response as negative.
+
+| Choice | When a response is negative |
+| --- | --- |
+| **A low main score** | NPS 0 to 6. Satisfaction or ease: 1 or 2 of 5, 1 to 3 of 7, 1 to 4 of 10. |
+| **A low average score** | The average is below the percent that you type in **Below this percent**. |
+| **One or the other** | Either of the two is true. |
+| **No alert** | Never. |
+
+3. At **Make a Task when someone gives a low score?**, select **No Task**, or **Yes, for a person or a queue**. Then
+   choose **Who gets the Task?**.
+4. Release the survey. The change starts at the next release.
+
+AutoSurvey makes one Task for a negative response, and the Task is due on the same day. It makes no Task for a survey with
+anonymous answers or for a test. If the survey asks for permission to contact and the person does not give it, there is no Task. If the response is about a Case and the Case Flow of this survey is active, the Flow makes
+the Task.
+
 ## The two rules
+
+Click **All alert settings** to open the card with the two rules. **Back to the settings list** closes it.
 
 To turn a rule on, choose **Mark negative responses** or **Mark positive responses**. Each rule has two signals. Tick one or both; if both are ticked, either signal fires the rule. A rule that is on needs at least one signal.
 
@@ -53,7 +75,7 @@ The marks are ordinary fields on the response, so you can report and filter on t
 
 ## Exactly what happens next
 
-AutoSurvey ships three follow-up Flows. Their names end in **(Template)** in Setup → Flows and on the Settings card. Each one starts when a response is created or updated with the matching mark.
+AutoSurvey ships three follow-up Flows. Their names end in **(Template)** in Setup → Flows and on the **Scoring & alerts** card. Each one starts when a response is created or updated with the matching mark.
 
 | Flow | Starts when | What it does |
 | --- | --- | --- |
@@ -71,7 +93,7 @@ All three Flows are installed **inactive** (in Draft). Nothing happens on a mark
 
 For the two negative templates:
 
-1. On the Settings card, find **Templates you can start from** and click **Make a copy for this survey**. The copy acts only on the responses of this survey.
+1. On the **Scoring & alerts** card, find **Templates you can start from** and click **Make a copy for this survey**. The copy acts only on the responses of this survey.
 2. Click **Open in Flow Builder**. Check who gets its email and its email text.
 3. Test it, then click **Activate**.
 
@@ -86,9 +108,9 @@ A Flow that you save with **Save As** can act on the responses of any survey in 
 
 Before you activate a copy of **AutoSurvey: Promoter Review Request (Template)**, replace the placeholder review link in its email with your own review page. The template ships with a placeholder link on purpose.
 
-**Active Flows on survey responses** on the Settings card lists each active Flow, with **Active** and **Open**. Click **Refresh** to read the list again. If you cannot read the Flow status, the card says "The Flow status cannot be read here. A Salesforce admin can check Setup › Flows."
+**Active Flows on survey responses** on the **Scoring & alerts** card lists each active Flow, with **Active** and **Open**. Click **Refresh** to read the list again. If you cannot read the Flow status, the card says "The Flow status cannot be read here. A Salesforce admin can check Setup › Flows."
 
 ## Related
 
-- [Survey Settings](/admin/survey-settings) — the other cards on the Settings tab.
+- [Survey Settings](/admin/survey-settings) — the other settings of a survey.
 - [Data and Reporting](/concepts/data-and-reporting) — reporting on responses and their scores.

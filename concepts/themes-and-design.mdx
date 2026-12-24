@@ -8,11 +8,9 @@ Every survey has a **design**: its colours, type, spacing, how options are frame
 You edit it on the survey's **Design** tab, and you can start from something rather than from
 nothing.
 
-When you create a survey, the **Review** step shows the **Look** of the survey. Select **Change** to pick
-a look. To choose a theme and a palette yourself, select **Choose a theme and a palette**. A sample question shows the colours, the type and the corners of your
-choice. The step is optional: the standard look applies when you choose nothing, and you can change
-it at any time on the Design tab. A new survey starts with its title and intro centred over
-left-aligned questions.
+The preview is at the left, and the settings are at the right, in groups. A change saves by itself in the draft, and
+respondents see it after the next release. A new survey starts with its
+title and intro centred over left-aligned questions.
 
 ## The one thing to understand first
 
@@ -32,22 +30,15 @@ Two consequences, and they run in opposite directions:
 It also means a survey *shows* as using a theme only while its values still match that theme
 exactly. Change one colour and it becomes your own design — which is correct, not a bug.
 
-## Looks
-
-On the **Design** tab, choose a look under **Looks** to apply a theme and a palette together.
-The groups are **Everyday**, **Dark**, **Bold colour** and **One at a time**.
-The badge **One question per screen** identifies looks that show each question on a separate screen.
-
-Click **Undo** to return to the previous design. If your accent colour has too little contrast,
-AutoSurvey can offer **Use the look's accent** to replace it with the colour from the look.
-Open **Customize this look** to change the theme or palette. For a selected look,
-the palette heading shows **Colours for** and the name of the look.
-
 ## Themes
 
-Themes set the spacing and shape of the questions. Under **Customize this look**, choose a collection
-in **Theme**. If you have more than one collection, choose **All** to see all your themes.
-AutoSurvey supplies these collections.
+The group **Theme** is the first group on the **Design** tab. Click a tile to apply a theme with its colours.
+Click **Undo** above the preview to go back to the design that you had before.
+
+If your accent colour has too little contrast on the new theme, AutoSurvey can offer **Use the accent of the theme**.
+
+Click **More themes and colors** to see the full list. **More themes** has the shape and the spacing of the questions,
+and the palettes are below it. Choose a collection in the list beside **More themes**. AutoSurvey supplies these collections.
 
 | Collection | Themes |
 | --- | --- |
@@ -87,56 +78,48 @@ Like a theme, a palette is a shortcut — it writes the values and lets go.
   keep.
 </Note>
 
-Under **Colour**, use **Appearance** to choose how the survey displays your colours.
+Under **Colors**, use **Appearance** to choose how the survey displays your colours.
 **As designed** keeps your colours. **Force dark** makes a dark look from them.
 **Follow device** uses each respondent's device setting. An already dark look stays dark with any setting.
 
 ## Your brand
 
-Set your **logo** and **favicon** on the Design tab under **Header & text** — logo size and
-alignment sit alongside them — and your **background image** under **Colour**.
+Set your logo, favicon, header image, background image and accent colour on the **Design** tab, in the group
+**Brand**. When AI image generation is on, **Make images with AI** is in the same group.
 
 When an admin turns on **Brand tools** in **Setup**, **Features**, a user with the brand tools permission also
-sees the **Brand kit** panel. There you can lock parts of the design for all surveys. With **Match my logo** you
-choose a PNG or JPEG logo file, and the page proposes up to 2 looks from its colours. Your browser reads the file. It
-does not go to a server.
+sees the group **Brand kit**. There you can lock parts of the design for all surveys. **Match my logo** is in the group
+**Theme**. You choose a PNG or JPEG logo file, or type one colour, and the page proposes up to 2 designs. Your browser
+reads the file. It does not go to a server.
 
 To centre the survey title, the subtitle and the intro text while the questions stay on the left,
-use **Title and intro alignment** under **Layout**. **Same as questions** follows the question
+use **Title and intro alignment** under **Title and texts**. **Same as questions** follows the question
 alignment.
 
 ## Welcome and ending screens
 
-The Design tab also holds the copy a respondent sees before they start and after they finish. Both
-are edited in place, with a preview.
+The Design tab also holds the text that a respondent sees before they start and after they finish. The group
+**Title and texts** has the **Survey title**, the **Welcome text**, the **Header text** and the **Footer text**. The group
+**Thank-you page** has the text after **Submit**. See [Thank-you Page](/thank-you-page).
 
-The survey title, welcome, header, footer and ending text belong to the survey, not to the theme.
-They carry a **Survey setting** label, adopting a theme never changes them, and each has its own
-Save button. The **Help text style** control also shows the survey's own setting with the
-**Survey setting** label.
+These texts belong to the survey, not to the theme. A new theme never changes them.
 
-## Trying things safely
+## Try things safely
 
 | | |
 | --- | --- |
-| **Respondent preview — draft** | See the survey as a respondent sees it, one screen at a time. AutoSurvey does not save your answers here. A note names empty screens and screens that a rule hides. |
-| **Save draft** | Saves the theme, layout and style to the draft. **Release** publishes them to respondents |
-| **↻ Reload** | Reads the saved design again. If you have unsaved changes, **Discard and reload** removes them. **Keep editing** cancels the reload. |
-| **Restore your settings** | Put everything back to how it stood before you started trying themes this session |
-| **Share this design** | Take a design out — **Download .json** or **Copy** — then **Apply this design** on another survey |
-| **Save theme** | Name a design you've built and it appears in your themes, ready to apply to any other survey |
+| **Preview** | See the survey as a respondent sees it, one screen at a time. AutoSurvey does not save the answers that you type here. Two buttons show the width of a phone and of a computer |
+| **Undo** and **Redo** | Take back a change, or make it again |
+| **Not saved** | Shows when a save fails, with the reason. Click **Try again** |
+| **Share this design** | Take a design out with **Copy** or **Download .json**. On another survey, open the same group and click **Use this design** |
+| **Save as a theme** | Name a design that you made. It then shows in **More themes** of each survey |
+| **Checks of the design** | Lists text and colours that are hard to see. See [Check the accessibility of a survey](/features/accessibility-check) |
 
-<Note>
-  Before the first release, a note explains that respondents cannot open the survey.
-  After release, the heading shows the live version number. Release your changes to show them to respondents.
-</Note>
-
-If you switch to another survey or leave the tab with unsaved design changes, the Design tab asks
-first. You can save, discard, or keep editing.
+If you leave the tab while your last change is not saved, the Design tab asks first. You can try again, leave without the
+change, or stay.
 
 <Tip>
-  **Restore is the reason to experiment freely.** It reverses a run of theme-flipping in one click —
-  so try five themes rather than agonising over the first.
+  Each step has an **Undo**, so try five themes. You do not have to choose the right one first.
 </Tip>
 
 ## Related

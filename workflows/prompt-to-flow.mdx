@@ -1,38 +1,33 @@
 ---
 title: "Prompt to Survey"
-description: "Describe the survey you want and let AutoSurvey draft the questions and choice lists for you, review them, then edit them like any other survey."
+description: "Describe the survey you want. AutoSurvey writes the questions and the choice lists, and opens the survey in the editor, where you change it."
 ---
 
 
 The fastest way to a first draft: describe the survey in plain language and let AutoSurvey write the
-questions and choice lists. You review the draft before the survey is created. What comes back is an
+questions and choice lists. The survey then opens in the editor. It is an
 ordinary AutoSurvey survey — you edit and release it exactly like one you wrote by hand.
 
 ## Where it lives
 
-Click **New Survey**. The dialog opens on **What do you want to learn?** Write what you want to
-learn in the box, as you would say it to a colleague. Then click **Write my survey**. Under the box,
-links start the other ways:
+Click **+ New survey** on the **Surveys** tab. The dialog opens on **What do you want to learn?** Write what you want to
+learn in the box, as you would say it to a colleague. You can also type a title. Then click **Write my survey**.
+
+The other ways to start:
 
 | | |
 | --- | --- |
-| **Paste them in the box** | You have the questions already. Paste the list in the box. The AI keeps your wording and suggests the answer types |
-| **import a file** | An exact copy, with no AI. Paste or upload a questions table (CSV or JSON), and the answer options if you have them. The button reads **Review my questions** |
-| **bring a survey** | Copy an existing survey word for word — see [Import an Existing Survey](/workflows/import-an-existing-survey) |
-| **start from a sample** | Open a sample to see what it asks, then click **Use this sample** |
-| **Bulk start in Google Sheet (advanced)** | Under **Options**. Creates the survey first, with a blank sheet — see [Sheets to Survey](/workflows/sheets-to-flow) |
-
-Every way except the Google Sheet way goes to **Review your survey** first. No survey is created
-until you click **Create survey** there.
+| **Start with an empty survey** | The editor opens with no questions, and you add them yourself. |
+| **Paste them in the box** | You have the questions already. Paste the list in the box. The AI keeps your wording and suggests the answer types. |
+| **import a file** | An exact copy, with no AI. Paste or upload a questions table (CSV or JSON), and the answer options if you have them. The button reads **Make my survey**. |
+| **bring a survey** | Copy an existing survey word for word — see [Import an Existing Survey](/workflows/import-an-existing-survey). |
+| **start from a sample** | Open a sample to see what it asks, then click **Use this sample**. |
+| **Bulk start in Google Sheet (advanced)** | Under **Options**. Creates the survey first, with a blank sheet — see [Sheets to Survey](/workflows/sheets-to-flow). |
 
 <Note>
-  **The survey already exists?** Open it and pick **Populate questions…** (a survey with no
-  questions) or **Change questions…** from the **⋯** menu in the survey header. These items show for
-  a survey that has a Google Sheet. They show these ways: **Describe it**, **Answer a few
-  questions**, **Paste your questions**, **Import CSV/JSON**, **Bring your survey** and **Edit in
-  Google Sheet (advanced)**. On the **Questions** tab, **Start over with new questions…** in the
-  **⋯** menu of the toolbar opens the same ways. It shows only before the first release, for a survey with a Google Sheet. If the survey has questions, AutoSurvey asks
-  before it replaces them.
+  **The survey already exists?** Open the survey's **⋯** menu. A survey with questions has **Replace all
+  questions…**. A survey with no questions and a Google Sheet has **Populate questions…**. The two items open the ways to
+  write the questions again. If the survey has questions, AutoSurvey asks before it replaces them.
 </Note>
 
 ## Write a good brief
@@ -43,9 +38,9 @@ Click **See good briefs** to read examples. Click **Use** beside an example to p
 Naming the *decision* is what stops a generator from writing twenty interesting questions that
 answer nothing.
 
-After **Write my survey**, the AI drafts the survey. Then it can ask you short questions about the
-survey. Each answer changes the draft or a setting. Click **Skip the interview** to go straight to
-the review. See [Interview Mode](/interview-mode).
+After the AI writes the questions, the editor opens. Its side tab **Refine** lists what is still open, for
+example a missing choice or a setting that you must decide. You can do each step or skip it. See
+[Edit Questions](/workflows/edit-questions).
 
 ### A worked example
 
@@ -72,7 +67,7 @@ your org offers. Each tier lists its models.
   the **Question Library** of [Standard questions](/question-bank).
 
 <Note>
-  The **Populate questions…** / **Change questions…** path for an existing survey has its own
+  The **Populate questions…** / **Replace all questions…** path for an existing survey has its own
   **AI Tier** list, and a **Generation Quality** choice under **Optional AI Guidance**:
   **Fast (Quick draft)** uses one AI pass and can need more cleanup; **Standard (Higher accuracy)**
   uses more passes for better structure and consistency. Standard is the right default for most
@@ -81,37 +76,26 @@ your org offers. Each tier lists its models.
 
 ## What happens to the result
 
-Click **Write my survey**. The AI usually takes under a minute. Some runs take up to 2 minutes. On
-the highest AI tier, with an Anthropic model, a draft that takes over 2 minutes finishes in the background.
-Then **Review your survey** opens.
-Nothing goes live because it was generated.
+After **Write my survey**, the AI usually takes 1 to 3 minutes. You can close the window while it writes. The survey
+stays in your list, and it opens from there. **Cancel** stops the work, and your words stay in the box.
 
-On the Review screen:
+AutoSurvey then makes the survey and opens it in the editor. Nothing goes live because it was generated. If something
+stops this step, a review page opens with the reason. Correct it there, and click **Open the editor**.
 
-* **List** shows each question with its type. **Preview** shows each screen as a read-only form.
-* **What you asked for** quotes your description. **Show** opens it and **Hide** closes it. It can
-  also show **What it covers:** and **Why this order:**. **Change my description** takes you back.
-  **Ask the AI for changes** and **Make a new draft** write the draft again.
-* Click **×** to remove a question. **Undo** puts it back, newest first.
-* If a row has a value AutoSurvey cannot accept, the row shows **Blocks Create**, and the message
-  above the list has **Show the row**. Change it, then write the survey again.
-* **Title**, **Workspace** and **Survey ID** sit together at the top. A title that another survey
-  already uses gives a warning with **Rename** or **Keep it**; it does not block Create. The Survey
-  ID is part of your public link and cannot change after you create the survey.
-* **Look:** names the theme and the palette that AutoSurvey chose. **Change** lets you pick others.
-  You can change the look later on the Design page.
-* **Written in:** names the language of the questions. **Change** lets you pick another.
+In the editor:
 
-The description has a default. You can change it later on the **Settings** tab. The **Response object**
-name also has a default. You cannot change the name after you create the survey.
+* Read the questions in **Preview**. Click a text to change it.
+* Open **Refine** to see what the survey needs before the release.
+* Change the colors, the logo and the theme on the **Design** tab.
+* Change the survey ID on the **Settings** tab. The survey ID is part of your public link. You can change it until the
+  first release.
 
-Click **Create survey**. AutoSurvey creates the survey and opens its **Questions** tab, in **Preview**. If the
-survey has a Google Sheet, AutoSurvey copies the questions to it in the background. From there
-it is an ordinary survey: edit, add and move questions on the Questions tab, then release it.
+If the survey keeps a record of each response in Salesforce, you choose the name of the object in the window of the
+first release. See [Release & Share](/workflows/deploy-and-verify).
 
 <Tip>
-  Treat the first generation as a draft, not an answer. The fastest workflow is write → remove a
-  third on the Review screen → create → change the rest on the Questions tab.
+  Treat the first generation as a draft, not an answer. The fastest workflow is: write, delete a third of the
+  questions, then change the rest.
 </Tip>
 
 ## Large surveys
@@ -122,14 +106,13 @@ The size of the first draft depends on your AI tier.
   background. The progress panel says so, and you get a notification when the draft is done. A brief
   for more than about 700 questions is refused. Split it into smaller surveys.
 - **The other tiers:** the first draft holds at most 40 questions, or 90 on a Sonnet or Haiku model.
-  The AI writes the most important questions. The draft notes say that you can add the rest after
-  **Create survey**.
+  The AI writes the most important questions. You can add the rest in the editor.
 
 ## Before your first generation
 
 <Warning>
   **The package loads the AI models at install.** If the models are missing, the AI ways under
-  **Populate questions…** / **Change questions…** are disabled and show an **AI generation is not
+  **Populate questions…** / **Replace all questions…** are disabled and show an **AI generation is not
   available** warning that explains why. To load the models again, open the **Setup** tab, go to
   **AI Models & Tiers**, and click **Seed AI models**. See the [Setup Home Guide](/admin/setup).
 </Warning>

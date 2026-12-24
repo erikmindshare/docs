@@ -1,191 +1,233 @@
 ---
 title: "Edit Questions"
-description: "Add, change, move and remove questions on the survey's Questions tab. Every change saves as a draft until you release it."
+description: "Add, change, move and delete questions in the survey editor. The question list, the preview and the settings are side by side, and every change stays a draft until you release it."
 ---
 
 
-The **Questions** tab of a survey is the main place to edit its questions. You add, change, move and
-remove questions there, and each change saves by itself as a draft. Respondents see nothing new until
-you **Release** the survey. The Google Sheet is an advanced option for bulk edits — see
+You want to see what a change does before a respondent sees it. The **Questions** tab of a survey shows
+the question list, the preview and the settings side by side. Each change saves as a draft. Respondents
+see nothing new until you **Release** the survey.
+
+Use a computer to edit a survey. The Google Sheet is an advanced option for bulk edits. See
 [Sheets to Survey](/workflows/sheets-to-flow).
 
-## List and Preview
+## The three parts of the editor
 
-The tab has one toolbar line. It shows:
-
-* **List** and **Preview** — two ways to show the questions.
-* **Version saved** and a time, when the survey has one.
-* **Revert all changes… (N)**, when the draft differs from the live version.
-* **Add question**.
-* A **⋯** menu with **Start over with new questions…**. It shows for a survey that has a Google
-  Sheet and no release yet.
-
-When the window is narrow, the toolbar stays on one line. The **Version saved** note then goes into
-the **⋯** menu at the end of the line.
-
-**List** shows each screen as a group that you can expand or collapse. Each question is a card with
-its display type and chips such as **Conditional**, **Validated**, the option set name or the
-section name. Turn on **Show API names** to see the stored field names.
-
-**Preview** shows each screen as a respondent sees it, with your theme. Answers you give in Preview
-are not saved. Each question has a pencil that opens its editor, and each screen has
-**Add a question here**.
-
-<Note>
-  After you click **Create survey** on the Review screen, the survey opens on the **Questions** tab in
-  Preview. A survey made with the Google Sheet way opens in List. See
-  [Prompt to Survey](/workflows/prompt-to-flow).
-</Note>
-
-## Add questions, screens and sections
-
-* **Add question** on the toolbar adds a question at the end of the last screen.
-* **Add question to this screen**, under the questions of a screen, adds a question to that screen.
-* **Add section**, beside it, adds a question in a new section named **Section N**. The cursor goes
-  to the section name, so you can type a new name.
-* **Add screen**, under the last screen, adds a new screen.
-* Right-click a screen name for **Add question to this screen**, **Add screen** and
-  **Delete screen…**. If the screen has questions, the label is **Delete screen and N questions…**.
-
-A new question starts as **New question**, with the type **Text**, and its editor opens. Pick the
-type in **Display type**. The picker shows the types as tiles in groups: **Text**, **Number**,
-**Date and time**, **Choice**, **Rating and scale**, **Rich input**, **Content and structure** and
-**Other**. Put the pointer on a tile, or move the focus to it, to read what the type does. For each
-type, see [Display Types](/concepts/display-types).
-
-## The question editor
-
-Click a question card, or push Enter or Space on it, to open the editor. The editor opens at the
-side, so the list stays visible. The changes save as you make them. There is no Save button.
-**Close** (or **×**) closes the editor. A click outside the Questions area also closes it.
-
-The editor has these groups. **Content** and **Answer & options** are open first.
-
-| Group | What it holds |
+| Part | What you do there |
 | --- | --- |
-| **Content** | **Question** text, **Help text**, **Image URL**, **Screen** (pick another screen to move the question there) and **Section / group** |
-| **Answer & options** | **Display type**, **Layout**, **Display properties**, **Option set**, **Required** and **Allow "Other"** |
-| **Logic** | **Add show-if condition**, **Add answer validation** and **Error message** |
-| **Storage & defaults** | The **Field API name** (read-only), **Default value**, and the scale bounds and anchor text for a scale |
-| **Scoring** | **Metric type**, **Primary metric** and **Inverse score**. Shows only for users who can change survey settings |
-| **Advanced** | **Active** (turn it off to keep the question but hide it from respondents) and **Order** |
+| **The question list**, at the left | Find, add, move, select and delete questions, screens and sections. |
+| **Preview**, in the middle | Read the survey as a respondent sees it. Click a text to change it in its place. |
+| **The side panel**, at the right | Change the settings of the item that you selected. |
 
-If each question is optional, a person can finish the survey with no answer. Make at least one
-question **Required** if you do not want an empty response.
+Drag the line between two parts to change their width. Double-click the line to reset the width.
+Click **«** to close the question list. A narrow strip stays, and its button opens the list again.
 
-For the details, see:
+The side panel has these tabs:
 
-* [Option Sets](/concepts/option-sets) — **Edit options**, shared sets and **Customize for this question**.
-* [Conditional Visibility](/concepts/conditional-visibility) — the show-if window.
-* [Validation Rules](/concepts/validation) — the validation window and the error message.
-* [Display Properties](/concepts/display-properties) — how a control looks.
-* [Scoring & Alerts](/admin/scoring-and-alerts) — metrics.
+* **Question** has the settings of the question, the grid or the screen that you selected.
+* **Refine** shows what the survey needs before the release, and what can make it better.
+* **Translations** shows when the survey has more than one language. See [Languages](/languages).
 
-If you change the display type, values that the new type does not use stay in the group
-**Not used by … — left over from an earlier type**. You can still edit them, or click **Clear these**.
+If you can read a survey but not change it, the editor says **View only**. Ask your Salesforce admin for
+the **AutoSurvey Admin** permission set.
 
-### The Field API name
+## The question list
 
-A new question shows **Field API name** in **Content**. Set it before you close the editor: the new
-question does not save until you close it, and the status line says
-**Saves when you close the question**. After the first save, the name cannot change. It then shows
-read-only in **Storage & defaults**, because the answers already collected are stored under it.
+The list starts with **Welcome screen** and ends with **Thank-you page**. Between them are the screens.
+Each screen shows its questions, sections and grids.
 
-### Screens, info text, images and sections
+A line can have these marks:
 
-The editor changes with the kind of row:
+| Mark | Meaning |
+| --- | --- |
+| A red star | The question is required. |
+| A rule icon | The question shows only if a rule is true. |
+| A lock icon | The wording is locked. The AI does not change this text. |
+| **New** | The question is not in the last release. |
+| **Edited** | The question changed after the last release. |
+| **Needs input** | You must add something, for example the choices. |
+| **Fix needed** | The question has a problem. Select it to read the reason. |
 
-* **Screen** — click the pencil beside a screen name. The text field is **Screen name**. **Screen
-  kind** makes the screen an ending or a screen-out. See
-  [Display Types](/concepts/display-types).
-* **Info text** — the text field is **Info text**.
-* **Image** — the text field is **Image description**, which screen readers read. **Image URL** is
-  the picture.
-* **Section** — the text field is **Section heading**.
+To find a question, click the search icon and type a word. The **⋯** button above the list shows only
+some of the questions: **To fix**, **Shows if**, **Required**, **Edited** or **Changed by AI**. Select
+**All** to see the full list again.
 
-### Duplicate a question
+## Add a question, a section or a screen
 
-At the bottom of the editor of a question, click **Duplicate this question**. Give the copy a
-**New API name**, then click **Create question**. The copy gets its own answer field. Screens,
-info text, images and sections do not have this action.
+1. Click **+ Add** above the list. You can also click **+** between two lines. The new item then goes to that place.
+2. In **Add to the survey**, select **Question**, **Section**, **Screen** or **Contact details**.
+3. Check **Place**. It says where the new item goes.
+4. For a question, click a type. AutoSurvey adds the question at once.
 
-## Move questions and screens
+The types are in groups. The first groups are **Choice** and **Rating and scale**. Type in the search box to
+find a type, for example "dropdown" or "comment". For each type, see [Display Types](/concepts/display-types).
 
-* Drag a question card to a new place on the same screen.
-* With the keyboard, put the focus on a question card and push **Alt+Up** or **Alt+Down**.
-* To move a question to a different screen, change **Screen** in its editor.
-* To move a screen, click **Move up** or **Move down** beside the screen name.
+* A **Section** is a heading that groups questions on one screen. Type its name, and tick the questions
+  that go into it.
+* A **Screen** is one page of the survey. The window says which questions move to the new screen.
+* **Contact details** asks for the email address, the name and the company of the person. You choose the
+  fields. You can also ask for permission to contact the person, and confirm the email address with a
+  code. A survey can have **Contact details** one time.
 
-If a screen move would break the survey, AutoSurvey does not move it. The message says which move it
-refused and why, for example *Moving "Contact" up would break the survey, so the order did not change.*
-A moved screen shows **Moved** until the next release.
+**Let the AI suggest questions** opens the AI. It proposes questions, and you choose which ones to add.
 
-## Remove a question or a screen
+## Change a question
 
-Click **Remove** on a question card. A dialog asks before AutoSurvey removes it. The screen delete
-dialog names the questions and other items on the screen before it removes them.
+Select a question in the list or in the preview. Change the text in the preview, or in the box at the top
+of the side panel. The other settings are below the text.
 
-After you confirm, a notice shows with **Undo**. Undo works for 10 seconds, or until you work outside
-the question list. Until then, nothing about the removal has saved, and the status line says
-**Saves when Undo ends**.
+The panel shows only the settings that fit the type. The most used settings are first. The others are
+under **Less used**. To find a setting, type in the search box at the top of the panel.
 
-On a released survey, you cannot remove a question that has answers. Test runs from **Try it** do not
-count as answers. AutoSurvey does not save the change and shows **This change would break the survey —
-it was not saved:** with the reason: *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* A survey that was never released has no such limit.
+| Setting | What it does |
+| --- | --- |
+| **Type** | The kind of answer. |
+| **Required** | People must answer the question. |
+| **Help text** | A short line under the question. |
+| **Choices** | The answers that people can choose. See [Option Sets](/concepts/option-sets). |
+| **Answer style** and **Layout of the choices** | How the answers look. |
+| **When to show this** | **Always**, or **Only if…** a rule is true. See [Conditional Visibility](/concepts/conditional-visibility). |
+| **Check** | A rule for the answer, such as a number range or a length. See [Validation Rules](/concepts/validation). |
+| **Default value** | The answer that is there at the start. |
+| **Use this answer as a score** | The answer counts as NPS, CSAT or CES. See [Scoring & Alerts](/admin/scoring-and-alerts). |
+| **Lock wording** | The AI does not change this text. |
+| **All display properties** | Every setting of how the question looks. See [Display Properties](/concepts/display-properties). |
 
-On an anonymous survey, AutoSurvey also refuses to remove a released question while responses wait
-for their release. The reason then says that the anonymous survey has responses that wait, so its
-released questions cannot be removed.
+If no question is required, a person can finish the survey with no answer. Make at least one question
+**Required** if you do not want an empty response.
 
-<Tip>
-  If you close the browser tab while an edit has not saved yet, the browser asks before it leaves the
-  page.
-</Tip>
+If you change the type, some old settings can stay. The panel lists them. Click **Clear these** to remove
+them.
+
+After the first release, some parts of a released question cannot change. Its type, its scale and the values
+of its choices stay the same, because Results compares the answers. To ask it in another way, delete the
+question and add a new one.
+
+### Grids
+
+A grid asks several questions with the same answers. Add a **Choice grid** or a **Rating grid**. Then select the
+grid in the list. In the panel, set the **Grid title**, the kind of answer in each row, the columns and the
+questions of the grid. Click **Paste a list** to add many rows at one time. To take one question out,
+select it and click **Move out of the grid**.
+
+### Screens and endings
+
+Select a screen in the list to change its **Name** or its rule in **When to show this**. Under
+**More settings**, **Kind of screen** makes the screen a **Completion screen** or a
+**Screened-out screen**. The survey ends on such a screen. People reach it by the rule of the screen.
+
+### Field names
+
+AutoSurvey stores each answer under an API name. The editor hides these names. To see them, open the
+survey's **⋯** menu and select **Show field names**.
+
+## Change many questions at one time
+
+1. Click **⋯** above the list and select **Select questions**. You can also hold Cmd or Ctrl and click the
+   questions.
+2. Tick the questions, or click **Select all**.
+3. Set **Required** on or off, click **Move to…** or **Delete**, or ask the AI about them. In the panel you can
+   also add the same rule to all of them.
+4. Click **Done**.
+
+## Move and copy
+
+* Drag a line in the list by its handle. With the keyboard, select the line and press **Alt+↑** or **Alt+↓**.
+* To move an item far, open its **⋯** menu and select **Move to…**.
+* To split a screen, open the **⋯** menu of a question and select **Start a new screen here**.
+* To copy a question or a screen, select **Duplicate** in its **⋯** menu.
+
+If a rule would stop working after the move, AutoSurvey tells you before it moves the item.
+
+## Delete, undo and bring back
+
+Select **Delete** in the **⋯** menu of the item. A window lists what happens, for example
+which rules change. Read it, then confirm.
+
+You can delete a question that has answers. The answers that you have stay in **Results**. People keep
+seeing the released version until you release the next one. A list of the removed questions has
+**Bring back**.
+
+AutoSurvey refuses a change that would separate saved answers from their question. It then shows the reason.
+
+**↶ Undo** and **↷ Redo** are above the preview. To see all your changes since you opened the survey, open the
+survey's **⋯** menu and select **Changes in this visit…**. You can go back to an earlier step there.
+**Revert question changes…** in the same menu puts the questions back to the last release.
+
+## Ask the AI
+
+* Select a question and click **✦ Ask AI** to change that question.
+* Open **Refine**. Type in the box at the bottom what you want to change in the survey, then click **Ask**.
+
+You can undo each change.
+
+**Refine** lists its steps in these parts:
+
+| Part | What it has |
+| --- | --- |
+| **Needed before release** | What stops the release. |
+| **Suggested** | Steps that can make the survey better. They are optional. |
+| **Set already** | What you or the AI set, with a way to change it. |
+| **Skipped** | The steps that you skipped. |
+
+No respondent answer goes to the AI provider for these changes. An admin can turn off **Change with AI** or **AI features** in
+[Setup](/admin/setup).
 
 ## The save status
 
-The status line at the top of the list tells you what happened to your last change:
+The right end of the line with the tabs tells you what happened to your last change.
 
 | Status | Meaning |
 | --- | --- |
-| **Saving…** | A save is in progress |
-| **Draft saved · Release to make it live** | The change is in the draft. The live survey does not change |
-| **Not saved —** and a reason | The save failed. Your change is still on the screen |
+| **Draft saved** | The change is in the draft. The released survey does not change. |
+| **Not saved** | The save failed. Your change is still on the screen. Click **Retry**, or **Open help**. |
 
-On a survey that is live, the line also says, for example,
-*Live v3 is unchanged until you release.*
+If another person changed the survey while you had it open, a window shows the two versions. Select
+**Use the survey version** or **Keep my changes**.
 
-If AutoSurvey refuses a change because it would break the survey, the reason shows beside the
-question, and the card shows **Fix needed**.
+## Look at an older version
 
-### Compare with the live release
+After the first release, a chip beside the **Release** button shows the version, for example **v2 · Live**.
+Click it and select a version. You can read an older version, but you cannot change it.
 
-* **New** — the question is not in the live release yet.
-* **Edited** — the question differs from the live release. **Undo**, beside it, restores the
-  released version of that question.
-* **Revert all changes… (N)** on the toolbar lists every draft change. **Revert all N** puts every
-  question back to the live release. **Keep editing** closes the list. You cannot undo a revert.
+* **Back to the draft** goes back to your work.
+* **Make this the draft** copies the version to your draft. If the draft has changes, AutoSurvey asks
+  first. You can undo this.
 
-## Replace or import all questions
+The same menu compares two versions and opens **History**.
 
-* **Start over with new questions…** in the **⋯** menu of the toolbar (or **Replace all questions…**
-  when the Questions tab shows one editor), or **Populate questions…** /
-  **Change questions…** in the survey's **⋯** menu, opens the ways to write the questions again:
-  describe them, paste them, import CSV/JSON and more. These items show for a survey that has a
-  Google Sheet. See [Prompt to Survey](/workflows/prompt-to-flow).
-* **Update from sheet…**, in the **Sheet** group of the survey's **⋯** menu, shows what changed in
-  the sheet. Tick the changes, then click **Apply**. See
-  [Sheets to Survey](/workflows/sheets-to-flow).
+## Replace all questions
 
-## Validate, try and release
+For a survey with questions, the survey's **⋯** menu has **Replace all questions…**. It opens the ways to
+write the questions again. See [Prompt to Survey](/workflows/prompt-to-flow).
 
-The survey header has these actions:
+To copy changes from a Google Sheet, open **Sheet** in the same menu and select **Update from sheet…**.
+See [Sheets to Survey](/workflows/sheets-to-flow).
 
-* **Validate** — shows only on the Questions tab. It checks the connected Google Sheet for errors.
-* **Try it** — run the survey **As yourself** or **As a guest on your site**. Test runs are not
-  counted in results.
-* **Release** — **Release v1** on a new survey, or **Release N changes** when the draft has changes.
-  See [Release & Share](/workflows/deploy-and-verify).
+## Try it and release
+
+* **Try it** opens the survey in a window. Nothing is sent and nothing is saved. You can answer as a person
+  with the link or as an invited person. **Real test run** opens the survey in a new tab. It is saved as a
+  test and is not counted in results.
+* **Release version N** makes the draft live. See [Release & Share](/workflows/deploy-and-verify).
+
+<a id="older-editor"></a>
+
+## The older editor
+
+An admin can go back to the older editor. Open **AutoSurvey Setup**, then **Features**, then **Building
+surveys**, and turn off **New survey editor**. The switch applies to the full org. Keep it on while a live
+survey asks for an email code.
+
+These things are different while the switch is off:
+
+| Subject | In the older editor |
+| --- | --- |
+| **Questions** tab | It shows one of two views, **List** or **Preview**. The settings open in an editor for one question. With **One question editor** on in **Features**, the questions, the preview and the settings are in one view. |
+| Delete a question | You cannot delete a released question that has answers. |
+| Version | An older version does not open in the editor. |
+| **Design** and **Settings** tabs | They show the older pages. The settings are on cards, and each card has its own **Save** button. |
+| **New Survey** | A review step shows the questions before you create the survey. The AI can first ask you questions. See [Interview Mode](/interview-mode). |
 
 ## Related
 

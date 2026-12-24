@@ -1,67 +1,111 @@
 ---
 title: Survey Settings
-description: Every card and control on a survey's Settings tab, what each one changes, and when the change reaches a respondent.
+description: The settings of a survey, where you find each one, what it changes, and when the change reaches a respondent.
 ---
 
-Open a survey. Click the **Settings** tab. The cards include **How it runs**, **Answers**, **Self-registrations**, **Responses**, **Respondent self-service**, **Scoring & alerts**, **Data** and **The questions sheet**. While **Multi-language surveys** is on in Setup, the tab also shows **Languages**. **Responses** shows only while **Capacity rules** is on in Setup. The **Review** section appears before **Respondent self-service** if **Response Review** is on and you have **Request Response Review**. The box **AI reads answers** is below the card **The questions sheet**. Click a card to open it. Change its controls. Click **Save** or **Cancel**. One card is open at a time. Use **Learn more** to open a card's guide.
+Open a survey and click the **Settings** tab. The tab shows one list with the settings of the survey. To find a setting, type a word in **Find a setting**, for example "close" or "email".
 
-Everyone who can see the survey can read the settings. A card opens only for a person who has deploy access and can also edit the survey. A person with the **AutoSurvey Operator** role can read the settings but cannot open a card. To open the card **Responses**, the person also needs the **Close Survey** custom permission. If you can read but not edit, the tab says so; ask an AutoSurvey admin to make the change.
+You can also open the list on another tab. Open the survey's **⋯** menu and select **See all options**. Click **Done** to close it.
+
+Some settings are on another tab, beside the thing that they change. The search in the list finds them too, and shows **Open Design** or **Open Send**.
+
+| Group | What it has |
+| --- | --- |
+| **This survey** | The workspace, the survey ID and the Salesforce record of each response. |
+| **What people see** | How the survey looks and moves. Most of these settings are on the **Design** tab. |
+| **How it goes out** | Languages, the low-score alert, the number of answers. The dates and the reminders are on the **Send** tab. |
+| **Answers and people** | Named or anonymous answers, limits, checks and records in Salesforce. |
+| **Set in other places** | Things that you set on a question or when you send. The line says where. |
+| **More settings** | Settings that most surveys do not need. Click the heading to open it. |
+
+Two more groups can show. **Answered** has the settings that you chose. The other group has the settings that you cannot change, with the reason. After the first release, its name is **Decided before the release**.
+
+Each person who can open the survey can read its settings. To change them, you need the right to edit the survey. A few settings need one more right, and the line then says so. If you can read but not edit, ask an AutoSurvey admin to make the change.
+
+This page describes the list of the new survey editor. If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the tab shows cards. Each card has its own **Save** button.
 
 ## When a change reaches a respondent
 
-| Card | When it applies |
+AutoSurvey saves a change when you make it. For a text or a number, click **Apply**. On a live survey, the message after the save says when the change starts:
+
+| Message | Settings |
 | --- | --- |
-| **How it runs** | At the next release. |
-| **Answers** | At the next release. |
-| **Review** | At the next release. |
-| **Scoring & alerts** | At the next release. |
-| **Data › Record data in questions** | At the next release. |
-| **Data › Answers written to records** | At the next release. |
-| **Self-registrations** | At once. |
-| **Responses** | At once. |
-| **Respondent self-service** | At once. |
-| **Data › Response object** | At once, when you confirm the switch. |
-| **Data › Description** | At once (authors only; respondents never see it). |
-| **The questions sheet** | At once. |
+| **Saved. It works at once.** | **AI reads answers**, **How people get it**, **Campaign**, **Close date**, **Close after a number of answers**, **Open at a set time**, **Reminders**, **One answer per person**, **Answer more than once**, **Finish later**, **Self-registrations**, **Keep a Salesforce record of each response** |
+| **Saved. It starts at the next release.** | The other settings. |
 
-The settings that apply "at the next release" are copied onto the release when you mint it, and the survey runner reads the release. A live survey therefore keeps running with the settings it was released with until you release again. On a survey that has never been released, the card says **Applies when you release**.
+AutoSurvey copies the settings of the second line to the release. A live survey keeps the settings of its release until you release again.
 
-## How it runs
+## This survey
 
-| Control | What it does |
+| Setting | What it does |
 | --- | --- |
-| **Screen flow** | A screen is a page of the survey. **Adapt to device** (recommended): one question per screen on phones, grouped pages on desktop. **Grouped pages**: several questions per page on every device. **One per screen**: one question per screen on every device. |
-| **Auto-advance** (**Auto-advance after answering**) | After a rating, a scale or a single choice, the survey moves to the next question by itself. A text answer waits for **Next**. With **One per screen** this happens on every device; with **Adapt to device** it happens on phones only. It does not operate with **Grouped pages**: the switch is off and cannot be changed. |
-| **Long text answers: default lines** | How tall a long-text box is when the screen opens (1 to 30 lines). It grows as the person types. A question can set its own height in its Display properties; that setting wins for that question. |
-| **New first view** | **On**: the survey page opens with the new first view. The survey title is not a heading, the opening sentence and the context block show above the first question, and the person gets a receipt after they send the answers. **Off**: the page stays as it was. A survey made before this setting stays **Off**. |
+| **Workspace** | The workspace that holds the survey. A workspace does not change who can answer. |
+| **Survey ID** | The name of the survey in its public link, with at most 40 characters. You can change it until the first release. |
+| **Keep a Salesforce record of each response** | Makes one record for each response, for reports and flows in Salesforce. AutoSurvey keeps every answer also when this is off. |
 
-## Answers
+You choose **Keep a Salesforce record of each response** and the name of the object in the window of the first release. See [Release & Share](/workflows/deploy-and-verify). After that release, you can turn the setting off or on here. You cannot change the name of the object.
 
-| Control | What it does |
+* **Off**: AutoSurvey does not copy new responses, and a release does not change the object. Nothing is deleted.
+* **On**: AutoSurvey makes or updates the object, its fields and its permission sets, and copies new responses. It does not copy the responses that came while the setting was off.
+
+## What people see
+
+Set these on the **Design** tab: **Theme**, **Logo**, **Answer style**, **Question numbers**, **Questions on each screen**, **Welcome screen**, **Thank-you page**, **Footer text** and **Lines in long text**. See [Themes and Design](/concepts/themes-and-design) and [Thank-you Page](/thank-you-page).
+
+**Questions on each screen** has these choices:
+
+| Choice | What people see |
 | --- | --- |
-| **Strict validation** | **On**: a long-text answer must fit its length limit, and a person who picks "Other" must type what they mean before they can continue. **Off**: those two checks do not run. Everything else — required questions, number ranges, formats — is always checked. |
-| **Skip validation while testing** | While you test, you can skip questions and leave required ones empty. This applies to previews and test runs only. It never reaches a released survey: a respondent is always validated. |
-| **Respondents can clear an answer** | **On**: an optional question shows a **Clear** link, so the person can remove an answer. **Off**: no question shows the link. A required question never shows it. A question that sets its own **Clear answer** value in its Display properties keeps that value. |
-| **Identify the respondent** | **Off**: no registration step. **Optional**: a registration step (email address) shows after the person finishes, and they can skip it. **Required**: the person must register before the first question. Registered responses show the person on the submission. **Optional** and **Required** promise the person a results report, so the survey needs a delivery date first: a scheduled close date or a report cadence, both set on the Send tab. |
-| **Answers** | **Named**: each answer shows who gave it. **Anonymous**: a finished response loses its link to a person after a background job runs. This control shows while **Anonymous surveys** is on in Setup, or when the survey is already Anonymous. See [Anonymous answers](/anonymous-surveys). |
-| **Minimum group size** | Shows with **Anonymous**. Results show no group with fewer answers than this. The minimum is 5 and the maximum is 445. A survey with more questions can release a smaller group only. |
+| **Fit the device (recommended)** | One question on each screen on a phone. Grouped questions on a computer. |
+| **One question on each screen** | The same on each device. |
+| **As you grouped them** | Each screen shows its questions together on all devices. |
+
+**Go to the next question automatically** is on the **Settings** tab. After a rating, a scale or a single choice, the survey moves to the next question. It works only when one question shows on each screen.
+
+## How it goes out
+
+Set these on the **Send** tab: **How people get it**, **Campaign**, **Close date**, **Reminders** and **Open at a set time**. See [Release & Share](/workflows/deploy-and-verify).
+
+| Setting | What it does |
+| --- | --- |
+| **Close after a number of answers** | Closes the survey when it has this number of answers. See [Set a response limit](/features/response-limits). |
+| **Languages** | Adds a language, sets the default language and opens the translations. See [below](#languages). |
+| **AI reads answers** | Lets AI read the text answers of this survey. See [below](#ai-reads-answers). |
+| **Low-score alert** | Says which answers mark a response as negative, and if a person gets a Task. See [Scoring & Alerts](/admin/scoring-and-alerts). |
+| **Check before the release** | Reads the saved questions and lists what to correct. |
+
+**Close after a number of answers**, **Open at a set time** and **One answer per person** need **Capacity rules** on in **AutoSurvey Setup**, **Features**.
+
+## Answers and people
+
+| Setting | What it does |
+| --- | --- |
+| **Named or anonymous** | **Named**: each answer can link to the person. **Anonymous**: a finished response loses its link to a person after a background job runs. You cannot change this after the first release. It needs **Anonymous surveys** on in Setup. See [Anonymous answers](/anonymous-surveys). |
+| **Smallest group that shows results (optional)** | Shows with **Anonymous**. Results show no group with fewer answers than this. The minimum is 5 and the maximum is 445. A survey with more questions can release a smaller group only. |
 | **Who can read raw answers** | Shows with **Anonymous**. Click it to list the profiles and permission sets that can read raw answers. |
+| **Rewards** | Says if the survey gives a reward. You set the reward in Shield, on the rule of this survey. See [Shield Rewards](/rewards). |
+| **One answer per person** | **No limit**, **By email address** or **By a value in the link**. A second response does not start. The setting does not prove who the person is. It skips a response with no email address or no link value. |
+| **Answer more than once** | One person can answer again. Each time makes one more response. |
+| **Bot check** | People tick "I am not a robot". **On a shared link**, **Every time** or **Never**. An admin must add the keys first. See [Bot check and Shield](/bot-check). |
+| **Strict checks** | **On**: a long text must keep its length limits, and a person who chooses Other must write the answer. **Off**: those two checks do not run. Required questions, number ranges and formats are always checked. |
+| **Self-registrations** | Says if AutoSurvey makes a Lead or a Contact for a person who registers. See [below](#self-registrations). |
+| **Finish later** | People can stop, come back to their answers and get a copy. Turn it off for a survey that people take on a shared device. See [Let people finish later](/features/respondent-self-service). |
+| **Clear an answer** | **On**: an optional question shows a **Clear** link. A required question never shows it. A question that sets its own **Clear answer** value in its display properties keeps that value. |
+| **Make a Lead or another record** | Makes one record from each response. Type "lead" or "record" in **Find a setting** if you do not see it. See [Answers to records](/records). |
+| **Update a linked Salesforce record** | Writes an answer or a score to a record that exists, for example the Case that the survey is about. Choose the **Field** for each answer, and save in the form. |
 
 ## Self-registrations
 
-People who register on a public survey can be new to you. This card decides if AutoSurvey creates a Lead or a Contact for them. The card starts with **Nothing**, so a registration creates no record until you change it.
-
-<Frame caption="The open card. Nothing is the first choice. The note shows because Identify the respondent is Off on this survey.">
-  <img src="/images/survey-settings/01-self-registrations.png" alt="The Self-registrations card, open. A note says that Identify the respondent is Off in the Answers card. Below it are the buttons Nothing, Lead and Contact, with Nothing selected, a help text, and the buttons Cancel and Save." />
-</Frame>
+People who register on a public survey can be new to you. This setting decides if AutoSurvey creates a Lead or a Contact for them. It starts with **Nothing**, so a registration creates no record until you change it. A survey with anonymous answers cannot create a record.
 
 ### Create a Lead or a Contact
 
-1. On the **Answers** card, set **Identify the respondent** to **Optional** or **Required**. Click **Save**, then release the survey.
-2. Click the **Self-registrations** card.
-3. Under **Create a Lead or Contact from a self-registration**, click **Lead** or **Contact**.
-4. If you click **Contact**, choose the **Account for new Contacts**. AutoSurvey puts each new Contact on this Account.
-5. Click **Save**. The choice applies at once.
+1. Under **More settings**, set **Identify the person who answers** to **Optional, after the survey** or **Required, before the survey**. Then release the survey.
+2. In **Answers and people**, find **Self-registrations**.
+3. Select **Lead** or **Contact**.
+4. If you select **Contact**, choose the **Account for new Contacts**. AutoSurvey puts each new Contact on this Account.
+
+The choice applies at once.
 
 ### What happens when a person registers
 
@@ -78,72 +122,44 @@ The person registers to link their response, then confirms their email address w
 - The same choice must be in effect when the person registers and when the person confirms the email address. If you change the choice between these two times, AutoSurvey creates no record.
 - A test run creates no Lead and no Contact.
 - Your duplicate rules apply. If a rule blocks the new record, AutoSurvey creates no record.
-- If the Account is deleted, the card says that no Account is set. AutoSurvey creates no Contact until you choose a different Account.
+- If the Account is deleted, the setting says that no Account is set. AutoSurvey creates no Contact until you choose a different Account.
 
 <Warning>
 When registration is on, each person who can open the public link can register. A survey on a public page can create records for people that you do not know.
 </Warning>
 
-### The note about Identify the respondent
+### If nobody can register
 
-The open card shows a note when **Identify the respondent** is **Off**. A release that you make with **Off** does not let people register. Change it on the **Answers** card, then release the survey.
+A release that you make with **Identify the person who answers** on **Off** does not let people register. Change it under **More settings**, then release the survey.
 
-## Responses
+## AI reads answers
 
-This card shows while **Capacity rules** is on in **AutoSurvey Setup**, **Features**. To close a survey after a number of responses, see [Set a response limit](/features/response-limits).
+**AI reads the answers of this survey** lets AI read the text answers of this survey. It is off by default. AI reads no answer until the card **AI reads answers** is also on in **Setup**, **Features**. To turn it on, you need the permission set **AutoSurvey AI Reads Answers**. The switch in **Features** gives that set to the AutoSurvey admins. See [AI features](/admin/security-and-privacy#ai-features).
 
-| Control | What it does |
+## Languages
+
+This setting needs **Multi-language surveys** on in **Setup**, **Features**. Use it to add a language, to set the default language and to translate text answers. See [Languages](/languages).
+
+## More settings
+
+| Setting | What it does |
 | --- | --- |
-| **Opens at** | Before this time, the link shows "This survey opens on …". Leave it empty to open when you release. You can still preview the survey before it opens. |
-| **One response per** | Limits the survey to one response for each value of the rule you pick. Some rules ask for an **Email address question** or a **Link value name**. The choices are **No limit**, **Email address question** and **Link value**. The rule does not verify who responds. It skips a missing link value or a blank optional email. It does not check imported responses, or responses submitted before you set the rule. A link value name has at most 40 characters. |
+| **New first view** | **On**: the opening sentence shows above the first question, and the person gets a receipt after they send the answers. **Off**: the page stays as it was. |
+| **Identify the person who answers** | **Off**: no registration step. **Optional, after the survey**: the step shows after the person finishes, and they can skip it. **Required, before the survey**: the person must register first. A registered response shows the person. The survey promises a results report, so set a close date or a report schedule first. |
+| **Skip the checks while you test** | In a test, you can leave required questions empty. People who answer outside a test must answer the required questions that they see. |
+| **Description in the survey list** | A note of up to 1,000 characters for the people who edit surveys. People who answer do not see it. |
+| **Send each response to a reviewer** | A person approves or rejects each response. See [below](#review). |
+| **Questions sheet** | The Google Sheet of this survey. **Open** opens it. You can also see who has access, share it, or change it. A survey with no sheet shows **Connect a sheet**. See [Sheets to Survey](/workflows/sheets-to-flow). |
+| **Salesforce data in a question** | A question can show a value from the record that the survey is about, with a tag such as `%%record.Account.Name%%`. Only the fields in this list can show. Keep a field that a respondent must not see off this list. |
+| **Language of each person** | An admin chooses the Contact or Lead field that holds the language. It applies to the full org. |
 
 ## Review
 
 An admin turns on **Response Review** in **AutoSurvey Setup** under **Features**. The **AutoSurvey Response Review Admin** permission set gives you **Request Response Review**.
 
-Turn on **Send each submitted response to a reviewer**. Under **Reviewer**, select a user with the **AutoSurvey Response Reviewer** permission set. Click **Save review setting**. The next release uses this setting. See [Approve or reject a survey response](/features/response-review).
-
-## Respondent self-service
-
-The card has one switch, **Respondents can finish later and get a copy of their answers**. Turn it off for a survey that people take on a shared device. See [Let people finish later](/features/respondent-self-service).
-
-This card is off for every survey while **Respondent self-service** is off in **AutoSurvey Setup**, **Features**.
-
-## Scoring & alerts
-
-This card decides when a response is marked negative or positive, and lists the active Flows on survey responses. The rules and the Flows are described on their own page: [Scoring and alerts](/admin/scoring-and-alerts).
-
-## Data
-
-| Control | What it does |
-| --- | --- |
-| **Response object** | Answers are always saved in AutoSurvey and show on the Results tab. The response object is an extra copy of each response for Salesforce reports. The card shows the object name and **On** (responses are also copied to it) or **Off** (responses are not copied). The object name is set when the survey is created and cannot change. The link **View the fields in Setup** opens that object in Setup. A survey with no response object shows **None**. |
-| **Turn off… / Turn on…** | Turns the copy to the response object off or on for this survey. You confirm first. **Off**: new responses are not copied, a release does not create or update the object, and the "Response object needs repair" warning stops. Nothing is deleted. **On**: the response object setup creates or updates the object, its fields and its permission sets (now on a released survey, else at the next release), and new responses are copied. Responses saved while it was off are not copied. |
-| **Record data in questions** | A question can show a value from the record the survey is about, with a tag such as `%%record.Account.Name%%`. Only the fields listed here can be shown; a field a respondent must not see stays off this list. Applies at the next release. |
-| **Answers written to records** | When a survey is about a record (a Case, a Contact), an answer or a score can be written onto that record when the response is submitted. Click **Add mapping**, then pick the **Source** (**Answer** or **Score**), the **Question** or **Score**, the object it is **Written to**, and the **Field**. Only a field you can edit yourself can be chosen. Click **Save** in this section to keep the mappings. Applies at the next release. |
-| **Description** | An authors' note of up to 1,000 characters. Click **Save description** to keep it. It is shown in the survey list and the sheet monitor. It is not shown to respondents. |
-
-While **Intake to Record** is on in Setup, this card also has **Create a record from each response**. See [Answers to records](/records).
-
-## The questions sheet
-
-| Control | What it does |
-| --- | --- |
-| **Sheet** | The Google Sheet of this survey, with the time of the last copy to the sheet (for example **Last copied** and a time) and the person who made it. **Not copied yet** shows when there is no copy. Click the sheet's name to open it. **Change sheet…** points the survey at another sheet. |
-| **Who has access** | **See who has access** lists the people the sheet is shared with, and their role. |
-| **Share with someone** | **Share the sheet…** shares the sheet with a person. Google may otherwise ask them for access when they open it; sharing here removes that step. Applies at once. |
-
-A survey with no questions sheet says so; its questions are edited on the Questions tab. **Connect a sheet…** connects one. The Google Sheet is an advanced option: the **Sheet** button in the survey header and the **Sheet** group in the survey's **⋯** menu hold the other sheet actions, such as **Copy to sheet…** and **Update from sheet…**.
-
-## AI reads answers
-
-The box **AI reads the answers of this survey** lets AI read the text answers of this survey. It is off by default. AI reads no answer until the card **AI reads answers** is also on in **Setup**, **Features**. To turn the box on, you need the permission set **AutoSurvey AI Reads Answers**. The switch in **Features** gives that set to the AutoSurvey admins. See [AI features](/admin/security-and-privacy#ai-features).
-
-## Languages
-
-The card shows only while **Multi-language surveys** is on in **Setup**, **Features**. Use it to add a language, to set the default language and to translate text answers. See [Languages](/languages).
+Under **Send each response to a reviewer**, turn on **Send each submitted response to a reviewer**. Under **Reviewer**, select a user with the **AutoSurvey Response Reviewer** permission set. Click **Save review setting**. The next release uses this setting. See [Approve or reject a survey response](/features/response-review).
 
 ## Related
 
 - [Scoring and alerts](/admin/scoring-and-alerts) — how a response gets its score, the two rules, and the follow-up Flows.
-- [Setup Home Guide](/admin/setup) — the org-level checks the Settings tab depends on.
+- [Setup Home Guide](/admin/setup) — the org-level checks that the settings depend on.

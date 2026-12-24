@@ -8,13 +8,22 @@ Every row in the **Questions** sheet has a **Display Type** — the kind of cont
 sees and the kind of value it collects. You pick it from the dropdown in the `Display Type` column
 (the allowed values live on the **Display Types** tab).
 
-In the AutoSurvey question editor, open a question and go to **Answer & options**. The
-**Display type** control is a grid of icon tiles in groups: Text, Number, Date and time, Choice,
-Rating and scale, Rich input, and Content and structure. Hover over a tile, or move keyboard focus to
-it, to see one sentence about what the type does. Some tiles show a friendly name: **Yes / No** is
-`YesNo`, **Checkboxes** is `Checkbox` with an Option Set, and **Ending** is `Terminal Screen`. The
-stored value does not change. You make a new screen with **+ Add screen**, not with a tile, and a
-Section's type is locked.
+In the survey editor, click **+ Add** and click a type in the window. To change the type of a question, select it and use
+**Type** in the side panel. The types are in groups, for example **Choice**, **Rating and scale** and **Files and signing**. Some types
+have a plain name there:
+
+| In the editor | Stored type |
+| --- | --- |
+| **Multiple choice** | `Checkbox` with an Option Set |
+| **Checkbox** (one box to tick) | `YesNo` |
+| **Yes / No** | A single choice with the options Yes and No |
+| **Rating 1–5** | `Likert5` |
+| **Rating grid** | `Matrix` |
+| **Statement** | `DisplayText` |
+| **Agree to terms** | `Consent` |
+| An ending | `Terminal Screen` |
+
+You add a screen or a section with **Screen** or **Section** in the same window.
 
 <Note>
   Some display types need a list of choices — set that with the **Option Set** column. See
@@ -58,8 +67,8 @@ both are kept as written.
 | `Checkbox` *(no Option Set)* | A single yes/no tick box | No |
 
 A `YesNo` question and a `Checkbox` question with no Option Set show one tick box beside the
-question text, with the help text under it. In the question editor, use the **Yes / No** tile for
-this. The **Checkboxes** tile is for a list of options.
+question text, with the help text under it. In the survey editor, use the type **Checkbox** for
+this. The type **Multiple choice** is for a list of options.
 
 ## Choice questions (need an Option Set)
 
@@ -83,11 +92,11 @@ These render your **Option Set** as the choices:
 
 <Note>
   Set the option layout with the `orientation` Display Property on a `Radio` or `Checkbox`
-  question. In the question editor, this is the **Layout** control beside the display type:
-  **Auto**, **Vertical** or **Horizontal**. **Auto** clears the property, and the survey then
+  question. In the survey editor, this is **Layout of the choices**:
+  **Automatic**, **Vertical** or **Horizontal**. **Automatic** clears the property, and the survey then
   decides from how many options there are. The four split spellings (`RadioHorizontal`,
-  `RadioVertical`, `CheckboxHorizontal`, `CheckboxVertical`) still work, but the tile grid does not
-  offer them. When you change the Layout of a question stored with a split spelling, the editor
+  `RadioVertical`, `CheckboxHorizontal`, `CheckboxVertical`) still work, but the list of types does not
+  offer them. When you change the layout of a question stored with a split spelling, the editor
   changes its type to `Radio` or `Checkbox`.
 </Note>
 
@@ -173,7 +182,7 @@ Set the wording and the link in Display Properties:
 | `Screen` | Starts a new page in the survey |
 | `Section` | Groups questions inside a screen under a heading or card |
 | `DisplayText` *(alias `Label`)* | Static text shown to the respondent — instructions, headings. Shown as a heading; set `textSize` to `body` to show it at the size of question text |
-| `Image` | A picture shown to the respondent. Collects no answer. It has no Required, Scoring or Default Value. In the question editor, set the picture with **Image URL** in the **Content** group |
+| `Image` | A picture shown to the respondent. Collects no answer. It has no Required, Scoring or Default Value. In the survey editor, upload the picture or type the **Web address of the picture** |
 | `Documents` *(in the editor)* | The **Documents** step asks for files listed in a request template. It collects no survey answer. Before release, turn on **Participant Request Center** in **Features** on the **Setup** tab. See [Collect documents](/features/collect-documents). |
 | `Calculated` *(in the editor)* | A **Calculated value** row adds up points from answers. Respondents do not see the row. Authors need the **Author Calculated Values** permission. See [Calculate a score](/features/survey-scoring). |
 | `Matrix` *(alias `Radio Matrix`)* | A "multiple-choice grid": `Matrix` rows sharing one column Option Set. On a one-question-per-screen survey, set `oneRowPerScreen` to show each row on its own screen. See [Matrix programs](/concepts/matrix-programs) |
@@ -196,8 +205,8 @@ same rule syntax as any other row. That is how you screen someone out:
 | Thanks — you're not eligible | `Terminal Screen` | `{"status": "screened_out"}` | `q_role = "Contractor"` |
 
 <Tip>
-  You don't have to write this JSON by hand. In the AutoSurvey editor, open the screen and set
-  **Screen kind** to **Ending — completes the survey** or **Ending — screens out (disqualifies)**.
+  You don't have to write this JSON by hand. In the survey editor, select the screen, open **More settings** and set
+  **Kind of screen** to **Completion screen** or **Screened-out screen**.
   In Google Sheets, the **Display Properties Builder** in the sidebar has no choice for a Terminal
   Screen. Type the value in the `Display Properties` column.
 </Tip>
@@ -237,9 +246,8 @@ edit the **Display Types** tab they can disagree in either direction: a row you 
 the sidebar and fails the import, and a name you deleted fails the sidebar even though the import
 would have accepted it.
 
-When you make a new survey in AutoSurvey, the **Review** step runs the import check before it
-creates anything. It lists each refused row, and **Create** stays off until you fix or remove the
-row.
+When you make a new survey in AutoSurvey, the import check runs before AutoSurvey creates it. If the
+check refuses a row, a review page opens and lists the row. Correct or remove it to go on.
 
 <Note>
   The two checks also treat a recognized-but-non-canonical spelling differently. The **import**

@@ -52,19 +52,14 @@ Then on the Questions sheet, set `Option Set` = `Agreement5` for any question th
 
 ## Edit an option set in AutoSurvey
 
-You can also edit option sets in the AutoSurvey question editor. Open a choice question and go to
-**Answer & options**:
+You can also edit the choices in the survey editor. On the **Questions** tab, select a choice question. The box
+**Choices** in the side panel shows them:
 
-* Pick a set in **Option set**, or choose **+ Create a new option set…** and name it.
-* Under the picker, the editor says if the set is shared (**Shared by N questions.**) or
-  **Used by this question only.**, and shows the first options.
-* **Edit options** (or **Edit shared options** for a shared set) opens the option set editor in a
-  dialog. Each option has a **Label** and a **Value**. The Value follows the label until you type a
-  value of your own. Drag a row, or use **Move up** and **Move down**, to change the order.
-  **Show questions** lists the questions that use a shared set.
-* Open **Scoring & default** in the dialog to set a **Score** and **Is default** for each option.
-* **Customize for this question** copies the whole set under a new name. Only this question moves
-  to the copy. The other questions keep the shared set.
+* Click **+ Add a choice** to add one, or **Paste a list** to add many. Drag a choice by its handle to move it. **×** removes it.
+* Open the **⋯** menu of a choice to set its **Value**, **Points for this choice**, **Selected at the start** or a picture.
+* **List of choices** picks another option set. **Make a new list** and **Edit the list** open the option set in a window.
+* When more than one question uses the set, AutoSurvey asks first. **Change only this question** gives this question its own
+  copy of the set. **Change all** changes each question that uses the set.
 
 Saved changes are a draft. Respondents see them after you **Release** the survey.
 
@@ -133,17 +128,17 @@ they did.
 
 The point of Option Sets is reuse: define `Likert5` once and reference it from a dozen questions, or
 from every row of a [matrix](/concepts/matrix-programs). Editing the set changes every question that
-uses it. To change the options of one question only, use **Customize for this question** (see
+uses it. To change the options of one question only, use **Change only this question** (see
 above).
 
 ## "Other (please specify)"
 
 The choice key **`__OTHER__`** is reserved. Don't add it to the Option Set yourself — instead turn on
 an Other option with the `allowOther` token in the question's
-[Display Properties](/concepts/display-properties), or with the **Allow “Other”** switch in the
-question editor. When a respondent selects **Other (please specify)**, a text box appears.
-The respondent must enter text only if the question is required and **Strict validation** is on.
-You can find **Strict validation** in the **Answers** card on the survey's **Settings** tab.
+[Display Properties](/concepts/display-properties), or with **Other, with a text box** in the
+survey editor. When a respondent selects **Other (please specify)**, a text box appears.
+The respondent must enter text only if the question is required and **Strict checks** is on.
+You can find **Strict checks** in **Answers and people** on the survey's **Settings** tab.
 Import blocks any Option Set row whose key resolves to `__OTHER__`.
 
 <Note>

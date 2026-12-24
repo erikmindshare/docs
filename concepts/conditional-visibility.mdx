@@ -26,30 +26,27 @@ type the rule yourself using the syntax below.
 
 ### In the app
 
-You can also build a rule in the app. On the survey's **Questions** tab, open a question. In the
-**Logic** group, click **Add show-if condition**. The **Show this question when…** window offers:
+You can also build a rule in the app. On the survey's **Questions** tab, select a question, a section or a screen. At
+**When to show this**, select **Only if…**. For an item that has a rule, click **Edit rule**. The window
+**When to show this** has these controls:
 
-* **When this question** — the other questions on the **same screen**. On a **Terminal Screen** row
-  the window is **Show this screen when…**, and it offers the questions on **earlier** screens.
-* **Condition** — **equals**, **does not equal**, **is any of**, **is none of**, **is blank** or
-  **is not blank**.
-* **Value**, or **Values** for a list (comma-separated).
+* **Question** — the question that the rule reads. For a question, it can be on the same screen or on a screen before
+  it. For a screen, it is on a screen before it.
+* **Test** — for example **is**, **is not**, **is one of**, **is none of**, **has an answer** or **has no answer**.
+  The list shows the tests that fit the question.
+* **Value** or **Values** — pick them from the choices of the question, or type them.
 
-Click **Apply**.
+Click **Save**. To show the item to every person again, click **Remove the rule**.
 
-With the feature **Logic tools** on (the default), the window also offers **is less than**, **is at
-most**, **is more than** and **is at least**. **Add a condition** and **Add a group** join more than one
-condition, with **all of these are true (and)** or **any of these is true (or)**. **Show NOT and
-groups** adds `NOT`.
+With the feature **Logic tools** on (the default), **Add a condition** and **Add a group** join more than one condition.
+At **Match**, choose if all conditions or any condition must be true. **Show the “Not” boxes** adds
+**Not this condition** and **Not this group**.
 
-When a question already has a rule, the window opens on that rule. If you click **Apply** and change
-nothing, the rule stays as it is. If an admin turns **Logic tools** off in AutoSurvey Setup, the window
-edits one condition. A rule with more than one condition, a group or `NOT` then opens read-only, with
-**Close** and no **Apply**. Change that rule in the **Show If** cell of the sheet.
+If an admin turns **Logic tools** off in AutoSurvey Setup, the window edits one condition. You can read a longer rule there,
+but not change it. Change that rule in the **Show If** cell of the sheet.
 
-The question shows its rule as a sentence, for example *Shown when "Overall, how satisfied are you
-with us?" is Very dissatisfied or Dissatisfied*, with the raw rule under it. In the question list, a
-question with a rule has a **Conditional** chip. Hover over the chip to read the same sentence.
+The window shows the rule as a sentence. In the question list, a question with a rule has a rule icon. To give the
+same rule to many questions, select them in the list and click **Add the same rule to all**.
 
 ## Operators
 

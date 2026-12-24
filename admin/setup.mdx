@@ -364,8 +364,9 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | **Logic tools** | Edit a Show If rule with AND, OR and groups, see the survey logic as a map, and test the route of each set of answers. | On |
 | **Calculated values** | Add a row that adds up points from the answers, such as a score or a total. The respondent does not see or fill it. | On |
 | **Standard questions** | Keep a library of locked standard questions and insert them into any survey. See [Standard questions](/question-bank). | Off. On in an org that already uses the library. |
+| **New survey editor** | Edit a survey in one place: the question list, the preview and the settings side by side. Turn this off to use the older editor. A released survey changes for respondents only when you release it again. Keep this on while a live survey asks for an email code. See [Edit Questions](/workflows/edit-questions). | On |
 | **Fast question entry** | Type a question and press Enter to add it. Type `/` to pick its type. Paste a list into an option to make one option per line. Use **Bulk edit** to change many questions at one time. Respondents see no change. | On |
-| **One question editor** | Edit questions in one view: outline, preview and settings together. | Off |
+| **One question editor** | Edit questions in one view: outline, preview and settings together. This is the older editor. You see it only while **New survey editor** is off. | Off |
 | **Audiences and rounds** | A survey can have one form for each audience and each round. See [Audiences and Rounds](/concepts/matrix-programs). | Off |
 | **Multi-language surveys** | Translate a survey and its emails into other languages, and translate text answers back. See [Languages](/languages). | Off |
 | **Brand tools** | Use one brand look on your surveys. | Off |
@@ -377,7 +378,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | Card | What it does | Before an admin changes it |
 | --- | --- | --- |
 | **AI features** | Draft survey questions and artwork with an AI model. Turn this off to stop every new request to an AI provider. | On |
-| **Change with AI** | On the Review step of a new survey, mark questions and ask AI to propose changes. No respondent answer goes to the AI provider. The switch gives access to the AutoSurvey admins and authors, so authors can use your AI credits. | On |
+| **Change with AI** | When an author makes or edits a survey, AI proposes changes from the words and the answers of the author. The author keeps or skips each change. No respondent answer goes to the AI provider. The switch gives access to the AutoSurvey admins and authors, so authors can use your AI credits. | On |
 | **Allow AI image generation** | Let authors make answer-choice pictures and the header, background and favicon with AI. The author sees the candidates for each picture and keeps one. | On |
 | **AI reads answers** | Send the text of survey answers to Einstein. Four features use it: translation of text answers, AI follow-up questions, the Shield AI review and AI themes of text answers. Each survey also needs **AI reads the answers of this survey** on, on its **Settings** tab. While the card is off, no answer text goes to an AI model. See [AI features](/admin/security-and-privacy#ai-features). | Off |
 | **AI follow-up questions** | Ask one short follow-up question after an open-text answer. Needs **AI reads answers**. See [AI follow-up questions](/ai-follow-ups). | Off |
@@ -422,7 +423,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 Below the feature cards, AutoSurvey saves each change as you make it.
 
 - Under **Language of new surveys**, set **Default survey language**. The default is **English**. With this default and the language choice off, AI can follow the language of the description. Select **Show a language choice when I create a survey** to let authors choose a language for each survey.
-- Under **Interview depth**, set **Default interview depth**. The default is **Standard**. Select **Quick: only the facts the survey needs** for a shorter interview. The depth does not change the AI model.
+- Under **Interview depth**, set **Default interview depth**. The default is **Standard**. Select **Quick: only the facts the survey needs** for a shorter interview. The depth does not change the AI model. **New Survey** uses this depth only while **New survey editor** is off.
 
 ### Email opt-out list
 

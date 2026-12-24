@@ -16,10 +16,10 @@ The check compares numbers. A pass does not say that the survey meets WCAG, or a
 ## Read the result on the Design page
 
 1. Open the survey and open the **Design** tab.
-2. Find the badge in the top bar. It says **Question and answer text and alt text pass ✓**, **Question and answer text pass ✓ · Alt text not checked**, or a count such as **2 issues — fix**.
-3. Click the badge. The panel **Accessibility checks · this survey** lists each issue.
-4. For a text colour, click **Use #hex** to take the nearest colour that passes.
-5. Find the list **Colour contrast** on the page. It shows each pair of colours with its ratio and "Passes" or "Fails".
+2. Open the group **Checks of the design**.
+3. Read **Accessibility checks of this survey**. It gives the number of issues and lists each one.
+4. For a text colour, click the button beside the issue to take the nearest colour that passes.
+5. Read the list below it. It shows each pair of colours with its ratio and says if the pair passes. **Use this color** takes the colour that AutoSurvey suggests.
 
 The table gives the main pairs and their minimums. The list on the Design page also has other pairs, for example the line colours, the error mark and the focus ring. A pair is left out when AutoSurvey does not know one of its colours.
 
@@ -38,8 +38,8 @@ When the appearance is not light, the list shows the light look and the dark loo
 
 The check reads the questions of the last import. For each question of the display type `Image`, it looks for `altText` or `decorative` in the Display Properties of the row. A row with neither is an issue: "The image "…" has no alt text."
 
-1. Open the question.
-2. In the field **Display properties** under **Answer & options**, write the alt text, for example `{"altText": "Our team at a table"}`. For a picture that only decorates, write `{"decorative": true}`.
+1. On the **Questions** tab, select the image.
+2. In **Alternative text**, write what the picture shows, for example "Our team at a table". For a picture that only decorates, turn on **Only decoration**.
 3. Check again. See [Display Properties](/concepts/display-properties).
 
 ## Check at release
@@ -59,7 +59,7 @@ If **Stop a release that fails the accessibility check** is on, a problem stops 
 ## Limits
 
 - With the card **On**, the Design page does not save a draft when the question text or the answer text is below 4.5:1. The message gives the ratio, for example "Question text is 3.21:1 against this surface".
-- Alt text is not checked while **Images need alt text** is off. The badge says "Alt text not checked".
+- Alt text is not checked while **Images need alt text** is off. The group **Checks of the design** says so.
 
 ## Related
 

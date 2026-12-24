@@ -13,9 +13,9 @@ depends on the question's [Display Type](/concepts/display-types). Leave it blan
 <Tip>
   You don't have to hand-write this. The AutoSurvey sidebar in Google Sheets has a **Display
   Properties Builder** for `Star`, `Slider`, `Currency` and `Section` rows: select the row, fill in
-  the fields, and it writes the value for you. For other types, type the value. In the AutoSurvey
-  question editor, use the **Display properties** field under **Answer & options**. The option
-  layout has its own **Layout** control there.
+  the fields, and it writes the value for you. For other types, type the value. In the survey
+  editor, select the question and click **All display properties**. The option
+  layout has its own control there, **Layout of the choices**.
 </Tip>
 
 ## Two ways to write it
@@ -163,7 +163,7 @@ _Applies to Text questions · Choice questions · Number questions · Contact qu
 
 | Key | What it does | Values | If you leave it blank |
 | --- | --- | --- | --- |
-| `clearAnswer` | Show or hide the Clear link that lets a respondent take back an answer on this question. Leave it unset to use the survey setting. _(Rating questions · `Picklist` · `Radio` · `RadioVertical` · `RadioHorizontal` · `Likert5` · `Matrix` only)_ | `show` · `hide` | the survey setting (Settings tab, Answers card) |
+| `clearAnswer` | Show or hide the Clear link that lets a respondent take back an answer on this question. Leave it unset to use the survey setting. _(Rating questions · `Picklist` · `Radio` · `RadioVertical` · `RadioHorizontal` · `Likert5` · `Matrix` only)_ | `show` · `hide` | the survey setting (Settings tab, **Clear an answer**) |
 | `notApplicable` | A respondent can answer "Not applicable" to this question. A Not applicable answer satisfies a required question, and the reports count it apart from a cleared answer. | `true` / `false` | no Not applicable answer |
 | `desktopAutoAdvance` | On a grouped page (a Paged survey, or an Adaptive survey on a wide screen) where this radio is the only question, a mouse click or tap on an answer moves to the next page. Keyboard picks never move. The page stays if the answer shows another question, or if the next step is Submit or an ending. Next and Back stay visible. _(`Radio` · `RadioVertical` · `RadioHorizontal` only)_ | `true` / `false` | the respondent clicks Next |
 

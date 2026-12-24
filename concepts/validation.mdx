@@ -9,18 +9,17 @@ it holds any of three kinds of rule.
 
 ## Set a rule in the app
 
-You can also set a rule without the sheet. On the survey's **Questions** tab, open a question. In the
-**Logic** group, click **Add answer validation**. The **Validate the answer** window has three
-controls:
+You can also set a rule without the sheet. On the survey's **Questions** tab, select a question. In the side panel, find
+**Check**. The list shows the checks that fit the question:
 
-* **Constraint** — **Character length** on a text question, or **Numeric range** on a numeric one.
-  Then set **Minimum**, **Maximum** or both.
-* **Pattern** — **Email**, **Phone**, **URL**, **Number**, or **Custom regex** for your own regular
-  expression.
-* **Result** — the rule the window writes, in the syntax below.
+* **No check** — people can type any answer of the type.
+* **Number** — set **From**, **To** or both.
+* **Length** — set **Fewest letters**, **Most letters** or both.
+* **Pattern** — type your own regular expression.
 
-Click **Apply**. The link then shows the rule, and the question gets a **Validated** chip in the
-list. The **Error message** field under the link is the same as the **Error Message** column.
+The app writes the rule in the syntax below. The error message is under the check. It is the same as the **Error
+Message** column. For an email address, a phone number or a web address, use the question type of that name. It checks
+the format by itself.
 
 ## The three shapes
 
@@ -93,9 +92,9 @@ they get it wrong. Leave it blank for the default.
 | Tell us more | `Text Area (Long)` | `50..` | Please write at least 50 characters |
 
 <Note>
-  **Long text needs Strict validation.** Length rules for `Text Area`, `LongText`, `Text Area (Long)`
-  and `Text Area (Rich)` apply only when **Strict validation** is on. Turn it on in the **Answers**
-  card on the survey's **Settings** tab. This setting does not affect number ranges or patterns.
+  **Long text needs Strict checks.** Length rules for `Text Area`, `LongText`, `Text Area (Long)`
+  and `Text Area (Rich)` apply only when **Strict checks** is on. Turn it on in **Answers and
+  people** on the survey's **Settings** tab. This setting does not affect number ranges or patterns.
 </Note>
 
 <Tip>
@@ -105,7 +104,7 @@ they get it wrong. Leave it blank for the default.
 
 ## Skip validation while you test
 
-The **Answers** card on the **Settings** tab has the switch **Skip validation while testing**. When it
+On the survey's **Settings** tab, **More settings** has the switch **Skip the checks while you test**. When it
 is on, your own test runs and the author preview skip the validation rules and the required
 questions. A respondent's run is always validated, whatever the switch says.
 
