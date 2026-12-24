@@ -284,6 +284,8 @@ If a site has the access and is not live, the row shows its Network status, for 
 
 AutoSurvey uses **Google reCAPTCHA v2** ("I'm not a robot") for bot protection on public surveys. The card appears when the [CAPTCHA Keys](#captcha-keys) check applies. Click **Configure keys** to open the form.
 
+Save the keys on every org that has a public survey link. Without them, a bot can use up the hourly start limit of a survey, and nobody can start the survey until the hour passes. See [Bot check and Shield](/bot-check#start-caps-and-captcha).
+
 #### Set up CAPTCHA
 
 1. Open the [Google reCAPTCHA admin console](https://www.google.com/recaptcha/admin/create).

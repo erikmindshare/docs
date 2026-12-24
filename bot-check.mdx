@@ -19,9 +19,15 @@ protection:
 
 ## Start caps and CAPTCHA
 
+Turn on CAPTCHA for every public link. A bot can use up the hourly start limit of a survey. Then
+nobody can start the survey until the hour passes. A CAPTCHA checks that a person starts the survey.
+
 - The start cap is on with no setup. See [Security and privacy](/admin/security-and-privacy).
-- A CAPTCHA challenge needs reCAPTCHA keys. See [CAPTCHA Keys](/admin/setup#captcha-keys).
-- Each survey has the setting **Bot check** on the **Settings** tab, in the group **Answers and people**: **On a shared link**, **Every time** or **Never**. A change starts at the next release.
+- Each survey has the setting **Bot check** on the **Settings** tab, in the group **Answers and people**: **On a shared link** (the default), **Every time** or **Never**. For a public link, keep **On a shared link**. A change starts at the next release.
+- A CAPTCHA needs your own Google reCAPTCHA v2 site key and secret key. Save both keys. See
+  [CAPTCHA Keys](/admin/setup#captcha-keys). Without them, **On a shared link** never asks for a CAPTCHA.
+- With both keys, **On a shared link** asks a guest for a CAPTCHA only when many guests start the survey in a
+  short time. A guest who registers by email on your site then always gets a CAPTCHA.
 
 ## Fraud & Quality Shield
 
