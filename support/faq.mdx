@@ -16,7 +16,7 @@ No. A survey can be answered by anyone with the link, by community members signe
 Experience site, or by internal users only — your choice, per survey.
 
 <Tip>
-  A link from inside Salesforce (In-app, or **Try it ▾ → As yourself**) needs a Salesforce login.
+  A link from inside Salesforce (In-app, or **Real test run → As yourself, signed in** in the **Try it** window) needs a Salesforce login.
   For people outside your org, send the **Public link**, and test it in a **private window**.
 </Tip>
 
@@ -31,16 +31,17 @@ option for bulk edits — see
 
 ## What does releasing change in my org?
 
-On the first release: the response object, an answer field per question, and a page layout. After
-that, a release only ever **adds** fields. Each survey can turn its response object off on its
-**Settings** tab, in the **Data** card.
+If you turn on **Keep a Salesforce record of each response**, the first release makes the response
+object, an answer field for each question, and a page layout. After that, a release only ever **adds**
+fields. You can turn the setting off on the **Settings** tab of the survey. With the setting off, a
+release makes no object, and AutoSurvey still saves every answer.
 
 ## If I delete a question, does its data go away?
 
-**No.** On a released survey, AutoSurvey does not let you remove a question that has answers. The
-change does not save, and the message says *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from **Try it** do not count as answers.
+**No.** You can delete a question that has answers. The saved answers stay in **Results**, and **Bring back**
+returns the question to the draft. AutoSurvey refuses a change that would separate saved answers from their
+question, and it shows the reason.
 
-You can remove a question from a survey that was never released, or a question that has no answers.
 A release only adds, so an answer field that the question already has stays. If you must remove
 collected data, that's an ordinary Salesforce admin task. See
 [What AutoSurvey Creates in Your Org](/admin/objects-permissions-layouts).
