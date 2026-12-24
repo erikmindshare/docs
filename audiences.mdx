@@ -1,42 +1,46 @@
 ---
 title: Audiences
-description: The Audiences and Versions topics of Interview Mode. When groups share one survey, when they get their own questions, and what each choice changes.
+description: Compare groups in one survey, or give each group its own questions. What the Different groups step in Refine changes, and when you need audiences.
 ---
 
-Different questions for each group. Audiences let different groups answer different questions in one survey. Most surveys do not need this. One question that asks which group the person is in is enough in most cases. A group (an audience) is a set of people who get their own questions. Use audiences only when each group needs its own questions. The "Manage audiences and rounds" menu item changes them after Create. The survey does not need a Google Sheet for this.
+Customers and partners answer the same survey, and you want to compare them. Or each group needs some questions of its own. Most surveys need only one question that asks for the group.
 
-An audience is one group of people. Each audience can get its own questions. Or all groups can share one survey, and each person says which group they are in.
+An audience is a set of people who get their own form of the survey. Use audiences only when one form is not enough.
 
-<Note>
-You can set up audiences with no interview. An admin turns on the card **Audiences and rounds** in **Features** on the **Setup** tab. Then see [Audiences and Rounds](/concepts/matrix-programs).
-</Note>
+## Groups in one survey
 
-## When the interview asks about audiences
+**Refine** asks this in the step **Different groups**: **Do different groups need different questions?**
 
-The interview asks only when your brief names two or more groups and gives a reason that they need different questions. Two group names alone are not enough. In that case the interview does not ask, and the AI has the instruction to add one "Which best describes you?" question instead.
-
-The question is: **Do the groups get different questions?**
-
-The interview does not pre-select an answer for this topic. You must click a choice.
-
-## The choices
-
-| Choice | What you see |
+| Choice | What it does |
 | --- | --- |
-| **One survey with a 'Which best describes you?' question** (recommended) | Everyone gets the same survey. AutoSurvey adds one question that asks which group the person is in. |
-| **Separate questions for each group** | AutoSurvey makes one version of the survey for each group. This makes more forms to manage. Before Create, click **Set the groups and rounds** to select the questions of each group. |
-| **No, one group** | No change. Everyone gets the same questions, and AutoSurvey adds no group question. |
+| **Same questions, plus one that asks for the group** | It adds a question that asks for the group. You type each name under **Group names**. |
+| **Same questions, and do not ask for the group** | It changes nothing. |
+| **Each group gets some questions of its own** | It adds the group question. The AI then writes some questions for each group, and each one shows only to its group. It needs **Change with AI**. |
 
-If you pick the first choice and the AI does not add the group question as a choice question, the screen shows this warning: "You chose one survey with a question that asks which group. The AI did not add that question as a choice question. Add it on the sheet."
+- You can type 2 to 8 groups.
+- The step does not show when the survey already has questions that show only to some people.
+- You can undo the step.
+
+## Audiences with their own form
+
+1. An admin turns on the card **Audiences and rounds** in **Features** on the **Setup** tab.
+2. Open the survey, open the **⋯** menu and click **Manage audiences and rounds…**.
+
+See [Audiences and Rounds](/concepts/matrix-programs). In a survey that has audiences, **Refine** cannot change the questions. It still offers the settings.
 
 ## Versions
 
 A version is one mix of group and round, for example Partners in Q2. Each version can have its own questions. Four rounds and two groups make eight versions. You must keep all of them in step.
 
-To set the questions of each form, open the ⋯ menu of the survey on the **Questions** tab and click **Manage audiences and rounds**. The survey does not need a Google Sheet for this.
+To set the questions of each form, open the **⋯** menu of the survey and click **Manage audiences and rounds…**. The survey does not need a Google Sheet for this.
+
+## In the older editor
+
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Do the groups get different questions?** The choices are **One survey with a 'Which best describes you?' question**, **Separate questions for each group** and **No, one group**.
 
 ## Related
 
 - [Audiences and Rounds](/concepts/matrix-programs) — how audiences and waves work in one survey.
-- [Rounds](/rounds) — the interview topic for a survey that you send again.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Rounds](/rounds) — send the same survey again.
+- [Interview Mode](/interview-mode) — how **Refine** works.

@@ -7,7 +7,7 @@ A person can tick **Contact me** in a survey. Then sales must call them. AutoSur
 
 ## Before you start
 
-- The survey needs the consent question **Contact me**. Lead capture adds it. See [Lead capture](/lead-capture).
+- The survey needs a question that asks for permission to contact. The step **Leads** in **Refine** adds it, and so does **Contact details** under **+ Add**. See [Lead capture](/lead-capture).
 - The list shows to a person who can read the list of responses on the **Results** tab. A person who sees counts only does not see it.
 - The follow-up Task needs the card **Intake to Record**. Open the **Setup** tab, open **Features**, and check that this card is on. The default is **On**.
 - The Task setting is off by default. It works for a survey that makes a **Lead** or a **Contact**.
@@ -34,10 +34,17 @@ The list shows the first 5 live, submitted responses with contact requests. Clic
 Use this when you send named invitations to people who are already Contacts or Leads. AutoSurvey makes no second record for such a person. The Task tells the owner.
 
 1. Open the survey and open the **Settings** tab.
-2. Open the card **Data**. Turn on **Create a record from each response**, and choose **Lead** or **Contact** as the **Object**.
-3. Select **Make a follow-up task for a known person who asks to be contacted**.
-4. Click **Save intake settings**.
-5. Release the survey. A release that exists keeps its old setting.
+2. Type "lead" in **Find a setting**, and open **Make a Lead or another record**. Turn on the switch, and choose **Lead** or **Contact** as the **Object**.
+3. Select the box for the Task:
+   - For a **Lead**: **Also make a follow-up task for the Lead owner**. The owner of each new Lead then gets a Task too.
+   - For a **Contact**: **Make a follow-up task for a known person who asks to be contacted**.
+4. In **Days until the task is due**, type a whole number from 0 to 365. Leave it empty for the same day.
+5. Click **Save**.
+6. Release the survey. A release that exists keeps its old setting.
+
+If a queue owns the new Leads, the box reads **Also make a follow-up task for the person above**. A queue gets no Task, so you choose a person in **Person for the follow-up task**.
+
+If an admin turned off **New survey editor**, open the card **Data** on the **Settings** tab. The setting is under **Create a record from each response**. Its button is **Save intake settings**.
 
 ## What you see after it
 
@@ -45,23 +52,25 @@ For each new response where the invitation names a Contact or a Lead and the per
 
 - **Subject:** "Contact request: " and the survey name.
 - **Name:** the Contact or Lead. If the Lead was converted, its Contact.
-- **Due date:** the day that AutoSurvey makes the Task.
+- **Due date:** the day that AutoSurvey makes the Task, plus the days that you typed in **Days until the task is due**.
 - **Assigned to:** the owner of that Contact or Lead.
 - **Description:** the survey name and a link to the response. The Task holds no answer.
 
-If the owner is a queue or is not an active user, the Task goes to the user in **Owner of created records**. If no active user exists, AutoSurvey makes no Task.
+If the owner is a queue or is not an active user, the Task goes to the person that you chose in the setting as owner. If no active user exists, AutoSurvey makes no Task.
 
-A person who answers from a public link gets a new record from the intake. The record is a Lead or a Contact, the **Object** that you chose. The intake never uses a record that exists. If a duplicate rule of your org stops the new record, the intake makes none. That person gets no Task. The list shows the new record.
+A person who answers from a public link gets a new record from the intake. The record is a Lead or a Contact, the **Object** that you chose. For a new Lead, the Task has the subject "New Lead from a survey: " and the survey name.
+
+If Salesforce already has a person with the same email, the intake makes no second record. If the person confirmed the email with a code, AutoSurvey links the response to that record. If not, the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**. A duplicate rule of your org can also stop the new record.
 
 ## Limits
 
 - The list loads 50 contact requests at a time, newest first. When more requests exist, the first line shows **The newest** and the number of requests on the page. Click **Show all N**. Click **Show older requests** to load more.
-- AutoSurvey makes one Task for each response. It makes no second Task when the intake runs again.
+- A person gets one Task for each response, also when the score is low. AutoSurvey makes no second Task when the intake runs again.
 - A person who does not tick **Contact me** gets no Task.
 
 ## Related
 
 - [Lead capture](/lead-capture) adds the **Contact me** question and makes the Lead.
-- [Answers to records](/records) describes **Create a record from each response**.
+- [Answers to records](/records) describes **Make a Lead or another record**.
 - [Results and Responses](/concepts/results-and-responses) describes the **Results** tab.
 - [Survey settings](/admin/survey-settings) describes the **Settings** tab.

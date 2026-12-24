@@ -1,234 +1,218 @@
 ---
 title: Interview Mode
-description: Interview Mode asks a few questions about a survey draft, then changes the survey from your answers. Each change has an Undo button.
+description: The Refine tab asks a few questions about your survey, then changes the survey from your answers. You can skip each step and undo most changes.
 ---
 
-Interview Mode asks you a few questions about a survey draft. It reads your brief and the draft, and it asks only about the topics that your survey needs. At the end, you click the **Update the survey** button. AutoSurvey changes the survey at once, and each change has an **Undo** button.
+A first draft leaves things open. Who answers? Does a low score alert a person? What does the thank-you page say? The interview asks you these questions one at a time, and it changes the survey from your answers.
+
+In the survey editor, the interview is the side tab **Refine**. It lists what stops the release, and what can make the survey better.
 
 <Note>
-You can also make and change a survey with no interview. To make a survey from a description, see [Prompt to Survey](/workflows/prompt-to-flow). On the **Review** step of a new survey, the feature **Change with AI** proposes changes to the questions that you mark. To change a survey yourself, see [Edit questions](/workflows/edit-questions).
+You can also make each change yourself. See [Edit Questions](/workflows/edit-questions), [Survey Settings](/admin/survey-settings) and [Themes and Design](/concepts/themes-and-design).
 </Note>
 
 ## Who can use it
 
-The interview shows only for a user who has all of these:
+You need author access and the right to edit the survey. You also need access to the fields that hold the words of the survey. Without that access, **Refine** tells you to ask your Salesforce admin.
 
-- Author access and edit access to surveys.
-- The **Change with AI** feature turned on in the org.
-- The permission set **AutoSurvey Change with AI**.
-- An AI model in your AI tier that can run the interview.
+**Refine** works with and without AI:
 
-You can use the interview only on a draft that you own.
+| Your org and your user | What **Refine** has |
+| --- | --- |
+| **Change with AI** is on, and you have the permission set **AutoSurvey Change with AI** | All steps, and a box to ask the AI for a change |
+| **Change with AI** is on, but you do not have the permission set | The steps that need no AI. The tab tells you which permission set to ask for. For a new survey, the AI still reads the description one time. |
+| **Change with AI** is off | The steps that need no AI. The tab says **AI changes are off in this org.** |
 
-If your AI model cannot run the interview, you can still use **Overall instructions**. The card does not show **Answer a few questions**.
-
-**Change with AI** is on by default. If it is off, you see **AI help to refine this survey is off in this org.** An admin can turn it on in AutoSurvey Setup under **Features**. If authors lack the permission set, the admin can click **Apply access** on the **Change with AI** card.
+**Change with AI** and **New survey editor** are on in a new org. An admin finds the two switches in **AutoSurvey Setup**, under [Features](/admin/setup#features). On the card **Change with AI**, the admin clicks **Apply access** to give the permission set.
 
 ## Where the interview starts
 
-| Place | What you see |
+| Place | What happens |
 | --- | --- |
-| **Review** step of a new survey, before Create | A card: **Would you like help refining this survey?** It has **Answer a few questions** (Recommended), **Overall instructions** and **Start over**. After an update, the card reads **Refine again?** |
-| The survey builder, after Create | A **Refine this survey** panel above the question list. After an update, the panel reads **Refine again**. |
+| **A new survey** | You describe the survey and click **Write my survey**. The AI writes the questions, usually in 1 to 3 minutes. Then the editor opens, and **Refine** asks what is still open. See [Prompt to Survey](/workflows/prompt-to-flow). |
+| **An existing survey** | Open the survey, open the **Questions** tab and click **Refine** in the side panel. The AI can then read the survey, to put the steps in a good order. |
+| **A released survey** | Open **Refine** in the same way. The steps change your draft for the next version. People keep the live version until you release again. |
 
-## Interview depth
+If you used your own AI to write the draft, no AI work starts by itself. Click **Let the AI suggest** to start it.
 
-Before you start, select **Interview depth** for this survey. The depth sets how many questions the interview asks. It does not change the AI model. The limits below exclude follow-up questions and extra questions that you request.
+### What the first draft leaves for you
 
-| Depth | What the interview asks |
-| --- | --- |
-| **Quick: only the facts the survey needs** | At most 3 questions from your brief, each about a fact. At most 3 topics, plus the design. |
-| **Standard** | Up to 3 questions from your brief in the first plan. The AI can add up to 2 each time it revises the plan, up to 5 in all. |
-
-The default is **Standard**. In AutoSurvey Setup, an admin can change **Default interview depth** on the **Interview depth** card under **Features**. **Thorough (old choice)** appears only if the survey or the org already uses it.
-
-For more questions, click **Ask me more** at the end of the interview. Each click uses one AI call and adds up to 3 questions. With these extra questions, the limit is 14 questions from your brief, excluding follow-up questions.
-
-## The interview screens
-
-The interview asks about survey topics and can ask questions that the AI writes from your brief. **Why we ask** explains the question. **Help for this screen** opens the topic page or this guide. The recommended choice has the **Recommended** badge. Some topics have no pre-selection, so you must click a choice.
-
-- Click **Skip** to go to the next topic.
-- Click **Build it with what I told you**. AutoSurvey keeps the answer on this screen and goes to the last screen.
-
-The step list beside the screens shows the topics. You can click an answered topic to change the answer. See [The list of steps](#the-list-of-steps).
-
-If a feature is off in your org, most topics still let you answer the question. AutoSurvey keeps your choice. The survey works without the feature until an admin turns it on.
-
-- If you have access, the notice can offer a button such as **Turn on Participant Request Center for the org**. Some features ask for confirmation. For example, click **Turn on Multi-language surveys…**. Check what changes. To confirm, click **Turn on for the org**.
-- To use AutoSurvey Setup, click **Open it in Setup** if the notice offers it. For some features, the button with the feature name opens Setup directly.
-- If you cannot turn the feature on, click **Copy the message**. Send it to the person the notice names.
-
-When **Text messages** is off, the interview shows **Text messages: Not set up in this org** in place of the question. If you have access, click **Open Text Messaging setup**. Turn on **Text messages** before the sending user activates sending. If you need an admin, click **Copy the message**. If you continue without text messages, **Set up next** reminds you to [set up text invitations](/set-up-next#text-message-invitations).
-
-## Questions from your brief
-
-The AI reads your brief and the draft. It can ask its own questions about them. The screen says: "The AI read your brief and the draft, and it asks this question. You can skip any question."
-
-A question from your brief has:
-
-- The question, and the choices that the AI wrote. Some questions say "You can select more than one."
-- **Why we ask**, when your brief has words about the question. Open **Show the wording from your brief** to read them.
-- **None of these**, after the choices of the AI. Pick it if you do not want the feature in the survey. When the AI wrote its own "no" choice, the screen does not add this choice.
-- **Something else**, as the last choice on some questions. Type your own answer in its box.
-- **Add a detail**, a box for your own words.
-- **Skip**. Skip decides later. The AI does not use the question now.
-
-Most answers change no setting. They help the AI pick the questions and plan the survey.
-
-Some questions ask for a fact, for example an address. A fact question has no **None of these** choice. You type the fact in the box.
+Your description can ask for something that the draft does not have. **Refine** shows each such request as a step with your own words. You can ask the AI to add it, or you can leave it out. A rule that AutoSurvey could not write gets a step too.
 
 ## The list of steps
 
-The list beside the screens shows each step of the interview. Click an answered step to change the answer.
+**All steps** is the first view of **Refine**.
 
-| Item | What it does |
+| Part | What it has |
 | --- | --- |
-| **N answers wait** and **Update now** | The AI has not used these answers yet. **Update now** sends them in one AI call. |
-| **Return to where I stopped** | Goes back to the screen that you left. |
-| **Build it with what I told you** | Stops the questions. The AI builds the survey from your answers so far. |
-| **Go to the end →** | Opens the last screen. |
-| **Not in this survey** | The topics that the interview did not plan. Click **+ Add** on a topic to add it to the interview. |
+| **Needed before release** | What stops the release. Each line has a button that opens the place where you correct it. |
+| **Suggested** | Optional steps that fit this survey. You see 3 at first. **Show** and a number opens the others. |
+| **Set already** | What you answered, and what AutoSurvey set from your description. Open a line to change it. |
+| **Skipped** | The steps that you skipped. Click **Show** and the number to see them again. |
+| **More to set up** | Work in Salesforce that the survey cannot do itself. It shows only when your description asks for such work. See [Set up next](/set-up-next). |
+| **What changed** | Each change, with **Undo**. |
 
-## Ask more questions
+When nothing stops the release, the list says **Nothing stops the release now.** After the last suggestion, click **Try it** to answer the survey as a person does. Then click **Release…**.
 
-The interview can offer more questions if the AI rates your survey as complex or says it needs research-level questions.
+## Answer or skip a step
 
-- **Yes, ask more**. The AI asks up to 3 more questions now. This is one AI call. Your answers give the AI a better plan for the survey.
-- **No, keep it as it is**. The interview goes on with the questions it has. The AI builds the survey from your answers.
+1. Click a step. It shows one question and its choices. A choice can have the mark **Suggested** or **From your description**.
+2. Select a choice. Some choices ask for a text, a date or a name.
+3. Click **Next**. AutoSurvey saves the answer and opens the next step.
 
-At the end of the interview, you can still click **Ask me more**.
+- Click **Skip ›** to leave a step. A skipped step changes nothing, and it stays in the list. You cannot skip a step that stops the release.
+- Click **‹ All steps** to go back to the list.
+- A step that needs the AI shows **Updating…** while the AI works. You can continue with other steps.
 
-## Premium for this survey
+## What the steps ask
 
-The interview can offer the Premium tier for this one survey. It does this when all of these are true:
+You see only the steps that fit your survey. No survey shows all of them.
 
-- The AI rates your survey as complex or says it needs research-level questions.
-- Your AI tier is not Premium, and you have not selected Premium for this survey.
-- The Premium tier is active in your org, and its AI model can run the interview.
-- You have the custom permission **Choose AI Models**. The permission sets **AutoSurvey Admin** and **AutoSurvey Support Permissions** give it.
+### What the survey asks
 
-The offer can include the reasons for the rating. When AutoSurvey has a cost estimate, it shows the cost per AI run for Premium and your current tier.
-
-- **Yes, use Premium**. A stronger AI model makes the interview plan, the changes and any rebuild of this survey. Only this survey uses it.
-- **No, keep my tier**. The interview goes on with the AI model of your current tier. The survey can be simpler.
-
-## We have enough
-
-The last screen has the heading **We have enough**. When you saw every topic, the heading reads **You answered every topic**. The screen says: "AutoSurvey makes the changes from your answers. Other questions stay as they are."
-
-| Control | What it does |
-| --- | --- |
-| **Overall instructions (optional)** | A text box. Type more changes in your own words. |
-| **Use the recommendations for the rest** | A box. AutoSurvey uses the recommended choice for each topic that you did not answer. |
-| **Update the survey** | AutoSurvey changes the survey at once from your answers and your text. The button names the number of waiting answers, for example **Update the survey with 3 answers**. |
-| **Explore all options** | Opens **All options**. It shows all the other topics, in six groups: Who answers, How it looks, How people get it, What happens to the answers, Quality and safety, and AI. It also lists the **Set up next** items and **Other ways to do these**. **Back to the summary** returns. |
-| **Start over** | Makes a new survey from your description, with or without your answers. |
-
-The screen also lists the questions that you did not see yet, and the topics that you asked not to see again. **Ask me about this again** shows a topic again.
-
-To leave the interview, click **Stop and go to Review**. In the survey builder, click the ✕ button.
-
-## The changes and Undo
-
-After **Update the survey**, the screen shows a line such as **The survey update made 2 changes**. Each change is a row with an **Undo** button. The screen also shows warnings, for example a change that AutoSurvey could not make. Under **Not applied:**, a **Choose** button opens the topic.
-
-- Click **Undo** on a change that you do not want. **Redo** brings it back.
-- Click **Undo all** to undo every change.
-- Click **Dismiss** to close the list of changes.
-
-A change that needs a feature that is off does not change the survey. It goes to the **Set up next** list.
-
-## Describe changes in your own words
-
-**Overall instructions** opens a text box. Type what to change, for example "Add a question about price." Click **Update the survey**. The survey changes at once, and each change has an **Undo** button.
-
-## Set up next
-
-Some choices need work that the interview cannot do. After **Create**, the survey builder shows a **Set up next** list. A card can show:
-
-- A state, a title, and what to do and why.
-- **Who does it** with the value **You, or an admin** or **An admin**. Some cards omit this line.
-- The steps, and a button that opens the page where you do the step.
-- **How to do it**, a link to the help page of the topic.
-- **Dismiss** and **Don't suggest this again**, or **Got it** for a suggestion.
-
-For each card and its steps, see [Set up next](/set-up-next).
-
-## Survey basics
-
-The interview can also ask four basic questions about the survey.
-
-**Survey type.** The type picks the question style and the default report. If you type a type that AutoSurvey does not know, the AI uses the general survey guidance.
-
-**Who answers it.** The people who answer decide how the AI words the questions. For example, a question for staff can be more direct than a question for customers.
-
-**Length.** A shorter survey gets more answers. A longer survey gets more detail. The AI changes the questions to fit the length that you pick.
-
-**Tone.** The tone changes the wording of every question. Each choice shows a sample question, so you can see the difference.
-
-## Words to avoid
-
-The topic **Words to avoid** gives the AI a list of words that the questions must not use, and topics that the survey must not ask about. AutoSurvey uses the list when it writes the survey. It uses the list again each time it changes the survey from the interview or from **Change with AI**.
-
-### When the interview asks it
-
-The interview asks this topic only in its first plan, and only at some depths:
-
-| Depth | When the interview asks **Words to avoid** |
-| --- | --- |
-| **Quick: only the facts the survey needs** | Never. |
-| **Standard** | Only when your brief gives a clear reason. For example, the brief names a sensitive group of people, a legal or medical subject, or a brand. |
-
-With **Thorough (old choice)**, the AI gets instructions to include this topic unless your brief says that nothing is off-limits. See [Interview depth](#interview-depth).
-
-The screen shows a box for each word or topic that AutoSurvey found in your brief. Select the boxes that you want. To add your own words, select **Something else** and type them, with a comma between each one. The recommended choice is **Avoid the words or topics I select**. If nothing must be avoided, click **Nothing to avoid**.
-
-AutoSurvey sends the list to the AI. Before it sends the list, it removes text that is not safe to send. If you see "Part of what you typed was removed before it went to the AI.", AutoSurvey removed some of your text. Keep the list short and plain.
-
-### What to put on the list
-
-Put a word on the list when the people who answer could misread it, feel judged by it, or not know it. These are good examples. The New survey wizard offers the same words under **Additional guidance (optional)**, **Words to Avoid**, **Suggestions**.
-
-| Kind of word | Examples | A better question uses |
+| Step | What it asks | What your answer changes |
 | --- | --- | --- |
-| Language and clarity | jargon, acronyms, buzzwords, technical terms, internal terminology, abbreviations | The words that your customers use. Write "the time it took to fix your problem", not "the MTTR". |
-| Sales and marketing | sales language, marketing slogans, promotional language, hype, exaggerated claims | Neutral words. Write "How easy was it to set up?", not "How much did you love our effortless setup?" |
-| Bias and framing | leading questions, judgmental wording, emotionally charged language, accusatory phrasing, negative framing | A question that allows each answer. Write "How satisfied were you with the wait time?", not "Was the wait too long?" |
-| Corporate jargon | management speak, HR jargon, consulting language | Words from everyday speech. Write "your manager", not "your line management". |
-| Ambiguity and risk | vague wording, filler words, ambiguous phrases, double-barreled questions, absolute statements | One idea in each question, with clear limits. Ask about speed and about price in two questions. Write "usually", not "always" or "never". |
+| **Names in the grid** | What people rate, for example the sessions of an event | It replaces the sample names in a grid. You type the names, find them in Salesforce, or let the AI read them from a web page. |
+| **Who answers** | Who should answer this survey? | The AI fits the questions to these people. |
+| **What you will decide** | What will these answers help you decide? | The AI fits the questions to the decision. |
+| **Different groups** | Do different groups need different questions? | It adds a question that asks for the group. The AI can also write some questions for each group. |
+| **Score question** | Which question is the score? | It marks the main score of the survey. |
+| **Ask why after a rating** | Add a question that asks why? | It adds the question for all people, or only after a low score. |
+| **People who missed a part** | Let people say that they missed a part? | It adds a choice to the grid, for a person who did not attend a part. |
+| **Show only after a low rating** | Who should see this follow-up question? | It adds or removes a rule on the question. |
+| **Required questions** | Which questions must people answer? | It sets **Only the first rating**, **All ratings** or **None**. |
+| **Shorter words** | Use shorter wording? | It uses the shorter words that the AI wrote. |
+| **More topics** | What else do you want to ask about? | It adds a question that you pick, or a question about your own topic. |
+| **Time to answer** | How long the survey takes | You set a goal in minutes. The AI can propose what to remove. |
 
-### Topics the survey must not ask about
+### Who answers, and how you send it
 
-Put a topic on the list when a question about it could be unlawful, unsafe or unfair, or when the survey does not need it. The wizard offers these topics under **Off-limits Topics**: personal data (home address, phone numbers, email addresses), employment and pay (salary, bonuses, performance reviews), health (medical history, disabilities, mental health), legal matters (lawsuits, compliance violations), financial data (bank details, credit card information, debt), protected classes (age, gender, race, ethnicity, religion, sexual orientation), political subjects (political opinions, voting history, union membership) and internal company matters (internal strategy, confidential projects, trade secrets).
+| Step | What it asks | More |
+| --- | --- | --- |
+| **How people get it** | How will people get this survey? | **Only people you invite**, **A link that you share** or **Invitations and a shared link**. Nothing goes out now. You send it from the **Send** tab. |
+| **Named or anonymous** | Do you need to know who gave each answer? | You cannot change this after the first release. See [Anonymous answers](/anonymous-surveys). |
+| **Campaign** | Send the survey to the members of a Campaign? | It shows after the first release. See [Campaign link](/campaign-link). |
+| **Close date** | When should the survey stop taking answers? | See [Close date](/close-date). |
+| **Reminders** | Remind invited people who have not answered? | See [Reminders](/reminders). |
+| **Languages** | Do people need this survey in more languages? | See [Languages](/languages). |
 
-The AI does not write a question about a topic on the list. If you need one of these answers, add the question yourself, and make sure that you are allowed to collect it.
+### What happens after an answer
+
+| Step | What it asks | More |
+| --- | --- | --- |
+| **Low scores** | Make a Task when someone gives a low score? | You, another person or a queue gets the Task. See [Low-score alerts](/alerts/low-score). |
+| **Leads** | Make a Lead in Salesforce for each person who agrees to contact? | It also adds the contact questions. See [Lead capture](/lead-capture). |
+
+### What people see
+
+| Step | What it asks | More |
+| --- | --- | --- |
+| **Questions on each screen** | How do the questions show on the screen? | See [Screen flow](/screen-flow). |
+| **Welcome page** and **Thank-you page** | What should the page say? | You type the text, or the AI writes it. The thank-you page can also link to a web page. See [Thank-you page](/thank-you-page). |
+
+**Answer style**, **Logo or header image**, **Theme** and more settings are in **See all options**. Open it from the **⋯** menu of the survey. The mark **Fits this survey** shows the settings that fit your description.
+
+## Settings that AutoSurvey reads from your description
+
+A clear request in your description can save a setting before you open **Refine**. Examples are "close on 30 June", "in English and Spanish", "invited people only" and "the survey is anonymous".
+
+- **Refine** shows the setting under **Set already**, with the words that you wrote. You can change it or undo it.
+- When your words are not clear, the step stays open and asks you.
+- AutoSurvey never saves a setting this way if it sends messages, pays people, opens the survey to more people or makes the answers less private.
+
+## Ask for a change in your own words
+
+The box at the bottom of **Refine** takes a request, for example "Add a question about price".
+
+1. Choose where the change goes: the whole survey, or the questions that you selected.
+2. Type the request, with 1,900 characters at most. Click **Ask**.
+3. Read the change. Click **Undo** if you do not want it.
+
+The AI changes only the questions and the texts of the survey. If you ask for a setting, the answer names the place where you change it.
+
+For a large request, AutoSurvey first shows what the AI wants to remove. Nothing is removed before you choose. Click **Keep all questions** to keep them.
+
+### Goals and words to avoid
+
+Under **Set already**, open **Survey goals and description**. The goals tell the AI how to write: who answers, what the survey covers, the tone, **Words to use** and **Words to avoid**. AutoSurvey sends the goals with each AI change.
+
+Put a word on the list when people could misread it, feel judged by it or not know it. Good examples are internal terms, abbreviations and sales language.
+
+After the first release, the first description and the goals do not change. Click **Describe a change** to say what the next version needs.
+
+### Keep your approved words
+
+Turn on **Lock wording** in the settings of a question to keep its text. The AI does not change a locked question. In **New Survey**, a pasted list has a box that locks all the wording: "This wording is already approved. Lock it, so the AI does not change it."
+
+## What changes, and when
+
+- An answer changes your draft at once. Nobody receives a message because of an answer in **Refine**.
+- People who answer see the change after you release the survey.
+- A few settings work at once on a released survey, for example **Close date** and **Reminders**. The message after the save says it. See [When a change reaches a respondent](/admin/survey-settings#when-a-change-reaches-a-respondent).
+
+## Undo a change
+
+- Click **Undo** on a step or in **What changed**.
+- If later steps use the change, AutoSurvey names them and asks if you want to undo them too.
+- Click **Undo all** in **What changed** to take back all the steps. It also stops their AI work.
+- A few steps have no **Undo**. The step says so, for example "You cannot undo this here. Change it back in Settings."
+
+## When a feature is off
+
+A step that needs a feature that is off tells you its name.
+
+- **Anonymous surveys** off: the step **Named or anonymous** says "This survey cannot be anonymous now." You can keep the survey named, or an admin turns on the feature.
+- **Multi-language surveys** off: the step **Languages** says "This survey has one language now."
+- In **See all options**, a setting that is off names the reason. If you can open Setup, a link opens **AutoSurvey Setup, Features**.
+
+## What goes to the AI provider
+
+AutoSurvey sends the AI provider only what a change needs:
+
+- your description, your goals, your request and the names of your groups;
+- the title and the questions of the survey, with their types and choices;
+- some settings of the survey, for example whether it is anonymous.
+
+This can happen with no click. While **Change with AI** is on, the AI reads the survey when an author opens a survey that was never released. It also reads it when an author opens **Refine**, also on a released survey. To stop it, turn off **Change with AI**. A survey that you wrote with your own AI waits for your click.
+
+**No respondent answer goes to the AI provider for Refine.** The time estimate uses the times of earlier responses, and AutoSurvey calculates it in your org.
+
+When you choose **Read them from a web page**, the AI provider opens the one address that you type. AutoSurvey sends that address and the text of the question. You then tick the names to use. This needs an active AutoSurvey subscription.
+
+AutoSurvey refuses an AI text that promises anonymous or confidential answers when the survey is not anonymous.
+
+Each AI request uses AI credits. For the providers and the data terms, see [AI features](/admin/security-and-privacy#ai-features).
+
+## Limits
+
+- **Refine** does not send the survey. You send it from the **Send** tab.
+- A survey with audiences or rounds: **Refine** cannot change its questions. It still offers its settings, the screens and the two pages. See [Audiences and Rounds](/concepts/matrix-programs).
+- A very large survey: **Refine** cannot change its questions. You can still change them in the question list.
+- After a release, the released questions keep their type and their choices in **Refine**.
+- An old step can be too old to undo. **Refine** then says so.
+- The AI can be wrong. Read each change, and try the survey before you release it.
+
+<a id="interview-depth"></a>
+
+## If your org uses the older editor
+
+An admin can turn off **New survey editor** in [Setup](/admin/setup#features). The interview then works in a different way:
+
+| Subject | In the older editor |
+| --- | --- |
+| **Start** | On the **Review** step of a new survey, click **Answer a few questions**. In the builder, use the panel **Refine this survey**. |
+| **Access** | You need **Change with AI**, its permission set, and an AI model that can run the interview. |
+| **Interview depth** | **Quick: only the facts the survey needs** or **Standard**. An admin sets the default in Setup. |
+| **When the survey changes** | At the end, when you click **Update the survey**. Each change has **Undo**. |
+| **Your own words** | Use the box **Overall instructions (optional)**. |
+| **Work that stays** | The list **Set up next** shows after you create the survey. See [Set up next](/set-up-next). |
+
+The topic pages below say what the older interview asks.
 
 ## Topic pages
 
-- [Rounds](/rounds)
-- [Audiences](/audiences)
-- [Lead capture](/lead-capture)
-- [Low-score alerts](/alerts/low-score)
-- [Bot check](/bot-check)
-- [Rewards](/rewards)
-- [Retakes](/retakes)
-- [Anonymous answers](/anonymous-surveys)
-- [Design, logo and colors](/design)
-- [Screen flow and auto-advance](/screen-flow)
-- [Thank-you page and redirect](/thank-you-page)
-- [Languages](/languages)
-- [Reminders](/reminders)
-- [Text messages](/text-messages)
-- [Close date](/close-date)
-- [Campaign link](/campaign-link)
-- [Time slots](/time-slots)
-- [Answers to records](/records)
-- [Document request](/document-request)
-- [Question bank](/question-bank)
-- [Show and hide questions](/show-hide-logic)
-- [Where answers are stored](/answer-storage)
-- [Fill in what you know](/prefill)
-- [Save and come back](/save-return)
-- [AI follow-up questions](/ai-follow-ups)
-- [Google Sheets: copy and update](/google-sheets-sync)
+- Who answers: [Anonymous answers](/anonymous-surveys), [Lead capture](/lead-capture), [Audiences](/audiences), [Rounds](/rounds), [Retakes](/retakes)
+- How people get it: [Reminders](/reminders), [Text messages](/text-messages), [Close date](/close-date), [Campaign link](/campaign-link), [Languages](/languages)
+- What people see: [Design, logo and colors](/design), [Screen flow](/screen-flow), [Thank-you page](/thank-you-page), [Show and hide questions](/show-hide-logic), [Save and come back](/save-return)
+- What happens after an answer: [Low-score alerts](/alerts/low-score), [Answers to records](/records), [Document request](/document-request), [Time slots](/time-slots), [Rewards](/rewards)
+- Quality and data: [Bot check](/bot-check), [Question bank](/question-bank), [Fill in what you know](/prefill), [AI follow-up questions](/ai-follow-ups), [Where answers are stored](/answer-storage), [Google Sheets](/google-sheets-sync)

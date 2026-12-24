@@ -1,51 +1,40 @@
 ---
 title: Close date
-description: The Close date topic of Interview Mode. What the choices do, and where you set the close date after Create.
+description: Stop a survey from taking answers after a date. The choices, where you set the close date, and what a late person sees.
 ---
 
-A close date stops the survey from taking answers after that day. If the survey is about one event, select Close on a date, then select a date a few days after the event, so that people who answer late can still answer. A survey that runs all the time needs no close date.
+A close date stops the survey from taking answers after that day. If the survey is about one event, choose a date a few days after the event, so that late people can still answer. A survey that runs all the time needs no close date.
 
 After the close date, the link shows **This survey is closed and is no longer accepting responses. Thank you for your interest.** A person who already started has 60 minutes to finish.
 
-<Note>
-You can set the close date with no interview. Click **Stop accepting responses…**, select **Schedule close** and enter **Close at**. **Stop accepting responses…** is in the release-state menu and the **⋯** menu. See [Release & Share](/workflows/deploy-and-verify).
-</Note>
+## Set the close date
 
-## When the interview asks
+**Refine** asks this in the step **Close date**: **When should the survey stop taking answers?** The same setting is on the **Send** tab, on the line **Close date**.
 
-The interview can ask this question when your brief names an event date or a deadline. It also asks when the brief suggests no settings beyond the design.
-
-**When should the survey stop taking answers?** If AutoSurvey can calculate a future close date from your brief, it selects that date. Otherwise, it selects **Do not close**. You can change the selection.
-
-## The choices
-
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Close on** followed by a date | AutoSurvey recommends 23:59 on the deadline or 23:59 seven days after the event. | AutoSurvey tries to set the recommended date when it creates the survey. |
-| **Close on another date** or, without a recommendation, **Close on a date** | Choose **Date** and **Time**. | AutoSurvey tries to set your date when it creates the survey. |
-| **Do not close** | The survey stays open until you close it. | Nothing. |
-
-You need the **Close Survey** permission to set a close date. If AutoSurvey cannot set the date, the **Set the close date** card shows what to do. You can change the date on the **Results** tab.
-
-## The Set up next card
-
-| Card part | Value |
+| Choice | When the survey closes |
 | --- | --- |
-| Text on the card | If AutoSurvey has a date to apply, the card shows it. It explains how to set the date on the **Results** tab after release. |
-| **Who** | You, or an admin |
-| **Link** | **Open the Results tab**. It opens the survey workspace with this survey. |
-| **Done** | When the survey has a close date. |
+| **In 7 days** or **In 21 days** | At the end of that day. |
+| **On another date** | At the end of the date that you choose. In **Send**, click **Choose a time** to set a time. |
+| **Keep it open** in **Refine**, **None** in **Send** | The survey stays open until you close it. |
 
-## Change it later
+- You can set the date before the release. On a released survey, a change works at once.
+- Check the time zone. **Send** shows it in **Time zone**.
+- If your description names a clear close date, AutoSurvey can set it for you. **Refine** shows it under **Set already**, with **Undo**.
+- If the survey opens at a set time, the close date must be later.
 
-Click **Stop accepting responses…**, select **Schedule close** and change **Close at**. **Remove scheduled close** removes the date. See [Release & Share](/workflows/deploy-and-verify).
+You need the permission **Close Survey**.
 
-## Limits
+## Close it now
 
-- When AutoSurvey cannot set the close date at Create, the survey stays open until you set the date or close the survey.
+Click the version chip in the survey header and select **Close the survey…**. See [Release & Share](/workflows/deploy-and-verify#stopping-collection).
+
+## In the older editor
+
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The choices are **Close on** a date and **Do not close**. To change the date, release the survey and click **Stop accepting responses…**. Then select **Schedule close** and enter **Close at**. **Remove scheduled close** removes the date.
 
 ## Related
 
 - [Set a response limit and an opening and close date](/features/response-limits) — how to close after a number of responses.
 - [Release & Share](/workflows/deploy-and-verify) — how to stop collection.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.

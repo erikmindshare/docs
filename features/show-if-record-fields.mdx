@@ -11,12 +11,12 @@ For the Show If rule in general, see [Conditional visibility](/concepts/conditio
 
 - There is no switch for this feature in **Setup**, **Features**.
 - You can open the survey **Settings** tab and edit the survey.
-- The survey is about a record. An invitation sends the record: the Flow action **Send AutoSurvey Invitation** has the field **Related Record Id**. See [Set up next](/set-up-next).
+- The survey is about a record. An invitation sends the record: the Flow action **Send AutoSurvey Invitation** has the field **Related Record Id**. See [Send when a case closes](/set-up-next#send-when-a-case-closes).
 - The survey is not Anonymous. An anonymous survey keeps no link to the record, so each record field reads blank.
 
 ## Choose the fields
 
-1. Open the survey **Settings** tab, section **Data**, and find **Record data in questions**.
+1. Open the survey **Settings** tab. Open the group **More settings**, and find **Salesforce data in a question**.
 2. In **This survey is about**, choose the object. The list has Case, Contact, Account, Opportunity, Lead and Asset.
 3. Tick the fields. To use a field that is not in the list, type its path in **Add a field by path**, for example `Contact.Account.Name`, and click **Check and add**.
 4. Click **Save record fields**.
@@ -24,10 +24,10 @@ For the Show If rule in general, see [Conditional visibility](/concepts/conditio
 
 ## Write the rule
 
-1. Open the **Questions** tab and open the question.
-2. In the **Logic** group, click **Add show-if condition**.
-3. In **When this question**, choose an entry that starts with **Record:**, for example **Record: Priority**.
-4. Choose the condition and the value. Click **Apply**.
+1. Open the **Questions** tab and select the question.
+2. In the settings of the question, open the list **When to show this** and choose **Only if…**. The window **When to show this** opens.
+3. In **Question**, choose the field under **From Salesforce**.
+4. Choose the **Test** and the **Value**. Click **Save**.
 
 You can also type the rule in the **Show If** cell of the sheet. A record field starts with `record.`:
 
@@ -58,7 +58,7 @@ AutoSurvey reads the record with system access. The respondent does not need acc
 
 ## What the checks say
 
-If a rule uses a field that is not in the list, the check of the sheet reports it, and the release stops. The text says that the Show If rule uses the field, "but that field is not in this survey's record merge fields, so it would be blank for every respondent". Add the field in **Record data in questions**, or remove it from the rule.
+If a rule uses a field that is not in the list, the check of the sheet reports it, and the release stops. The text says that the Show If rule uses the field, "but that field is not in this survey's record merge fields, so it would be blank for every respondent". Add the field in **Salesforce data in a question**, or remove it from the rule.
 
 ## Limits
 
@@ -69,7 +69,7 @@ If a rule uses a field that is not in the list, the check of the sheet reports i
 - **Test all paths** tries each value at the edge of the rule. See [See and test survey logic](/features/test-survey-logic).
 
 <Warning>
-The **Record data in questions** section warns: "Anyone with a survey link can read these fields for the record that link was sent about." That is about a field that a question shows with a tag such as `%%record.Account.Name%%`. Publish only what the person who answers may see.
+The setting **Salesforce data in a question** warns: "Anyone with a survey link can read these fields for the record that link was sent about." That is about a field that a question shows with a tag such as `%%record.Account.Name%%`. Publish only what the person who answers may see.
 </Warning>
 
 ## Related
@@ -77,4 +77,4 @@ The **Record data in questions** section warns: "Anyone with a survey link can r
 - [Conditional visibility](/concepts/conditional-visibility)
 - [See and test survey logic](/features/test-survey-logic)
 - [Piping](/concepts/piping) — show a record field in the question text.
-- [Survey settings](/admin/survey-settings) — the **Data** section.
+- [Survey settings](/admin/survey-settings) — the group **More settings**.

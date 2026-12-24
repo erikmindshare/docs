@@ -1,53 +1,54 @@
 ---
 title: Answers to records
-description: How to use Interview Mode to update a linked Salesforce record or create a record for each response.
+description: Use the answers of a survey to make a Lead or another Salesforce record, or to update a record that exists, for example a Case.
 ---
 
-A survey that is linked to a record can update that record, for example a Case. You map each answer to a field of that record after Create. A survey with no linked record, for example a public form, can make one new record for each response, for example a Lead or a Case. The topic "Make a new record from each response" asks about that.
+Answers that stay in the survey do not help the person who works in the Case. AutoSurvey can write the answers to Salesforce records. You have two ways:
 
-<Note>
-You can set up records with no interview. Open the survey **Settings** tab, card **Data**. **Create a record from each response** makes a new record, such as a Lead or a Case. It shows only while **Intake to Record** is on in **Features** on the **Setup** tab. **Answers written to records** writes answers to the record that the survey is about. It shows only while **Create a record from each response** is off. See [Survey settings](/admin/survey-settings).
-</Note>
+- **Make a record.** Each finished response makes one new record, for example a Lead or a Case. Use it for a public form.
+- **Update a record.** The answers go to fields of the record that the survey is about, for example the Case.
 
 ## Before you start
 
-The topic for linked records uses **Record writes**. The topic for creating records uses **Intake to Record**. Both features are on by default. An admin can turn either feature off in **Features** on the **Setup** tab. The interview then shows the topic as turned off. The **Set up next** card shows **Feature is off**.
+- To make records, the card **Intake to Record** is on in **Features** on the **Setup** tab.
+- To update records, the card **Record writes** is on there. The two cards are on in a new org.
+- The survey is **Named**. An anonymous survey cannot make or update a record.
 
-## When the interview asks
+## Make a new record
 
-The interview asks this question when your brief says to save the answers on a record, for example "update the case", or when the survey is an application or a request. A brief that asks for a new record, for example "create a case", gets the second topic below.
+1. Open the survey **Settings** tab. Type "record" in **Find a setting**, and open **Make a Lead or another record**.
+2. Turn on the switch and choose the **Object**.
+3. Choose who gets the record. For Leads, see [Lead capture](/lead-capture#set-it-up-in-settings).
+4. In **Answers written to the new record**, choose a field for each answer.
+5. In **Fixed values**, add a value for each field that no answer fills. AutoSurvey sets it on every record.
+6. Read **Readiness**, then click **Save**. Release the survey. The setting starts at the next release.
 
-The question is: **Write the answers to a Salesforce record?** The screen has no choice selected at the start. Click a choice.
+The record is made shortly after the person finishes. For a new Lead or Contact, AutoSurvey first looks for a person with the same email. If it finds one, it makes no second record.
 
-## The choices
+## Update a record that exists
 
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Yes, write to the linked record** (recommended) | After Create, a card opens the survey settings. There you select a field of the record for each answer. An AutoSurvey admin saves the list that tells which answer goes to which field. | No setting changes. After Create, the card **Map the answers to records** shows. |
-| **No** | Answers stay in AutoSurvey. | Nothing. |
+1. Open the survey **Settings** tab. Type "record" in **Find a setting**, and open **Update a linked Salesforce record**.
+2. Click **Add mapping**, and choose the answer and the field.
+3. Save in the form. Release the survey.
 
-A second topic has the question **Make a new Salesforce record from each response?** It is for a survey with no linked record, for example a public form. Its choices are **Yes, make a new record from each response** and **No**. After Create, open the survey **Settings** tab, card **Data**. There you select the object, for example Lead or Case, and map each answer to a field.
+The invitation says which record the survey is about.
 
-## The Set up next card
+## What Refine does
 
-| Card part | Value |
-| --- | --- |
-| Text on the card | You chose to save answers on Salesforce records. In the survey settings, map each answer to a field. |
-| **Who** | You, or an admin |
-| **Link** | **Open the survey settings**. It opens the survey workspace with this survey. |
-| **Done** | When the survey has an answer-to-field map. |
+**Refine** has the step **Leads**, which makes Leads and adds the contact questions. For other records, use **Settings** or **See all options**. If an admin set another record for each response, **Refine** does not replace it.
 
-## Change it later
+## In the older editor
 
-Open the survey **Settings** tab, section **Data**, then **Answers written to records**. See [Survey settings](/admin/survey-settings).
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The questions are **Write the answers to a Salesforce record?** and **Make a new Salesforce record from each response?** After you create the survey, open the **Settings** tab, card **Data**. There you find **Create a record from each response** and **Answers written to records**.
 
 ## Limits
 
-- The record write feature writes answers to fields of the record that the response is linked to. It does not make a new record, for example a new Case.
-- The interview does not make the field map. You map each answer on the Settings tab.
+- **Update a linked Salesforce record** changes only the record that the response is linked to. It makes no new record.
+- You choose the field for each answer yourself on the **Settings** tab.
 
 ## Related
 
-- [Survey settings](/admin/survey-settings) — the Data section.
+- [Survey settings](/admin/survey-settings) — where the settings are.
 - [Data and reporting](/concepts/data-and-reporting) — where the answers are stored.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.

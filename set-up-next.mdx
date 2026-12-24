@@ -1,108 +1,127 @@
 ---
 title: Set up next
-description: After the interview, the Set up next list shows the steps that you must do yourself. This page tells you how to do each step.
+description: Some survey choices need work in Salesforce, for example a Flow or a text message sender. Set up next cards name that work and give the steps.
 ---
 
-After **Create**, the **Set up next** list shows which interview choices need more work. Each card gives a step or a suggestion.
+Some choices need work that the survey cannot do itself. For example, an admin must turn on a Flow or set up a text message sender. A set-up card names the work, says who does it and gives the steps.
+
+## Where you find the cards
+
+| Place | Cards |
+| --- | --- |
+| **Refine**, under **More to set up** | [Ask happy people for a review](#ask-happy-people-for-a-review), [Send when a case closes](#send-when-a-case-closes) and [Share the results with care](#share-the-results-with-care). The part shows only when your description asks for work in Salesforce after an answer. |
+| **See all options**, under **More to set up** | The same cards. Open the list from the **⋯** menu of the survey. |
+| **Settings**, on the line of the setting | [Low-score alert](#low-score-alert), [Recovery case after a complaint](#follow-up-email-after-a-complaint), [Text message invitations](#text-message-invitations), [Ask for a document](#ask-for-a-document) and [Reward for answers](#reward-for-answers) |
+
+A card shows only when it fits your survey. If an admin turned off **New survey editor**, one list on the **Questions** tab has all the cards. See [The list in the older editor](#the-list-in-the-older-editor).
 
 ## How to read a card
 
 A card can show:
 
 - A state, a title, and what to do and why.
-- **Who does it** with the value **You, or an admin** or **An admin**. Some cards omit this line or name the person to ask.
-- Click **Steps** to see the numbered steps for that card.
+- **Who does it**, with the value **You, or an admin** or **An admin**. Some cards omit this line or name the person to ask.
+- **Steps**. Click it to see the numbered steps.
 - A button that opens the page where you do the step. Some pages open with the survey. Other pages tell you which survey to pick.
-- **How to do it**: a link to the help page of the topic.
-- **Dismiss** closes the card. **Don't suggest this again** also stops the suggestion in your next surveys and removes the topic from the interview. If the card has no interview topic or your list of muted topics is full, this applies only to this survey.
-- **Got it** replaces both buttons on a suggestion.
-- **Mark as done** appears on three cards. They are **Send when a case closes**, **Recovery case after a complaint** and **Choose the questions for each round**. To reopen a step you marked done, click **Mark as not done**.
+- **How to do it**: a link to the help page.
+- **Got it** on a suggestion. It closes the card.
+- **Mark as done** on **Send when a case closes** and **Recovery case after a complaint**. To open the step again, click **Mark as not done**.
+- **Dismiss** and **Don't suggest this again**. They do not show on a card in **Settings**.
 
 | State | What it means |
 | --- | --- |
 | **Needs you** | The step is not done. |
 | **Needs an admin** | Your part is done. An admin must do the last part. |
 | **Done** | AutoSurvey reads the setting of this survey, and the step is done. |
-| **Set up for you** | AutoSurvey did the step at **Create**, from your interview answers. The button is **Check it**. |
 | **Ready in the org** | The org setup that this survey uses is ready. |
 | **After release** | The step is done. It starts when you release the survey. |
 | **Marked done** | You clicked **Mark as done**. AutoSurvey cannot check this step. |
 | **Feature is off** | The step needs a feature that is turned off in your org. |
 | **Suggestion** | The card is advice. It asks for no step. **Got it** closes it. |
 
-The list shows **Needs you** and **Suggestion** first, then completed steps. **Needs an admin** and **Feature is off** come last.
+## Cards for a feature that is off
 
-## From the interview
-
-**Who:** You, or an admin
-
-**Why:** **From the interview** shows the status of your close date, finish page address, reminders and languages. The list omits separate cards for the steps in this group.
-
-**Steps:**
-
-1. Check the status of each choice.
-2. For **Needs you**, use the button or link for that choice. For example, **Add Spanish and translate** starts the translation.
-3. For **Needs an admin**, click **Copy the message** if it appears. Send the message to the admin.
-
-- If AutoSurvey saves a reminder schedule and leaves it off, click **Turn on** on the **Send** tab. An active schedule can show **Turn off the reminders**.
-- If **Multi-language surveys** is off, an admin can turn it on under **Features** in AutoSurvey Setup.
-
-**More:** [Close date](#set-the-close-date), [Finish page address](#type-the-finish-page-address), [Reminders](#set-the-reminders), [Languages](#add-the-languages)
-
-## Cards for a feature that was off
-
-**Who:** An admin turns on the feature for the whole org. You then apply the setting to your survey.
-
-**Why:** AutoSurvey keeps your choice when a feature is off. The card names the setting and shows **Feature is off**.
+**Who:** An admin turns on the feature for the whole org.
 
 **Steps:**
 
 1. If you cannot turn on the feature, ask an admin. You can use **Copy the message** or **Copy a message to your admin** when the card offers it.
-2. If you have access, use the button for the feature. For example, click **Turn on Fraud & Quality Shield…**. Check what changes. To confirm, click **Turn on for the org**.
+2. If you have access, use the button for the feature. Check what changes. To confirm, click **Turn on for the org**.
 3. To use Setup instead, click **Open it in Setup** or **Open AutoSurvey Setup**. Under **Features**, set the switch for that feature to **On**.
-4. Return to the survey. When the card shows **Needs you**, click the button for your setting. For example, **Set the bot check** applies your choice.
-
-- If you deferred the topic without a choice, the card can show **Suggestion**. Click **Got it** to close it.
+4. Return to the survey and do the step of the card.
 
 **More:** [AutoSurvey Setup](/admin/setup)
 
 ## Low-score alert
 
-**Who:** An admin
+**Who:** You choose who gets a Task. For a survey about a Case, an admin can turn on a Flow.
 
-**Why:** A low score makes a follow-up task for a person, so nobody misses an unhappy answer. AutoSurvey marks the response. A Flow makes the task.
+**Where:** In **Settings**, on the line **Low-score alert**. **Refine** asks the same in the step **Low scores**.
+
+**Why:** A low score makes a follow-up Task for a person, so nobody misses an unhappy answer.
 
 **Steps:**
 
-1. Click Open the survey settings.
-2. Click the Scoring & alerts card.
-3. Under Negative responses, click Mark negative responses.
-4. Tick The main score is in its lowest band, then click Save.
-5. Under Templates you can start from, click Set up next to the Negative Case Feedback Follow-Up template.
-6. In Flow Builder, click the arrow next to Save As New Version, then click Save As New Flow. Then click Activate on the copy.
+1. Open the **Settings** tab and find **Low-score alert**.
+2. Choose which answers mark a response as negative.
+3. At **Make a Task when someone gives a low score?**, select **Yes, for a person or a queue**. Then choose who gets the Task.
+4. Release the survey. The change starts at the next release.
 
-- The card shows **Done** when **Mark negative responses** is on.
-- The Flow makes a Task only for a response about a Case. For a response with no Case, use the recovery Flow in [Recovery case after a complaint](#follow-up-email-after-a-complaint).
-- The Task goes to the owner of the Case. If a queue owns the Case, the Task goes to the person who made the Case.
+For a survey about a Case, a Flow can make the Task on the Case:
+
+1. On the same line, click **All alert settings**.
+2. Under **Templates you can start from**, click **Make a copy for this survey** next to the Negative Case Feedback Follow-Up template.
+3. Click **Open in Flow Builder**. Check who gets its email and its email text, then click **Activate**.
+
+- The Task of the Flow goes to the owner of the Case. If a queue owns the Case, the Task goes to the person who made the Case.
+- While the Flow of this survey is active, it makes the Task for a response about a Case.
 
 <Frame><img src="/images/set-up-next/low-score-alert.png" alt="The survey Settings tab, Scoring & alerts. Mark negative responses is selected, and The main score is in its lowest band is ticked. Templates you can start from lists two templates." /></Frame>
 
 **More:** [Low-score alerts](/alerts/low-score)
 
+<a id="follow-up-email-after-a-complaint"></a>
+
+## Recovery case after a complaint
+
+**Who:** An admin
+
+**Where:** In **Settings**, on the line **Low-score alert**.
+
+**Why:** A low score or a complaint can open a recovery case for the person who answered. The owner of the contact gets a notification in Salesforce. The Flow sends no email.
+
+**Steps:**
+
+1. In **Settings**, on the line **Low-score alert**, choose which answers mark a response as negative.
+2. Click **All alert settings**.
+3. Under **Templates you can start from**, click **Make a copy for this survey** next to the Negative Feedback Recovery Case template.
+4. Click **Open in Flow Builder**. To also email the person, add a **Send Email** action after **Create Recovery Case**.
+5. Click **Save**, then click **Activate**.
+6. Click **Mark as done** on the card.
+
+- The template is **AutoSurvey: Negative Feedback Recovery Case (Template)**. It is not active. It starts on a survey response (Survey Submission) that has the negative mark, has a Contact and is not about a Case.
+- The template opens one Case for the Contact and sends the Contact owner an in-app notification.
+- If you have the access to make a Flow, the card can make the Flow for you. It shows **Yes, make this flow** in place of the steps. Click **Choose when** or **Change the rule** to set when AutoSurvey follows up. AutoSurvey makes a Flow for this survey that is not active. Check the Flow, then click **Activate**. The card shows **Done** when the Flow is active.
+
+<Frame><img src="/images/set-up-next/follow-up-email-after-a-complaint.png" alt="Flow Builder with AutoSurvey: Negative Feedback Recovery Case (Template) open. The Save As New Version menu is open and shows Save As New Flow." /></Frame>
+
+**More:** [Scoring and Alerts](/admin/scoring-and-alerts)
+
 ## Ask happy people for a review
 
 **Who:** An admin
+
+**Where:** Under **More to set up**.
 
 **Why:** A high score can start a review request. Then your best answers become public reviews.
 
 **Steps:**
 
-1. Click Open the survey settings.
-2. Click the Scoring & alerts card.
-3. Under Positive responses, click Mark positive responses, tick The main score is in its top band, then click Save.
-4. Under Templates you can start from, click Set up next to the Promoter Review Request template.
-5. In Flow Builder, click the arrow next to Save As New Version, then click Save As New Flow.
-6. In the text template ttEmailBody, replace the placeholder link with your review page, then click Save and Activate.
+1. Open the **Settings** tab, find **Low-score alert** and click **All alert settings**.
+2. Under **Positive responses**, click **Mark positive responses**, tick **The main score is in its top band**, then click **Save**.
+3. Under **Templates you can start from**, click **Set up** next to the Promoter Review Request template.
+4. In Flow Builder, click the arrow next to **Save As New Version**, then click **Save As New Flow**.
+5. In the text template ttEmailBody, replace the placeholder link with your review page, then click **Save** and **Activate**.
 
 - The card shows **Done** when **Mark positive responses** is on.
 - The template is **AutoSurvey: Promoter Review Request (Template)**. It starts on a survey response (Survey Submission) that has the positive mark and a Contact. It sends one email, logs a Task on the Contact and notifies the Contact owner.
@@ -116,6 +135,8 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 
 **Who:** An admin
 
+**Where:** Under **More to set up**.
+
 **Why:** A Flow can send this survey when a case, a ticket or an order closes. Then each customer gets it at the right time.
 
 **Steps:**
@@ -124,7 +145,7 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 2. Set Object to Case, trigger A record is updated, condition Status Equals Closed.
 3. Choose Only when a record is updated to meet the condition requirements, and Actions and Related Records.
 4. Add an Action element and select Send AutoSurvey Invitation.
-5. Set Form Code, Respondent Type Contact, Respondent Record Id {!$Record.ContactId}, Related Record Id {!$Record.Id}.
+5. Set **Form Code**. Set **Respondent Type** to `Contact`, **Respondent Record Id** to `{!$Record.ContactId}` and **Related Record Id** to `{!$Record.Id}`.
 6. Set Related Object API Name Case and Send Channel Email, then click Save and Activate.
 
 - AutoSurvey has no ready Flow for this. You make a new record-triggered Flow. The Flow calls the AutoSurvey action **Send AutoSurvey Invitation** (category **AutoSurvey**).
@@ -137,37 +158,33 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 
 **More:** [Scoring and Alerts](/admin/scoring-and-alerts)
 
-<a id="follow-up-email-after-a-complaint"></a>
+## Share the results with care
 
-## Recovery case after a complaint
+**Who:** You, or an admin
 
-**Who:** An admin
+**Where:** Under **More to set up**. The card shows for a survey about staff that asks for anonymous answers.
 
-**Why:** A low score or a complaint can open a recovery case for the person who answered. The owner of the contact gets a notification in Salesforce. The flow sends no email.
+**Why:** Until **Named or anonymous** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. Share only summary results. This makes it harder to find who gave an answer.
 
 **Steps:**
 
-1. Click Open the example flow. If the card shows Open Flows, open AutoSurvey: Negative Feedback Recovery Case (Template).
-2. In Flow Builder, click the arrow next to Save As New Version, then click Save As New Flow.
-3. To also email the person, add a Send Email action after Create Recovery Case.
-4. Click Save, then click Activate on the copy.
-5. On the survey Settings tab, open Scoring & alerts and turn on Mark negative responses.
-6. Click Mark as done on the card.
+1. Click **Open the results**.
+2. Share totals and charts only. Do not share single answers or the response list.
+3. In AutoSurvey Setup, on **Recommended Checks**, find **Share the Survey Reports folder** and click **Share with all internal users**.
+4. Assign the **AutoSurvey Raw Response Access** permission set only to people who may see single answers.
+5. Click **Got it** on the card.
 
-- The template is **AutoSurvey: Negative Feedback Recovery Case (Template)**. It is not active. It starts on a survey response (Survey Submission) that has the negative mark, has a Contact and is not about a Case.
-- The template opens one Case for the Contact and sends the Contact owner an in-app notification. It does **not** send an email. Add a Send Email action to your copy if you want one.
-- The card shows **Open Flows** in place of **Open the example flow** when you cannot read the list of Flows.
-- If you have the access to make a Flow, the card can make the Flow for you. It shows **Yes, make this flow** in place of the steps. Click **Choose when** or **Change the rule** to set when AutoSurvey follows up. AutoSurvey makes a Flow for this survey that is not active. Check the Flow, then click **Activate**. The card shows **Done** when the Flow is active.
+- This card is advice. It has no setting to check. **Got it** closes it.
 
-<Frame><img src="/images/set-up-next/follow-up-email-after-a-complaint.png" alt="Flow Builder with AutoSurvey: Negative Feedback Recovery Case (Template) open. The Save As New Version menu is open and shows Save As New Flow." /></Frame>
-
-**More:** [Scoring and Alerts](/admin/scoring-and-alerts)
+**More:** [Anonymous answers](/anonymous-surveys), [Objects, permissions and layouts](/admin/objects-permissions-layouts)
 
 ## Text message invitations
 
 **Who:** An admin
 
-**Why:** You chose to send invitations by text message. An admin must set up text messaging first.
+**Where:** In **Settings**, on the line **Text message invitations**.
+
+**Why:** An admin must set up text messaging before you can send invitations by text message.
 
 **Steps:**
 
@@ -189,7 +206,9 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 
 **Who:** An admin
 
-**Why:** A document request is a checklist of files and forms. It is separate from the survey. Staff send it from a Contact, Lead or Case record with Create request. For one file only, add a File Upload question in Design.
+**Where:** In **Settings**, on the line **Ask for a file**.
+
+**Why:** A document request is a checklist of files and forms. It is separate from the survey. Staff send it from a Contact, Lead or Case record with Create request. For one file only, add a **File upload** question in the editor.
 
 **Steps:**
 
@@ -209,52 +228,13 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 
 **More:** [Document Request Admin Setup](/document-request/admin-setup)
 
-## Leads from answers
-
-**Who:** You, or an admin
-
-**Why:** You chose to make a lead from each answer. Choose who gets the leads.
-
-**Steps:**
-
-1. Click Open the survey settings.
-2. Click the Data card and turn on Create a record from each response.
-3. Set Object to Lead, then use Add fixed value for fields that every Lead needs, for example Company.
-4. Choose the Owner of created records.
-5. Tick Use the org's assignment rules if your org has an active Lead rule, then click Save.
-6. Or keep the owner on the card. If you are the owner, click **Keep: leads go to me**. For another owner, the button names that person, for example **Keep: leads go to Jordan Rivera**.
-
-- The card lists the answers that go to Lead fields, the Company and the lead owner.
-- The card shows **Done** when you keep the owner or the survey uses the org's assignment rules.
-- The card button **Use the org's assignment rules** shows only when the org has an active Lead assignment rule. AutoSurvey does not make the Lead assignment rules. Salesforce does.
-- The **Create a record from each response** section shows only when the **Intake to Record** switch is on in AutoSurvey Setup.
-- On a released survey, a change applies at the next release.
-
-**More:** [Lead capture](/lead-capture)
-
-## Share the results with care
-
-**Who:** You, or an admin
-
-**Why:** The survey does not ask for a name or email. Until **Answers** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. Share only summary results. This makes it harder to find who gave an answer.
-
-**Steps:**
-
-1. Click Open the results.
-2. Share totals and charts only. Do not share single answers or the response list.
-3. In AutoSurvey Setup, on Recommended Checks, find Share the Survey Reports folder and click Share with all internal users.
-4. Assign the AutoSurvey Raw Response Access permission set only to people who may see single answers.
-5. Click Got it on the card.
-
-- This card is advice. It has no setting to check. **Got it** closes it.
-
-**More:** [Objects, permissions and layouts](/admin/objects-permissions-layouts)
-
 ## Reward for answers
 
 **Who:** An admin
 
-**Why:** You chose to offer a reward. Shield Rewards pays people for a complete answer after an approval.
+**Where:** In **Settings**, on the line **Rewards**.
+
+**Why:** You set a reward in Shield, not in the survey. After you approve a reward, you download a payment file and pay it in your own tool.
 
 **Steps:**
 
@@ -270,213 +250,29 @@ The list shows **Needs you** and **Suggestion** first, then completed steps. **N
 
 **More:** [Rewards](/rewards)
 
-## Add the languages
-
-**Who:** You, or an admin
-
-**Why:** You chose more languages. On the Settings tab, Languages, add each language to this survey, then check the translations.
-
-**Steps:**
-
-1. Click Open the survey settings.
-2. Find the Languages card.
-3. In Select a language…, pick a language, then click Add language.
-4. Wait while AutoSurvey translates the survey with AI.
-5. Review each translation in the survey preview before you rely on it.
-6. Repeat for each language that you need.
-
-- When you named the languages in the interview, **Create** adds them to this survey and starts the translation. Then check each translation on the **Settings** tab, **Languages**.
-- The card shows **Done** when the survey has a language.
-- The **Languages** card shows only when the **Multi-language surveys** switch is on in AutoSurvey Setup. While the switch is off, the card shows **Feature is off**.
-
-**More:** [Languages](/languages)
-
-## Set the reminders
-
-**Who:** You, or an admin
-
-**Why:** You chose reminders. Set the reminder schedule, so people who did not answer get a reminder.
-
-**Steps:**
-
-1. Click Open the Send tab.
-2. Find Follow-up reminders. If there is no saved schedule, release the survey and send a personal invitation first.
-3. To change a saved schedule, click Edit schedule… to open Reminder settings.
-4. Set First reminder after (days), Repeat every (days) and Max reminders per person, and tick Email.
-5. Click Save after you change the schedule.
-6. When you are ready, click Turn on.
-
-- When you chose one or two reminders, **Create** saves the reminder schedule. It does not turn the schedule on. To send the reminders, turn it on in the **Send** tab.
-- The card shows **Done** when the reminder schedule of the survey is on.
-- The **Follow-up reminders** line is at the bottom of the **Send** tab. It shows only after the survey has a send, or when reminders are on.
-- While **Dry-run mode** shows, AutoSurvey sends no reminder email. An admin turns on **Send reminder email for real** in the AutoSurvey settings.
-
-**More:** [Reminders](/reminders)
-
-## Set the close date
-
-**Who:** You, or an admin
-
-**Why:** You chose to close the survey after the event. Set the close date, so late answers stop.
-
-**Steps:**
-
-1. Release the survey first. A draft has no close date.
-2. Click Open the Results tab.
-3. Click Stop accepting responses….
-4. Choose Schedule close.
-5. Set the date and time in Close at.
-6. Click Schedule close.
-
-- When the interview has the date, **Create** sets the close date. If AutoSurvey cannot set it, do the steps above after you release the survey.
-- The card shows **Done** when the survey has a close date.
-- **Stop accepting responses…** shows only on a released survey that accepts responses. It is also in the ⋯ menu of the survey.
-
-**More:** [Close date](/close-date)
-
-## Connect a Google Sheet
-
-**Who:** You, or an admin
-
-**Why:** If your survey has this card, you can connect a sheet for the survey questions. AutoSurvey does not copy answers to the sheet.
-
-<Warning>
-Before you replace a sheet, click **Update from sheet…**. Apply the edits you want to keep. If no other survey uses the old sheet, you cannot reconnect it.
-</Warning>
-
-**Steps:**
-
-1. Click **Open the survey settings**.
-2. Open **The questions sheet**.
-3. Click **Connect a sheet…**. If the survey already has a sheet, click **Change sheet…**.
-4. In **Google Sheet URL or ID**, paste the address or ID of a sheet AutoSurvey made for this org.
-5. Click **Connect Sheet**. If AutoSurvey asks you to replace the sheet, confirm the change.
-
-- The card shows **Done** when you connect the sheet.
-
-**More:** [Google Sheets: copy and update](/google-sheets-sync)
-
-## Choose the questions for each round
-
-**Who:** You, or an admin
-
-**Why:** You chose rounds with different questions. Choose the questions for each round.
-
-**Steps:**
-
-1. Click Open the questions.
-2. Click the ⋯ (More) menu at the top of the survey.
-3. Click Manage audiences and rounds….
-4. Under View, click Questions & forms.
-5. Tick the questions for each round, then click Apply changes.
-6. Click Mark as done on the card.
-
-- The Apply button names the number of changes, for example **Apply 3 changes**. Nothing is saved until you click it.
-- The survey does not need a Google Sheet for this. The menu item shows when the feature **Audiences and rounds** is on in AutoSurvey Setup, or when the survey already has more than one form.
-- Click **Mark as done** on the card when you finish. AutoSurvey cannot check this step.
-
-**More:** [Rounds](/rounds)
-
-## Name the rounds
-
-**Who:** You, or an admin
-
-**Why:** You selected rounds, but no round has a name, so the survey has no rounds yet. To add them, open the ⋯ menu on the Questions tab and click Manage audiences and rounds. The survey does not need a Google Sheet for this.
-
-**Steps:**
-
-1. Click Open the questions.
-2. Click the ⋯ (More) menu at the top of the survey.
-3. Click Manage audiences and rounds….
-4. Under Rounds, type a name and click Add. Do this for each round.
-
-- The card shows **Done** when the survey has a round with a name. **Default** does not count.
-
-**More:** [Rounds](/rounds)
-
-## Add the logo
-
-**Who:** You, or an admin
-
-**Why:** You chose to add a logo later. Add it on the Design page, so people see your brand.
-
-**Steps:**
-
-1. Click Open Design.
-2. Open the Header & text section.
-3. At Logo, click Choose a file and pick your logo, or type its web address.
-4. Check the logo in the preview.
-5. Click Save draft, then release the survey to make the logo live.
-
-- The card shows **Done** when the survey has a logo.
-
-<Frame><img src="/images/set-up-next/add-the-logo.png" alt="The Design tab of a survey. The Logo box has a Choose a file button and a web address box. The Save draft button is at the top right." /></Frame>
-
-**More:** [Design, logo and colors](/design)
-
-## Type the finish page address
-
-**Who:** You, or an admin
-
-**Why:** You chose to send people to a page when they finish. On the Design page, open the ending and type the address.
-
-**Steps:**
-
-1. Click Open Design.
-2. Above the preview, click the screen with the flag ⚑. This is the ending.
-3. In Ending content, type the Redirect URL. It starts with https://.
-4. Optional: type the Redirect link label.
-5. Click Save ending.
-6. Release the survey to make the change live.
-
-- The address has 255 characters at most.
-- The card shows **Done** when the survey has a redirect address.
-
-**More:** [Thank-you page and redirect](/thank-you-page)
-
-## Add the survey to a campaign
-
-**Who:** You, or an admin
-
-**Why:** You chose to link this survey to a campaign. Pick a campaign, or make a new one. AutoSurvey adds the survey under Campaign Surveys at once, also before you release.
-
-**Steps:**
-
-1. Find the Campaign box on the card. If no campaign is free to link, the card shows only New campaign.
-2. Pick a campaign, then click Link.
-3. Or type a name in New campaign, then click New campaign.
-4. Release the survey. Sends to the campaign start after you release.
-
-- You do this step on the card itself. The card has no button that opens another page.
-- After the link, the card names each campaign. On a draft it shows **After release**. On a released survey it shows **Done**.
-- When a campaign member answers, AutoSurvey sets the member status to **Responded**.
-
-**More:** [Campaign link](/campaign-link)
-
-## Map the answers to records
-
-**Who:** You, or an admin
-
-**Why:** You chose to save answers on Salesforce records. In the survey settings, map each answer to a field.
-
-**Steps:**
-
-1. Click Open the survey settings.
-2. Click the Data card.
-3. Under Answers written to records, click Add mapping.
-4. Choose the Source, the Question, Written to and the Field.
-5. Click Save. The map applies at the next release.
-
-- The **Answers written to records** editor hides while **Create a record from each response** is on with an object. Then you map the answers in that section.
-- The card shows **Done** when the survey has a map. The card then names each mapped field.
-- The card needs the **Record writes** feature. While it is off, the card shows **Feature is off**.
-
-<Frame><img src="/images/set-up-next/map-the-answers-to-records.png" alt="The survey Settings tab, Answers written to records. Three rows map the answers First name, Last name and Email address to Lead fields. Add mapping and Save are below the rows." /></Frame>
-
-**More:** [Answers to records](/records)
+<a id="leads-from-answers"></a>
+
+## The list in the older editor
+
+If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the list **Set up next** shows on the **Questions** tab after you create the survey. It has the cards above and the cards below. Each card has its own steps.
+
+In the new survey editor you set these things in other places:
+
+| Card in the older editor | In the new survey editor |
+| --- | --- |
+| **Leads from answers** | **Settings**, **Make a Lead or another record**. See [Lead capture](/lead-capture). |
+| **Map the answers to records** | **Settings**, **Update a linked Salesforce record**. See [Answers to records](/records). |
+| **Add the languages** | **Settings**, **Languages**. See [Languages](/languages). |
+| **Set the reminders** | The **Send** tab, **Reminders**. See [Reminders](/reminders). |
+| **Set the close date** | The **Send** tab, **Close date**. See [Close date](/close-date). |
+| **Add the survey to a campaign** | The **Send** tab, **Campaign**. See [Campaign link](/campaign-link). |
+| **Add the logo** | The **Design** tab, group **Brand**. See [Themes and Design](/concepts/themes-and-design). |
+| **Type the finish page address** | The **Design** tab, group **Thank-you page**. See [Thank-you page](/thank-you-page). |
+| **Connect a Google Sheet** | **Settings**, **Questions sheet**. See [Google Sheets](/google-sheets-sync). |
+| **Name the rounds** and **Choose the questions for each round** | The **⋯** menu, **Manage audiences and rounds…**. See [Audiences and Rounds](/concepts/matrix-programs). |
 
 ## Related
 
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.
 - [Scoring and Alerts](/admin/scoring-and-alerts) — the marks and the follow-up Flows.
 - [AutoSurvey Setup](/admin/setup) — the feature switches.

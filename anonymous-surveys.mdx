@@ -1,54 +1,46 @@
 ---
 title: Anonymous answers
-description: The Anonymous answers topic of Interview Mode. What the two choices change, and what an anonymous survey does not do.
+description: Choose if you need to know who gave each answer. What the two choices change, and what an anonymous survey does not do.
 ---
 
-AutoSurvey can run an anonymous survey. An admin turns on "Anonymous surveys" in AutoSurvey Setup. Then set Answers to Anonymous in the Settings tab of the survey. A finished anonymous response loses its link to the person after a background job runs. A Named survey that you send by personal invitations links each answer to the person, and you can see who answered.
+AutoSurvey can run an anonymous survey. An admin turns on **Anonymous surveys** in AutoSurvey Setup. Then set **Named or anonymous** to **Anonymous** on the **Settings** tab of the survey. A finished anonymous response loses its link to the person after a background job runs. A Named survey that you send by personal invitations links each answer to the person, and you can see who answered.
 
 An anonymous answer has no name and no email. The survey does not ask for them, and the answer has no link to a record. A linked answer shows who answered, so you can follow up.
 
-<Note>
-The choice **Do not ask for a name or email** does not set **Answers** to **Anonymous**. AutoSurvey can still link a response to a person, for example a response from an invitation. After Create, set **Answers** to **Anonymous** on the **Settings** tab.
-</Note>
-
 ## Before you start
 
-This topic belongs to the feature **Anonymous surveys**. An admin turns it on in AutoSurvey Setup. When the feature is off, the interview shows the topic as turned off. A choice for an anonymous survey then goes to the **Set up next** list as a feature card. The card says that the feature is turned off in this org, and its link is **Open AutoSurvey Setup**.
+- An admin turns on the feature **Anonymous surveys** in **AutoSurvey Setup**, **Features**.
+- Choose before the first release. After it, you cannot change **Named or anonymous**.
 
-## When the interview asks
+## Choose it in the editor
 
-The interview can ask this question about staff, health or confidential topics, or when you know the people who answer. With **Anonymous surveys** on, it can also ask when the brief suggests no settings beyond the design.
-
-The question is: **Ask for a name or email, and link the answers to the person?** The screen has no choice selected at the start. Click a choice.
-
-## The choices
+**Refine** asks this question in the step **Named or anonymous**: **Do you need to know who gave each answer?** When both choices are possible, the survey cannot be released before you answer.
 
 | Choice | What it does |
 | --- | --- |
-| **Do not ask for a name or email** (recommended) | This is the choice for an anonymous survey. The survey does not ask for a name or an email. After Create, set **Answers** to **Anonymous** on the **Settings** tab. An admin turns on **Anonymous surveys** first. Until then, a personal invitation links each answer to the person. |
-| **Linked to the person** | Keep **Answers** set to **Named** and send personal invitations. Each response links to the person who received the invitation. |
+| **Yes, link each answer to the person** | The survey is **Named**. Each answer can link to the person, for example a person you send it to by email. |
+| **No, keep the answers anonymous** | The step opens the setting, and you save **Anonymous** there. The survey cannot ask for a name, an email, a phone number, a signature or a file. **Refine** names the questions to remove first. |
 
-## The Set up next card
+- If your description clearly asks for an anonymous survey, AutoSurvey can save **Anonymous** for you. **Refine** shows it under **Set already**, with **Undo**.
+- If your description says only "confidential", AutoSurvey does not make the survey anonymous. The step stays open.
+- If **Anonymous surveys** is off, the step says "This survey cannot be anonymous now." Click **Keep it Named**, or ask an admin to turn on the feature.
 
-The **Share the results with care** card has two conditions.
+You can also open the **Settings** tab. In the group **Answers and people**, set **Named or anonymous**.
 
-- Your brief or interview settings request anonymous answers. For example, you choose **Do not ask for a name or email**.
-- Your brief, survey title or interview answers mention staff, employees, team members, colleagues, workforce, workers or personnel.
+<Warning>
+A survey that asks for no name and no email is not anonymous. While it is **Named**, a personal invitation links each answer to the person.
+</Warning>
 
-| Card part | Value |
-| --- | --- |
-| Text on the card | The survey does not ask for a name or email. Until **Answers** is set to **Anonymous** on the **Settings** tab, a personal invitation links each answer to the person. The card also tells you to share only summary results. This makes it harder to find who gave an answer. |
-| **Who** | You, or an admin |
-| **Link** | **Open the results**. It opens the survey workspace with this survey. |
+Check the questions yourself before you send the survey. A person can write a name in a text answer.
 
-## Limits
+## In the older editor
 
-- The choice **Do not ask for a name or email** does not set **Answers** to **Anonymous**. AutoSurvey can still link a response to a person, for example a response from an invitation.
-- Check the questions yourself before you send the survey.
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Ask for a name or email, and link the answers to the person?** The choice **Do not ask for a name or email** does not make the survey anonymous. After you create the survey, open the card **Answers** on the **Settings** tab and set **Answers** to **Anonymous**.
 
 ## Limits of anonymous mode
 
-A survey can keep its answers anonymous. In the **Settings** tab, open the **Answers** card and set **Answers** to **Anonymous**. Anonymous mode removes the link from a finished response to its person. It does not hide everything. These are its limits:
+A survey can keep its answers anonymous. Anonymous mode removes the link from a finished response to its person. It does not hide everything. These are its limits:
 
 - After a signed-in person finishes a response, the response keeps that user until a background job removes the link.
 - For 72 hours after a signed-in person finishes a response, a person who can subscribe to Salesforce events and has the AutoSurvey admin, super user, runtime or guest access can see who sent it and when, but not the answers.
@@ -58,13 +50,13 @@ A survey can keep its answers anonymous. In the **Settings** tab, open the **Ans
 - The invitation shows who finished. AutoSurvey clears the completion status after 90 days. It counts from the expiry date or, if there is none, from the creation date. AutoSurvey releases results in nightly batches, so a group can include only people who finished on the same day.
 
 - An unfinished response stays linked to its person, with its answers, until the person finishes it or AutoSurvey deletes it. AutoSurvey deletes it 30 days after its last change if the person was signed in, and 90 days after its last change for all others.
-- Salesforce administrators and people with access to raw answers can read them even in anonymous mode. On the **Answers** card, click **Who can read raw answers** to see which profiles and permission sets grant access.
+- Salesforce administrators and people with access to raw answers can read them even in anonymous mode. In the setting **Named or anonymous**, click **Who can read raw answers** to see which profiles and permission sets grant access.
 
 Tell the people who answer about these limits when they matter for your survey.
 
 ## When you can see the results
 
-The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Minimum group size** of responses is released. Results show no group with fewer answers than this size. This makes it harder to find who answered, but it does not make it impossible. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it on the **Answers** card, up to the maximum that the card shows.
+The results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Smallest group that shows results (optional)** of responses is released. Results show no group with fewer answers than this size. This makes it harder to find who answered, but it does not make it impossible. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it in the setting **Named or anonymous**, up to the maximum that the setting shows.
 
 AI does not read the answers of an anonymous survey for themes, translations, follow-up questions or the Shield review.
 
@@ -72,12 +64,12 @@ AI does not read the answers of an anonymous survey for themes, translations, fo
 
 AutoSurvey refuses to release an anonymous survey that has one of these:
 
-- **Identify the respondent** set to a value other than **Off**.
-- A **Minimum group size** above the maximum that the **Answers** card shows. The nightly release cannot release a larger group in one step.
+- **Identify the person who answers** set to a value other than **Off**.
+- A **Smallest group that shows results (optional)** above the maximum that the setting shows. The nightly release cannot release a larger group in one step.
 - A question that asks for an email, a phone number, a name or a signature.
 - A file question or a Documents step.
 - Answers that are written to records, or record data in questions.
-- **One response per**, retakes or option limits.
+- **One answer per person**, **Answer more than once** or option limits.
 - A Shield reward.
 - A form that is the intake form of a Slot Booking program.
 - A survey or a form that is protected.

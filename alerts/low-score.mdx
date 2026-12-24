@@ -1,36 +1,33 @@
 ---
 title: Low-score alerts
-description: The Low-score alert topic of Interview Mode. When a response counts as low, who gets the follow-up Task, and what an admin must turn on first.
+description: Make a Task for a person or a queue when someone gives a low score. Which answers count as low, who gets the Task, and when AutoSurvey makes none.
 ---
 
-A low-score alert makes a to-do item in Salesforce (a Task) for a person in your team when someone gives a low score. That person can then contact the person who answered. An automation (Flow) makes the to-do item. The automation also sets who gets it. You turn the automation on in the Settings tab. Until the automation is on, nothing happens. After Create, a card on the Questions tab shows this step. Select if you want the alert.
+A customer gives a low score on Friday. Without an alert, nobody sees it until someone opens the results. A low-score alert makes a to-do item in Salesforce (a Task) for a person or a queue. That person can then contact the customer.
 
-When a response is marked negative, the Flow makes a Task on the Case and notifies the Case owner. The Task names the answer to the main score question, so the person can call back. AutoSurvey does not send the customer a message. A Flow can do that.
+AutoSurvey sends no message to the person who answered.
 
-<Note>
-You can set the rules with no interview. Open the survey **Settings** tab, card **Scoring & alerts**. See [Scoring and Alerts](/admin/scoring-and-alerts).
-</Note>
+## Before you start
 
-<Warning>
-The follow-up Task comes from the Flow **AutoSurvey: Negative Case Feedback Follow-Up (Template)**. It ships inactive. An admin must make a copy with **Make a copy for this survey** on the **Scoring & alerts** card, or with **Save As** in Flow Builder, and activate the copy. The Flow makes a Task only for a response that is linked to a Case. See [Scoring and Alerts](/admin/scoring-and-alerts).
-</Warning>
+- The survey needs a score: an NPS, satisfaction (CSAT) or ease (CES) question that is the main score.
+- The survey is **Named**. AutoSurvey makes no Task for a survey with anonymous answers.
 
-## When the interview asks
+## Set it up in Refine
 
-The interview asks this question for a survey with a score, for example CSAT, NPS or a complaint survey. The question is: **Alert someone when a person gives a low score?** The topic has no pre-selection. You must click a choice.
-
-## The choices
+1. If the survey has a rating but no main score, answer **Which question is the score?**
+2. In the step **Low scores**, answer **Make a Task when someone gives a low score?**
 
 | Choice | What it does |
 | --- | --- |
-| **Yes, alert a person** (recommended) | After an admin turns on a copy of the automation, it makes a to-do item for a person in your team. |
-| **No alert** | AutoSurvey only marks the response as negative. |
+| **Yes, for me** | The Task goes to you by name, also if someone else owns the survey later. |
+| **Yes, for a person or a queue** | You choose who gets the Task. |
+| **No, only show low scores in Results** | AutoSurvey only marks the response as negative. |
 
-The recommended rule for NPS is a score of 6 or lower.
+3. Release the survey. A change starts at the next release.
+
+You can also open the **Settings** tab, find **Low-score alert**, and choose **Who gets the Task?** there.
 
 ## What counts as a low score
-
-The setting **The main score is in its lowest band** means that the response is negative when its main score question lands in its lowest band:
 
 | Type | Lowest band |
 | --- | --- |
@@ -38,26 +35,32 @@ The setting **The main score is in its lowest band** means that the response is 
 | **CSAT** (1 to 5) | Dissatisfied, 1 to 2 |
 | **CES** (1 to 7) | High effort, 1 to 3 |
 
-The interview does not change the bands. To use an average threshold, change the **Scoring & alerts** card on the survey **Settings** tab. See [Scoring and Alerts](/admin/scoring-and-alerts).
+A plain rating that is not a score gives no mark. To use an average, choose **A low average score** on the line **Low-score alert** in **Settings**. See [Scoring and Alerts](/admin/scoring-and-alerts#set-the-low-score-alert).
 
 ## Who gets the Task
 
-The Flow makes one Task on the Case that the response is about. The Task goes to the owner of the Case. If a queue owns the Case, the Task goes to the person who made the Case. A response with no Case gets no Task from this Flow. For a response with no Case, use the recovery Flow in [Set up next](/set-up-next#follow-up-email-after-a-complaint).
+- AutoSurvey makes one Task for a low score. It goes to the person or the queue that you chose, and it is due on the same day.
+- If that person is not active, the Task goes to the owner of the survey.
+- When an answer says who gave it, the Task is on the record of that person.
+- The Task shows no score and no answer. It has a link to the response.
+- If the survey asks for permission to contact and the person does not give it, there is no Task.
+- A test response makes no Task.
 
-## The Set up next card
+## A survey about a Case
 
-The card **Low-score alert** shows after Create when the survey has a score question or you answered this topic. It does not show when you chose **No alert**.
+A Flow can make the Task on the Case. Then the Task goes to the owner of the Case. If a queue owns the Case, the Task goes to the person who made the Case.
 
-| Card part | Value |
-| --- | --- |
-| Text on the card | A low score makes a follow-up task for a person, so nobody misses an unhappy answer. |
-| **Who** | An admin |
-| **Link** | **Open the survey settings**. It opens the survey workspace with this survey. |
-| **Done** | When **Mark negative responses** is on. |
+<Warning>
+The Flow **AutoSurvey: Negative Case Feedback Follow-Up (Template)** ships inactive. In **Settings**, on the line **Low-score alert**, click **All alert settings**. Then click **Make a copy for this survey**, and activate the copy.
+</Warning>
 
-AutoSurvey does not send the customer a message. To call the customer back, or to ask a happy customer for a review, use the example flows in Flow Builder.
+While that Flow is active for the survey, it makes the Task for a response about a Case. **Refine** names the Flow and shows no choices. To open a Case for a response with no Case, see [Recovery case after a complaint](/set-up-next#follow-up-email-after-a-complaint).
+
+## In the older editor
+
+If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the interview asks: **Alert someone when a person gives a low score?** The choice **Yes, alert a person** makes no Task by itself. An admin must activate a copy of the Flow. You find it on the **Settings** tab, on the card **Scoring & alerts**.
 
 ## Related
 
 - [Scoring and Alerts](/admin/scoring-and-alerts) — scores, bands, marks and the follow-up Flows.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.

@@ -1,75 +1,76 @@
 ---
 title: Lead capture
-description: The Lead capture topic of Interview Mode. When the interview asks it, the choices, the contact questions, and what Create sets up.
+description: Make a Lead in Salesforce for each person who agrees to contact. How the Leads step works, who gets the Leads, and which questions it adds.
 ---
 
-Lead capture asks the people who answer who they are: a name, an email and a consent box. A Lead is a Salesforce record for a person who can become a customer. Next you pick the fields and where they go. Use it for prospects and event guests. Do not use it for staff or anonymous surveys.
+A visitor answers your event survey and wants a call. If the answer stays in the survey, sales does not see it. Lead capture asks for the contact details, and AutoSurvey makes a Lead in Salesforce.
 
-If you choose to make a Lead, AutoSurvey makes a Lead from each response. No Lead is made for a person who does not tick the consent box.
+A Lead is a Salesforce record for a person who can become a customer. Use it for prospects and event guests. Do not use it for staff surveys or anonymous surveys.
 
-<Note>
-You can set up Leads with no interview. Open the survey **Settings** tab, card **Data**, and turn on **Create a record from each response**. It shows only while **Intake to Record** is on in **Features** on the **Setup** tab. See [Answers to records](/records).
-</Note>
+## Before you start
 
-## When the interview asks
+- The card **Intake to Record** is on in **Features** on the **Setup** tab. It is on in a new org.
+- The survey is **Named**. An anonymous survey cannot make a Lead.
 
-- The topic needs no feature switch.
-- The question is: **Ask for a name and email, and make a Lead?**
-- The interview asks it for prospects, event sign-ups, webinars, marketing and public links. It is not for staff surveys or anonymous surveys.
-- When your brief asks for a name with an email or a phone number, the interview puts this topic first in the plan. A brief that says anonymous or "no names" does not do this.
-- The topic has no choice selected at the start. If you click **Next** with no choice, the interview skips the topic.
-- Your first answer to this topic makes the interview plan the next questions again.
+## Set it up in Refine
 
-## The choices
+**Refine** shows the step **Leads** when your description asks for Leads. It also shows it for a survey that asks for permission to contact. The question is: **Make a Lead in Salesforce for each person who agrees to contact?**
 
-The interview recommends **Yes, ask who they are, and make a Lead** for prospects and events. It recommends **No, do not ask who answers** for staff surveys and anonymous surveys.
+| Choice | What AutoSurvey does |
+| --- | --- |
+| **Yes, I own the Leads** | You are the owner of each new Lead. |
+| **Yes, our assignment rules decide who gets them** | The Lead assignment rules of your org choose the owner. |
+| **No** | It makes no Lead. |
 
-To change the choice later, open the **Settings** tab, then **Data**, then **Create a record from each response**.
+When you click **Next**, AutoSurvey adds the questions that a Lead needs:
+
+- A question for the permission to contact: "May we contact you about this?" It is never required. A person can say no and still send the answers.
+- The contact fields, for example the email and the last name. They show to each person.
+
+A question that the survey has already is not added again. If your description asks for Leads, AutoSurvey still waits for your click, because the step adds questions.
+
+## Set it up in Settings
+
+1. Open the **Settings** tab. Type "lead" in **Find a setting**, and open **Make a Lead or another record**.
+2. Turn on the switch and set **Object** to **Lead**.
+3. At **Who gets the new Leads?**, choose the owner:
+
+   | Choice | Who gets the Lead |
+   | --- | --- |
+   | **Our Salesforce assignment rules decide** | The owner that your rules choose. You also choose a person for a Lead that no rule takes. |
+   | **Me** | You |
+   | **Another person** | The person that you choose. Active users only. |
+   | **A queue** | The queue that you choose. It shows only when your org has a queue for Leads. |
+
+4. To tell the owner, select **Also make a follow-up task for the Lead owner**. In **Days until the task is due**, type a number from 0 to 365. Leave it empty for the same day.
+5. If the survey has a linked Campaign, you can select **Add each new Lead to the Campaign**.
+6. In **Answers written to the new record**, check where each answer goes.
+7. Read **Readiness**, then click **Save**. Release the survey. The setting starts at the next release.
+
+- A queue gets no Task. If a queue owns the Leads, choose the person who gets the Task.
+- A new Lead joins the Campaign with its responded status. A person that Salesforce already has does not join.
+
+## When AutoSurvey makes a Lead
+
+- AutoSurvey makes the Lead shortly after the person finishes the survey.
+- If the survey asks for permission to contact, only a **Yes** makes a Lead. If it does not ask, each finished response makes one.
+- If the person leaves **Last name** or **Company** empty, the Lead gets **[not provided]**.
+- If a Contact or an open Lead has the same email, AutoSurvey makes no second record. If the person confirmed the email with a code, AutoSurvey links the response to that record. An existing Lead then gets the answers that go to its fields. Otherwise the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**.
+
+## In the older editor
+
+If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the interview asks: **Ask for a name and email, and make a Lead?**
 
 | Choice | What you see |
 | --- | --- |
-| **Yes, ask who they are, and make a Lead** | Next you pick the fields and where they go. Create then sets up a Lead from each response. |
-| **Yes, ask who they are, but do not make a Lead** | The name and email stay with the response only. Next you pick the fields and where they go. |
+| **Yes, ask who they are, and make a Lead** | Next you choose the contact fields and their place. AutoSurvey sets up the Leads when it creates the survey, and you are the owner. |
+| **Yes, ask who they are, but do not make a Lead** | The name and email stay with the response only. |
 | **No, do not ask who answers** | AutoSurvey does not ask who answers, and it makes no Lead. |
 
-### The contact questions
-
-After a **Yes** choice, the next screen asks for the contact questions:
-
-- The fields: first name, last name, email, phone, company, title and a consent question. AutoSurvey adds one question for each field, in this order. You set each field as required or not.
-- The place: at the start or at the end of the survey.
-- For **Yes, ask who they are, and make a Lead**, the last name must be required, and the list must have the consent question. A Lead needs a last name.
-- The consent question is never required. A person can say no to contact and still submit the survey.
-
-The update then adds these questions to the survey. A question that the survey has already is not added again.
-
-### What Create sets up
-
-For **Yes, ask who they are, and make a Lead**, Create writes the Lead setup of the survey:
-
-- Each response makes a Lead record. You are the owner.
-- Each contact question goes to its Lead field. The consent question has no Lead field.
-- A Lead needs a Company. If the survey asks for the company, that answer goes to Company. Else, or when the answer is empty, Company is **[not provided]**.
-
-Create does not change a survey that already makes a record from each response. If you cannot edit the record settings of the survey, Create writes no setup. AutoSurvey then tells you to ask an admin to turn on **Create a record from each response** in the survey settings. If the **Intake to Record** feature is off, AutoSurvey says so. An admin turns it on in **Features** on the **Setup** tab.
-
-For **Yes, ask who they are, but do not make a Lead**, Create adds the contact questions only.
-
-## The Set up next card
-
-A **Yes, ask who they are, and make a Lead** answer adds the card **Leads from answers**.
-
-| Card part | Value |
-| --- | --- |
-| Text on the card | The card lists the answers that go to Lead fields, the Company and the lead owner. |
-| **Who does it** | You, or an admin |
-| **Button** | **Open the survey settings** |
-| **Done** | When the survey uses the org's assignment rules, or when you click **Keep: leads go to me**. |
-
-The card button **Use the org's assignment rules** shows only when the org has an active Lead assignment rule. AutoSurvey does not make the Lead assignment rules. Salesforce does. For the steps, see [Leads from answers](/set-up-next#leads-from-answers).
+To change it later, open the **Settings** tab, then the card **Data**, then **Create a record from each response**. The card **Leads from answers** in [Set up next](/set-up-next#the-list-in-the-older-editor) shows the owner and the fields.
 
 ## Related
 
-- [Set up next](/set-up-next#leads-from-answers) — the Leads from answers card.
-- [Answers to records](/records) — the record settings of a survey.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Follow up when a person asks for contact](/features/contact-requests) — the list of people who want contact.
+- [Answers to records](/records) — make or update other records.
+- [Interview Mode](/interview-mode) — how **Refine** works.

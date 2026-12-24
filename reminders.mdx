@@ -1,48 +1,37 @@
 ---
 title: Reminders
-description: The Reminders topic of Interview Mode. What the choices keep on the draft, and where you set the reminder schedule after Create.
+description: Remind invited people who have not answered. The choices, where you set them, and what an admin must turn on before a reminder goes out.
 ---
 
 Reminders send a short message to the people who did not answer. They work when AutoSurvey sent each person an invitation. More than one reminder can annoy people.
 
 A reminder goes only to people who did not answer. A person who answered gets no reminder.
 
-<Note>
-You can set the reminders with no interview. Open the survey **Send** tab and find **Follow-up reminders**. The line shows after a send, or when the survey has a saved reminder schedule, also while the schedule is off. See [Send a survey](/workflows/send-a-survey).
-</Note>
+## Set the reminders
 
-## When the interview asks
+**Refine** asks this question in the step **Reminders**: **Remind invited people who have not answered?** The same setting is on the **Send** tab.
 
-The interview asks this question when your brief names a known list of people who get the survey, for example all staff, all members or a customer list. The brief does not need to say email or text.
-
-The question is: **Remind the people who did not answer?** The screen selects the recommended choice first. You can click a different choice.
-
-## The choices
-
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **One reminder** (recommended) | People who did not answer get one reminder on day 3. | When AutoSurvey creates the survey, it saves one reminder on day 3. It does not turn the reminder on. If your account cannot do this, the card **Set the reminders** shows. |
-| **Two reminders** | People who did not answer get a reminder on day 3 and on day 7. | When AutoSurvey creates the survey, it saves two reminders, on day 3 and day 7. It does not turn them on. If your account cannot do this, the card **Set the reminders** shows. |
-| **No reminders** | People get the survey once. | Nothing. |
-
-You turn the reminders on in the **Send** tab.
-
-## The Set up next card
-
-| Card part | Value |
+| Choice | When a reminder goes out |
 | --- | --- |
-| Text on the card | The text names your choice, for example: You chose one reminder. AutoSurvey saves 1 reminder on day 3 and does not turn the schedule on. If you also chose to ask for no name or email, the card warns that a reminder needs a personal invitation, so the answers are not anonymous. |
-| **Who** | You, or an admin |
-| **Link** | **Open the Send tab**. It opens the survey workspace with this survey. |
-| **Done** | When the survey has an active reminder schedule. |
+| **One time, 3 days after the invitation** | On day 3 |
+| **Two times, after 3 and 7 days** | On day 3 and on day 7 |
+| **Other days** | You choose the first reminder, the days between two reminders and the most reminders for one person. |
+| **None** | No reminder |
 
-## Change it later
+- You can plan the reminders before the release. Nothing goes out before you release the survey and send it.
+- A change works at once on a released survey.
+- If the survey has a close date, AutoSurvey warns you when a reminder falls on or after that date.
 
-Open the **Send** tab of the survey. Use the follow-up reminders line. See [Send a survey](/workflows/send-a-survey).
+For more settings, for example the text and the audience, see [Send a survey](/workflows/send-a-survey).
+
+## In the older editor
+
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Remind the people who did not answer?** The choices are **One reminder**, **Two reminders** and **No reminders**. AutoSurvey saves the schedule when it creates the survey, but does not turn it on. To turn it on, open the **Send** tab, find **Follow-up reminders** and click **Turn on**.
 
 ## Limits
 
-- No reminder goes out until you turn on the schedule on the **Send** tab.
+- A reminder goes only to a person with an invitation. A person who only has the public link gets no reminder.
 - An admin must also turn on **Send reminder email for real**. It is off in a new org. Until then, reminders run as a dry run and send no email. The **Send** tab then shows **Dry-run mode**.
 - To find the switch, click the gear above the list of surveys. Click **Settings…**, then the tab **Org / System**.
 - The user who schedules the reminders needs the **Reminders Live** permission. The **AutoSurvey Admin** permission set has it.

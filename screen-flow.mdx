@@ -1,51 +1,40 @@
 ---
 title: Screen flow and auto-advance
-description: The One question per screen and the Auto-advance topics of Interview Mode. The choices, the survey settings that they change, and how the two settings work together.
+description: Show one question on each screen or a group of questions, and let the survey go to the next question automatically. How the two settings work together.
 ---
 
-This sets how many questions show at once. 'Adapt to device' shows one question at a time on a phone and a page on a desktop.
-
-<Note>
-You can change the two settings with no interview. Open the survey **Settings** tab, card **How it runs**. See [Survey settings](/admin/survey-settings).
-</Note>
+A long page is hard to answer on a phone. On a computer, one question at a time can feel slow. Two settings control how many questions show at once, and what happens after a click.
 
 ## One question per screen
 
-The interview asks this question only when your brief gives a reason that **Adapt to device** is not right. Examples are a shared device such as a kiosk, people who answer on a desktop, questions that need width such as grids, and a brief that asks for one question at a time or for a long form on one page. An invitation by email or by text message is not a reason.
+**Refine** asks this in the step **Questions on each screen**: **How do the questions show on the screen?** The same setting is on the **Design** tab.
 
-The question is: **Show one question on each screen, or a page of questions?** The screen selects the recommended choice first. You can click a different choice.
+| Choice | What people see |
+| --- | --- |
+| **Fit the device** (recommended) | One question on each screen on a phone. Grouped questions on a computer. |
+| **One question on each screen** | The same on each device. People see one short step at a time. |
+| **As you grouped them** | Each screen shows its questions together on all devices. |
 
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Adapt to device** (recommended) | Phones show one question at a time. Desktops show pages. | **Screen flow** = **Adapt to device**. |
-| **One question per screen** | Every device shows one question at a time. | **Screen flow** = **One per screen**. |
-| **Pages** | Every device shows a page of questions. | **Screen flow** = **Grouped pages**. |
+The rows of a grid stay together, unless the grid has "One row on each screen".
 
 ## Auto-advance
 
-The survey's **Auto-advance** setting works only when the survey shows one question at a time. A rating, a scale value or a single choice opens the next question automatically. For a text answer or **Other (please specify)**, the person clicks **Next**.
+**Go to the next question automatically** is on the **Settings** tab, in the group **What people see**. After a rating, a scale or a single choice, the survey opens the next question. For a text answer or **Other (please specify)**, the person clicks **Next**.
 
-With **Adapt to device**, this setting works only in the phone layout. In the desktop layout, the person clicks **Next**. A radio question on its own page has a separate setting, [**Auto-advance on desktop pages**](/concepts/display-properties) (`desktopAutoAdvance`).
+The setting works only when one question shows on each screen:
 
-The interview asks this question when the survey shows one question at a time and most questions have one answer to pick. The question is: **Go to the next question after a click?** The screen selects the recommended choice first. You can click a different choice.
+- With **Fit the device**, it works only on a phone. On a computer, the person clicks **Next**.
+- With **As you grouped them**, you cannot turn it on. If it is on and you change to grouped questions, it turns off.
 
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Yes, move on after a click** (recommended) | In the one-question layout, a rating, a scale value or a single choice opens the next question. | **Auto-advance** = on. |
-| **No, wait for Next** | The person presses **Next** after each question in this layout. | **Auto-advance** = off. |
+A radio question on its own page has a separate setting, [**Auto-advance on desktop pages**](/concepts/display-properties) (`desktopAutoAdvance`).
 
-At **Finish**, each change shows as a change card with a **Keep** box. **Apply** makes only the kept changes. If the survey already has the value, no card shows. Before Create, the value waits on the draft, and Create writes it to the survey. After Create, **Apply** writes it to the survey.
+A change of the two settings starts at the next release. See [Survey settings](/admin/survey-settings).
 
-## Change it later
+## In the older editor
 
-Open the survey **Settings** tab, card **How it runs**. It has **Screen flow** (Adapt to device, Grouped pages, One per screen) and **Auto-advance**. A change on the Settings tab applies at the next release. See [Survey settings](/admin/survey-settings).
-
-## Limits
-
-- With **Grouped pages**, the Settings tab locks Auto-advance off. The interview does not check this. It can set Auto-advance on together with **Pages**. The Settings tab then shows Auto-advance as off.
-- The interview drops the Auto-advance question when it plans no screen-flow question.
+If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the two settings are on the **Settings** tab, on the card **How it runs**. Their names are **Screen flow** and **Auto-advance**. **Screen flow** has the choices **Adapt to device**, **Grouped pages** and **One per screen**. The interview can ask about each one.
 
 ## Related
 
-- [Survey settings](/admin/survey-settings) — the How it runs card.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Survey settings](/admin/survey-settings) — the list of settings.
+- [Interview Mode](/interview-mode) — how **Refine** works.

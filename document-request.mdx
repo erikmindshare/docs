@@ -1,54 +1,41 @@
 ---
 title: Document request
-description: The Document request topic of Interview Mode. What the choices do, and how you set up a document request after Create.
+description: Ask a person for a list of files and forms to sign. The three ways to ask for a file, and how an admin sets up a document request.
 ---
 
 A document request is a checklist of files and forms to sign. It is separate from the survey. People upload what you need. AutoSurvey tracks what is missing.
 
 Staff send the person a secure link. The request has a due date. By default, staff review each file.
 
-<Note>
-You can set up a document request with no interview. See [Document requests](/document-request/overview).
-</Note>
+## Choose a way
 
-## Before you start
-
-**Participant Request Center** is off by default. When it is off, the interview shows the topic as turned off. The **Set up next** card shows **Feature is off**. In AutoSurvey **Setup**, open **Features**. Turn on **Participant Request Center**.
-
-## When the interview asks
-
-The interview asks this question when your brief asks for files, proof, an ID or signatures.
-
-The question is: **Do you also need files or signed forms from each person?** The screen has no choice selected at the start. Click a choice.
-
-## The choices
-
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Yes, ask for documents** (recommended) | A card on the **Questions** tab opens the Template Builder. The Template Builder is the AutoSurvey tab where you make the checklist of files. | No setting changes. After Create, the card **Ask for a document** shows. |
-| **No** | The survey asks for no files. | Nothing. |
-
-For one file, add a file upload question to the survey. To show the checklist in the survey, add a **Documents** step. See [Collect documents in a survey](/features/collect-documents).
-
-## The Set up next card
-
-The card shows when you choose **Yes, ask for documents**. It also shows when the survey has a file upload question.
-
-| Card part | Value |
+| You need | Use |
 | --- | --- |
-| Text on the card | This survey asks for a document. A document request is a checklist of files and forms. It is separate from the survey. Staff send it from a Contact, Lead or Case record with **Create request**. For one file only, add a File Upload question in Design. |
-| **Who does it** | An admin |
-| **Steps** | When the feature is on and the template needs setup, expand **Steps**. It shows how to create and activate a template. Staff then select **Create request** on a Contact, Lead or Case. See [Ask for a document](/set-up-next#ask-for-a-document). |
-| **Link** | **Open the Template Builder** opens the **Template Builder** tab without selecting a survey. |
-| **Example flow** | AutoSurvey_Document_Request_Text |
-| **Done** | The card shows **Ready in the org** when **Create request** can use a template. This is the Active template with the code `DR_INTAKE`, or the only Active template. |
+| One file from each person who answers | A **File upload** question. See [Edit Questions](/workflows/edit-questions). |
+| A list of documents inside the survey, from a person that you know | A **Documents** question. See [Collect documents in a survey](/features/collect-documents). |
+| A list of files and forms with a due date, sent by your staff | A document request. See [Document requests](/document-request/overview). |
+
+**See all options** and the **Settings** tab have the line **Ask for a file**. It explains the two question types, and it shows the card [Ask for a document](/set-up-next#ask-for-a-document). If your description asks for a file or a photo, **Refine** can suggest a file question.
+
+An anonymous survey cannot ask for a file.
+
+## Before you send a document request
+
+- **Participant Request Center** is off in a new org. An admin turns it on in AutoSurvey **Setup**, under **Features**.
+- An admin makes a template in the **Template Builder** and activates it. **Create request** uses the Active template with the code `DR_INTAKE`, or the only Active template.
+- Staff then click **Create request** on a Contact, Lead or Case.
+
+## In the older editor
+
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Do you also need files or signed forms from each person?** If you choose **Yes, ask for documents**, the card **Ask for a document** shows in the list [Set up next](/set-up-next).
 
 ## Limits
 
-- The Template Builder opens with no survey picked.
-- The interview does not make a document request template.
+- The Template Builder opens with no survey selected.
+- **Refine** does not make a document request template.
 
 ## Related
 
 - [Document requests](/document-request/overview) — how document requests work.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.

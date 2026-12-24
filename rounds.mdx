@@ -1,46 +1,31 @@
 ---
 title: Rounds
-description: The Rounds topic of Interview Mode. What a round is, the three choices, and what each choice changes in the survey.
+description: Send the same survey again and compare the results. What a round is, where you set up rounds, and what Refine can change.
 ---
 
-Send the same survey again and compare. Rounds let you send the same survey again and compare the results over time. Each round is one send, for example one quarter. Create makes the rounds that you name with the "Set the groups and rounds" button. If some questions must change by round, select them before Create with the "Set the groups and rounds" button. The "Manage audiences and rounds" menu item changes them after Create. The survey does not need a Google Sheet for this.
+You ask the same questions each quarter, and you want to see if a score went up or down. Rounds let you send the same survey again and compare the results over time.
 
 A round is one sending of the same survey. Reports put the rounds side by side, so you see if a score went up or down. A question can also show in only some rounds, for example a question about a new topic from Q2. The wording of a question is the same in every round.
 
-<Note>
-You can set up rounds with no interview. An admin turns on the card **Audiences and rounds** in **Features** on the **Setup** tab. Then see [Audiences and Rounds](/concepts/matrix-programs).
-</Note>
+## Set up rounds
 
-## When the interview asks about rounds
+1. An admin turns on the card **Audiences and rounds** in **Features** on the **Setup** tab.
+2. Open the survey, open the **⋯** menu and click **Manage audiences and rounds…**.
+3. Add the rounds, and choose the questions for each round. The survey does not need a Google Sheet for this.
 
-The interview asks this question only when your brief says that you send the survey again and compare the results. Examples are "every quarter and compare", "before and after" and "track over time". If the brief does not say this, the interview does not ask.
+For the full steps, see [Audiences and Rounds](/concepts/matrix-programs).
 
-The question is: **Will you send this survey again and compare the results?**
+## What Refine does
 
-The interview does not pre-select an answer for this topic. You must click a choice.
+**Refine** does not make rounds, and it does not send a survey again. In a survey that has rounds, **Refine** cannot change the questions. It still offers the settings. You change the questions in the question list.
 
-## The choices
+## In the older editor
 
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Yes, the same questions each quarter** (recommended) | Every round asks the same questions, so you can compare them. Before Create, click **Set the groups and rounds** to name the rounds. Then Create makes them. With no names, the survey has no rounds. | After Create, the card **Name the rounds** shows when no round has a name. |
-| **Yes, and some questions change by round** | Before Create, click **Set the groups and rounds** to name the rounds and to select the questions of each round. Then Create makes them. After Create, the ⋯ menu item **Manage audiences and rounds** changes them. With no names, the survey has no rounds. | After Create, the **Choose the questions for each round** card shows. |
-| **No, one survey** | AutoSurvey makes one survey with no rounds. | Nothing. |
-
-## The Set up next card
-
-The choice **Yes, and some questions change by round** adds the card **Choose the questions for each round** to the **Set up next** list after Create.
-
-| Card part | Value |
-| --- | --- |
-| Text on the card | You chose rounds with different questions. On the Questions tab, open the ⋯ menu and click Manage audiences and rounds. There you choose the questions for each round. |
-| **Who** | You, or an admin |
-| **Link** | **Open the questions**. It opens the survey workspace with this survey. |
-
-The card has **Dismiss** and **Don't suggest this again**. **Don't suggest this again** also stops the suggestion in your next surveys.
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Will you send this survey again and compare the results?** The choices are **Yes, the same questions each quarter**, **Yes, and some questions change by round** and **No, one survey**. Click **Set the groups and rounds** to name the rounds before you create the survey.
 
 ## Related
 
 - [Audiences and Rounds](/concepts/matrix-programs) — how rounds (waves) and audiences work in one survey.
-- [Audiences](/audiences) — the interview topic for groups that get different questions.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Audiences](/audiences) — different questions for each group.
+- [Interview Mode](/interview-mode) — how **Refine** works.

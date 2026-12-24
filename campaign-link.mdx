@@ -1,53 +1,49 @@
 ---
 title: Campaign link
-description: The Campaign link topic of Interview Mode. What the choices do, and how you add the survey to a campaign after Create.
+description: Link a survey to a Salesforce Campaign, send it to the members, and see in Campaign reports who answered.
 ---
 
-Link the answers to a Salesforce Campaign. A campaign link ties each answer to a Salesforce Campaign. You can then see the survey results with your campaign results. After Create, a Set up next card helps you select the campaign.
+You run a webinar and want to know which members gave feedback. A Campaign link lets you send the survey to the members of a Salesforce Campaign. Campaign reports then show who answered.
 
-When a campaign member finishes the survey from the member's campaign invitation link, AutoSurvey sets the member status to **Responded**. Campaign reports then show who answered. AutoSurvey does not add a person to the campaign.
+## Link a Campaign
 
-<Note>
-You can add the survey to a campaign with no interview. See [Campaign distribution](/admin/campaign-distribution).
-</Note>
+A survey needs one release before you can link a Campaign. The survey must be **Named**.
 
-## When the interview asks
+1. Release the survey.
+2. Open the **Send** tab. On the line **Campaign**, click **Choose a Campaign**.
+3. Choose the Campaign.
 
-The interview asks this question when your brief uses the word campaign, or names a webinar or a marketing event.
+After the release, **Refine** also shows the step **Campaign**: **Send the survey to the members of a Campaign?**
 
-The question is: **Link the answers to a Salesforce campaign?** The screen has no choice selected at the start. Click a choice.
+If your description asks for a Campaign, **Refine** says so before the release. The release window also reminds you that no Campaign is set.
 
-## The choices
-
-| Choice | What you see | What AutoSurvey changes |
-| --- | --- | --- |
-| **Yes, link to a campaign** (recommended) | A Set up next card links this survey to a campaign. Select the campaign, then select **Link**, or type a name and select **New campaign**. | After Create, the card **Add the survey to a campaign** shows. |
-| **No** | The survey stays separate from campaigns. | Nothing. |
-
-## The Set up next card
-
-| Card part | Value |
-| --- | --- |
-| Text on the card | You chose to link this survey to a campaign. Pick a campaign, or make a new one. AutoSurvey adds the survey under Campaign Surveys at once, also before you release. |
-| **Who** | You, or an admin |
-| Steps on the card | Pick a campaign in the **Campaign** box, then click **Link**. Or type a name in **New campaign**, then click **New campaign**. The card has no button that opens another page. |
-| **Done** | After the link, the card shows **After release** on a draft and **Done** on a released survey. |
+You can also add the survey on the Campaign record. See [Campaign distribution](/admin/campaign-distribution).
 
 ## What the campaign link does
 
-When a campaign member finishes the survey from the member's campaign invitation link, AutoSurvey sets the member status to **Responded**. AutoSurvey does not add a person to the campaign. These answers do not change a member status:
+When a campaign member finishes the survey from the member's campaign invitation link, AutoSurvey sets the member status to **Responded**. These answers do not change a member status:
 
 - An answer from the public link.
 - An answer to an anonymous survey.
 
 AutoSurvey also does not change a member status that your org made, for example **Nurturing**. See [Campaign distribution](/admin/campaign-distribution).
 
+### Add new Leads to the Campaign
+
+AutoSurvey does not add a person to the Campaign, except when you turn on this setting. If the survey makes Leads and has a linked Campaign, select **Add each new Lead to the Campaign** in **Make a Lead or another record**. Each new Lead then joins with the responded status of the Campaign. A person that Salesforce already has does not join. See [Lead capture](/lead-capture).
+
 ## Limits
 
-- The interview does not pick a campaign. You pick it on the card.
+- **Refine** does not choose a Campaign for you.
+- An anonymous survey cannot have a Campaign step in **Refine**.
 - The member status is **Responded**, not "Answered".
+
+## In the older editor
+
+The interview shows the steps on this page only while an admin has turned off **New survey editor** in
+[Setup](/admin/setup#features). The question is: **Link the answers to a Salesforce campaign?** After you create the survey, the card **Add the survey to a campaign** has the box **Campaign** and the button **Link**.
 
 ## Related
 
 - [Campaign distribution](/admin/campaign-distribution) — campaign surveys and member status.
-- [Interview Mode](/interview-mode) — how the interview works.
+- [Interview Mode](/interview-mode) — how **Refine** works.
