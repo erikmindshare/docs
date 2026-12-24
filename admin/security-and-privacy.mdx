@@ -168,7 +168,7 @@ Two custom metadata types let you make AutoSurvey's own defaults **stricter**, a
 | Setting | What it governs | Which direction you may move it |
 | --- | --- | --- |
 | `Survey_Disclosure_Policy__mdt` | The minimums that gate what any respondent-facing surface may disclose — minimum n, minimum cell, sensitive minimum n, margin floor. The defaults are 50, 5, 100 and 5. | **More conservative only.** An override cannot lower a floor |
-| `Survey_Retention_Policy__mdt` | How long a respondent registration is kept before it is purged. By default, a registration that is not verified expires after 7 days. An expired or failed registration is purged after 30 days, and a verified one after 90 days. | **Shorter only.** An override cannot extend retention |
+| `Survey_Retention_Policy__mdt` | How long a respondent registration is kept before it is purged. By default, a registration that is not verified expires after 7 days. An expired or failed registration is purged after 30 days, and a verified one after 90 days. The 30 days (**Terminal Days**) also apply to the email address and the phone number of an invitation. For a survey invitation, they count from the close of the survey. A booking link or a document request link can belong to no survey. Then they count from the expiry of the link or the end of the last booking, whichever is later. A link with no expiry date counts from its close. | **Shorter only.** An override cannot extend retention |
 
 The clamps run one way on purpose. A floor you could lower is not a floor, and a retention ceiling
 you could raise would defeat the purge.
@@ -249,7 +249,7 @@ Some features that you turn on exchange data with an outside service:
   the template ID and its values, and passes the message to Meta (WhatsApp).
 - A CAPTCHA check uses Google reCAPTCHA or Cloudflare Turnstile. The browser of the respondent loads
   the check from that service.
-- An import reads the survey from Typeform, SurveyMonkey, GetFeedback or Google Forms.
+- An import from a link reads the survey from Google Forms.
 
 ### On uninstall
 

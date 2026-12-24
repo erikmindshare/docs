@@ -1,51 +1,32 @@
 ---
 title: "Import an Existing Survey"
-description: "Bring a survey you already run in Typeform, Google Forms, SurveyMonkey, GetFeedback or Salesforce Surveys into AutoSurvey — paste its link, review what came across, and create the survey. For a Qualtrics survey, paste its questions."
+description: "Bring a survey you already run in Google Forms or Salesforce Surveys into AutoSurvey. Paste its link, review the questions and create the survey. For a survey in another tool, paste its questions or import a table."
 ---
 
 
-If you already run a survey somewhere else, you don't have to retype it. Paste its link and
-AutoSurvey reads the questions, the choice lists and the screen structure, and shows you what it
-found before the survey is created.
+If you already run a survey in Google Forms or Salesforce Surveys, you don't have to retype it. Paste
+its link. AutoSurvey reads the questions, the choice lists and the screen structure. It shows you what
+it found before the survey is created.
 
 ## What can be imported
 
 | Source | How AutoSurvey reads it |
 | --- | --- |
-| **Typeform** | From the public link |
-| **Google Forms** | From the published form link |
-| **GetFeedback** | From the public link, or connected to your account for private surveys |
-| **SurveyMonkey** | From the public `/r/` link, for a survey with one page. Connected to your account, for a survey with more pages or for any other link |
+| **Google Forms** | From the published form link. Use the full address that starts with `https://docs.google.com/forms/`, not a short `forms.gle` link |
 | **Salesforce Surveys** | From a link to a survey in this org. The screen names it **Salesforce Surveys** |
 | **Qualtrics** | Not from a link and not from a file. Paste the questions in **New Survey**. See the note below |
+| **Another tool**, for example Typeform, SurveyMonkey or GetFeedback | Not from a link. Paste the questions in **New Survey**, or import them as a table (CSV or JSON) |
 
 <Note>
-  **Only private imports need a connection.** A public link imports with no set-up at all, from
-  **New Survey**. A link to a Salesforce survey in this org also needs no set-up. To import from your own GetFeedback or SurveyMonkey account, open a survey, pick
-  **Populate questions…** or **Replace all questions…** from its **⋯** menu, then choose **Bring your
-  survey**. **Populate questions…** shows for a survey with no questions that has a Google Sheet. The connection needs a one-time authorisation, and the permission sets are **SurveyMonkey API
-  Access** and **GetFeedback API Access** — see
-  [Installation & Permissions](/admin/installation-and-permissions).
+  **An import from a link needs no connection.** Paste the public link of a Google Forms survey, or a
+  link to a Salesforce survey in this org.
 </Note>
 
 <Note>
-  **For a SurveyMonkey survey with more than one page, connect your account.** The account reads the
-  questions from all pages and sends no answers. The public link reads the first page. It can read a
-  later page only if you let AutoSurvey send test answers to the survey (see the warning below). The
-  import stops if SurveyMonkey does not open the next page.
+  **Pictures in a table.** When you import a CSV, JSON or pasted table, AutoSurvey refuses an **Image URL**
+  that points to Typeform, SurveyMonkey or GetFeedback. The message names the tab and the row. Remove or
+  replace the link, then import again.
 </Note>
-
-<Warning>
-  **The box "This SurveyMonkey survey is mine" lets AutoSurvey send test answers to the survey.** The
-  screen shows this box when you paste a public SurveyMonkey link. If you tick it and the survey has
-  more than one page, AutoSurvey can send test answers to the required questions of a page, to open the
-  next page. The test values are the same each time. A text field gets a mark, for example
-  "AUTOSURVEY IMPORT TEST — please disregard", `AutoSurvey Test` or `import-test@autosurvey.invalid`.
-  A choice, rating or matrix question gets its first choice. A number question gets a fixed number,
-  and a date question gets a fixed date. AutoSurvey does not send the last page. Each time
-  AutoSurvey reads the link, it can leave one incomplete response in your SurveyMonkey results. Tick the box only for a survey
-  that is yours. With no tick, AutoSurvey sends no answers.
-</Warning>
 
 <Note>
   **AutoSurvey cannot import a Qualtrics `.qsf` file.** No screen has an upload control for it. The
@@ -100,9 +81,8 @@ Conditional logic is translated, not discarded. A rule that says *"show this onl
 Yes"* in the original becomes a **Show If** rule in AutoSurvey, rewritten to point at the API names
 your imported questions ended up with.
 
-Jump-to-end logic translates as well — a Typeform thank-you jump or a Google Forms "submit form"
-branch becomes a [Terminal Screen](/concepts/display-types), so respondents who should finish early
-still do.
+Jump-to-end logic translates as well — a Google Forms "submit form" branch becomes a
+[Terminal Screen](/concepts/display-types), so respondents who should finish early still do.
 
 <Note>
   A rule AutoSurvey could not translate cleanly is **reported on the Review screen** under **Not
@@ -112,11 +92,8 @@ still do.
 
 ## What happens to the layout
 
-AutoSurvey matches how the original *felt*:
-
-* **Typeform** and **GetFeedback** show one question per screen, so an import from either defaults
-  to that layout.
-* **Google Forms** groups questions into pages, so its pages become your screens.
+AutoSurvey matches how the original *felt*. **Google Forms** groups questions into pages, so its pages
+become your screens.
 
 You can change it afterwards on the **Questions** tab, or in the `Screen` column of the sheet. See
 [The Questions Sheet](/concepts/questions-sheet).

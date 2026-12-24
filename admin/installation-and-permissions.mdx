@@ -42,8 +42,8 @@ There are three exceptions. None of them gives you a role.
 
 - **Complete Setup** assigns **Self Org Access** to the admin who clicks it. If you have **Assign Permission Sets**,
   it also gives AutoSurvey admins the sets for features that start on by default.
-  If you have **Manage Profiles and Permission Sets**, it grants **AutoSurvey Guest Access** to guest
-  users of up to 25 active sites. This includes a site that has no survey. Remove the set where no survey runs.
+  If you have **Manage Profiles and Permission Sets**, it grants **AutoSurvey Guest Access** to the
+  guest user of the survey site. This is the site that AutoSurvey uses for public survey links.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
   who clicks it.
 - A switch on a card in **Features** gives the set of the feature to the AutoSurvey admins. The
@@ -107,7 +107,7 @@ people whom you trust with that.
 | Who | Assign |
 | --- | --- |
 | Members who are signed in to your Experience site | **Member Runtime** |
-| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the survey site. **Complete Setup** also gives it to the guest user of each other active site, up to 25 sites |
+| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the survey site. **Complete Setup** gives it to that guest user. For another site that runs surveys, click **Give guest access** on the row of the site |
 | People who open a booking link | **Slot Booking Guest Access**, on the guest user of the site, only when **Program Slot Booking** is on |
 | People who reply to a text message that goes through Twilio | **AutoSurvey Guest Text Webhook**, on the guest user of the site |
 | People who open a participant request link | **AutoSurvey Guest Request Center**, on the guest user of the site, only when **Participant Request Center** is on |
@@ -124,8 +124,8 @@ the permissions of the guest user first. The **Public link** row on the Send tab
 | **AutoSurvey Raw Response Access** | Each response with who answered, the raw-response reports, and raw CSV and ZIP exports. |
 | **AutoSurvey List View Access** | A user can make private list views on objects that the user can already see. |
 | **OpenAI BYOK Access** and **Anthropic BYOK Access** | Use of your own AI provider key. |
-| **GetFeedback API Access** | Import from a private GetFeedback account. |
-| **SurveyMonkey API Access** | Import from a private SurveyMonkey account. |
+| **GetFeedback API Access** | No access. Do not assign it. You can remove it from users who have it. |
+| **SurveyMonkey API Access** | No access. Do not assign it. You can remove it from users who have it. |
 
 ## Sets for the optional features
 

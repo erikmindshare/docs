@@ -188,7 +188,9 @@ Before you send:
    first question and a click records the answer. **Capture mode** sets how:
    **Instant** submits the clicked answer at once; **Validated** asks the
    respondent to confirm in the browser, so an email scanner that follows links
-   cannot record an answer.
+   cannot record an answer. If the question or its choices changed after the email
+   went out, AutoSurvey does not record the click. The survey page opens and asks
+   the question again. An anonymous survey never records the click.
 5. Pick a **From address**, then click **Save email**. **Set up email** helps you add a From address.
 
 ### Manual send and send later
@@ -280,7 +282,7 @@ Each link belongs to one person. Send each link only to the person in its row.
 ## Privacy and retention
 
 - Invitation tokens are single-use and expire (default 14 days).
-- A scheduled job marks expired, incomplete drafts as **Abandoned** while preserving partial answers.
+- A scheduled job marks expired, incomplete drafts as **Abandoned** while preserving partial answers. It does not change a response that a reviewer sent back with **Ask for more…**.
 - Resume secrets are stored hashed at rest.
 
 For the full data-handling model, see [Security and Privacy](/admin/security-and-privacy).

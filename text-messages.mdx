@@ -101,7 +101,7 @@ In **Text rules**:
 | **Brand name in texts** | The name that the text shows. 40 characters at most. |
 | **Ask to type the count above this many segments** | Above this size, the sender must type the number of texts to confirm the send. |
 | **Estimated cost per segment (USD)** | AutoSurvey uses it for the cost estimate that the sender sees. |
-| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. See [the daily limit](#5-send-a-survey-by-text). With the setting off, a Flow that runs as a site guest or as a community user cannot send a text and cannot record a text opt-out. A STOP reply through Twilio still records the opt-out. |
+| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. See [the daily limit](#5-send-a-survey-by-text). With the setting off, a Flow that runs as a site guest or as a community user cannot send a text. It can still record a text opt-out for the phone number of an invitation, when it gives the **Invitation Token** and the link has not expired. A STOP reply through Twilio also records the opt-out. |
 | **Survey link base (https)** | The address of your survey site, or a branded domain for it. The survey link in each text uses it. Click **Check link** to test it. |
 | **Answer to a HELP text** | The answer to a person who texts HELP or INFO, when Twilio did not answer. 160 characters at most. Blank: no answer. |
 | **Reviewer of text replies** | The user who reviews replies. |
@@ -144,6 +144,8 @@ These limits apply:
 - AutoSurvey sends 1,000 texts in one day at most, unless your admin changed the limit. The day starts at midnight UTC.
 - A send to people that uses a text channel takes 800 people at most.
 - The text of a campaign has 255 characters at most.
+- A number with an extension or with a wrong count of digits gets no text. The send says "The phone number is not valid." AutoSurvey knows the correct count for many countries, not for all.
+- When AutoSurvey has no sending number, the texts wait. A text that waits more than 24 hours does not go out after you save a number. Send it again.
 
 ## Opt-outs
 

@@ -50,7 +50,7 @@ After the send, the banner shows "Scheduled send ran at …". If some members go
 
 - The time must be in the future and not more than 365 days ahead.
 - A survey link lasts 14 days after **Generate Links**. AutoSurvey refuses a time that is less than one hour before the first link expires.
-- One job run starts at most 10 scheduled sends. The rest wait for the next hour.
+- One job run starts the first 10 scheduled sends directly. It starts the others through a background job in the same run. If Salesforce refuses that job, the others wait for the next hour.
 
 ## Related
 

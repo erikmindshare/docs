@@ -24,18 +24,18 @@ On a new install, the **Overview** tab has a **Finish Initial Setup** card with 
 
 - Creates or repairs the internal connection and the Guest Response Queue.
 - Assigns you the **Self Org Access** permission set.
-- Assigns **AutoSurvey Guest Access** to guest users of up to 25 active sites if you have **Manage Profiles and Permission Sets**. This includes a site that has no survey. The click also gives each of these guest users the guest permission sets of the features that your org uses: **AutoSurvey Guest Text Webhook** (texts through Twilio) and **AutoSurvey Guest Request Center** (Participant Request Center).
+- Assigns **AutoSurvey Guest Access** to the guest user of the survey site if you have **Manage Profiles and Permission Sets**. The survey site is the site that AutoSurvey uses for public survey links. The click does not change the guest user of another site, unless that site shares the guest user. The click also gives this guest user the guest permission sets of the features that your org uses: **AutoSurvey Guest Text Webhook** (texts through Twilio) and **AutoSurvey Guest Request Center** (Participant Request Center).
 - Adds the sample surveys.
 - Gives AutoSurvey admins the permission sets for features that start **On** if you have **Assign Permission Sets**. It skips features that an admin already turned on or off.
 - Tests the connection to the AutoSurvey server, and connects the org to the server if it is not connected yet. When the server asks for proof, Salesforce first asks you to verify the org.
 
 <Warning>
-  **A site that must not run surveys.** After the click, open the guest user of that site and remove
-  each of these permission sets that it has: **AutoSurvey Guest Access**, **AutoSurvey Guest Text
-  Webhook** and **AutoSurvey Guest Request Center**. Each later click on **Complete Setup** assigns them
-  again, and **Give guest access** on the site row does the same for that site. Check that guest user after each
-  click. Two sites can share one guest user. If they do, the removal also stops the surveys of the
-  other site.
+  **A site that must not run surveys.** Its guest user can have AutoSurvey permission sets from an
+  earlier setup. Open that guest user and remove each of these sets that it has: **AutoSurvey Guest
+  Access**, **AutoSurvey Guest Text Webhook** and **AutoSurvey Guest Request Center**. **Complete Setup**
+  does not assign them again, unless the site becomes the survey site or shares its guest user.
+  **Give guest access** on the site row assigns them again. Two sites can share one guest user. If
+  they do, the removal also stops the surveys of the other site.
 </Warning>
 
 The click does not assign your admin access. Assign the **AutoSurvey Full Admin** permission set group to your user one time. The **Setup Admin Access** row links to it.
@@ -586,7 +586,7 @@ Each survey has a response object. It is a Salesforce object with one record for
 
 The card **Check that each live survey matches its response object** finds live surveys whose response object does not match the survey. The usual causes are a question with no field on the object, or no AutoSurvey permission set that gives access to a field. The answers stay safe in AutoSurvey, and the **Results** tab shows them. Only Salesforce reports on that object do not show them. This is the remedy [Release Health](#publishing-health) points at when response object setup steps fail.
 
-Click **Check surveys** to list the surveys that do not match. After the first check, the button says **Check again**. **Review & repair** shows you exactly which fields and permissions will change before the repair runs the response object setup again for that survey.
+Click **Check surveys** to list the surveys that do not match. After the first check, the button says **Check again**. In an org with many surveys, one check can cover only a part of them. The result then says how many surveys it checked. Click **Check again** to continue with the next surveys. **Review & repair** shows you exactly which fields and permissions will change before the repair runs the response object setup again for that survey.
 
 ## Content Library
 
