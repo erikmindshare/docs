@@ -21,11 +21,11 @@ The card shows a line such as "3 people said Yes to: “May we contact you about
 
 | Part | What it shows |
 | --- | --- |
-| Person | The name, with a link to the record, and the account name when it has one. If you cannot read the name, the row says so. If no record exists, the row tells you to open the response. |
-| In Salesforce | **Lead already in Salesforce**, **Contact already in Salesforce** or **Salesforce user**: the person was in Salesforce before. **New Lead** or **New Contact**: the intake made the record. **No record yet**, **No record** or **No record: the intake did not make one**: no record exists. |
+| Person | The name, with a link to the record, and the account name when it has one. If you cannot read the name, the row says so. If no record exists, the row shows the name that the person typed. If the person typed no name, the row says **Open the response for the contact details**. The row can also show the email, the phone number and **Wants a call**. |
+| In Salesforce | **Lead already in Salesforce**, **Contact already in Salesforce** or **Salesforce user**: the person was in Salesforce before. **New Lead** or **New Contact**: the intake made the record. **Possible match**: Salesforce can have a person with the same email. **Lead failed** or **Contact failed**: the intake could not make the record. **The Lead is not made yet.**: the intake still has work to do. **No Lead: the person did not say yes to contact, or was not asked.**: the intake made no Lead. **No Contact in Salesforce**, **No record yet**, **No record** or **No record: the intake did not make one**: no record exists. |
 | Response | The date of the response. Click the date to read the answers. |
 
-If the person has no record, the status can indicate that intake is pending. **No record** means intake does not require one. **No record: the intake did not make one** means intake failed or a rule blocked it.
+If the person has no record, the status can indicate that intake is pending. **No Contact in Salesforce** shows when the response holds a name, an email, a phone number or a yes to contact. If the response holds none of these, **No record** means intake does not require one. **No record: the intake did not make one** means intake failed or a rule blocked it.
 
 The list shows the first 5 live, submitted responses with contact requests. Click **Show all N** to see the rest of the requests on the page. A survey with no contact requests shows no list.
 
@@ -34,7 +34,7 @@ The list shows the first 5 live, submitted responses with contact requests. Clic
 Use this when you send named invitations to people who are already Contacts or Leads. AutoSurvey makes no second record for such a person. The Task tells the owner.
 
 1. Open the survey and open the **Settings** tab.
-2. Type "lead" in **Find a setting**, and open **Make a Lead or another record**. Turn on the switch, and choose **Lead** or **Contact** as the **Object**.
+2. Type "lead" in **Find a setting**, and open **Make a Lead or another record**. Turn on the switch, and choose **Lead** or **Contact** as the **Object**. For a Lead, choose an owner in **Who gets the new Leads?**. For a Contact, choose the **Owner of created records**.
 3. Select the box for the Task:
    - For a **Lead**: **Also make a follow-up task for the Lead owner**. The owner of each new Lead then gets a Task too.
    - For a **Contact**: **Make a follow-up task for a known person who asks to be contacted**.
@@ -48,7 +48,7 @@ If an admin turned off **New survey editor**, open the card **Data** on the **Se
 
 ## What you see after it
 
-For each new response where the invitation names a Contact or a Lead and the person said yes to contact, AutoSurvey makes one Task:
+AutoSurvey knows a person when the invitation names the Contact or the Lead, or when the person confirms with a code an email that only one person in Salesforce has. For each new response of a known person who said yes to contact, AutoSurvey makes one Task:
 
 - **Subject:** "Contact request: " and the survey name.
 - **Name:** the Contact or Lead. If the Lead was converted, its Contact.
@@ -60,13 +60,13 @@ If the owner is a queue or is not an active user, the Task goes to the person th
 
 A person who answers from a public link gets a new record from the intake. The record is a Lead or a Contact, the **Object** that you chose. For a new Lead, the Task has the subject "New Lead from a survey: " and the survey name.
 
-If Salesforce already has a person with the same email, the intake makes no second record. If the person confirmed the email with a code, and only one person in Salesforce has that email, AutoSurvey links the response to that record. If not, the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**. A duplicate rule of your org can also stop the new record.
+If Salesforce already has a person with the same email, the intake makes no second record. If the person confirmed the email with a code, and only one person in Salesforce has that email, AutoSurvey links the response to that record. If not, the list of contact requests shows **Possible match**, with a link to the record if you can read its name. The intake status of the response is **Blocked**. A user with the permission can click **Create anyway**. A duplicate rule of your org can also stop the new record.
 
 ## Limits
 
 - The list loads 50 contact requests at a time, newest first. When more requests exist, the first line shows **The newest** and the number of requests on the page. Click **Show all N**. Click **Show older requests** to load more.
 - A person gets one Task for each response, also when the score is low. AutoSurvey makes no second Task when the intake runs again.
-- A person who does not say yes to contact gets no Task. It is different when **Who sees this section** hid the contact details from the person. AutoSurvey then makes the Task, with a note.
+- A known person who does not say yes to contact gives no Task. If the survey makes a new Lead without that yes, the owner of the Lead still gets a Task. It is also different when **Who sees this section** hid the contact details from the person. AutoSurvey then makes the Task, with a note.
 
 ## Related
 

@@ -36,7 +36,7 @@ A report holds these fields, and no others:
 | `isSandbox`, `orgType` | Whether the org is a sandbox, and the org type |
 | `namespacePrefix`, `packageVersion` | The package namespace and the package version |
 | `errorCode` | A code made from the class name and the error type. It starts with `T-` |
-| `component` | The class and method where the error occurred, for example `Foo.bar` |
+| `component` | The class and method where the error occurred, for example `Foo.bar`. It is `UNKNOWN` when AutoSurvey cannot find the location |
 | `operation` | Not sent. A report does not hold this field |
 | `severity` | `ERROR` |
 | `occurredAt` | The time of the error, in GMT |
@@ -56,7 +56,7 @@ A save fails in your org because of a validation rule. The report says that the 
 
 ## Limits
 
-- A run sends at most 25 reports. The same error code in one run counts as one report, with a higher `occurrences`.
+- A run sends at most 25 reports. It leaves out the other error codes. The same error code in one run counts as one report, with a higher `occurrences`.
 - A run reads at most 2,000 error rows.
 - A run that starts more than one hour late skips the hours it missed.
 - A failed send is not tried again.

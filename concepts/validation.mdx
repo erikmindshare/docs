@@ -9,8 +9,9 @@ it holds any of three kinds of rule.
 
 ## Set a rule in the app
 
-You can also set a rule without the sheet. On the survey's **Questions** tab, select a question. In the side panel, find
-**Check**. The list shows the checks that fit the question:
+You can also set a rule without the sheet. On the survey's **Questions** tab, select a question. For a **Number** or
+**Currency** question, type the limits in the two boxes of **Lowest and highest** in the side panel. For another
+question that can have a rule, find **Check**. The list shows the checks that fit the question:
 
 * **No check** — people can type any answer of the type.
 * **Number** — set **From**, **To** or both.
@@ -34,7 +35,7 @@ What it constrains depends on the question's [Display Type](/concepts/display-ty
 | Question type | `3..200` means |
 | --- | --- |
 | Number, Currency, Percent | The **value** must be between 3 and 200 |
-| Text, Text Area, Email, Phone, URL | The **length** must be between 3 and 200 characters. To limit the number that a person types in a **Text** question, write the label, for example `range: 3..200` |
+| Text, Text Area, Masked Text, Email, Phone, URL | The **length** must be between 3 and 200 characters. To limit the number that a person types in a **Text** question, write the label, for example `range: 3..200` |
 | Anything else, for example a choice, a date, NPS, Star or Slider | Not allowed. The import stops with `LENGTH_ON_INCOMPATIBLE_TYPE` |
 
 Leave either side off to set only one bound:
@@ -112,10 +113,10 @@ questions. A respondent's run is always validated, whatever the switch says.
 
 | Problem | Error |
 | --- | --- |
-| The cell doesn't parse — unknown label, non-numeric bound, malformed interval | `INVALID_VALIDATION_SYNTAX` |
+| A known label has a wrong bound or a wrong interval, or an unknown label is next to a known label. A cell that has only an unknown label gives no such error: AutoSurvey reads it as a regular expression | `INVALID_VALIDATION_SYNTAX` |
 | The regular expression doesn't compile | `INVALID_VALIDATION_REGEX` |
 | A length rule on a question that does not take typed text | `LENGTH_ON_INCOMPATIBLE_TYPE` |
-| A numeric range on a text question | `NUMBER_RANGE_ON_INCOMPATIBLE_TYPE` |
+| A number range (`range:`) on a type other than Number, Currency, Percent, `Text` or `ShortText` | `NUMBER_RANGE_ON_INCOMPATIBLE_TYPE` |
 | The minimum is above the maximum | `INVERTED_LENGTH_RANGE` / `INVERTED_NUMBER_RANGE` |
 
 <Note>

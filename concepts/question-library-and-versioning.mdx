@@ -15,7 +15,7 @@ so that doesn't happen.
 <Note>
   **The `API Name` is the key, and it is the only thing you should be careful about.** It names the
   answer field, it is what Show If rules reference, and it is what makes a question *the same
-  question* across every round and every survey that uses it.
+  question* across every audience, every round and every version of the survey.
 </Note>
 
 That gives you a simple rule:
@@ -46,7 +46,7 @@ A question's **content** is versioned. Its **placement** is not:
 | Question text, help text, display type, option set, display properties | New version of the question |
 | Required, validation, error message, default value | New version |
 | Scale bounds, anchor labels, image | New version |
-| Metric Type, Inverse Score | New version |
+| Metric Type, Inverse Score, Expected Answer | New version |
 | Which screen or section it sits on | No new version |
 | Its order on the page | No new version |
 | Its Show If rule | No new version |
@@ -58,11 +58,11 @@ A question's **content** is versioned. Its **placement** is not:
   version rather than minting a third.
 </Tip>
 
-## Reuse across surveys and rounds
+## Reuse across audiences and rounds
 
-Because a question is a thing in its own right and not a row inside one survey, the same question can
-appear in many — a member survey and a supervisor survey, baseline and month twelve — while staying
-one question with one answer field. That is what makes a round-over-round comparison a report
+One survey can have several forms, for example one for members and one for supervisors, or one for the
+baseline and one for month twelve. The same question can be on each form, and it stays one question with
+one answer field. Two separate surveys do not share a question. That is what makes a round-over-round comparison a report
 rather than a data project. See [Matrix programs](/concepts/matrix-programs).
 
 ## Versions and releases
@@ -90,8 +90,8 @@ Publish Release   ← the live, shareable thing
 </Note>
 
 On the **Questions** tab, each question is compared with the live release. A question that is not in
-the live release yet shows **New**; a question that differs from it shows **Edited**. The
-**History** tab of the survey lists each release as **Version N**. **History** in the **⋯** menu opens it too.
+the live release yet shows **New**; a question that differs from it shows **Edited**. To see
+each release as **Version N**, click **⋯** and then **History**. You see **History** only if you can release surveys.
 
 ## Knowing which version a response answered
 

@@ -21,9 +21,9 @@ Read these limits before you use Document Request with clients.
 
 ## Permissions
 
-- To waive a required item, a user needs `Waive_Required_Items`. The action does not check the Review permission. A user with only the waive permission can waive a required item. Give this permission only to people who can make that decision.
-- `Waive_Required_Items` is in no shipped permission set.
-- `Participant_Access_Recover` is in no shipped permission set. Without it, staff cannot change the access email of a link.
+- To waive a required item, a user needs the custom permission **Waive Required Document Request Items** (`Waive_Required_Items`) and must give a reason. The action does not check the Review permission. A user with only the waive permission can waive a required item. Give this permission only to people who can make that decision.
+- **Waive Required Document Request Items** is in no shipped permission set.
+- **Participant Access Recover** (`Participant_Access_Recover`) is in no shipped permission set. Without it, staff cannot change the access email of a link. AutoSurvey can also refuse the first link to a person if the user who sends it changed the Contact or Lead in the last 24 hours, or if the address is not the email of the record.
 
 ## Staff screens
 

@@ -21,6 +21,11 @@ have a plain name there:
 | **Rating grid** | `Matrix` |
 | **Statement** | `DisplayText` |
 | **Agree to terms** | `Consent` |
+| **Choice grid** | `Matrix` |
+| **Picture choice** | A single choice with pictures |
+| **Contact details** | A block with email, name and company |
+| **Calculated value** | `Calculated` |
+| **URL parameter** | `URL Parameter`. A hidden value from the survey link. Respondents do not see it |
 | An ending | `Terminal Screen` |
 
 You add a screen or a section with **Screen** or **Section** in the same window.
@@ -93,10 +98,10 @@ These render your **Option Set** as the choices:
 <Note>
   Set the option layout with the `orientation` Display Property on a `Radio` or `Checkbox`
   question. In the survey editor, this is **Layout of the choices**:
-  **Automatic**, **Vertical** or **Horizontal**. **Automatic** clears the property, and the survey then
-  decides from how many options there are. The four split spellings (`RadioHorizontal`,
-  `RadioVertical`, `CheckboxHorizontal`, `CheckboxVertical`) still work, but the list of types does not
-  offer them. When you change the layout of a question stored with a split spelling, the editor
+  **Automatic**, **Vertical** or **Horizontal**. **Automatic** clears the property. The survey
+  then puts up to 4 short choices in one row, if all of them fit. If not, the choices go one below the other. The four split spellings (`RadioHorizontal`,
+  `RadioVertical`, `CheckboxHorizontal`, `CheckboxVertical`) still work, and the **Display Types**
+  tab of the sheet has them. The survey editor does not offer them. When you change the layout of a question stored with a split spelling, the editor
   changes its type to `Radio` or `Checkbox`.
 </Note>
 
@@ -212,8 +217,8 @@ same rule syntax as any other row. That is how you screen someone out:
 </Tip>
 
 <Warning>
-  If you do author the JSON yourself, write it exactly as shown: the values are lower-case with an
-  underscore, and only `complete` and `screened_out` are accepted — anything else stops the import.
+  If you do author the JSON yourself, write the value `complete` or `screened_out`, with the
+  underscore. Any other word stops the import.
 </Warning>
 
 <Note>

@@ -141,8 +141,10 @@ This view shows the audiences, the rounds and the grid.
   If another form of the survey requires an invitation, a new form requires one too.
 * **Disable** a form to stop its public link. Its responses stay, and **Restore** starts the link
   again.
-* **Delete** a form only when it has no responses. The window does not offer **Delete** for a form
-  that has responses.
+* **Delete** a form only when it has no responses and no invitations, and is not in a release. The window
+  does not offer **Delete** for a form that has responses. In the other cases, AutoSurvey refuses the delete.
+  It also refuses when a document request or a slot inventory uses the form. To stop a released form,
+  use **Disable**.
 
 Each cell shows the number of questions and the number of responses on that form.
 

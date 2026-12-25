@@ -74,8 +74,9 @@ Quote text values with single quotes; leave numbers and `true` / `false` unquote
 
 <Warning>
   **The comparison operators are numeric.** They work on `Number`, `NPS`, `Star`, `Slider`,
-  `Currency` and `Percent` questions. Point one at a text or choice question and the rule imports
-  with a warning (`ORDERING_ON_NON_NUMERIC`) and then never fires for anyone. The Show-If Builder in
+  `Currency` and `Percent` questions. They also work on a **Calculated value**, and on a single choice
+  question where each option has a number as its value. For any other question, the import gives the warning
+  `ORDERING_ON_NON_NUMERIC`, and the rule may never match. The Show-If Builder in
   the sheet sidebar only offers them on numeric questions, which is the easiest way not to hit this.
 </Warning>
 
@@ -136,7 +137,8 @@ Show If is not only for questions. Put it on any row:
 
 When a controlling question is on the **same page**, show/hide happens as the respondent types or
 clicks — they don't have to move on for the follow-up to appear. This works for every question type,
-including Long Text and Matrix.
+including Long Text and Matrix. To read the answer of a grid (Matrix), write the API name of one grid row in
+the rule. AutoSurvey stores the answers for each row, not for the grid.
 
 A grid (Matrix) obeys Show If row by row. A grid row whose own rule fails is hidden. The whole grid
 is hidden when the rule on its section fails, or when none of its rows can show. A hidden row is not
@@ -152,9 +154,10 @@ opens, which is the only moment it can be.
 | Referenced an API name no question uses | `UNKNOWN_VISIBILITY_REFERENCE` — import stops |
 | Pointed a question at itself | `SELF_REFERENCING_VISIBILITY` — import stops |
 | Referenced an answer from a **later** page | `VISIBILITY_FORWARD_REFERENCE` — import stops |
+| Referenced a question that is **lower on the same page** | `SAME_SCREEN_FORWARD_REFERENCE` — warning. Put the controlling question before the question that it controls |
 | Contradicted a question against itself — like `Score__c > 5 AND Score__c < 3` | `SINGLE_FIELD_CONTRADICTION` — import stops |
 | Built a loop — A controls B controls A | `DEPENDENCY_CYCLE` — warning |
-| Compared a non-numeric question with `<` or `>` | `ORDERING_ON_NON_NUMERIC` — warning |
+| Compared a question that has no number values with `<` or `>` | `ORDERING_ON_NON_NUMERIC` — warning |
 | Matched a choice value the Option Set no longer has | `STALE_CHOICE_LITERAL` — warning |
 
 The contradiction check looks at one question at a time. A condition that can never be true because
