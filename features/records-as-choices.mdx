@@ -15,11 +15,11 @@ Some choices depend on the person. For example, a customer picks one of the asse
 
 ## Mark the question
 
-1. Open the Display Properties of the choice question. See [Display Properties](/concepts/display-properties).
-2. Enter `{"optionsSource":"flow"}`.
+1. On the **Questions** tab, select the choice question. Open **More settings** and click **Edit as text**.
+2. Enter `{"optionsSource":"flow"}` in **Display properties as text**. If the box already has a JSON object, add `"optionsSource":"flow"` to it. Click **Save**. See [Display Properties](/concepts/display-properties).
 3. Release the survey.
 
-A marked question shows only the choices that the Flow sets. It never shows choices from an answer list. If the Flow sets no choices, the question shows the note "There are no options for this question. You can continue."
+A marked question shows only the choices that the Flow sets. It never shows choices from an answer list. If the question has no choices of its own, the editor can warn that it has no choices. Ignore this warning for a marked question. It does not stop the release. If the Flow sets no choices, the question shows the note "There are no options for this question. You can continue."
 
 ## Set the choices in the Flow
 

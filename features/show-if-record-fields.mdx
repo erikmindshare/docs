@@ -62,9 +62,9 @@ If a rule uses a field that is not in the list, the check of the sheet reports i
 
 ## Limits
 
-- You can use a field with at most 2 relationships, for example `Contact.Account.Name`. A formula field, a long text field, an address, a location and an encrypted field cannot be used.
+- You can use a field with at most 2 relationships, for example `Contact.Account.Name`. A formula field, a text area field (short, long or rich), an address, a location and an encrypted field cannot be used.
 - A survey reads at most 25 different record fields. A field over the limit reads blank.
-- AutoSurvey reads the values when the response starts, and keeps them on the response. A change of the record later does not change the rule for that response.
+- AutoSurvey reads the values when the response starts, and keeps them on the response. A change of the record later does not change the rule for that response. There is one exception: AutoSurvey does not keep a value that holds an email address. It reads that value from the record each time.
 - A date is compared as `2026-10-14`. A date and time is compared in GMT. A picklist is compared by its API value, not its label.
 - **Test all paths** tries each value at the edge of the rule. See [See and test survey logic](/features/test-survey-logic).
 
