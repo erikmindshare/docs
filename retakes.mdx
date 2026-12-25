@@ -3,8 +3,7 @@ title: "Retakes"
 description: "Let one person answer the same invitation again, for example after each visit. Retakes are off until you turn them on."
 ---
 
-One person can answer more than once. Retakes let one person answer the same invitation more than
-once. Turn them on for a survey that follows each visit or order. The check runs only on invitation
+Retakes let one person answer the same invitation more than once. Turn them on for a survey that follows each visit or order. The check runs only on invitation
 links. A retakes setting on the form or the campaign replaces this setting.
 
 Some surveys are for one answer from each person. Other surveys are for an answer after each visit,
@@ -22,11 +21,14 @@ Retakes are off by default.
 1. Open the survey and open the **Settings** tab.
 2. In the group **Answers and people**, turn on **Answer more than once**.
 
+After the first release of the survey, only a person with release access can change this setting. Release access is the
+custom permission **Deploy Surveys**.
+
 The change works at once. AutoSurvey also sets **Allow Retakes** on each form of the survey, so the change applies to each invitation that has no campaign. An invitation from a campaign uses the setting of the campaign. See [Which setting applies](#which-setting-applies).
 
 ## Turn on retakes for a campaign
 
-1. Open the Campaign record.
+1. Open the Campaign record in the **AutoSurvey** app.
 2. Open the tab **Survey Send**.
 3. In the card **Survey Send**, find the row **Allow retakes**.
 4. Turn on the switch in that row.
@@ -36,13 +38,14 @@ invitation**.
 
 ## Which setting applies
 
-The checkbox **Allow Retakes** is on three objects: the Campaign, the form and the survey. AutoSurvey
-reads one of them for each invitation. A new Campaign that AutoSurvey makes starts with the setting of the survey. After that, the
-Campaign keeps its own setting:
+The checkbox **Allow Retakes** is on three objects: the Campaign, the form and the survey. For each
+invitation, AutoSurvey reads one of them:
 
 1. An invitation from a campaign uses the campaign.
 2. An invitation with no campaign uses the form.
 3. An invitation with no campaign and no form uses the survey.
+
+A Campaign that AutoSurvey makes starts with the setting of the survey. After that, the Campaign keeps its own setting.
 
 Retakes apply to invitations only. The public link does not read this setting.
 

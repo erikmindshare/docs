@@ -20,11 +20,12 @@ Your org holds surveys in different states: ideas, demos, tests and live surveys
 4. Find the workspace. Use the list next to its name.
 5. Pick **Draft**, **Demo**, **Test** or **Production**. Pick **None** to remove the mark.
 
-The change saves at once. A user without edit access to the field **Environment** on the workspace gets a refusal.
+The change saves at once. A user without the custom permission **Workspace Environments** does not see the list. A user with it, but without edit access to the field **Environment** on the workspace, gets a refusal.
 
 ## What you see after it
 
-The **Workspaces** tab of the settings shows the mark of each workspace. The list **Workspace** of the new survey editor shows the
+The **Workspaces** tab of the settings shows the mark of each workspace in the list next to its name. Only a user
+with the custom permission **Workspace Environments** sees this list. The list **Workspace** of the new survey editor shows the
 names only.
 
 If an admin turned off **New survey editor** in [Setup](/admin/setup#features), the marks also show above the survey list:

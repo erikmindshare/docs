@@ -11,12 +11,12 @@ This page is about a score that you build from points. For how an NPS, CSAT or C
 
 - Open the **Setup** tab, open **Features** and find the card **Calculated values**. It is **On** by default. If an admin turned it off, no one can add or change a calculation. A calculation that is already released keeps running.
 - The switch gives the permission set **AutoSurvey Calculated Values** to the AutoSurvey admins. Do not assign this set by hand. The set holds the custom permission **Author Calculated Values**. An author without this permission asks an AutoSurvey admin to add the row.
-- The row can read a Number, Currency, Percent or Rating question, a slider or a scale. It can read a choice question whose options have scores. It can read a yes/no question. It can read an earlier **Calculated value**. It can compare a text answer with text that you enter.
+- The row can read a Number, Currency, Percent or Rating question, a slider or a scale. It can read a single choice question, with or without scores on its options. It cannot read a question where a person selects more than one answer. It can read a yes/no question. It can read an earlier **Calculated value**. It can compare a text answer with text that you enter.
 
 ## Add a calculated value
 
 1. Open the survey and open the **Questions** tab.
-2. Add a question. In **Question type**, choose **Calculated value**.
+2. Click **+ Add**. In the window **Add to the survey**, keep **Question** and click **Calculated value**.
 3. Under **Points**, find **Start at**. Enter the first number. The default is 0.
 4. In **+ Add a question…**, choose a rating, a number, a Yes / No or a single choice question.
 5. For a rating or a number, enter its weight. For a choice, enter the points of each choice. A question with no answer adds nothing.
@@ -38,8 +38,8 @@ If an admin turned off **New survey editor** in [Setup](/admin/setup#features), 
 - The respondent sees no question for this row.
 - AutoSurvey calculates the value while the respondent goes through the survey. It saves the value with the response when the respondent submits.
 - A later question can show the value. See [Piping](/concepts/piping).
-- The Results page and Insights use the value as a number. The Results page does not give the row a question number.
-- A blank result is saved with no number, and is left out of averages.
+- The **Results** page shows the average of the value. It does not give the row a question number.
+- AutoSurvey does not save a blank result, and averages do not include it.
 - The row can have its own **Show If** rule from the questions sheet. When that rule is false, the value is blank. A rule on its section or screen does not change the value.
 
 ## Write with AI

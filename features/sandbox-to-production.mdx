@@ -17,7 +17,7 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 
 ## Download the file
 
-1. Open the survey in the source org.
+1. In the source org, open the Salesforce record page of the survey. The object is **Suite**. This is not the **Workspace** tab of the AutoSurvey app.
 2. In the component, click **Move to another org**.
 3. Save the file. The file name is the survey code, the release number and `.autosurvey.json`.
 
@@ -29,12 +29,12 @@ You build and test a survey in a sandbox. Then you need the same survey in produ
 4. Read the table **Changes**. It compares the file with the survey in this org that has the same code.
 5. Click **Install**.
 6. Under **Settings to set up in this org**, do what each row says. The row for **Allow Retakes** can have the button **Apply this change**. That change takes effect at once, also on a released survey.
-7. Click **Open the draft survey**. Check it, and release it.
+7. Click **Open the draft survey** to see the Salesforce record of the survey. To check and release the survey, open it in the **AutoSurvey** app.
 
 ## What the file holds
 
 - The newest release of the survey: questions, options, answer-field map, texts and design.
-- The settings of the survey in the source org: the username and email address of the owner, the intake owner, the default account name, the Google Sheet ID, the intake field values and the survey texts.
+- The settings of the survey in the source org: the username and email address of the owner, the username of the intake owner, the username of the person who follows up a low score, the names of their queues, the default account name, the Google Sheet ID, the intake field values and the survey texts.
 - The username and email address of the user who scheduled the close, if there is one.
 - The name of the source org.
 - Images, up to the limits below, also the uploaded pictures of questions and choices. If a picture does not fit, the comparison before the install names it. Add it again in the other org. People, sites, workspaces and survey groups go by name, not by Id.

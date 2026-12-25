@@ -13,12 +13,14 @@ An audience is a set of people who get their own form of the survey. Use audienc
 
 | Choice | What it does |
 | --- | --- |
-| **Same questions, plus one that asks for the group** | It adds a question that asks for the group. You type each name under **Group names**. |
+| **Same questions, plus one that asks for the group** | It adds a question that asks for the group. If the survey already has this question, it adds the missing names to it. You type each name under **Group names**. |
 | **Same questions, and do not ask for the group** | It changes nothing. |
 | **Each group gets some questions of its own** | It adds the group question. The AI then writes some questions for each group, and each one shows only to its group. It needs **Change with AI**. |
 
 - You can type 2 to 8 groups.
-- The step does not show when the survey already has questions that show only to some people.
+- The step does not show when a section or a screen of the survey already shows only to some people.
+- The step does not show after the first release of the survey.
+- A step that you already answered stays in the list.
 - You can undo the step.
 
 ## Audiences with their own form
@@ -30,7 +32,7 @@ See [Audiences and Rounds](/concepts/matrix-programs). In a survey that has audi
 
 ## Versions
 
-A version is one mix of group and round, for example Partners in Q2. Each version can have its own questions. Four rounds and two groups make eight versions. You must keep all of them in step.
+A version is one mix of group and round, for example Partners in Q2. Each version can have its own questions. Four rounds and two groups make eight versions. For each question, you must decide which versions ask it.
 
 To set the questions of each form, open the **⋯** menu of the survey and click **Manage audiences and rounds…**. The survey does not need a Google Sheet for this.
 
