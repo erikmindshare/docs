@@ -14,7 +14,7 @@ A Lead is a Salesforce record for a person who can become a customer. Use it for
 
 ## Set it up in Refine
 
-**Refine** shows the step **Leads** when your description asks for Leads. It also shows it for a survey that asks for permission to contact. The question is: **Make a Lead in Salesforce for each person who agrees to contact?**
+**Refine** shows the step **Leads** when your description asks for Leads. It also shows it for a survey that asks for permission to contact. The question is: **Make a Lead in Salesforce for each person who agrees to contact?** If a No does not stop the Lead, the question names the people who get one, for example **each person who sends the form**.
 
 | Choice | What AutoSurvey does |
 | --- | --- |
@@ -28,6 +28,20 @@ When you click **Next**, AutoSurvey adds the questions that a Lead needs:
 - The contact fields, for example the email and the last name. By default, they show also to a person who does not give permission. They do not show to a person whose invitation names a Contact or a Lead.
 
 A question that the survey has already is not added again. If your description asks for Leads, AutoSurvey still waits for your click, because the step adds questions.
+
+## Say what a No means
+
+Before the first release, **Refine** can show the step **What a No means**. It shows when the survey makes a Lead or a Contact and asks for a permission.
+
+| Choice | What a No does |
+| --- | --- |
+| **Do not contact this person** | AutoSurvey makes no Lead and no Contact. |
+| **No email about this topic** | AutoSurvey makes the record. It does not set **Email Opt Out**. |
+| **No email of any kind** | AutoSurvey makes the record with **Email Opt Out**. A person that Salesforce already has also gets **Email Opt Out**. |
+
+For **No email of any kind**, you need the right to edit **Email Opt Out**. The question must then say that a No stops all email.
+
+If the question is about marketing, you cannot release the first version until you answer or skip the step. Without an answer, a No to a question that is clearly about marketing still makes the record.
 
 ## Set it up in Settings
 
@@ -53,7 +67,7 @@ A question that the survey has already is not added again. If your description a
 ## When AutoSurvey makes a Lead
 
 - AutoSurvey makes the Lead shortly after the person finishes the survey.
-- If the survey asks for permission to contact, only a **Yes** makes a Lead. If it does not ask, a finished response makes one without a **Yes**. A test response, or a response that Shield holds, makes none.
+- If the survey asks for permission to contact, a **Yes** makes a Lead. A **No** makes no Lead, unless a No means something else (see [Say what a No means](#say-what-a-no-means)). If it does not ask, a finished response makes one without a **Yes**. A test response, or a response that Shield holds, makes none.
 - If the person leaves **Last name** or **Company** empty, the Lead gets **[not provided]**.
 - If a Contact or an open Lead has the same email, AutoSurvey makes no second record. If the person confirmed the email with a code, and only one Contact or open Lead has that email, AutoSurvey links the response to that record. An existing Lead then gets the answers that go to its fields. Otherwise the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**.
 

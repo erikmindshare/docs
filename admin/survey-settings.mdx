@@ -30,7 +30,7 @@ AutoSurvey saves a change when you make it. For a text or a number, click **Appl
 
 | Message | Settings |
 | --- | --- |
-| **Saved. It works at once.** | **AI reads answers**, **How people get it**, **Campaign**, **Close date**, **Close after a number of answers**, **Open at a set time**, **Reminders**, **One answer per person**, **Answer more than once**, **Finish later**, **Self-registrations**, **Keep a Salesforce record of each response** |
+| **Saved. It works at once.** | **AI reads answers**, **How people get it**, **Campaign**, **Close date**, **Close after a number of answers**, **Open at a set time**, **Reminders**, **One answer per person**, **Answer more than once**, **Finish later**, **Self-registrations**, **Keep a Salesforce record of each response**, **Workspace**, **Description in the survey list** |
 | **Saved. It starts at the next release.** | The other settings. |
 
 AutoSurvey copies the settings of the second line to the release. A live survey keeps the settings of its release until you release again.
@@ -40,7 +40,7 @@ AutoSurvey copies the settings of the second line to the release. A live survey 
 | Setting | What it does |
 | --- | --- |
 | **Workspace** | The workspace that holds the survey. A workspace does not change who can answer. |
-| **Survey ID** | The name of the survey in its public link, with at most 40 characters. You can change it until the first release. |
+| **Survey ID** | The name of the survey in its public link, with at most 40 characters. You can change it until the first release. Until then, it follows the title of the survey. An ID that you typed stays. |
 | **Keep a Salesforce record of each response** | Makes one record for each response, for reports and flows in Salesforce. AutoSurvey keeps every answer also when this is off. |
 
 You choose **Keep a Salesforce record of each response** and the name of the object in the window of the first release. See [Release & Share](/workflows/deploy-and-verify). After that release, you can turn the setting off or on here. After a release makes the object, you cannot change its name.
@@ -84,7 +84,7 @@ Set these on the **Send** tab: **How people get it**, **Campaign**, **Close date
 | **Smallest group that shows results (optional)** | Shows with **Anonymous**. Results show no group with fewer answers than this. The minimum is 5 and the maximum is 445. A survey with more questions can release a smaller group only. |
 | **Who can read raw answers** | Shows with **Anonymous**. Click it to list the profiles and permission sets that can read raw answers. |
 | **Rewards** | Says if the survey gives a reward. You set the reward in Shield, on the rule of this survey. See [Shield Rewards](/rewards). |
-| **One answer per person** | **No limit**, **By email address** or **By a value in the link**. A second response does not start. The setting does not prove who the person is. It skips a response with no email address or no link value. |
+| **One answer per person** | **Not checked**, **By email address** or **By a value in the link**. A second response does not start. The setting does not prove who the person is. It skips a response with no email address or no link value. |
 | **Answer more than once** | One person can answer again. Each time makes one more response. |
 | **Bot check** | People tick "I am not a robot". **On a shared link**, **Every time** or **Never**. An admin must add the keys first. See [Bot check and Shield](/bot-check). |
 | **Strict checks** | **On**: a long text must keep its length limits. On a required question, a person who chooses Other must write the answer. **Off**: those two checks do not run. Required questions, number ranges and formats are always checked. |

@@ -15,9 +15,9 @@ A person can tick **Contact me** in a survey. Then sales must call them. AutoSur
 ## See the list
 
 1. Open the **Results** tab of the survey.
-2. Find the card that says how many people ticked **Contact me**.
+2. Find the card that says how many people said yes to contact.
 
-The card shows a line such as "3 people ticked Contact me. The newest first." The list has no visible column headings. Each row has three parts, from left to right:
+The card shows a line such as "3 people said Yes to: “May we contact you about this?” The newest first." The list has no visible column headings. Each row has three parts, from left to right:
 
 | Part | What it shows |
 | --- | --- |
@@ -48,7 +48,7 @@ If an admin turned off **New survey editor**, open the card **Data** on the **Se
 
 ## What you see after it
 
-For each new response where the invitation names a Contact or a Lead and the person ticked **Contact me**, AutoSurvey makes one Task:
+For each new response where the invitation names a Contact or a Lead and the person said yes to contact, AutoSurvey makes one Task:
 
 - **Subject:** "Contact request: " and the survey name.
 - **Name:** the Contact or Lead. If the Lead was converted, its Contact.
@@ -66,7 +66,7 @@ If Salesforce already has a person with the same email, the intake makes no seco
 
 - The list loads 50 contact requests at a time, newest first. When more requests exist, the first line shows **The newest** and the number of requests on the page. Click **Show all N**. Click **Show older requests** to load more.
 - A person gets one Task for each response, also when the score is low. AutoSurvey makes no second Task when the intake runs again.
-- A person who does not tick **Contact me** gets no Task.
+- A person who does not say yes to contact gets no Task. It is different when **Who sees this section** hid the contact details from the person. AutoSurvey then makes the Task, with a note.
 
 ## Related
 
