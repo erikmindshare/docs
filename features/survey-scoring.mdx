@@ -27,6 +27,8 @@ This page is about a score that you build from points. For how an NPS, CSAT or C
 
 To write the calculation yourself, open **Show the calculation**, type it in the box **Expression** and click **Save**. The box lists the functions: IF, ROUND, MIN, MAX, DAYS_BETWEEN, TODAY, BLANK, ISBLANK, ISNOTBLANK and NOT. An example is `IF(Age__c >= 18, 10, 0)`.
 
+TODAY() is the day on which the person started the survey. Do not use it in a calculated value of an [Anonymous](/anonymous-surveys) survey: the value can show that day.
+
 ## Example
 
 A survey asks "How many late payments?", a number question, and "Are you a new customer?", a Yes / No question. **Start at** is 0. The weight of the first question is 5. In the second question, **Yes** gives 5 points. **Highest** is 12. A respondent who answers 2 and **Yes** gets 15, and the value is 12.

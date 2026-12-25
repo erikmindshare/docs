@@ -278,6 +278,9 @@ So reporting on the mapped object keeps working after uninstall. **Export any re
 keep before uninstalling** — that is still the safe order, and it is the only way to keep the
 in-package detail records.
 
+The files of the responses stay in Salesforce Files. To remove them, delete the responses with AutoSurvey before the
+uninstall, or delete the files by hand after it.
+
 The queue `AutoSurvey_Response_Owners` also stays in your org. A new install does not open the survey
 links that you sent before the uninstall.
 
