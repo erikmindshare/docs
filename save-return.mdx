@@ -13,7 +13,7 @@ person can continue later.
 | How the person opens the survey | Can continue later |
 | --- | --- |
 | Signed in to your org or to your Experience site | Yes. The survey finds the draft and offers to continue. |
-| A personal invitation link | The link usually opens the last saved screen. Earlier answers show only if **Respondent self-service** is on and the original browser still has the key. A different browser or device does not show them. If the response is not finished, the first browser can continue. Its next save ends the page in the other browser. |
+| A personal invitation link | The link usually opens the last saved screen. Earlier answers show only if **Respondent self-service** is on and the original browser still has the key. A different browser or device does not show them and cannot change them. If the response is not finished, both browsers can continue until one of them saves. That save ends the page in the other browser. |
 | The public link, with no sign-in | On the same device and in the same browser only, while Respondent self-service is on. In a different browser, or when the feature is off, each visit starts a new response. |
 
 AutoSurvey saves a step when the person clicks **Next**, **Previous** or **Submit**. **Finish later** also saves most answers of the open step. If the person closes the page before that, the changes on the step are lost.
@@ -25,6 +25,10 @@ people who are not signed in. With an invitation, the person can click **Email m
 A **Show If** rule can prevent a person from continuing in another browser. This can happen
 if the rule uses a record field or the survey has saved answers. With **Respondent self-service**
 on, AutoSurvey asks the person to reopen the invitation link in the original browser.
+
+If a person emptied an answer and then opens the invitation link in another browser, AutoSurvey does not save a new
+answer to that question. It does not tell the person. If the question is required, the person cannot submit. Ask the
+person to continue in the first browser. This works only until the person saves a step in the second one.
 
 <Warning>
 For a public link, the browser keeps a key to the unfinished response until the person submits. On a
