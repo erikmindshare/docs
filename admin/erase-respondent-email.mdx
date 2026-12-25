@@ -20,7 +20,11 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
   - The respondent is another Contact or Lead.
   - The user started the survey as the respondent. **Create a record from each response** then made or matched a record, and the response is linked to another Contact or Lead.
   - The user started the survey as the respondent, and the Documents step asked another Contact or Lead for files.
-  - The user started the survey as the respondent. **Create a record from each response** found a possible match but linked no record, and the match is another Contact or Lead or the search could not finish.
+  - The user started the survey as the respondent, and the response has the email address of another person as its respondent email.
+  - The user started the survey as the respondent. The survey makes a Lead or a Contact from each response, but the submitted response is linked to none. For example, AutoSurvey found a possible match, or the person did not agree.
+  - The user started the survey from the record of a Lead, and the survey makes a Lead or a Contact from each response.
+
+  In the last two cases, AutoSurvey possibly cannot tell whether the answers are from the user. Then **Note** or the AutoSurvey Job record names the response. Open each one. If it is the user's own response, delete it by hand. A new run does not find it.
 
   The action then removes only the links to the user. The answers, the response PDF, the document requests with their files, and the link to the customer stay. If an answer marked **Collects personal data** holds the erased address, the action blanks that answer and deletes the PDF.
 
@@ -47,6 +51,7 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 - **Files of questions that are not marked.** A file that a person gave in a **File upload** question stays, unless the question is marked **Collects personal data**. Delete such a file by hand.
 - **Upload rows of the Documents step.** The action deletes the file. The row of the upload stays, without the file name.
 - **The address in other typed answers.** The action searches the typed answers for the address only in **Email** questions marked **Collects personal data**. An address in a text question, or in an **Email** question without the mark, stays. Check those answers by hand.
+- **Other answers of a respondent who confirmed the address with a 6-digit code.** The address goes, and the other answers stay. **Note** or the AutoSurvey Job record names each response. If the person wants the whole response erased, delete it by hand. A new run does not name it again.
 - **The email opt-out.** AutoSurvey never sends email to an address that opted out, also after an erasure. The erasure itself does not opt a person out.
 - **The Contact or Lead record,** with its Email field.
 - **The user who created a record.** Salesforce keeps this name. To remove it too, scramble the user in Salesforce.

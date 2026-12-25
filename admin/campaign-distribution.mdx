@@ -96,6 +96,7 @@ What happens:
   - Have **opted out of email** (`HasOptedOutOfEmail`), unless the campaign also sends texts. The email also stops when another Contact or Lead with the same address opted out.
   - Already have an **active invitation for the same form from another campaign** (duplicate suppression).
 - Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working. If a link expired before the member completed the survey, the member keeps the same link for 14 more days.
+- An invitation link is for one person. If two people use the same link, only one of them can continue at a time. When one person saves an answer, the page of the other person stops. The survey page does not show one person the answers that the other person typed. The saved answers stay. Send each person their own link.
 - One generate or one send can reach at most 9,000 members. Split a larger campaign.
 - For a large campaign, AutoSurvey makes some of the links in the background. The summary says how many.
 

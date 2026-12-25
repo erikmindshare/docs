@@ -106,8 +106,9 @@ they did.
   labels and keys.
 * Every option row needs both an `Option Set` name and a `Label`.
 * A label can be at most 251 characters; a set name at most 79 — validation blocks at 252 and 80.
-  AutoSurvey saves only the first 250 characters of a label or a key. When you make a new survey, the Review screen
-  names a choice that it cuts.
+  The import into Salesforce refuses a label or a key of more than 250 characters (`OPTION_TEXT_TOO_LONG`). When you make a
+  new survey, the Review screen names such a choice. Shorten it, then build again.
+* An **Other Label** can be at most 40 characters (`OTHER_LABEL_TOO_LONG`).
 * A name in a question's `Option Set` column that has no rows on the Option Sets tab blocks the
   import with `MISSING_OPTION_SET_DEFINITION` — usually a rename or a trailing space.
 

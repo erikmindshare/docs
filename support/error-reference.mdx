@@ -40,6 +40,8 @@ For what to do about the common ones, start at [Troubleshooting](/support/troubl
 | `OPTION_LIMIT_NOT_AN_OPTION` | Import into Salesforce | Blocking | The Option Limits of question "…" name "…", which is not a Value of option set "…". Use the Value column of the option set as the key. |
 | `OPTION_LIMITS_INVALID` | Import into Salesforce | Blocking | The Option Limits cell of question "…" is not valid, or one of its limits is not valid. Write it as JSON, for example \{"1": 50, "2": 20\}: each key is an option Value, and each limit is a whole number of 1 or more. |
 | `OPTION_LIMITS_REQUIRE_OPTION_SET` | Import into Salesforce | Blocking | Question "…" has Option Limits but no Option Set. Only a question with options can limit each option. |
+| `OPTION_TEXT_TOO_LONG` | Import into Salesforce | Blocking | Option Set "…" has a choice that is too long: "…" (… characters). The limit is 250 characters for a label and for a value. Shorten the text. |
+| `OTHER_LABEL_TOO_LONG` | Import into Salesforce | Blocking | Question "…" has … characters in its Other Label. The limit is 40. Shorten the label. |
 | `OPTION_SET_NAME_TOO_LONG` | Sheet sidebar | Blocking | Option Set Name must be less than 80 characters (currently …) |
 | `OPTIONLESS_CHOICE_QUESTION` | Import into Salesforce | Advisory | Question "…" has no answer options, so no respondent can ever answer it. The survey shows it as "no options configured" and skips it. If it is required, the survey does not enforce that. Give it an Option Set with at least one value, or change its Display Type. |
 | `RESERVED_OPTION_KEY` | Sheet sidebar | Blocking | "__OTHER__" is a reserved value used by the "Other (please specify)" feature. Please choose a different key or label. |
@@ -118,6 +120,7 @@ For what to do about the common ones, start at [Troubleshooting](/support/troubl
 | Error | Which check | Severity | What it means |
 | --- | --- | --- | --- |
 | `DISPLAY_PROPERTIES_PRIVACY_FLAG_UNREAD` | Import into Salesforce | Blocking | Question "…" names `personalData` or `notForReviewers` in its Display Properties, but AutoSurvey cannot read the cell, so the flag would be lost. Correct the cell, for example `{"personalData":true}` or `personalData`. |
+| `DISPLAY_PROPERTIES_PRIVACY_FLAG_VALUE` | Import into Salesforce | Blocking | Question "…" has a value for `personalData` or `notForReviewers` in its Display Properties that AutoSurvey cannot read as on or off, so the flag would be lost. Write true or false one time, for example `{"personalData":true}` or `personalData=true`. |
 
 ## Display types
 
