@@ -14,7 +14,7 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 ## What the action removes
 
 - **Registrations:** the email address and the links to the person.
-- **Invitations:** the email address, the phone number and the links to the person. The invitation link stops at once. The email send records lose the address.
+- **Invitations:** the email address, the phone number, and the links to the Contact, the Lead and the user. The invitation link stops at once. The email send records lose the address. Two fields that can lead to the person stay. See [Clear two fields of the invitations](#clear-two-fields-of-the-invitations).
 - **Responses:** the identity of the respondent, and the links to the Account, the booking and the Request Center session. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records of your org.
 - **Responses that a user opened or entered for a customer:** this applies when the address belongs to a Salesforce user. The response stays in each of these cases:
   - The respondent is another Contact or Lead.
@@ -60,7 +60,28 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 - **Rows that wait.** A text message or a reward with a send in progress stays. So does a text reply that waits for review. Run the action again after they finish.
 - **AI results that quote an answer.** A saved Text Insight result or a theme description can quote an answer that the action blanked. **Note** tells you about them with a sentence that starts with `INCOMPLETE`. Delete these **Survey Text Insight** records by hand. These records are private, so use a user who can see and delete all of them, for example a Salesforce administrator with **Modify All Data**. No AutoSurvey permission set gives this access. Empty the **Description** field of these **Survey Theme** records.
 - **Answer options that a Flow saved.** The action does not search the answer options in the response of a different person. The two Flow actions that save options refuse an email address. If your org can have older options with an email address, check those responses by hand.
+- **Two fields of the invitation.** **Campaign Member** and **Related Record Id** stay on each invitation of the person. Each one can hold the Id of a record that leads to the person again. See [Clear two fields of the invitations](#clear-two-fields-of-the-invitations).
 - **The invitation status.** A completed invitation stays **Completed**. Its **Completed At** time can still match the time of a response.
+
+## Clear two fields of the invitations
+
+The action does not clear these two fields of the **Survey Invitation** record:
+
+| Field | What it can hold |
+| --- | --- |
+| **Campaign Member** | The Id of the campaign member that got the invitation. A campaign member names a Contact or a Lead. |
+| **Related Record Id** | The Id of the record that the survey is about, for example a Case. A Flow sets it. |
+
+The response does not keep these links. When one of the two fields has a value, the action also removes the link from the response to the invitation.
+
+Clear the two fields by hand:
+
+1. Before you run the action, find the invitations of the person. Search by **Respondent Email**, **Responder Contact**, **Responder Lead** and **Responder User**. Keep a list of the invitation names, for example INV-000123. After the action, these four fields are empty.
+2. Run the action, and read the result.
+3. Open each invitation on your list. The page layout of AutoSurvey does not show the two fields, so add them to the layout first.
+4. Clear **Campaign Member** and **Related Record Id**.
+
+No AutoSurvey permission set lets a user edit **Related Record Id**. Give the user edit access to this field in your own permission set.
 
 ## Who can run the action
 
