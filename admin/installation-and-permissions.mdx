@@ -44,7 +44,7 @@ roles and checks your access. It does not assign a role. See
 There are three exceptions. None of them gives you a role.
 
 - **Complete Setup** assigns **Self Org Access** to the admin who clicks it. If you have **Assign Permission Sets**,
-  it also gives AutoSurvey admins the sets for features that start on by default.
+  it also gives you and each user in **AutoSurvey Full Admin** the sets for features that start on by default.
   If you have **Manage Profiles and Permission Sets**, it grants **AutoSurvey Guest Access** to the
   guest user of the survey site. This is the site that AutoSurvey uses for public survey links.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
@@ -125,7 +125,7 @@ the permissions of the guest user first. The **Public link** row on the Send tab
 
 | Permission set | What it gives |
 | --- | --- |
-| **AutoSurvey Raw Response Access** | Who answered each response, and the raw-response reports. This set does not let a person read the answer records. Assign it together with a role that reads answers, for example **AutoSurvey Reporting**. A raw CSV or ZIP export needs this set and also **AutoSurvey Admin**, **AutoSurvey Operator Permissions** or **AutoSurvey Support Permissions**. |
+| **AutoSurvey Raw Response Access** | Who answered each response, and the raw-response reports. This set does not let a person read the answer records. Assign it together with a role that reads answers, for example **AutoSurvey Reporting**. Only an admin, an operator or a support user can make a raw CSV or ZIP export. **AutoSurvey Admin** and **AutoSurvey Support Permissions** already hold the permission that this set gives. A user with **AutoSurvey Operator Permissions** also needs this set. |
 | **AutoSurvey List View Access** | A user can make private list views on objects that the user can already see. |
 | **OpenAI BYOK Access** and **Anthropic BYOK Access** | Use of your own AI provider key. |
 | **GetFeedback API Access** | No access. Do not assign it. You can remove it from users who have it. |
