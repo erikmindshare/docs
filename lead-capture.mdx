@@ -37,9 +37,11 @@ Before the first release, **Refine** can show the step **What a No means**. It s
 | --- | --- |
 | **Do not contact this person** | AutoSurvey makes no Lead and no Contact. |
 | **No email about this topic** | AutoSurvey makes the record. It does not set **Email Opt Out**. |
-| **No email of any kind** | AutoSurvey makes the record with **Email Opt Out**. A person that Salesforce already has also gets **Email Opt Out**. |
+| **No email of any kind** | AutoSurvey makes the record with **Email Opt Out**. A person that Salesforce already has gets **Email Opt Out** only when AutoSurvey knows who the person is, for example from the invitation. |
 
 For **No email of any kind**, you need the right to edit **Email Opt Out**. The question must then say that a No stops all email.
+
+A possible match does not change the record. If the person said No to all email, set **Email Opt Out** on that record yourself.
 
 You can also use a box that asks for no email, and write it to **Email Opt Out**. The text of the box must be clear, for example "Please do not send me email". Words such as "No messages, please" do not set the field.
 

@@ -35,6 +35,12 @@ You can also type the rule in the **Show If** cell of the sheet. A record field 
 record.Priority = 'High'
 ```
 
+<Note>
+  **Run Validation** in the sheet sidebar does not know custom record fields. For a rule such as
+  `record.Region__c = 'West'`, it shows the error `UNKNOWN_VISIBILITY_REFERENCE`. If the name of the record field
+  is correct, ignore this error. **Update from sheet…** reads the rule correctly.
+</Note>
+
 The operators are the same as for an answer. A multi-select picklist field matches `record.X IN ('A')` when the value is `A;B`.
 
 ## What the respondent sees

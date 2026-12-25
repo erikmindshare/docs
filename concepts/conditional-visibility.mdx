@@ -24,6 +24,12 @@ and it writes a valid rule into the cell.
 The builder writes **one condition per rule**. To combine conditions across different questions,
 type the rule yourself using the syntax below.
 
+<Note>
+  The **Show-If Builder** uses the order of the rows in the sheet to find the earlier screens. The survey uses the
+  **Order** column. If the two are different, the builder can offer a question from a later screen, or leave out a
+  question from an earlier one. **Update from sheet…** uses the **Order** column and refuses a rule on a later screen.
+</Note>
+
 ### In the app
 
 You can also build a rule in the app. On the survey's **Questions** tab, select a question, a section or a screen. At
