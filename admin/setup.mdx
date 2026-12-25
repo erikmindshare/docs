@@ -640,10 +640,23 @@ You need **Assign Permission Sets** to run **Prepare for Uninstall** on the **Un
 <Warning>
 **Prepare for Uninstall** can remove AutoSurvey access for **all users in the org**, including you. When you uninstall the package, Salesforce permanently deletes the records in **Survey Submission** and **Survey Answer**. Export responses first. The card shows how many submissions the uninstall affects. Click **Open the export screen** to go to the export. An export needs the **AutoSurvey: Raw Response Access** permission. AutoSurvey refuses a CSV export above 10,000 responses. It refuses a ZIP export above 500 responses or 2,000 answer rows. The **Prepare for Uninstall** button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
 
-The files of the responses stay in Salesforce Files after the uninstall. This page does not tell you that. Delete the responses with AutoSurvey before the uninstall, or delete the files by hand after it.
+The files of the responses stay in Salesforce Files after the uninstall. The **Uninstall** tab does not tell you that. Delete the responses with AutoSurvey before the uninstall, or delete the files by hand after it.
 </Warning>
 
-The result reports what was removed, the assignments that belong to a profile, and the remaining blockers to clear by hand. AutoSurvey cannot remove an assignment that belongs to a profile. The list always has some checks that the scan cannot do for you, so the card shows **Action Required** also after you cleared each blocker. Do these checks, then start the uninstall. The list is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.
+The result reports what was removed, the assignments that belong to a profile, and the remaining blockers to clear by hand. AutoSurvey cannot remove an assignment that belongs to a profile. The list always has some checks that the scan cannot do for you, so the card shows **Action Required** also after you cleared each blocker. Do these checks, then start the uninstall.
+
+Salesforce refuses the uninstall while a page, a Flow or the published site still uses AutoSurvey. Do these steps in this order:
+
+1. Export the responses that you need. Then delete the responses whose files you do not want to keep.
+2. Click **Prepare for Uninstall**.
+3. In Experience Builder, remove the AutoSurvey component from each page of the site: the survey, unsubscribe, reward, booking and request pages, and each page that you made. The **Uninstall** tab names only the survey component.
+4. Publish the site, and wait until the publish ends. The site uses its last publish, so the draft alone is not enough. You do not have to delete the site.
+5. Remove your own Lightning pages, Flows and fields that use AutoSurvey.
+6. In Salesforce Setup, open **Installed Packages** and uninstall AutoSurvey. If Salesforce refuses, it removes nothing and shows a list of what still uses the package. Clear the list and try again.
+
+After the uninstall, the site stays live. Its pages open without a survey. Deactivate the site if you do not need it.
+
+The list in the **Uninstall** tab is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.
 
 ## Sandbox Considerations
 
