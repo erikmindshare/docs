@@ -215,7 +215,7 @@ This check appears only when the hourly guest start cap refused respondents in t
 | **Google Sheet Links** | Shows when your org holds a Google Sheet of a survey. The link of a sheet ends after 30 days. Then the survey opens read-only, and **Copy to sheet** and **Update from sheet** stop. | Click **Reconnect sheets**. |
 | **Participant Link Keys** | Shows when the keys that protect survey links are missing or not complete. AutoSurvey then refuses new invitations, booking links and registration links. | Click **Create Link Keys**. If the check has no button, contact AutoSurvey support. |
 | **Fraud & Quality Shield** | Shows when a Shield policy is bound to a form or a survey. | Read the detail on the page, then click **Open Shield Settings**. |
-| **Slot Booking Guest Access** | Without the set **Slot Booking Guest Access** on the guest user of the survey site, each booking link shows an error. | Assign the set to the guest user of the site. |
+| **Slot Booking Guest Access** | Without the set **Slot Booking Guest Access** on the guest user of the survey site, each booking link shows an error. After an upgrade to 2.6, the check also fails while **Survey Type** on Survey Invitation does not have the value `SLOT_BOOKING`. | Assign the set to the guest user of the site. For the value, see [Before you start](/time-slots#before-you-start). |
 | **Feature Guest Access** | Texts through Twilio need the set **AutoSurvey Guest Text Webhook** on the guest user of the site. **Participant Request Center** needs **AutoSurvey Guest Request Center**. | First remove **AutoSurvey Guest Access** from the guest user of each site that has no survey, because the feature sets go to each site guest user that has it. Then click **Give guest access**. If the check has no button, do the step in its detail. |
 
 <a id="permission-sets"></a>
@@ -449,6 +449,7 @@ The tab shows only while the card **Standard questions** is on. See
 - **AI provider**: choose **Hosted** (AutoSurvey's key, metered against this org's monthly allowance) or **Your own AI key** (this org's own OpenAI or Anthropic key, no allowance). With **Your own AI key**, enter each provider's key here and click **Save key** (or **Replace key**).
 - Under **Salesforce Einstein**, click **Set up Einstein models** if the button appears. AutoSurvey creates one prompt template per Einstein model. The template names start with `AsChat`. The templates stay in your org after you uninstall AutoSurvey. You can delete them in **Setup** under **Prompt Builder**.
 - When you turn on **AI you control** in **Features**, AutoSurvey admins see **Choose how AutoSurvey picks AI models**. Click this link under **AI Models & Tiers**. Click **Open the tier editor** to set the model for each tier.
+- **Seed AI models**: loads the AI models of the installed version and adds the ones that your org does not have. Click it after an upgrade to 2.6, because the upgrade does not add the new models. It can also change the default model of a tier. A model that you retired or renamed stays as you left it.
 - **Default Tiers**: choose which AI model each tier runs on. Authors pick a tier when they generate a survey. Only admins change what a tier means.
 - **Model updates from the AutoSurvey server**: shows when AutoSurvey last checked for new models, and has a switch to **Apply new model catalogs automatically**.
 

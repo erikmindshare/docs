@@ -18,6 +18,10 @@ in a survey.
   tab **Slot Booking**. Admins who use the board also need **Slot Booking Staff**.
 - An admin assigns **Slot Booking Staff** to the staff, and **Slot Booking Guest Access** to the guest
   user of the Experience site. Without the guest set, a booking link does not open.
+- If your org had AutoSurvey before version 2.6, a Salesforce admin must add one value. In Salesforce Setup, open
+  **Object Manager**, **Survey Invitation**, **Fields & Relationships**, **Survey Type**. Under **Values**,
+  click **New**, type `SLOT_BOOKING` exactly, and click **Save**. Without the value, AutoSurvey shows
+  **Could not create the link**. A new install has the value.
 - **Setup health** at the top of the tab shows each check.
 - AutoSurvey logs booking emails as dry runs by default. It sends no email.
   Assign **Slot Booking Notice Sender** to one integration user. Use the account that runs the booking notice trigger.
