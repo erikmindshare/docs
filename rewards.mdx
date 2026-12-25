@@ -50,6 +50,10 @@ The default is 6. If the respondent does not click **Claim my reward** in the cl
 cancels the reward and the amount goes back to the budget. Set an organization-wide email address first, or the claim email can fail. The box
 is clear until you select it.
 
+<Warning>
+If the page was open for some time, reload it before you save this step. An old page does not show the change of another person. A save on it can turn the step off, and rewards that wait for a claim can then get their approval with no confirmed email.
+</Warning>
+
 Before you select the box, add the page `claim-reward` to your survey site. Without the page, the link in the email opens "Invalid Page".
 See [Site pages of the features](/admin/setup#site-pages).
 
@@ -94,7 +98,8 @@ To stop a rule, click **Turn off rewards**.
 With **Require approval for every payment**, a person approves each reward before you can pay it.
 Open the tab **Shield Rewards** and click **Needs you**. A reward with the next action **Approve
 the spend** waits for a person who has **AutoSurvey Rewards Approver**. Select the rewards and
-click **Approve spend**. With an automatic mode, AutoSurvey approves the rewards that the mode
+click **Approve spend**. If the page was open for some time, reload it first. An old page does not show a new email
+address or a new amount. With an automatic mode, AutoSurvey approves the rewards that the mode
 covers, and only the other rewards wait.
 
 1. Open the tab **Shield Rewards**. The tile **Ready to pay** shows the approved rewards that are in no

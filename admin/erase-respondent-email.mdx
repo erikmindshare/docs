@@ -15,7 +15,7 @@ You cannot undo an erasure. Give the **Delete Submission** permission only to th
 
 - **Registrations:** the email address and the links to the person.
 - **Invitations:** the email address, the phone number, and the links to the Contact, the Lead and the user. The invitation link stops at once. The email send records lose the address. Two fields that can lead to the person stay. See [Clear two fields of the invitations](#clear-two-fields-of-the-invitations).
-- **Responses:** the identity of the respondent, and the links to the Account, the booking and the Request Center session. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records of your org.
+- **Responses:** the identity of the respondent, and the links to the Account, the booking and the Request Center session. The answers stay, except the answers to questions that the author marked **Collects personal data**. AutoSurvey blanks those answers and their copies in the reporting records of your org. The score of a rating answer stays. See [What the action keeps](#what-the-action-keeps).
 - **Responses that a user opened or entered for a customer:** this applies when the address belongs to a Salesforce user. The response stays in each of these cases:
   - The respondent is another Contact or Lead.
   - The user started the survey as the respondent. **Create a record from each response** then made or matched a record, and the response is linked to another Contact or Lead.
@@ -48,6 +48,9 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 ## What the action keeps
 
 - **Copies outside Salesforce.** An answer copy that AutoSurvey sent before by email stays in the mailbox.
+- **The score of a rating answer.** If a rating question is marked **Collects personal data**, its answer goes. But the score fields of the response keep the number, for example **Primary Score**, **Primary Score Band** and **Combined Score %**. Check these fields by hand.
+- **A response PDF that was in the Recycle Bin before the erasure.** The action does not find it. It stays until Salesforce removes it, or until you empty the Recycle Bin.
+- **The proof of an earlier email address.** This is for a person who confirmed an address with a 6-digit code and then changed the address. A hash of the first address stays with the response. It is not the address in clear text.
 - **Files of questions that are not marked.** A file that a person gave in a **File upload** question stays, unless the question is marked **Collects personal data**. Delete such a file by hand.
 - **Upload rows of the Documents step.** The action deletes the file. The row of the upload stays, without the file name.
 - **The address in other typed answers.** The action searches the typed answers for the address only in **Email** questions marked **Collects personal data**. An address in a text question, or in an **Email** question without the mark, stays. Check those answers by hand.
