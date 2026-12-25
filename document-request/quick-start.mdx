@@ -10,6 +10,7 @@ This page takes you from an empty org to a sent request. The example sends an in
 - You have the **Participant Requests User** permission set. See [Admin Setup](/document-request/admin-setup#permission-sets).
 - To create templates, you need Create and Edit on the Document Request Template and Document Request Template Item objects. A System Administrator has this access.
 - Code mail works. The client needs a 6-digit code by email to open the request. See [The email code](/document-request/admin-setup#the-email-code).
+- **Participant Request Center** is on. It is off at first. An admin turns it on in AutoSurvey **Setup**, under **Features**.
 - The Contact page shows the **Participant Request Center** panel. See [The Contact page](/document-request/admin-setup#the-contact-page).
 
 ## Open the app
@@ -68,13 +69,13 @@ The panel does not ask for a template. It uses the Active template with the code
 
 <Steps>
   <Step title="Open the client">
-    Open the **Contacts** tab. Open Jordan Rivera.
+    Open the **Contacts** tab. Open Jordan Rivera. The Contact needs an email address. If you made or changed this Contact in the last 24 hours, AutoSurvey can refuse the first link. Then ask a different staff member to send it.
   </Step>
   <Step title="Start the request">
     In the **Participant Request Center** panel, click **New request for this enrollment**.
   </Step>
   <Step title="Create it">
-    Keep **Add to the participant's request center** on. Click **Create request**. The panel shows "Request created." AutoSurvey emails the link.
+    Keep **Add to the participant's request center** on. Click **Create request**. The panel shows "Request created." When email sending is on, AutoSurvey emails the link. If the message **Email not sent** shows, do not create the request again. Click **Copy link** and give the link to the client. The client also needs a code by email, so email sending must be on.
   </Step>
 </Steps>
 
