@@ -14,11 +14,12 @@ Some questions do not fit every person. A person who has no support case cannot 
 ## Offer Not applicable
 
 1. Open the survey and open the question.
-2. Find **Offer Not applicable** in the Display Properties builder, and turn it on.
-3. Or type `notApplicable` in the Display Properties field of the question. `notApplicable=wholeQuestion` has the same effect.
-4. Release the survey.
+2. In the settings of the question, turn on **Offer Not applicable**. In the older editor, this setting is in the Display Properties builder.
+3. Release the survey.
 
-For a grid, the setting of the first row applies to the whole grid.
+For a rating grid, the setting has the name **Offer an extra choice**. It applies to the whole grid.
+
+If you import the survey from a sheet, type `notApplicable` in the column **Display Properties** of the question. `notApplicable=wholeQuestion` has the same effect. For a grid, type it on the first row of the grid.
 
 ## What the respondent sees
 
@@ -43,7 +44,7 @@ The button text follows the language of the survey.
 - The count **answered** does not include the Not applicable answers.
 - The response viewer shows the words **Not applicable**. A cleared answer shows **Answer cleared**.
 - In the Salesforce record of the response, a checkbox is not selected when the answer is No, cleared or Not applicable.
-- Only a user who can read the field Response State of Survey Answer sees these counts. A reader without access sees the old count.
+- Only a user who can read the field Response State of Survey Answer sees these counts. For a user without access, the line does not show. The count **answered** then includes the Not applicable and cleared answers.
 
 ## Example
 
@@ -51,9 +52,9 @@ A survey asks "How satisfied are you with support?" on a 1 to 5 scale. Ten peopl
 
 ## Limits
 
-- The setting works for the whole question. It cannot offer N/A as one column or one option.
+- The setting works for the whole question. For a grid with one choice in each row, click **Add "Not applicable"** below the columns instead. It adds a last column, and a person can choose it for one row. AutoSurvey stores it as a choice, not as the response state `not_applicable`.
 - A save that has a Not applicable answer for a question that does not offer it is refused.
-- Consent questions, and structural rows such as a section or a terminal screen, do not offer it.
+- Consent questions, calculated values, and rows such as a section or a terminal screen do not offer it. An **Email** question that people must confirm with a code does not offer it.
 
 ## Related
 

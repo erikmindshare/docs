@@ -27,7 +27,7 @@ You want to know if one group answers differently from another. For example: do 
 
 ## What you see
 
-- **N things that stand out across this page**: a list of the groups that are higher or lower than the others. It reads up to 4 questions of the page.
+- **N things that stand out across this page**: the largest differences between a group and the others, 3 at most. It reads up to 4 questions of the page.
 - A table with the columns **Group**, **Base** and one column for each answer. When enough people answer, the table shows percentages and marks differences with **Higher**, **Lower** or **No reliable difference**.
 - **Higher** or **Lower** means that the difference from the other groups is larger than chance explains, at 95% confidence. **No reliable difference** is not proof that the groups are equal.
 - The crosstab, titled "Crosstab · *question* · by *dimension*". The rows are the answers. Each column is a group, with a letter such as (A) and its base. Each cell shows a count and can also show a percent and letters.
@@ -41,10 +41,10 @@ You compare "How satisfied are you?" by **Channel** for March. The **Email** col
 ## Limits
 
 - One release and one closed month at a time. The picker has no "all releases" and no free date range.
-- A month is offered only when its number of responses reaches the minimum.
+- A month is offered only when the survey has enough responses in it. If the chosen release has too few of them, the page says "This month has too few responses to show a comparison." Then choose a different release or month.
 - A month with more than 5,000 responses is not compared. The page says "This month has too many responses to compare (more than 5,000)."
 - AutoSurvey does not test groups with fewer than 30 answers. For these groups, the table shows **Not enough data**. The crosstab shows counts without percentages.
-- If a group has too few responses for an answer, the page hides the whole crosstab. It says "Some groups have too few responses for each answer, so this comparison is hidden." It never says how many groups are hidden.
+- If a group has too few responses for an answer, the page hides the **Compare by** table and the crosstab. It says "Some groups have too few responses for each answer, so this comparison is hidden." It never says how many groups are hidden.
 - The page shows at most 12 groups. Small groups join **Other**. The crosstab has no **Other** column.
 - A multi-select question, or a grid question, cannot be compared. A question cannot be compared with itself.
 

@@ -12,20 +12,20 @@ The hints are advice only. They do not mark the response, and they do not change
 - There is no switch for this feature in **Setup**, **Features**.
 - You hold the custom permission **AutoSurvey: Raw Response Access**. The permission set **AutoSurvey Raw Response Access** gives it. Without it, the panel shows no hint.
 - The response is submitted.
-- Other responses to the same form exist. The hints compare a response with them.
+- Other responses to the same release of the survey exist. The hints compare a response only with these responses. After a release, the count starts again.
 
 ## Read the hints
 
 1. Open the survey, open **Results**, and open a response in the Response Viewer. See [Results and responses](/concepts/results-and-responses).
 2. At the end of the page, open **Response timing (advisory)**.
-3. Read the label at the top of the panel.
+3. Read the label at the top of the panel. If the panel says "This response is not in the set that was measured", the response has no label.
 
 | Label | Meaning |
 | --- | --- |
 | **Possible speeding** | The response was fast on at least half of the compared screens. |
 | **Possible straightlining** | Every grid of 3 or more rows got the same answer on every row. |
 | **Possible speeding and straightlining** | Both are true. |
-| **No timing concern found** | Neither is true. |
+| **No timing concern found** | AutoSurvey found neither. If fewer than 2 screens have a comparison, it checked only the grids. |
 | **Not scored** | AutoSurvey could not compare. This is not a clean result. |
 
 4. Read the table. For each screen it shows the questions on the screen, the time on the screen and the comparison with other responses.
@@ -33,16 +33,16 @@ The hints are advice only. They do not mark the response, and they do not change
 
 ## The exact thresholds
 
-- A screen is **fast** when the seconds per question are under one third of the median of the other responses to the same screen.
+- A screen is **fast** when the seconds per question are under one third of the median for the same screen. The median includes this response.
 - AutoSurvey compares a screen only when at least 5 responses reached it, this one included.
 - **Possible speeding** needs at least 2 compared screens. At least half of them must be fast.
 - A grid counts for straightlining only when it has at least 3 rows answered.
 - **Possible straightlining** needs at least one such grid. Every such grid must have one column on all rows.
-- The comparison uses the most recent 100 submitted responses to the form. It leaves out test responses, ignored responses and responses that Shield holds.
+- The comparison uses the most recent 100 submitted responses to the form. It leaves out test responses, ignored responses, and responses that Shield holds, rejects or marks as a duplicate.
 
 ## What you see after it
 
-Each screen shows its time and one of these lines:
+Each screen shows its time and a comparison. The first screen has no time. These are the usual lines:
 
 - "Fast: under a third of the median", with the median and the number of responses.
 - "Median ... per question across ... responses".
@@ -52,7 +52,7 @@ Each screen shows its time and one of these lines:
 
 - Time is per screen, not per question. The time per question is an average of the questions on that screen.
 - The first screen is "Not measurable". For a guest, the clock starts at the first interaction. The total time can leave out the time spent reading the first screen.
-- A form with 2 screens has one measurable screen. The result is **Not scored**.
+- A form with 2 screens has one measurable screen, so AutoSurvey cannot find speeding. The result is **Not scored**, unless the response has a grid with 3 or more answered rows.
 - AutoSurvey stores no timing. It reads the times that it already saves, and it sends nothing to an AI model.
 - A fast response can be a careful one. A returning respondent, a short question or a keyboard user is also fast.
 

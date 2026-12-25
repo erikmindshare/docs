@@ -11,7 +11,7 @@ The check compares numbers. A pass does not say that the survey meets WCAG, or a
 
 - In **AutoSurvey Setup**, open the **Features** tab and find the card **Accessibility checks**. It starts **On**.
 - The card has two settings. **Images need alt text** starts **Off**. **Stop a release that fails the accessibility check** starts **Off**. Turn them on in the card if you want them.
-- You can read the design of the survey. If you cannot, the check says: "The accessibility check cannot read the design of this survey with your access, so it cannot check the colours."
+- You can read the design of the survey. If you cannot, and **Stop a release that fails the accessibility check** is on, the release stops. The release window says: "The accessibility check cannot read the design of this survey with your access, so it cannot check the colours."
 
 ## Read the result on the Design tab
 
@@ -44,14 +44,14 @@ The check reads the questions of the last import. For each question of the displ
 
 ## Check at release
 
-By default, a problem does not stop a release. The release window warns about each pair of colours that fails. It does not warn about an image with no alt text, so read the **Design** tab before you release.
+By default, a problem does not stop a release. The release window warns about each pair of colours that fails in the light look. It does not check the dark look, and it does not warn about an image with no alt text. So read the **Design** tab before you release.
 
-If **Stop a release that fails the accessibility check** is on, a problem stops the release. The dialog lists the problems of the question text and the answer text. If **Images need alt text** is on, it also lists the images with no alt text. The message ends: "Correct them, or turn off "Stop a release that fails the accessibility check"."
+If **Stop a release that fails the accessibility check** is on, a problem stops the release. The dialog lists the problems of the question text and the answer text. If **Images need alt text** is on, it also lists the images with no alt text. Each problem has a fix and a link to the **Design** tab or to the question. Correct the problems, or turn off **Stop a release that fails the accessibility check**.
 
 ## What the check does not see
 
 - It compares colours. It does not look at a picture, so it does not check text over a background image.
-- The release window warns about each pair that fails, but only question text and answer text can stop a release.
+- The release window warns about each pair that fails in the light look, but only question text and answer text can stop a release.
 - For an `Image` row with no `altText`, a screen reader reads the question text. The check still reports the row as an issue.
 - It does not check the text label of a picture choice, a keyboard, a screen reader, the language or the reading level.
 - The alt text check reads only the questions that you imported. It checks nothing when the survey has no `Image` question.
