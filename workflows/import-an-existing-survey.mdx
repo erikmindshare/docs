@@ -14,8 +14,8 @@ it found before the survey is created.
 | --- | --- |
 | **Google Forms** | From the published form link. Use the full address that starts with `https://docs.google.com/forms/`, not a short `forms.gle` link |
 | **Salesforce Surveys** | From a link to a survey in this org. The screen names it **Salesforce Surveys** |
-| **Qualtrics** | Not from a link and not from a file. Paste the questions in **New Survey**. See the note below |
-| **Another tool**, for example Typeform, SurveyMonkey or GetFeedback | Not from a link. Paste the questions in **New Survey**, or import them as a table (CSV or JSON) |
+| **Qualtrics** | Not from a link and not from a file. Click **+ New survey** and paste the questions. See the note below |
+| **Another tool**, for example Typeform, SurveyMonkey or GetFeedback | Not from a link. Click **+ New survey** and paste the questions, or import them as a table (CSV or JSON) |
 
 <Note>
   **An import from a link needs no connection.** Paste the public link of a Google Forms survey, or a
@@ -31,7 +31,7 @@ it found before the survey is created.
 <Note>
   **AutoSurvey cannot import a Qualtrics `.qsf` file.** No screen has an upload control for it. The
   card **Qualtrics import** on the **Setup** tab, in **Features**, does not add one. To bring a
-  Qualtrics survey, copy its questions from Qualtrics. Click **New Survey**, then click **Paste them
+  Qualtrics survey, copy its questions from Qualtrics. Click **+ New survey**, then click **Paste them
   in the box**. Paste one question on each line. AutoSurvey keeps your wording and suggests the
   answer types. The paste way uses AI. If the AI features are off, or if you
   have the questions in a table, click **import a file**. Then paste or upload
@@ -40,15 +40,15 @@ it found before the survey is created.
 
 <Warning>
   Paste a **Qualtrics** or **Delighted** link and AutoSurvey will recognise which tool it is, but
-  cannot read its questions from the link. Paste the questions in the box in
-  [New Survey](/workflows/prompt-to-flow) instead.
+  cannot read its questions from the link. Click **+ New survey** and paste the questions in the box.
+  See [Prompt to Survey](/workflows/prompt-to-flow).
 </Warning>
 
 ## How it goes
 
 <Steps>
   <Step title="Paste the link">
-    Click **New Survey**. Under the box **What do you want to learn?**, click **bring a survey**.
+    Click **+ New survey**. Under the box **What do you want to learn?**, click **bring a survey**.
     Paste the link in the field. You can also paste the link into the box.
     AutoSurvey names the tool it detected, for example **Detected: Google Forms**. Then click
     **Preview my survey**. Nothing is created yet.
