@@ -117,19 +117,21 @@ the most recent failures. Look for **Details** and **Retry** on each row where t
 * **Salesforce List View** opens the Salesforce list of **Survey Submission** records.
 * **Records created from responses** shows counts by status for surveys that create records from
   responses. Click a count to filter the list. Click it again to clear the filter.
-* **Filters** — **Status** (**All**, **Draft**, **Submitted**, **Invalid**), **Data Quality**
-  (**All**, **Live**, **Excluded**, **Test**, **Ignored**, **Flagged**, with counts),
-  **Activity** (**All**, **Today**, **7d**, **30d**, **90d**) and **Search** by respondent, survey,
-  response number or the start of a survey or form code.
-  **More filters** adds **Form**, **Audience**, **Round**, **Release**, **Respondent Type**,
-  **Record created**, **Latest responses only** and **Show empty drafts**.
+* **Filters** — **Status** (**All**, **Started, not finished**, **Submitted**, **Invalid**, with
+  counts) and **Search** by respondent, survey, response number or the start of a survey or form code.
+  **Order** sorts the list.
+  **More filters** adds **Data Quality** (**All**, **Live**, **Excluded**, **Test**, **Ignored**,
+  **Flagged**, with counts), **Activity** (**All**, **Today**, **7d**, **30d**, **90d**), **Form**,
+  **Audience**, **Round**, **Release**, **Respondent Type**, **Record created**, **Latest responses
+  only** and **Show empty drafts**.
 * **Chips** — each active filter shows as a chip, for example "Release: v2". Click its **×** to
   remove it. **Reset** clears all filters.
 * **Saved view** — the page remembers your filters for the next time you open it. A link from the
   **Results** tab starts from its own filters.
 * **Pages** — the footer says "1–25 of 500". Use **First**, **Back** and **Next**. **Rows per page**
   is **25**, **50** or **100**.
-* **Dates** — **Last Saved** and **Submitted** show in your Salesforce time zone.
+* **Dates** — the **Date** column shows when a response was submitted. For a response that is not finished,
+  it shows when the response was last saved. Times show in your Salesforce time zone.
 
 When a survey is chosen, **Results of this survey** opens the **Results** tab of the survey. The summary
 of each question and the trends are there.

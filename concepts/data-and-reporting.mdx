@@ -32,12 +32,15 @@ response to your survey's **Response Object** (in the app, the **response object
 ## The response object is a copy
 
 Your answers are always saved in AutoSurvey. The Response Object is an extra copy for Salesforce
-reports. Each survey shows its state on **Settings** › **Data**, under **Response object**:
+reports. Each survey has the switch **Keep a Salesforce record of each response** on its **Settings**
+tab, under **This survey**:
 
-* **On** — "Each response also gets a record on" the object.
-* **Off** — "New responses get no record on" the object. Use **Turn off…** if you do not report on it.
+* **On** — each response also gets a record on the response object.
+* **Off** — new responses get no record on the object. Turn it off if you do not report on it.
   Your answers stay saved, and the **Results** tab still shows them. If you turn it on again, new
   responses are copied; responses saved while it was off are not.
+
+If you turned off **New survey editor**, the switch is on **Settings** › **Data**, under **Response object**.
 
 A copy can fail or wait. When it does:
 
