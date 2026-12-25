@@ -50,7 +50,7 @@ Capital letters, and spaces at the start or the end of the address, make no diff
 - **Copies outside Salesforce.** An answer copy that AutoSurvey sent before by email stays in the mailbox.
 - **The score of a rating answer.** If a rating question is marked **Collects personal data**, its answer goes. But the score fields of the response keep the number, for example **Primary Score**, **Primary Score Band** and **Combined Score %**. Check these fields by hand.
 - **A response PDF that was in the Recycle Bin before the erasure.** The action does not find it. It stays until Salesforce removes it, or until you empty the Recycle Bin.
-- **The proof of an earlier email address.** This is for a person who confirmed an address with a 6-digit code and then changed the address. A hash of the first address stays with the response. It is not the address in clear text.
+- **The proof of an earlier email address.** This is for a person who confirmed an address with a 6-digit code and then changed the address. A hash of the first address can stay with the response. It is not the address in clear text.
 - **Files of questions that are not marked.** A file that a person gave in a **File upload** question stays, unless the question is marked **Collects personal data**. Delete such a file by hand.
 - **Upload rows of the Documents step.** The action deletes the file. The row of the upload stays, without the file name.
 - **The address in other typed answers.** The action searches the typed answers for the address only in **Email** questions marked **Collects personal data**. An address in a text question, or in an **Email** question without the mark, stays. Check those answers by hand.
