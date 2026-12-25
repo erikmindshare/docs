@@ -10,8 +10,9 @@ Installing AutoSurvey adds its own objects to your org, the way any package does
 survey changes nothing** — you can create surveys, write questions, and import as often as you like
 without a single schema change.
 
-**Release** is the step that touches your schema. The one other step is turning a survey's
-response object on (see below): on a released survey, that runs the same reporting setup at once.
+**Release** is the step that touches your schema. Two other steps run the same
+reporting setup: turning on the response object of a released survey (see below), and a repair of the
+response object. For a repair, open the **Setup** tab, then **Response Objects**, and click **Review & repair**.
 
 ## What the first release creates
 
@@ -64,8 +65,8 @@ This is the part worth being precise about, because it decides whether your repo
 
 ### Turning the response object off
 
-Each survey can turn its response object off with **Keep a Salesforce record of each response**, on
-the survey's **Settings** tab. It is off for a new survey until you turn it on. Answers are always saved in AutoSurvey and show on the Results tab; the response object is
+Each survey has the switch **Keep a Salesforce record of each response**. It is in the window of the
+first release and on the survey's **Settings** tab. It is off for a new survey until you turn it on. Answers are always saved in AutoSurvey and show on the Results tab; the response object is
 an extra copy for Salesforce reports. While it is off, new responses are not copied, a release does
 not create or update the object, and nothing is deleted. When you turn it on again, new responses
 are copied; responses saved while it was off are not. See [Survey Settings](/admin/survey-settings).
@@ -111,14 +112,19 @@ works:
 
 | Record | Shows |
 | --- | --- |
-| **Contact** and **Lead** | That person's survey history — what they were sent, and what they answered |
+| **Contact** and **Lead** | A **Survey History** tab with the responses of that person: the status, the form, the campaign and the dates. Click the name in **Submission** to open the response and read its answers. Responses of an anonymous survey do not show. See [Survey history on records](/features/survey-history-on-records) |
 | **Case** | A **Survey feedback** card with the newest survey answer about that Case: the score, what the customer said, and earlier answers. **View full response** opens the response. The **AutoSurvey Case Record Page** carries the card |
 | **Campaign** | Distribution and response rollups for the campaign. See [Campaign Survey Distribution](/admin/campaign-distribution) |
 
 <Warning>
-  **These are Lightning record pages, and a record page does nothing until it is assigned.** If your
-  Contacts show no survey history, a Case has no Survey feedback card, or a Campaign is missing its AutoSurvey panel, it is almost always
-  this — the page ships, but AutoSurvey does not assign it at install. For Contact, Lead, Campaign and Survey Submission,
+  **These are Lightning record pages, and a record page does nothing until it is assigned.** In the
+  **AutoSurvey** app on a computer, the pages for Contact, Lead, Case and Campaign show without a setup step. In other
+  apps and on phones, they show only after you assign them. If your Contacts show no survey history there, a Case has no
+  Survey feedback card, or a Campaign is missing its AutoSurvey panel, it is almost always this. To see the survey history
+  of a Contact or a Lead, a user also needs the custom permission **AutoSurvey: Raw Response Access**. Without it, the
+  panel shows an error sentence and no rows.
+
+  For Contact, Lead, Campaign and Survey Submission,
   open the AutoSurvey **Setup** tab, then **Recommended Checks**. A page that is not the org default shows
   **ACTION NEEDED** or **FAIL**. Click **Activate**. For Case, assign the page in Setup → Object Manager. **Recommended
   Checks** has no check for the Case page.

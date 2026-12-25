@@ -31,6 +31,8 @@ answers. The person sees each value and can change it.
 - It does not work for an anonymous survey.
 - It does not change a question that has a saved answer.
 - If one value is not valid, the action writes nothing. Examples are "Yes" for a true/false question, a text that is too long and a number outside its range.
+- A blank value is not valid. If a field of the record can be empty, use a **Decision** element. Add the question and its value
+  to the lists only when the field has a value.
 - There is an exception. The action leaves out a text that is too short, and an email, a phone number, a URL, a percent or a pattern
   that is not valid. It writes the other values, **Success** is true, and **Error Message** names the value that is left out.
 - For a Flow on a public site, give the guest profile access to the action. **AutoSurvey Guest Access**

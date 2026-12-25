@@ -27,14 +27,15 @@ a single copy can fail. If your integration must see every response, read Survey
 | You want to | Use |
 | --- | --- |
 | Pull responses on a schedule | REST or Bulk API against the response object |
-| React the moment a response lands | A record-triggered Flow, or Platform Events / Change Data Capture on the response object |
+| React the moment a response lands | A record-triggered Flow, or Change Data Capture on the response object. Act when **Survey Status** becomes Submitted |
 | Push a survey invitation from another system | Create the Campaign Member, then start the send from the **Survey Send** card ([campaign distribution](/admin/campaign-distribution)), or call the **Send AutoSurvey Invitation** action from a Flow |
 | Report inside Salesforce | You don't need an integration — see [Data & Reporting](/concepts/data-and-reporting) |
 
 <Tip>
   **A record-triggered Flow on the response object is the shortest path to "do something when a
   response arrives"** — post to Slack, create a case for a detractor, notify an owner. No middleware,
-  no polling, no credentials to manage.
+  no polling, no credentials to manage. AutoSurvey can make the record before the person submits the
+  survey. So run the Flow when a record is created or updated, with the condition **Survey Status** equals Submitted.
 </Tip>
 
 ## Flow actions
@@ -46,7 +47,7 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 
 | Action | What it does |
 | --- | --- |
-| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, it also queues the message. It refuses a Lead that was converted: send to the Contact. The output **Survey URL** (`surveyUrl`) gives the link of the person. |
+| **Send AutoSurvey Invitation** | Creates a survey invitation. For email, SMS and WhatsApp, it also queues the message. It refuses a Lead that was converted: send to the Contact. The output **Survey URL** (`surveyUrl`) gives the link of the person. |
 | **AutoSurvey: Start Survey** | Starts a response before the first survey screen in your Flow. |
 | **AutoSurvey: Prefill Answers** | Fills in answers that the respondent can edit. See [Fill in what you know](/prefill). |
 | **AutoSurvey: Set Record Answer Options** | Sets the options of one choice question from record data. See [Use Salesforce records as answer choices](/features/records-as-choices). |
@@ -60,8 +61,8 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 | **AutoSurvey: Shield Is Eligible** | Tells if a response counts for analytics and rewards under Shield. |
 | **AutoSurvey: Record Text Opt-Out** | Records that a phone number opted out of AutoSurvey texts, or opted back in. |
 | **AutoSurvey: Record Text Delivery** | Records the delivery status of a text that your sender Flow sent. |
-| **AutoSurvey: Erase Respondent Email** | Removes an email address from AutoSurvey records. See [Erase the data of a person](/admin/erase-respondent-email). |
-| **AutoSurvey: Erase Text Phone** | Removes a mobile number from AutoSurvey invitations. |
+| **AutoSurvey: Erase Respondent Email** | Removes an email address from AutoSurvey records. It also deletes the text messages, the document requests with their files and the response PDFs of that person. You cannot undo it. See [Erase the data of a person](/admin/erase-respondent-email). |
+| **AutoSurvey: Erase Text Phone** | Removes a mobile number from AutoSurvey invitations and deletes its text messages. You cannot undo it. The opt-out history stays. See [Erase a phone number](/admin/erase-respondent-email#erase-a-phone-number). |
 
 ### Access to the actions
 
@@ -121,8 +122,8 @@ Give the integration user the least access that it needs. Use the reporting perm
 open the objects directly.
 
 - **An integration that reads one survey.** Assign the reporting permission set of that survey.
-  AutoSurvey creates this permission set together with the response object of the survey. It gives
-  read access to that response object. More than one survey can use the same response object. Then a release of
+  AutoSurvey creates this permission set together with the response object of the survey, if the author
+  keeps this set selected in the release. It gives read access to that response object. More than one survey can use the same response object. Then a release of
   one survey turns off **View All Records** on that object in the reporting permission sets of the other surveys.
   The set that the release writes does not get it either. The users of these sets keep Read. Without other access,
   they see only the records that they own or that sharing gives them. The release dialog does not name the change

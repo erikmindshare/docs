@@ -9,7 +9,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 
 - Open the **Setup** tab, open **Features**, and turn on the card **Account and team views**. It is off until an admin turns it on.
 - The switch gives the permission set **AutoSurvey Team Views** to each active user who holds the **Deploy Surveys** custom permission. The Full Admin, Operator and Support groups contain it. This set gives read access to survey responses and to the **Account** field of a response. Do not assign it by hand.
-- Each other user needs their own read access to survey responses and to Accounts. Salesforce sharing decides which records a user can read.
+- Each other user needs their own read access to survey responses and to Accounts. Each user, also an Operator, needs read access to the field **Responder Contact** of the response, for **My team** and for the card on the Account page. The permission set **AutoSurvey Raw Response Access** gives this access. It also lets the user read who answered. Salesforce sharing decides which records a user can read.
 - A response counts for an Account when AutoSurvey can link it to one. AutoSurvey takes the Account of the responder contact. If there is none, it takes the Account of the Case, then the Account the survey is about, then the Account of the contact the survey is about.
 - Questions need **Use this answer as a score** with NPS, CSAT or CES.
 
@@ -26,7 +26,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 
 1. Open an Account record page and click **Edit Page** in Lightning App Builder.
 2. Drag the component **Survey Feedback** onto the page.
-3. In **Period (Account pages)**, choose the period. The default is **Last 90 days**.
+3. In **Period (Account pages)**, choose **LAST_30_DAYS**, **LAST_90_DAYS** or **LAST_12_MONTHS**. The default is **LAST_90_DAYS**.
 4. Save and activate the page.
 
 ## See the team
@@ -37,20 +37,20 @@ An account manager wants the survey score of one Account. A sales manager wants 
 
 ## What you see
 
-- The Account card shows one line, for example "NPS +40 · 20 responses · 8 people". Below it are the 20 newest responses, with the date, the respondent, the form and the score.
+- The Account card shows one line, for example "NPS +40 · 20 responses · 8 people". It shows the score type with the most responses. Below it are the newest responses of the period, 20 at most, with the date, the respondent, the survey and the score.
 - **My team** shows **Team score**, **People**, **Rank** and **Lowest Account**. A table lists each **Owner** with **People** and **Score**.
 - **My team** covers the Accounts that the viewer owns and the Accounts of users in roles below the viewer in the role hierarchy. A user with no role sees only their own Accounts.
 - **Rank** gives a place, for example "2nd of 6 teams", only when enough teams have a score, your own team included. That is 5 teams, or more if the org sets a higher privacy minimum. With fewer, it says what it needs. A peer team is a team of a sibling role, with the roles below it.
 
 ## How small groups are hidden
 
-- The minimum is 5 people. AutoSurvey counts different people, not responses. A higher minimum in the org's privacy policy applies. Nobody can set it lower than 5.
+- The minimum is 5 people. AutoSurvey counts different people, not responses. A person counts only when the response is linked to a Contact. A response with no Contact adds no person. A higher minimum in the org's privacy policy applies. Nobody can set it lower than 5.
 - Even when enough people answer, NPS needs at least 20 responses. With fewer, the Account card shows **An NPS shows from 20 responses. This period has N.** The nightly update leaves the Account NPS field blank. A team with fewer than 20 responses has no NPS or rank, and its row shows "—" as the score. CSAT and CES do not have this rule.
 - A group under the minimum shows no score. The Account card says "No score yet". A team row shows "Fewer than 5" and "—".
 - When one row is hidden, the **People** tile shows "Hidden". A hidden row adds nothing to **Team score**.
 - A month or an Account can also be hidden when a wider window, minus this window, would leave a small group.
 - **All results** shows no total score until you select a survey in the **Survey** filter. In this tab, small groups join one row, **Other**. The page says "The scores are hidden in this view." when it cannot show a safe number.
-- Anonymous surveys never count. A response from an Anonymous release is left out of every score, row and rank. Test and Ignored runs do not count.
+- Anonymous surveys never count. A response from an Anonymous release is left out of every score, row and rank. Test and Ignored runs do not count. Answers that staff give in Salesforce with no customer Contact do not count. Screened-out responses and responses that Fraud & Quality Shield holds do not count.
 - The list of the 20 newest responses on the Account card is not hidden by the minimum. It shows only responses that the user can open, and never an Anonymous response.
 
 ## Limits

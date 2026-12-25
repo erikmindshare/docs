@@ -39,7 +39,7 @@ Two sets can keep the Salesforce license after an upgrade. Salesforce then refus
 | **AutoSurvey Author Permissions** | **AutoSurvey Author** |
 | **AutoSurvey Reporting Permissions** | **AutoSurvey Reporting** |
 
-The group gives the same access: the submissions and the answers of every survey, but not the response objects. To let a Platform user read the response object of a survey, assign the permission set that the release made for that survey. Its API name is `AutoSurvey_<code>_Reporting`, and its label usually ends with **Response Access**. An old set of this kind can keep the Salesforce license. If Salesforce refuses it, make your own permission set with no license and give it **Read** on the response object.
+Each group gives the same access as its set. **AutoSurvey Author** lets the user make and edit surveys, but gives no access to responses. **AutoSurvey Reporting** gives the submissions and the answers of every survey, but not the response objects. To let a Platform user read the response object of a survey, assign the permission set that the release made for that survey. Its API name is `AutoSurvey_<code>_Reporting`, and its label usually ends with **Response Access**. An old set of this kind can keep the Salesforce license. If Salesforce refuses it, make your own permission set with no license and give it **Read** on the response object.
 
 ## What a Platform user cannot do
 
@@ -47,6 +47,8 @@ Each refusal states its reason on screen.
 
 - **Release a survey.** A release needs the Salesforce permissions Modify Metadata Through Metadata API Functions and Customize Application. The Platform license does not allow them. The user sees: "Ask a user with the Salesforce licence to release this survey, or ask your Salesforce admin to move your user to a Salesforce licence."
 - **Send to a Campaign.** The license does not include Campaigns. The user sees: "Send this survey by email or by public link, or ask a user with the Salesforce licence to send it to a Campaign."
+- **Work with Leads.** The license does not include Leads.
+- **Repair a response object.** The repair needs the same Salesforce permissions as a release.
 
 The other work of the role does not change.
 
