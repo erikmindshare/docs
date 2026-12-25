@@ -45,11 +45,17 @@ Share the file only with people who may see these values.
 
 - Responses. Responses never move.
 - A release. The install makes a draft only.
+- The setting that lets only invited people answer. A new survey from the file is open to each person who has its public
+  link. Set it again before you use the survey.
+- The rule for a Lead field that has a value already. After each install, set the rule again.
+
+The install does not tell you about the last two items.
 
 ## After the install
 
 - A new survey is made when no survey in the target org has the same code. Otherwise the install replaces the draft of that survey. AutoSurvey keeps a copy of the old draft. That survey also keeps its owner, site, workspace and survey group.
-- The install changes no release and deletes nothing.
+- The install changes no release and deletes no response. It replaces the questions of the old draft.
+- Some settings in the file can change a released survey at once: the response limit, one response per person, the opening time, and **Respondent self-service** turned off. The install keeps the old opening time if the new one would open or close a released survey now. It keeps the old limit if the survey already has that number of responses. A warning names each limit or opening time that the install does not set.
 - If the draft changed after you compared, the install stops with "The draft changed after you compared. Compare again." Click **Compare again**.
 
 ## Limits

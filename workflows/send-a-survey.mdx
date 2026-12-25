@@ -68,7 +68,7 @@ Each row has a status chip. To read the state again, open the **Public link**, *
 | **Opens later** | The survey has an opening time, and the public link does not take answers before it. |
 | **Ready** | The channel works. |
 | **Set up first** | A setup step is not done, or a channel has a problem. Open the row to see it. |
-| **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. Sending starts again at midnight UTC. |
+| **Daily limit reached** | The **Email** row only. AutoSurvey reached its email limit for the day. You can send again after midnight UTC. AutoSurvey does not send the blocked emails by itself. |
 | **Checking…** | AutoSurvey reads the state of the channel. |
 | **Finishing setup…** | The **In-app** row only. AutoSurvey completes the setup of the channel. |
 | **Unknown** | AutoSurvey could not read who can answer. Click **Try again** in the row. |
@@ -88,8 +88,8 @@ When the link is ready, the row has:
 
 Open the row (the **▾** chevron) to see more:
 
-* **Who can respond** — **Anyone with the link**, or **Invitation required**. If you have
-  permission, **Require an invitation…** or **Allow anyone with the link…** changes it.
+* **Who can respond** — **Anyone with the link**, or **Invitation required**. To change it, click
+  **Open "How people get it"**.
 * **Start at** — the link opens at a question you choose, not at the start. **Beginning** is the
   default. With a question chosen, the link opens on the screen of that question and hides
   **Previous** there. Required questions before it are still asked before the survey can be
@@ -127,9 +127,13 @@ under **Set up member access**. When all steps are done, the row gives the membe
 
 ### Email
 
-The **Email** row shows if AutoSurvey can send invitations by email. AutoSurvey sends email only from a **verified send-from address** (an org-wide email address that
+The **Email** row shows if AutoSurvey can send invitations by email. An invitation that you send from this tab goes only from a **verified send-from address** (an org-wide email address that
 Salesforce verified). The domain of the address must also have an active DKIM key. If one of them is
 missing, the row shows **Set up email**. It opens the email setup panel in the row. **Hide setup** closes it.
+
+The row can show **Set up first** although an email can go out. This is so in each sandbox, because AutoSurvey
+cannot read the deliverability level there. It is also so for a user without the Salesforce permission **View Setup and
+Configuration**, because that user cannot read the DKIM keys. Check these two items in Salesforce Setup.
 
 ### Text (SMS) and WhatsApp
 
@@ -166,9 +170,9 @@ the Email row changes with no page reload. You need permission to change Setup. 
 it, send the steps to your Salesforce administrator.
 
 <Warning>
-  Email also needs the **survey base URL**, set on Setup Home in the **Public Survey Access**
-  section. Without it, an email invitation has no survey link. The card **Which way?** blocks email until
-  the base URL is set.
+  An invitation by email, text or WhatsApp needs the **survey base URL**, set on Setup Home in the
+  **Public Survey Access** section. Without it, the send stops with an error. If text or WhatsApp is set
+  up, the card **Which way?** can still say that you can send by that channel. Set the base URL first.
 </Warning>
 
 ## Choose people
@@ -183,7 +187,7 @@ needed.
    * **Paste** — paste email addresses, phone numbers or a CSV.
 3. Click **Review N people**. AutoSurvey checks each person, the channel and the cost. To try the
    channels in a different order, click **Change order**.
-4. Write the **Subject** and the **Body**. To show the first question in the email, tick **Embed the
+4. Write the **Subject** and the **Body**. Keep `%%UNSUBSCRIBE%%` in the body. It becomes the unsubscribe link. To show the first question in the email, tick **Embed the
    first question in the email (one-touch response)**. If the order has SMS, write the **SMS
    message** too. If the order has WhatsApp, choose the **WhatsApp template**.
 5. Choose the **From** address.
@@ -207,7 +211,8 @@ statement. It is not proof that each person agreed.
 
 Limits of a send:
 
-* One send takes at most 7,000 people by email, or 800 people when it has a text channel.
+* One send by email takes at most the number of emails that AutoSurvey has left for the day. With the usual limit of
+  1,000 emails, that is 900 people or fewer. A send that has a text channel takes at most 800 people.
 * A person who got an invitation to this survey shows as *Already invited* and gets no second
   invitation, also after they finished. Send a reminder instead. If the link of a person ended
   before they finished, the send uses that invitation again. On an anonymous survey, it does not.
@@ -215,8 +220,8 @@ Limits of a send:
 * If the list needs more emails than the daily limit of AutoSurvey has left, nothing is sent. See
   [Campaign Survey Distribution](/admin/campaign-distribution) for the limit.
 
-If there is no verified send-from address, the dialog says so when it opens: *This email cannot be
-sent yet: there is no verified send-from address.* You can still pick people. **Set up email**
+If the org has no org-wide email address, the dialog says so when it opens: *Email needs a verified
+send-from address before it can go. You can pick people now.* **Set up email**
 shows the email setup panel in the dialog.
 
 If the **From** address is not verified, or its domain has no active DKIM key, the dialog says so
@@ -239,18 +244,20 @@ Below it, three tabs list the detail:
 * **Sends** — each send, with its channel, people, status and cost, and the counts **Survey opened**,
   **Responded**, **Opted out** and **Bounce reported**. **Responded** counts the people who finished
   the survey. A person counts once, on the last send that reached them, for example a reminder.
-  **Survey opened** includes the people who responded.
+  **Survey opened** includes the people who responded. On the tab **Respondents**, the filter
+  **Survey opened** shows only the people who opened the survey and did not finish it.
   For a reminder by text, the status counts a text as sent only when the text provider or your own
   sender Flow accepted it. A text that waits shows separately, for example **2 waiting**. If there are too many texts to count, the status
   shows a dash.
 * **Respondents** — each person, with the channel and the status. People who are assigned in-app are
-  not in this list. The **In-app** row counts them.
+  not in this list. The **In-app** row counts them. Without the permission set **AutoSurvey Raw Response Access**,
+  you see **Hidden** in place of each name, and no email address.
 * **Registrations** — people who registered through the public link.
 
 ## Follow-up reminders
 
 Set the reminders on the line **Reminders**. See [Reminders](/reminders). After the release, a line at the end of
-**Invite people** shows the day of the next reminder. When live sending is off, it shows **Dry-run mode**: reminders run but send no email.
+**Invite people** shows the day of the next reminder. When live sending is off, it shows **Test mode: no reminder is sent**.
 Live sending is off in a new org. An admin turns on **Send reminder email for real** in the
 AutoSurvey settings, on the tab **Org / System**.
 See [Nudging people who haven't answered](/workflows/deploy-and-verify#nudging-people-who-havent-answered).

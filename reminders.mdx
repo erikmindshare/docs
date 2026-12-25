@@ -3,7 +3,7 @@ title: Reminders
 description: Remind invited people who have not answered. The choices, where you set them, and what an admin must turn on before a reminder goes out.
 ---
 
-Reminders send a short message to the people who did not answer. They work when AutoSurvey sent each person an invitation. More than one reminder can annoy people.
+Reminders send a short message to the people who did not answer. They work for people who got an invitation from AutoSurvey, and for people who have an assignment in the app. More than one reminder can annoy people.
 
 A reminder goes only to people who did not answer. A person who answered gets no reminder.
 
@@ -31,10 +31,11 @@ The interview shows the steps on this page only while an admin has turned off **
 
 ## Limits
 
-- A reminder goes only to a person with an invitation. A person who only has the public link gets no reminder.
-- An admin must also turn on **Send reminder email for real**. It is off in a new org. Until then, reminders run as a dry run and send no email. The **Send** tab then shows **Dry-run mode**.
+- A reminder goes to a person with an invitation, or to a person with an assignment in **Manage assignments**. A person who only has the public link gets no reminder.
+- A person who got the invitation by text gets a reminder only by text. These reminders are off at first. In the reminder settings, tick **Text message (people who got a texted invitation)**. To include people who opened the survey, clear **Only people who never opened the survey**.
+- An admin must also turn on **Send reminder email for real**. It is off in a new org. Until then, reminders run as a dry run and send no email. The **Send** tab then shows **Test mode: no reminder is sent**.
 - To find the switch, [open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings). Then click the tab **Org / System**.
-- The user who schedules the reminders needs the **Reminders Live** permission. The **AutoSurvey Admin** permission set has it.
+- The user that the hourly AutoSurvey job runs as needs the **Reminders Live** permission. For **Send now**, the person who clicks needs it. The **AutoSurvey Admin** permission set has it.
 
 ## Related
 

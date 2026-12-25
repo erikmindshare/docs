@@ -25,7 +25,7 @@ A Lead is a Salesforce record for a person who can become a customer. Use it for
 When you click **Next**, AutoSurvey adds the questions that a Lead needs:
 
 - A question for the permission to contact: "May we contact you about this?" It is never required. A person can say no and still send the answers.
-- The contact fields, for example the email and the last name. They show to each person.
+- The contact fields, for example the email and the last name. By default, they show also to a person who does not give permission. They do not show to a person whose invitation names a Contact or a Lead.
 
 A question that the survey has already is not added again. If your description asks for Leads, AutoSurvey still waits for your click, because the step adds questions.
 
@@ -53,9 +53,9 @@ A question that the survey has already is not added again. If your description a
 ## When AutoSurvey makes a Lead
 
 - AutoSurvey makes the Lead shortly after the person finishes the survey.
-- If the survey asks for permission to contact, only a **Yes** makes a Lead. If it does not ask, each finished response makes one.
+- If the survey asks for permission to contact, only a **Yes** makes a Lead. If it does not ask, a finished response makes one without a **Yes**. A test response, or a response that Shield holds, makes none.
 - If the person leaves **Last name** or **Company** empty, the Lead gets **[not provided]**.
-- If a Contact or an open Lead has the same email, AutoSurvey makes no second record. If the person confirmed the email with a code, AutoSurvey links the response to that record. An existing Lead then gets the answers that go to its fields. Otherwise the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**.
+- If a Contact or an open Lead has the same email, AutoSurvey makes no second record. If the person confirmed the email with a code, and only one Contact or open Lead has that email, AutoSurvey links the response to that record. An existing Lead then gets the answers that go to its fields. Otherwise the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**.
 
 ## In the older editor
 

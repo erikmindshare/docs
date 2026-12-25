@@ -7,7 +7,7 @@ A low score needs a quick answer from a person. **Low-score alert** on a survey'
 
 ## How a response gets its score
 
-A response is scored from its **NPS**, **CSAT** and **CES** questions. An author selects the question on the **Questions** tab and sets **Use this answer as a score**. **This is the main score** marks the main question. Each type has its own scale and its own bands:
+A response is scored from its **NPS**, **CSAT** and **CES** questions. An author selects the question on the **Questions** tab and sets **Use this answer as a score**. **This is the main score** marks the main question. Turn it on for one question. If the survey has only one score question and this setting is off, the survey has no main score, and **A low main score** marks no response. If it has two or more and none is marked, AutoSurvey chooses one: NPS first, then CSAT, then CES. Each type has its own scale and its own bands:
 
 | Type | Default scale | Bands |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ A response is scored from its **NPS**, **CSAT** and **CES** questions. An author
 | **CES** | 1 to 7 | Low effort (6–7), Medium effort (4–5), High effort (1–3). A higher CES score means less effort. |
 
 A question can set its own scale maximum; the bands scale with it. A plain **Rating** question does not count toward the score: its meaning depends on the question, so a low rating is not treated as negative feedback. If you want a rating-style question to count, type it as CSAT.
+
+For some questions, a low number is the good answer. Turn on **A low number is good** for such a question. AutoSurvey then reverses the number before it chooses the band. For example, 5 on a 1 to 5 scale counts as 1. The main score keeps the number that the person entered. The editor does not offer this setting for an NPS question.
 
 Two values drive the rules:
 
@@ -83,13 +85,13 @@ AutoSurvey ships three follow-up Flows. Their names end in **(Template)** in Set
 | **AutoSurvey: Negative Case Feedback Follow-Up (Template)** | Is negative response is true. | For a survey sent about a Case (the survey's record is a Case, or the invitation is related to one): adds a Task on that Case and notifies the Case owner. The Task goes to the Case owner. If a queue owns the Case, it goes to the person who created the Case. It does nothing when no Case is found, and it does not add a second Task while an open follow-up Task exists. |
 | **AutoSurvey: Promoter Review Request (Template)** | Is positive response is true and the response has a contact. | Creates a Task, emails the person a request for a public review, and notifies the contact's owner. It does nothing when the contact has no email address. |
 
-All three Flows skip imported past responses and runs with **Data Quality** set to **Test** or **Ignored**.
+All three Flows skip responses with **Data Quality** set to **Test** or **Ignored**.
 They also skip responses with **Shield Review Status** set to **Pending**, **Awaiting_AI**, **Rejected** or **Duplicate**.
 **AutoSurvey: Negative Case Feedback Follow-Up (Template)** also skips responses with **Source** set to **Internal**.
 
 ### The Flows ship as templates
 
-All three Flows are installed **inactive** (in Draft). Nothing happens on a mark until an admin activates a copy:
+All three Flows are installed **inactive** (in Draft). A Flow does nothing on a mark until an admin activates a copy. The Task of the **Low-score alert** needs no Flow.
 
 For the two negative templates:
 

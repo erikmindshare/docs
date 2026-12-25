@@ -147,6 +147,8 @@ For a survey about a Case, a Flow can make the Task on the Case:
 - AutoSurvey has no ready Flow for this. You make a new record-triggered Flow. The Flow calls the AutoSurvey action **Send AutoSurvey Invitation** (category **AutoSurvey**).
 - **Form Code** is the code of the form to send. To find it, open the survey **Send** tab and click **Copy link**. The code is the text after `formCode=` in the link. The response viewer also shows it as **Form Code**.
 - Leave **Respondent Email** empty. The action reads the email from the Contact.
+- If a case closes, opens and closes again, the Flow sends a second survey. To send only one survey for each case, set **Idempotency Key** to `{!$Record.Id}`.
+- The user who closes the case must be able to read the case and its Contact. If not, the action sends nothing and gives the reason `RECORD_NOT_ACCESSIBLE`.
 - If the Flow stops because the user has no access to the Apex class, see [Access to the actions](/api/overview#access-to-the-actions).
 - For a ticket or an order, use that object and its contact field in place of Case and ContactId.
 - When the Flow is active, click **Mark as done** on the card. AutoSurvey cannot check this step.

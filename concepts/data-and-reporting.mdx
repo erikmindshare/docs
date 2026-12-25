@@ -4,14 +4,14 @@ description: "Where your responses land, which of the three grains to report on,
 ---
 
 
-Responses are Salesforce records the moment they're submitted. There's no export, and nothing to
-unpack before you can report.
+Responses are Salesforce records the moment they're submitted. You do not have to export or unpack
+anything before you can report.
 
 ## Three grains for every response
 
 You don't choose a storage model up front. AutoSurvey saves every answer as a **Survey Submission**
-and its **Survey Answer** rows. It also copies each response to your survey's **Response Object** (in
-the app, the **response object**), so you pick the grain that suits the question you're asking:
+and its **Survey Answer** rows. If you turn on **Keep a Salesforce record of each response**, it also copies each
+response to your survey's **Response Object** (in the app, the **response object**), so you pick the grain that suits the question you're asking:
 
 | Grain | One row per | Reach for it when |
 | --- | --- | --- |
@@ -23,6 +23,9 @@ the app, the **response object**), so you pick the grain that suits the question
   **Start with the response object.** One field per question is what Salesforce reporting is good
   at, and most questions are answered there. Move to Survey Answer only when your question spans
   surveys or rounds — that's where the wide layout stops helping.
+
+  To report on the response object of a survey, a user needs the reporting permission set of that
+  survey. Its API name is `AutoSurvey_<code>_Reporting`.
 </Tip>
 
 <a id="the-reporting-object-is-a-copy"></a>
@@ -43,6 +46,9 @@ A copy can fail or wait. When it does:
   **Add the N response records** tries to copy them again. **Show the N responses** lists the most
   recent failures. **Details** shows the support code if there is one. If a row shows **Retry**,
   click it to copy that response again.
+* A field of the response object can refuse an answer, for example a text in a number field. Then the
+  field keeps the value that it had. The answer is safe in the response. Correct the type of the field.
+  Then click **Retry**.
 * If the response object itself has a problem, the **Results** tab shows the button **Repair response object**.
 * A response that is only waiting says "You do not need to do anything."
 
@@ -59,7 +65,7 @@ These custom report types ship, so you can build your own without joining anythi
 
 | Report type | Grain |
 | --- | --- |
-| **Survey Submissions with Answers** | Submissions with their answers, including the drop-off screen ordinal |
+| **Survey Submissions with Answers** | One row per submission, including the drop-off screen ordinal. It does not hold the answers. For the answers, use **ASA Cross-Survey Answers** or your response object |
 | **ASA Cross-Survey Answers** | Every answer across every survey — for pivots, trends and cross-survey comparison |
 | **AutoSurvey CX Submissions (Scored)** | One row per submission with its stamped score, band, type, channel and program |
 | **Survey Invitations with Campaign and Form** | The distribution funnel, by invitation |
@@ -84,10 +90,15 @@ users view access, open the AutoSurvey **Setup** tab. Select **Recommended Check
 Under **Share the Survey Reports folder**, click **Share with all internal users**.
 This button shares only that folder. Share other folders separately in Salesforce **Reports**.
 
+The totals are correct only for users who can read the fields that the report filters use. Assign
+**AutoSurvey Reporting** to each user who opens these reports and does not have that access. For other
+users, the reports can count test responses and responses that Shield holds.
+
 <Warning>
   The **AutoSurvey Raw Response Reports** folder shows individual, unaggregated responses.
   Share this folder only with authorized users in Salesforce **Reports**. Give those users the
-  **AutoSurvey Raw Response Access** permission set for raw exports and report links.
+  **AutoSurvey Raw Response Access** permission set for the report links. It is not sufficient for an export: see
+  [Installation and permissions](/admin/installation-and-permissions).
   The permission set alone does not share the folder. The **Share the raw-response report folder**
   check counts users who can export raw responses. **PASS** does not confirm folder access.
   On the **Results** tab, **Reports ▾** appears when at least one report link is available

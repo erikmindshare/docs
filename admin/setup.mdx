@@ -20,14 +20,16 @@ A list of tabs is on the left, in three groups. **Get ready** holds **Overview**
 
 ### Finish Initial Setup
 
+First, assign the **AutoSurvey Full Admin** permission set group to your user. **Complete Setup** does not assign it. Without it, the click cannot connect the org to the AutoSurvey server. The **Setup Admin Access** row links to it.
+
 On a new install, the **Overview** tab has a **Finish Initial Setup** card with a **Complete Setup** button. Opening Setup Home changes nothing in your org. Only the click does. The click:
 
 - Creates or repairs the internal connection and the Guest Response Queue.
 - Assigns you the **Self Org Access** permission set.
-- Assigns **AutoSurvey Guest Access** to the guest user of the survey site if you have **Manage Profiles and Permission Sets**. The survey site is the site that AutoSurvey uses for public survey links. The click does not change the guest user of another site, unless that site shares the guest user. The click also gives this guest user the guest permission sets of the features that your org uses: **AutoSurvey Guest Text Webhook** (texts through Twilio) and **AutoSurvey Guest Request Center** (Participant Request Center).
+- Assigns **AutoSurvey Guest Access** to the guest user of the survey site if you have **Manage Profiles and Permission Sets**. The survey site is the site that you chose as the survey site, or the only active site. If you have more than one active site and did not choose one, the click gives no guest access. The result then names the sites. Click **Give guest access** on the row of your survey site in **Public Survey Access**. The click does not change the guest user of another site, unless that site shares the guest user. The click also gives this guest user the guest permission sets of the features that your org uses: **AutoSurvey Guest Text Webhook** (texts through Twilio) and **AutoSurvey Guest Request Center** (Participant Request Center).
 - Adds the sample surveys.
 - Gives AutoSurvey admins the permission sets for features that start **On** if you have **Assign Permission Sets**. It skips features that an admin already turned on or off.
-- Tests the connection to the AutoSurvey server, and connects the org to the server if it is not connected yet. When the server asks for proof, Salesforce first asks you to verify the org.
+- Tests the connection to the AutoSurvey server, and connects the org to the server if it is not connected yet. When the server asks for proof, Salesforce first asks you to verify the org. After you click **Allow**, you come back to this page. If the **Finish Initial Setup** card still shows, click **Complete Setup** again.
 
 <Warning>
   **A site that must not run surveys.** Its guest user can have AutoSurvey permission sets from an
@@ -37,8 +39,6 @@ On a new install, the **Overview** tab has a **Finish Initial Setup** card with 
   **Give guest access** on the site row assigns them again. Two sites can share one guest user. If
   they do, the removal also stops the surveys of the other site.
 </Warning>
-
-The click does not assign your admin access. Assign the **AutoSurvey Full Admin** permission set group to your user one time. The **Setup Admin Access** row links to it.
 
 AI images need a public Documents folder. If your org has none:
 
@@ -263,11 +263,14 @@ To support guest respondents:
    3. Select the **Build Your Own (LWR)** template. Click **Get Started**.
    4. Type a site name and a URL ending, for example `survey`. Click **Create**.
    5. In Experience Builder, drag the **Survey Runner (LWC)** component onto the Home page.
-   6. In Experience Builder, open **Settings → General**. Under **Public Access**, select **Guest users can see and interact with the site without logging in**.
-   7. Click **Publish**.
-   8. On Setup Home, click **Check again** below the site list. Your site shows in the list.
+   6. If you send surveys by email, add a page with the URL `unsubscribe` to the site. Drag the **Survey Unsubscribe (LWC)** component onto that page. The unsubscribe link in an email opens this page.
+   7. In Experience Builder, open **Settings → General**. Under **Public Access**, select **Guest users can see and interact with the site without logging in**.
+   8. Click **Publish**.
+   9. On Setup Home, click **Check again** below the site list. Your site shows in the list.
 2. Check that the site guest user has the **AutoSurvey Guest Access** permission set. If the set is missing, click **Give guest access** on the site row. You need **Manage Profiles and Permission Sets**.
 3. Release your survey and share its live link. Guests can respond without signing in once the site is ready.
+
+**After an upgrade of AutoSurvey, publish the site again.** Open **Setup → Digital Experiences → All Sites**. Click **Builder** next to your survey site, then click **Publish**. Until you publish, people see the survey page of the earlier version.
 
 If Digital Experiences is not turned on in your org, Setup Home says so and links to the Digital Experiences settings.
 
@@ -282,7 +285,7 @@ If a site has the access and is not live, the row shows its Network status, for 
 
 ### CAPTCHA Configuration
 
-AutoSurvey uses **Google reCAPTCHA v2** ("I'm not a robot") for bot protection on public surveys. The card appears when the [CAPTCHA Keys](#captcha-keys) check applies. Click **Configure keys** to open the form.
+AutoSurvey uses **Google reCAPTCHA v2** ("I'm not a robot") for bot protection on public surveys. The card shows when Digital Experiences is on, or when the [CAPTCHA Keys](#captcha-keys) check applies. Click **Configure keys** to open the form.
 
 Save the keys on every org that has a public survey link. Without them, a bot can use up the hourly start limit of a survey, and nobody can start the survey until the hour passes. See [Bot check and Shield](/bot-check#start-caps-and-captcha).
 
@@ -298,7 +301,7 @@ Save the keys on every org that has a public survey link. Without them, a bot ca
 | Status | Meaning |
 | --- | --- |
 | **NOT SET** | No keys are saved, and no active public survey link needs them. |
-| **FAIL** | The text says why: no keys are saved and an active public link needs them, only one of the two keys is saved, or the hostname is set and Google did not accept the secret key. |
+| **FAIL** | The text says why. No keys are saved and an active public link needs them. Or only one of the two keys is saved. Or, after you save, the key is a Google test key, which gives no protection. Or the hostname is set and Google did not accept the secret key. |
 | **PARTIAL** | The two keys are saved. The expected hostname is not set, so AutoSurvey does not check it. With no hostname, the card shows PARTIAL also when Google did not accept the secret key. Read the result under the form. |
 | **PASS** | The two keys are saved and the expected hostname is set. |
 
@@ -381,7 +384,7 @@ AutoSurvey works without these features. Each card is one feature. The cards are
 | --- | --- | --- |
 | **AI features** | Draft survey questions and artwork with an AI model. Turn this off to stop every new request to an AI provider. | On |
 | **Change with AI** | When an author makes or edits a survey, AI proposes changes from the words and the answers of the author. The author can undo each change. The AI also reads the description and the questions when an author opens a survey that was never released, or opens **Refine**. This needs no click, and it uses AI credits. For a new survey, it also happens for an author who does not have the permission set. No respondent answer goes to the AI provider. The switch gives access to the AutoSurvey admins and authors, so authors can use your AI credits. | On |
-| **Allow AI image generation** | Let authors make answer-choice pictures and the header, background and favicon with AI. The author sees the candidates for each picture and keeps one. | On |
+| **Allow AI image generation** | Let authors make answer-choice pictures with AI. A person who holds the **Deploy Surveys** custom permission can also make the header, background and favicon with AI. The person sees the candidates for each picture and keeps one. | On |
 | **AI reads answers** | Send the text of survey answers to Einstein. Four features use it: translation of text answers, AI follow-up questions, the Shield AI review and AI themes of text answers. Each survey also needs **AI reads the answers of this survey** on, on its **Settings** tab. While the card is off, no answer text goes to an AI model. See [AI features](/admin/security-and-privacy#ai-features). | Off |
 | **AI follow-up questions** | Ask one short follow-up question after an open-text answer. Needs **AI reads answers**. See [AI follow-up questions](/ai-follow-ups). | Off |
 | **AI you control** | Turn this on to paste questions in your own words, request changes to a survey and check a survey. The card lists the AI actions that start with no click. See [Use your own AI provider key](/features/own-ai-key). | Off |
@@ -482,7 +485,7 @@ As an AutoSurvey admin, [open the AutoSurvey settings](/concepts/the-autosurvey-
 
 | Setting | What it does |
 | --- | --- |
-| **Send reminder email for real** | Off by default. While off, AutoSurvey logs dry runs and sends no reminder email. Both the admin who turns it on and the person who schedules reminders need **Reminders Live**. |
+| **Send reminder email for real** | Off by default. While off, AutoSurvey logs dry runs and sends no reminder email. The switch also controls other emails to people: codes and notices of the Participant Request Center, document reminders, slot booking emails, **Email me a link** and answer copies. A Request Center code also needs the **Code mail** switch and a verified send-from address. See [The email code](/document-request/admin-setup#the-email-code). The admin who turns it on needs **Reminders Live**. The owner of the hourly AutoSurvey job, which sends the reminders, needs it too. |
 | **Hold slot booking notices** | Off by default. Turn it on to pause booking emails. When you turn it off, AutoSurvey processes waiting notices and skips reminders for appointments that have started. |
 | **Store AI prompt/response history** | On by default. AutoSurvey saves AI prompts and responses for the **History** tab. |
 | **Style rules for proposed surveys** | The box starts empty. Enter up to 255 characters to guide how AI writes surveys for your org. |
@@ -568,8 +571,6 @@ The check **Salesforce Platform licence users** always shows. Each other check s
 | --- | --- | --- |
 | **Salesforce Platform licence users** | The users with a Salesforce Platform licence who hold a release role. They cannot release a survey. It also names the permission sets that Salesforce refuses to assign to these users. | Do what each row says. See [Salesforce Platform licenses](/features/platform-licenses). |
 | **AI Run Privacy** | The org-wide default of AI Generation is not Private. Each user with AutoSurvey author access can then read the prompt and the answer of every AI run. A package upgrade does not change this setting. | Click **Open Sharing Settings**. Click **Edit**, set AI Generation to **Private**, and click **Save**. |
-| **Old survey links** | Some survey links that an older version sent are not stored in the protected form. The links keep working. | Click **Convert old links**. |
-| **Old text links** | Some text links that an older version sent are not stored in the protected form. AutoSurvey corrects them every hour. The links keep working. | Click **Run now** to clear them now. |
 
 ## Scheduled Jobs
 
@@ -582,7 +583,7 @@ AutoSurvey runs its background work from two shared jobs. The panel shows each j
 
 ## Response Objects
 
-Each survey has a response object. It is a Salesforce object with one record for each response and one field for each question. A survey runs and keeps its answers without it.
+A survey can have a response object. It is off until you turn on **Keep a Salesforce record of each response**. It is a Salesforce object with one record for each response and one field for each question. A survey runs and keeps its answers without it.
 
 The card **Check that each live survey matches its response object** finds live surveys whose response object does not match the survey. The usual causes are a question with no field on the object, or no AutoSurvey permission set that gives access to a field. The answers stay safe in AutoSurvey, and the **Results** tab shows them. Only Salesforce reports on that object do not show them. This is the remedy [Release Health](#publishing-health) points at when response object setup steps fail.
 
@@ -619,7 +620,7 @@ You need **Assign Permission Sets** to run **Prepare for Uninstall** on the **Un
 **Prepare for Uninstall** can remove AutoSurvey access for **all users in the org**, including you. When you uninstall the package, Salesforce permanently deletes the records in **Survey Submission** and **Survey Answer**. Export responses first. The card shows how many submissions the uninstall affects. Click **Open the export screen** to go to the export. An export needs the **AutoSurvey: Raw Response Access** permission. AutoSurvey refuses a CSV export above 10,000 responses. It refuses a ZIP export above 500 responses or 2,000 answer rows. The **Prepare for Uninstall** button stays off until you tick **I've exported my responses, or don't need them — proceed with uninstall preparation.**
 </Warning>
 
-The result reports what was removed, any profile-owned assignments Salesforce requires you to clear manually, and remaining blockers to clear by hand before the uninstall will run. **Ready** means no known blockers remain. It is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.
+The result reports what was removed, the assignments that belong to a profile, and the remaining blockers to clear by hand. AutoSurvey cannot remove an assignment that belongs to a profile. The list always has some checks that the scan cannot do for you, so the card shows **Action Required** also after you cleared each blocker. Do these checks, then start the uninstall. The list is a scan, not a guarantee: an unpublished Experience Builder draft or a deleted-but-not-erased custom object can still block the uninstall without being visible to any check.
 
 ## Sandbox Considerations
 
@@ -631,6 +632,17 @@ After sandbox refresh:
 4. Connection verification should be run again.
 
 Setup shows a sandbox reminder banner in sandbox environments.
+
+**Emails and rewards in a sandbox copy.** A sandbox copy holds the switches, the scheduled sends and the rewards of the
+org that it came from. AutoSurvey stops them, so the copy does not email or pay real people:
+
+- **Send reminder email for real** goes off.
+- Each scheduled send that waits is canceled. Its result gives the reason.
+- Payments and claim emails of rewards stop until a Rewards Manager resumes them.
+
+Turn the switch on in the sandbox only when real people may get email from it. AutoSurvey knows a copy by the key of its
+server connection. If the first org never connected to the AutoSurvey server, nothing stops by itself. Then turn the
+switch off by hand.
 
 ## Troubleshooting
 

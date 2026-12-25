@@ -16,14 +16,14 @@ A team that sends an NPS or CSAT survey wants one place to see the score. AutoSu
 ## Read a score
 
 1. Open the **CX Analytics** tab. Or open a survey, click **Results**, and click **CX Analytics** under **Analyze**. The page then opens filtered to that survey.
-2. Click **Filters**. In **Survey**, choose a survey.
+2. In **Survey**, choose a survey.
 3. Click **NPS**, **CSAT** or **CES** to choose the metric.
-4. In **Date range**, choose **All time**, **Last 30 days**, **Last 90 days**, **Last 12 months**, **This year** or **Custom…**.
-5. To narrow the view, use the other fields in **Filters**: **Group**, **Form**, **Channel**, **Audience**, **Round** and **Country**. A field shows only when the data has values for it. **Form**, **Audience** and **Round** need the card **Audiences and rounds** to be on.
+4. In **Period**, choose **All time**, **Last 30 days**, **Last 90 days**, **Last 12 months**, **This year** or **Custom…**.
+5. To narrow the view, click **More filters**. Use **Group**, **Form**, **Channel**, **Audience**, **Round** and **Country**. **Channel** always shows. **Group**, **Audience**, **Round** and **Country** show only when there are values for them. **Form**, **Audience** and **Round** need the card **Audiences and rounds** to be on.
 6. To remove one filter, click the **✕** on its chip. To remove all, click **Clear all**.
 7. Click **Refresh** to read the data again.
 
-To keep related surveys together, click **Manage survey groups**. The button shows to a person who can edit groups. Then use **Group** in **Filters**.
+To keep related surveys together, click **Manage survey groups**. The button shows to a person who can edit groups. Then click **More filters** and choose the group in **Group**.
 
 ## What you see
 
@@ -46,12 +46,12 @@ You choose the survey "Support follow-up", **NPS** and **Last 90 days**. The til
 
 ## Limits
 
-- CX Analytics shows one survey at a time. With no survey chosen, the page says "Select a survey to see its scores." It lists each survey in **By survey** and adds no total.
+- CX Analytics shows one survey at a time. With no survey chosen, the page says "Each survey has its own score. Select a survey to see its details." It lists the surveys under **NPS by survey**, **CSAT by survey** or **CES by survey**, and adds no total. When **Account and team views** is on, a row **Other** can join small surveys.
 - An NPS needs at least 20 responses. With fewer, the tile says "Not enough data".
 - The page does not count **Test** or **Ignored** runs, or responses that Shield holds, rejects or marks as duplicate.
 - By default, CX Analytics counts responses from an **Anonymous** survey only after AutoSurvey releases them. When **Account and team views** is on, CX Analytics excludes all anonymous responses.
 - A response that a script or an import wrote has no saved score, so the page leaves it out. The empty-state text names the Flow action **Recalculate Submission Score** for this case.
-- While the card **Account and team views** is on, **Date range** offers only **Last 30 days**, **Last 90 days** and **Last 12 months**. Small groups are hidden. See [NPS and CSAT by account and team](/features/nps-by-account-and-team).
+- While the card **Account and team views** is on, **Period** offers only **Last 30 days**, **Last 90 days** and **Last 12 months**. Small groups are hidden. See [NPS and CSAT by account and team](/features/nps-by-account-and-team).
 
 ## Related
 

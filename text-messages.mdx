@@ -43,7 +43,10 @@ In **Setup**, open **Text Messaging**.
    | **Sweeper only (texts leave every 15 minutes)** | A scheduled job sends the queued texts every 15 minutes. |
 
 5. The sending user signs in, opens this page and clicks **Activate sending**. Only the sending user
-   can activate sending.
+   can activate sending. The choice **Event** needs the AutoSurvey Sign-In step in **Required Checks**.
+6. For the choice **Event**, an admin then restarts the subscription. In Salesforce Setup, open **Platform Events**,
+   **Text Outbox Kick**, **Subscriptions**, **AsaTextOutboxKickTrigger**. Click **Suspend**, then **Resume**. Send a test
+   text. Until the restart, texts can wait up to 15 minutes.
 
 ### Twilio
 
@@ -95,13 +98,13 @@ In **Text rules**:
 | **Contact field that means texting is OK** and **Lead field that means texting is OK** | The consent fields. AutoSurvey sends no text until you choose a field. |
 | **Do not text people marked Do Not Call** | AutoSurvey sends no text to a mobile number when a Contact or Lead with that number has Do Not Call set. This can be another person with the same number. If AutoSurvey cannot finish this check, the text waits. |
 | **Sending window (respondent's local time)** | The hours when a text can go out. The default is `Mon-Sat 0900-2000;Sun 1200-2000`. Set the window that your own rules require. Outside the window, a text waits until the window opens. If the survey link expires before that, AutoSurvey does not send the text. |
-| **When the respondent's time zone is unknown** | **Use the org time zone**, or hold the text until the window is open in Eastern, Central, Mountain and Pacific time. |
+| **When the respondent's time zone is unknown** | **Use the org time zone**, or hold the text until the window is open in Eastern, Central, Mountain and Pacific time. A send to people from the **Send** tab does not use this setting: it sends no text to a person whose time zone is unknown. |
 | **Default phone country (US or CA)** | The country for a number that has no `+`. |
 | **Default channel rule for sends** | **Email only**, **Text only**, **Email, else text** or **Text, else email**. |
 | **Brand name in texts** | The name that the text shows. 40 characters at most. |
 | **Ask to type the count above this many segments** | Above this size, the sender must type the number of texts to confirm the send. |
 | **Estimated cost per segment (USD)** | AutoSurvey uses it for the cost estimate that the sender sees. |
-| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. See [the daily limit](#5-send-a-survey-by-text). With the setting off, a Flow that runs as a site guest or as a community user cannot send a text. It can still record a text opt-out for the phone number of an invitation, when it gives the **Invitation Token** and the link has not expired. A STOP reply through Twilio also records the opt-out. |
+| **Allow site guest automation to send texts** | Lets automation that runs as the site guest user send texts. A person with a valid invitation link can then cause a text with no user of your org. Twilio bills each text to your account. See [the daily limit](#5-send-a-survey-by-text). With the setting off, a Flow that runs as a site guest or as a community user cannot send a text. It can still record a text opt-out, when it gives the **Invitation Token** and the link has not expired. The number must be the phone number of the invitation, or a number that got a text of that invitation. A STOP reply through Twilio also records the opt-out. |
 | **Survey link base (https)** | The address of your survey site, or a branded domain for it. The survey link in each text uses it. Click **Check link** to test it. |
 | **Answer to a HELP text** | The answer to a person who texts HELP or INFO, when Twilio did not answer. 160 characters at most. Blank: no answer. |
 | **Reviewer of text replies** | The user who reviews replies. |

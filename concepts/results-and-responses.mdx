@@ -16,11 +16,15 @@ Users who can only write surveys do not see the **Send** and **Results** tabs.
 ### The top of the tab
 
 The top of the tab has a short summary line, a period list and **Refresh**. The list offers
-**Last 90 days** (the default), **Last 30 days**, individual months and **All time**.
+**All time** (the default), **Last 90 days**, **Last 30 days** and individual months.
 It lists up to 24 completed months, newest first, back to the month of the first response.
 Click **Refresh** to read the numbers again. A second click on the **Results** tab does the same.
 
-The card **The numbers** shows **Finished**, **Low scores** and **Last response**.
+The card **The numbers** shows **Finished** and **Last response**. If a question is the main score, the card
+also shows that score. The line under **Finished** says how many responses ended. From 20 ended responses, it
+also shows the percentage that finished. A response that was screened out ended, but it is not finished. In the new survey editor, the
+sentence at the top of the tab gives the low scores. In the older editor, the card also has the row
+**Low scores**.
 The list of low scores shows responses for the period, newest first. Each row shows the
 respondent, score, date and first words of the response when available. The list has a
 **Follow-up settings** button.
@@ -41,7 +45,8 @@ Below the numbers are three tabs:
   A question that the author removed shows **Not in the survey now**.
   A choice question with more than 7 options shows the top 4.
   With fewer than 20 answers, a choice question shows counts. From 20 answers, it shows percentages.
-  A number question shows the average, the lowest and the highest value. A date question shows the
+  A number question shows the average, the lowest and the highest value. A scale of whole numbers from
+  0 to 10 is different: from 20 answers, it shows the percentage of each value and the average. A date question shows the
   earliest and the latest date. A text question shows the newest answers, and **Read all** shows more.
 * **All responses** lists finished responses for the period. **All** and **Low score** filter the
   list and show counts when available. **Not on the response object** appears when responses lack
@@ -50,8 +55,9 @@ Below the numbers are three tabs:
 * **Trends** shows **Responses over time**, **Where people stop** and **Compare by**.
   See [Compare answers between groups](/features/compare-answers-between-groups).
 
-For a date range with 1 to 4 finished responses, **Questions** and **Trends** ask for a longer
-period. **Trends** shows **Not enough data. This period has too few responses to show.
+For a date range with 1 to 4 finished responses, **Trends** asks for a longer period. **Questions**
+does this too if you do not have raw response access, or if the survey is anonymous. Then it applies
+to **All time** too. **Trends** shows **Not enough data. This period has too few responses to show.
 Choose a longer period.**
 
 A masked answer shows "••••••", never its value. You need raw response access to read text answers
@@ -61,17 +67,15 @@ here.
 
 * The sends line says "No message sends yet", or "N sends". **See sends** opens the **Send** tab.
   The line shows only when the survey has a send. It can also say "In-app access for N people".
-* The since line, for example "Accepting since …", says when collection started. **Stop accepting
-  responses…** and **Reopen collection…** are here too, for a person who can manage the survey.
+* The since line, for example "Accepting since …", says when collection started. **Close the
+  survey…** and **Reopen the survey…** are here too, for a person who can manage the survey. With more than one
+  form, they are **Close all forms…** and **Reopen all forms…**.
 
 <a id="digest"></a>
 ### All time, by channel and release
 
 Below the sends line, a band shows **All time, by channel and release**:
 
-* **finished**, **started**, and the percentage "of those who started finished".
-* **Primary score**, with "n = N" beside it. This shows only when the survey has a primary score
-  question. **Combined score** shows when a combined score exists.
 * The daily chart shows the last 14 days. Click **Show 30 days** to extend the chart.
   Click **Show 14 days** to return to the shorter period.
 * **Channel results** shows how many responses people started through each channel.
@@ -81,17 +85,19 @@ The default is **All releases**.
 
 ### Links to more detail
 
-* **View full results →** opens the **Responses** page for this survey.
-* **Analyze:** **Insights** opens the **Trends** tab. **Export** opens the **Responses** page with finished,
-  real responses chosen, so the file matches the number you saw. **CX Analytics** opens the CX
+* **Open in Responses** opens the **Responses** page for this survey.
+* **Analyze:** **Insights** opens the **Trends** tab. **CX Analytics** opens the CX
   Analytics page, filtered to this survey.
+* **Export**, at the top of the **Results** tab, opens the **Responses** page with finished,
+  real responses chosen, so the file matches the number you saw. When you choose one release, the band also
+  shows **Export this release**.
 * **Reports ▾** lists the available reports for this survey (**Submissions** or **Answers**).
   The links need raw response access and [access to the report folder](/concepts/data-and-reporting#reports-and-a-dashboard).
 
 ### When there are no responses
 
 Until the first response, the tab says "The first response shows here." It shows **Release…** or
-**Send it…**, and **See your test answer**.
+**Send it…**. After you submit a test response, it also shows **See your test answer**.
 
 <Note>
   Test runs are not counted. The **Test runs** line at the bottom has a **See test runs** link.
@@ -105,7 +111,7 @@ the most recent failures. Look for **Details** and **Retry** on each row where t
 
 ## The Responses page
 
-**View full results →** opens the **Responses** page, titled "Responses · *survey name*". The
+**Open in Responses** opens the **Responses** page, titled "Responses · *survey name*". The
 **Responses** tab in the app opens the same page for all surveys.
 
 * **Salesforce List View** opens the Salesforce list of **Survey Submission** records.
@@ -133,6 +139,9 @@ Format (CSV)**, **Question Codebook (CSV)**, **Picklist Options (CSV)** and **An
 (ZIP)**. The dialog states what the file contains, for example "Exports finished responses for
 *survey*, real responses only, all releases." You can choose an **Anonymous export** and **Include
 Test/Ignored responses**. Click **Download**.
+
+A wide file has named columns for the first 300 questions of a form. If the form has more, AutoSurvey shows a
+message after the download. Use **Responses — Long Format (CSV)** to get the answers to all questions.
 
 ### Row actions
 

@@ -57,8 +57,9 @@ it found before the survey is created.
     The Review screen shows every question it found, each with the display type it will become.
     A matrix question shows as one row with its row count. The summary line totals the questions
     and screens. **List** shows the questions; **Preview** shows each screen as a read-only form.
-    A notice calls out any rule that could not be written. If the survey has images, you choose
-    which ones to copy into Salesforce.
+    A notice calls out any rule that could not be written. If the survey has images, tick
+    each image that you want to keep, and tick the box that says you are authorised to import them. No
+    image is ticked at the start. An image that you do not copy into Salesforce does not show to respondents.
   </Step>
   <Step title="Create">
     Set the **Title**, the **Workspace** and the **Survey ID**. Tick **I confirm I have the right to
@@ -75,11 +76,16 @@ it found before the survey is created.
   picker rather than a re-import.
 </Tip>
 
-## Branching comes across too
+## Conditions in the original survey
 
-Conditional logic is translated, not discarded. A rule that says *"show this only if they picked
+**Salesforce Surveys:** AutoSurvey does not import page branching or display logic. Every page and every question
+shows. The Review screen says which conditions did not come across. After you create the survey, add each condition again
+with **Show If**.
+
+**Google Forms:** AutoSurvey translates the conditional logic. A rule that says *"show this only if they picked
 Yes"* in the original becomes a **Show If** rule in AutoSurvey, rewritten to point at the API names
-your imported questions ended up with.
+your imported questions ended up with. The import does not copy your own confirmation message. The review shows its text, so that you can
+add it as the completion message of the survey.
 
 Jump-to-end logic translates as well — a Google Forms "submit form" branch becomes a
 [Terminal Screen](/concepts/display-types), so respondents who should finish early still do.
@@ -105,9 +111,9 @@ An import gets you the content; it doesn't get you a finished survey. Worth a pa
 | | |
 | --- | --- |
 | **Display types** | Every tool has types with no exact match. Check the type on each Review row, and the [Display Types](/concepts/display-types) page for what's available |
-| **Show If rules** | Branching *is* imported, but check it. A rule that couldn't be translated cleanly is reported on the Review screen rather than dropped silently — see [Conditional Visibility](/concepts/conditional-visibility) |
+| **Show If rules** | From Google Forms, the conditions are imported, but check them. From Salesforce Surveys, they are not: add them again. A rule that couldn't be translated cleanly is reported on the Review screen rather than dropped silently — see [Conditional Visibility](/concepts/conditional-visibility) |
 | **Metric Type** | Mark your NPS/CSAT/CES question so scoring and [CX Analytics](/concepts/the-autosurvey-app) work |
-| **Design** | The import brings the source survey's own look where it can, so the Review screen has no Look choice. Check it on the **Design** tab — see [Themes & Design](/concepts/themes-and-design) |
+| **Design** | From Google Forms, the import brings the source survey's own look where it can. From Salesforce Surveys, it brings no look. In both cases the Review screen has no Look choice. Check it on the **Design** tab — see [Themes & Design](/concepts/themes-and-design) |
 
 <Note>
   **Responses don't come with it.** Importing brings the *survey*, not the answers people already

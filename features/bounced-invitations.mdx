@@ -19,7 +19,7 @@ No card in **Features** controls this. You turn on nothing in AutoSurvey.
 1. Open the survey and open the **Send** tab.
 2. In **What got sent**, read the **Bounce reported** count.
 3. Open the **Sends** tab. The last column **Bounce reported** gives the count for each send.
-4. Open the **Respondents** tab. Click the filter **Bounce reported**. The list shows the people whose newest email has a bounce report.
+4. Open the **Respondents** tab. Click the filter **Bounce reported**. The list shows the people whose newest email has a bounce report. Without the permission set **AutoSurvey Raw Response Access**, you see **Hidden** in place of each name, and no email address.
 5. Click a person. The section **Email bounce** shows the **Reason**, the **Code** and the time that it was **Reported**. It also links to the Contact or Lead record.
 6. Click **Refresh** to read the numbers again.
 
@@ -32,6 +32,7 @@ For a campaign send, the delivery log has the same filter, **Bounce reported**.
 - AutoSurvey checks every hour. A report can come up to 60 minutes after the email.
 - AutoSurvey does not send the first invitation to a marked address. The invitation shows **Not sent: the address is marked as bounced.**
 - AutoSurvey holds the reminders to an address that has a bounce report or a bounce skip.
+- AutoSurvey skips a document request reminder to a marked address, and checks the address again at the next reminder date.
 - The filter **Address marked as bounced** lists the people whose next email would go to a marked address.
 
 To send again, correct the email address on the record, or confirm it there.

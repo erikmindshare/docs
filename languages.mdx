@@ -39,6 +39,10 @@ survey. **Add again** puts it back.
 After you change questions, click **Translate changed text**. AutoSurvey translates only the text
 that changed.
 
+If you edited a translation yourself and the original text changes, AutoSurvey does not translate that text again. The
+text gets the mark **Check again**, and a release does not use the old translation. Respondents see the original wording.
+In **Translations**, write a new translation, or click **Keep the old text**.
+
 ## Review the translations
 
 You can review each translation before you release it. A review is not necessary, with one exception:
@@ -71,11 +75,15 @@ To review the translations:
   translation in the file, then import the file. AutoSurvey does not import a row that has a problem.
   Before each edit, export a new file. A file that you exported earlier can put an old text back over a
   later correction. This can occur after another export, an import, **Copy to sheet** or **Update from sheet**.
+- A cell can still hold the text of the last export or import while the survey has a later text. An import does not use such a cell.
+  The current text stays. The result says how many of these texts it did not import, and names some of them. To use
+  the earlier text again, change the translation in the preview of the survey. Or export a new file, change the cell
+  and import that file.
 - The **Translations** tab of a Google Sheet is a copy. In the survey menu, **Copy to sheet** writes each text to the tab. **Update from sheet** reads your changes from the tab.
 
 ## Translate text answers
 
-Three switches must be on:
+AutoSurvey never translates the answers of an anonymous survey. For other surveys, three switches must be on:
 
 1. An admin turns on the card **AI reads answers** in **Features** on the **Setup** tab. It is off by
    default. While it is off, AutoSurvey translates no answer.
@@ -90,7 +98,7 @@ model for translation. The model can be hosted by Salesforce or by an external p
 
 - AutoSurvey translates new answers one time each hour. An answer can wait up to 60 minutes.
 - Only an AutoSurvey admin or a support user can change this setting.
-- **Put translations in the response record** writes each translation to the response record, in place of the original text. This
+- **Put translations in the response record** writes each translation to the response record, in place of the original text. It is on by default. This
   is a second update of the record. Clear this option if a Flow or a trigger on the response object must not run again.
 - **Translate the earlier answers** sends the answers that came in before you turned the setting on.
 

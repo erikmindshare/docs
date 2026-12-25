@@ -29,7 +29,7 @@ The side panel has these tabs:
 * **Translations** shows when the survey has more than one language. See [Languages](/languages).
 
 If you can read a survey but not change it, the editor says **View only**. Ask your Salesforce admin for
-the **AutoSurvey Admin** permission set.
+the **AutoSurvey Author** permission set group.
 
 ## The question list
 
@@ -141,8 +141,10 @@ If a rule would stop working after the move, AutoSurvey tells you before it move
 
 ## Delete, undo and bring back
 
-Select **Delete** in the **⋯** menu of the item. A window lists what happens, for example
-which rules change. Read it, then confirm.
+Select **Delete** in the **⋯** menu of the item. If a rule, a text or a formula uses the
+question, a window lists what changes. Read it, then click **Remove question** or **Delete question**. If nothing uses
+the question, AutoSurvey removes it at once. Click **Undo** to bring it back. For a screen, a section or a grid, the
+window always opens.
 
 You can delete a question that has answers. The answers that you have stay in **Results**. People keep
 seeing the released version until you release the next one. A list of the removed questions has

@@ -8,7 +8,7 @@ By default, AutoSurvey AI uses the key of AutoSurvey, and your monthly allowance
 ## Before you start
 
 - You are an AutoSurvey admin with deploy access.
-- The org is on the Enterprise plan, or on a trial. On other plans the choice is saved, but the message says: "AI calls still use AutoSurvey's key: your own AI key needs the Enterprise plan or a trial."
+- The org has a paid AutoSurvey subscription or a trial. If AutoSurvey finds neither, the choice is saved, but a message shows. In the message, "Enterprise plan" means the paid subscription: "AI calls still use AutoSurvey's key: your own AI key needs the Enterprise plan or a trial."
 - The AutoSurvey subscription of the org is active. If it is not, the choice is saved, but the message says: "The choice is saved, but AutoSurvey does not use your own AI key: the AutoSurvey subscription of this org is not active."
 - You have an API key from OpenAI, from Anthropic, or from both. A key for each provider that your tiers use is needed. The tiers can use both providers.
 - In **AutoSurvey Setup**, open the **AI Models & Tiers** tab.
@@ -20,8 +20,9 @@ By default, AutoSurvey AI uses the key of AutoSurvey, and your monthly allowance
 3. In the box **Paste the OpenAI API key**, paste the key.
 4. Click **Save key**. To change a key later, click **Replace key**.
 5. Repeat for **Anthropic**, if your tiers use it.
+6. In Salesforce Setup, assign **OpenAI BYOK Access** or **Anthropic BYOK Access** to each person who uses AI with your key. Without the set, AI features cannot use your key for that person.
 
-AutoSurvey does not show the key again. It shows only the status.
+AutoSurvey does not show the key again. It shows only the status. **A key is set** means that a key is stored. AutoSurvey does not check the key with the provider when you save it. To test the key, start one AI action.
 
 ## Where the key is stored, and who can use it
 
@@ -63,7 +64,7 @@ AutoSurvey does not send answers over its own connection to OpenAI or Anthropic,
 
 ## Limits
 
-- AutoSurvey supports two providers: OpenAI and Anthropic.
+- You can use your own key for two providers: OpenAI and Anthropic.
 - A key for each provider that your tiers use is needed.
 - AI images use OpenAI only. See [Add AI pictures to answer choices and backgrounds](/features/ai-images).
 

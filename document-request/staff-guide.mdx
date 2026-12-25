@@ -26,6 +26,8 @@ You need the **Participant Requests User** permission set. Your administrator gi
 
 AutoSurvey adds the request to the active link of the person and sends one email. If the person has no active link, AutoSurvey makes one. If email sending is off, the panel tells you. Ask your AutoSurvey admin to turn it on. The person needs a code by email to open the link, so a copied link alone is not enough.
 
+If you changed the Contact or the Lead in the last 24 hours, AutoSurvey can refuse to make the first link. The panel then says "You need the Recover permission for this change." and makes no request. Ask a colleague who did not change the record to create the request. Or ask a user with the `Participant_Access_Recover` permission to select **Issue link** and write an **Identity check note**. Then create the request.
+
 The panel does not ask for a template. It uses the Active template with the code `DR_INTAKE`. If no Active template has that code, it uses the only Active template. If there are two or more, it makes no request and tells you to ask your admin.
 
 If you turn **Add to the participant's request center** off, AutoSurvey creates the request and sends no email. The request shows under **Requests not in the request center**. Select **Add to request center** to add it.
@@ -46,7 +48,7 @@ One link opens all the requests of the person in one scope. The person confirms 
 | **Issue link** | Makes the link and emails it. A blank **Access email** means the email address of the person. A blank **Expiry date** gives 180 days. |
 | **Copy link** | Copies the link. AutoSurvey records the copy with your name. |
 | **Reissue link** | Makes a new link and emails it. The old link stops at once. The expiry date stays the same. If the link had expired, the new link works for 180 days. Pages that the person added but did not send are deleted. |
-| **Change expiry** | Sets a new end date. The last date is one year after the link was issued. |
+| **Change expiry** | Sets a new end date. The last date is one year after the link was issued or reissued. |
 | **Change access email** | Sets a new email address for the link and the codes. Write how you checked who the person is in **Identity check note** (100 characters at most). You need the `Participant_Access_Recover` permission. |
 | **Revoke link** | Stops the link at once. Choose a reason. |
 
@@ -68,11 +70,11 @@ Use this procedure when the client is in the office and uses your tablet.
 
 1. In the panel, select **Hand to client on this device**.
 2. The panel shows **Hand-off active until** and the end time. Select **Open the client page**.
-3. Give the device to the client.
+3. Give the device to the client. Tell the client not to reload the page after the code. If the page says "This link is no longer valid.", start a new hand-off.
 4. The client sends the items. Then the client gives the device back.
 5. Select **End hand-off**.
 
-The button shows only when the request is Open and its template has **Staff can complete it on a staff device** on. You also need the permissions to send requests and to manage the link, and Edit on the record. A hand-off ends after 30 minutes. Work that the client did in a hand-off shows "Staff device" as where it was captured.
+The button shows only when the request is Open and its template has **Staff can complete it on a staff device** on. You also need the permissions to send requests and to manage the link, and Edit on the record. A hand-off ends after 30 minutes at most. It can end 15 minutes after the client enters the code, if the client stops work. Then start a new hand-off. Work that the client did in a hand-off shows "Staff device" as where it was captured.
 
 ## Reminders
 
@@ -149,7 +151,7 @@ The request record has a card **Signed documents** in the sidebar.
 - Select **Check now** to run the check. You need **Review Document Requests**. AutoSurvey records the result in the event trail as **Verification Checked**.
 - The card shows "Chain intact", "Chain break found", "Audit trail break found", "Some files were not checked" or "No finalized documents yet".
 - If the chain is broken, the card names the first document with a break.
-- The table lists each attempt: finalization state, Document ID, file and previous check values, chain link and the stored-file check (Matches, Does not match, Missing, Not checked).
+- The table lists each attempt: finalization state, Document ID, file and previous check values, chain link and the stored-file check (Matches, Does not match, Missing, Not checked). **Does not match** also shows when the stored file has a newer version.
 - The check reads again up to 25 stored files. The other files show "Not checked".
 - For a failed finalization (or one that stays pending for a long time), **Re-run** makes the file again. You need the Review permission.
 

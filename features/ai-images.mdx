@@ -1,6 +1,6 @@
 ---
 title: "Add AI pictures to answer choices and backgrounds"
-description: "Use AI to make pictures for Salesforce survey choices, headers, backgrounds, favicons and the submitted page."
+description: "Use AI to make pictures for Salesforce survey choices, headers, backgrounds, favicons and the thank-you page."
 ---
 
 A picture choice survey needs one picture for each answer, and finding them takes time. AutoSurvey asks an OpenAI image model for candidates. You see them, keep one for each place, and AutoSurvey saves it in your Salesforce org.
@@ -14,7 +14,7 @@ A picture choice survey needs one picture for each answer, and finding them take
 - You need a key for OpenAI:
   - **Hosted**: the pictures use your monthly AI allowance. A Trial org can make 30 pictures a month.
   - **Your own AI key**: the pictures use your OpenAI key. Without it, the panel says: "AI images need an OpenAI key." See [Use your own AI provider key](/features/own-ai-key).
-- To change a choice picture, you need permission to edit the survey. To change the header, background, favicon or submitted page picture, you also need deploy access.
+- To change a choice picture, you need permission to edit the survey. To change the header, background, favicon or thank-you page picture, you also need deploy access.
 
 ## Make pictures for answer choices
 
@@ -27,12 +27,12 @@ A picture choice survey needs one picture for each answer, and finding them take
 7. For each option, select the picture that you keep.
 8. Click **Use and save**, for example **Use and save 3 pictures**.
 
-Each picture shows with its choice text under it. To show only the pictures, clear **Show the text under each picture** on the question.
+Each picture shows with its choice text under it. To show only the pictures, turn on **Show only the pictures** on the question.
 
-## Make a header, background, icon or submitted page picture
+## Make a header, background, icon or thank-you page picture
 
 1. Open the **Design** tab.
-2. Open the group **Brand** and click **Make images with AI**. The panel selects **Header**, **Background**, **Favicon** and **Submitted page**. Clear the pictures that you do not want.
+2. Open the group **Brand** and click **Make images with AI**. The panel selects **Header**, **Background**, **Favicon** and **Thank-you page**. Clear the pictures that you do not want.
 3. Follow steps 3 to 8 above.
 
 ## What goes to the provider
@@ -52,7 +52,7 @@ The setting **Pictures for new surveys** has the choices **Let AI decide** (the 
 
 ## Where a picture is stored
 
-AutoSurvey keeps the candidates as Files in your org. When you save a picture, AutoSurvey stores it as a Document in the public Documents folder, and the survey uses that Document. The Document is set to public, so anyone who has its link can open it. The name of the Document starts with "AutoSurvey brand asset". A header, background, favicon or submitted page picture stays there until someone deletes the Document.
+AutoSurvey keeps the candidates as Files in your org. When you save a picture, AutoSurvey stores it as a Document in the public Documents folder, and the survey uses that Document. The Document is set to public, so anyone who has its link can open it. The name of the Document starts with "AutoSurvey brand asset". A header, background, favicon or thank-you page picture stays there until someone deletes the Document.
 
 A daily job deletes the candidate Files that you did not keep after 7 days. A weekly job can delete a choice picture that you saved more than 7 days ago when no survey or release uses it. The two jobs run only when **Run the optional jobs** is on. A connected Google Sheet in the org stops the weekly job.
 
@@ -62,7 +62,7 @@ A daily job deletes the candidate Files that you did not keep after 7 days. A we
 - One image job runs at a time for the org. The panel says: "Another image job is running. Try again in a minute."
 - A picture to keep is at most 1,500,000 bytes.
 - AutoSurvey uses the first 255 characters of each text that you write for a picture, the style included. A request that names a logo, a trademark, a celebrity or a known character is refused.
-- For choice pictures, set **Image size** to **Square** (the default), **Wide** or **Tall**. The header, background and submitted page pictures are wide. The favicon is square.
+- For choice pictures, set **Image size** to **Square** (the default), **Wide** or **Tall**. The header, background and thank-you page pictures are wide. The favicon is square.
 - A Picklist question shows no option pictures.
 
 ## Related

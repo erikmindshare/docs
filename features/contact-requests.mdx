@@ -60,7 +60,7 @@ If the owner is a queue or is not an active user, the Task goes to the person th
 
 A person who answers from a public link gets a new record from the intake. The record is a Lead or a Contact, the **Object** that you chose. For a new Lead, the Task has the subject "New Lead from a survey: " and the survey name.
 
-If Salesforce already has a person with the same email, the intake makes no second record. If the person confirmed the email with a code, AutoSurvey links the response to that record. If not, the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**. A duplicate rule of your org can also stop the new record.
+If Salesforce already has a person with the same email, the intake makes no second record. If the person confirmed the email with a code, and only one person in Salesforce has that email, AutoSurvey links the response to that record. If not, the **Results** tab shows the status **Blocked**, and a user with the permission can click **Create anyway**. A duplicate rule of your org can also stop the new record.
 
 ## Limits
 

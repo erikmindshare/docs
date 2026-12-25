@@ -4,7 +4,8 @@ description: "Protect a public survey from bots and low-quality answers. Use sta
 ---
 
 The bot check keeps robots out. A hidden check (a "honeypot") is a box that people do not see. A
-person leaves it empty. A robot fills it in, and AutoSurvey rejects the answer. A tick box (a
+person leaves it empty. A robot fills it in. When a Shield policy protects the survey and **Monitor only** is off,
+AutoSurvey blocks the answer. A tick box (a
 "captcha") is a short test that only a person can pass. Google runs it.
 
 The captcha service is Google reCAPTCHA. A Shield policy can use Cloudflare Turnstile in its place.
@@ -13,7 +14,8 @@ A public link lets all people answer, and it lets bots answer too. AutoSurvey ha
 protection:
 
 1. **Start caps and CAPTCHA.** These limit how many surveys can start in a period, and they can
-   challenge a respondent. They apply to public links.
+   challenge a respondent. The start caps apply to public links. The CAPTCHA can also
+   show to a person you invite. When **Bot check** is **Every time**, it always shows.
 2. **Fraud & Quality Shield.** Shield scores each response for fraud and low quality. It flags,
    holds or blocks a risky response, and a person reviews it.
 
@@ -95,6 +97,19 @@ Answers. Click **Test Einstein**. Tell your respondents if AI reviews their answ
 Reviewers open the tab **Shield Review** and click **Approve**, **Reject** or **Duplicate** for each
 response. Open the detail of a response to see why Shield held it. **Risk score breakdown** shows the points of each group
 of rules, and the highest number of points that the group can add. The tab **Shield** shows the totals for a period.
+
+You cannot change **Reject** or **Duplicate** to **Approve** later. The response then stays out of the results.
+
+For an anonymous survey, review the held responses within 90 days. After 90 days, AutoSurvey deletes a held
+response that nobody approved.
+
+### Start your own payout Flow
+
+Shield publishes the platform event **Shield Decision** after it decides on a submitted response. Your
+payout Flow can subscribe to this event. Pay only when **Decision** is `Allow`.
+
+One response can publish `Allow` more than one time, for example after **Ask for more…**. In your Flow,
+check **Submission Id** and pay one time for each value.
 
 ## Related
 

@@ -19,7 +19,7 @@ When the survey's response object is on, the first release creates:
 
 | | |
 | --- | --- |
-| **A response object** | A custom object holding one record per completed survey |
+| **A response object** | A custom object holding one record per response |
 | **A field per question** | So every answer is reportable directly, with no unpacking |
 | **A page layout** | So those records are readable as soon as they arrive |
 
@@ -38,24 +38,27 @@ This is the part worth being precise about, because it decides whether your repo
 | --- | --- |
 | You added a question | Adds a field |
 | A question is unchanged | Leaves its field exactly as it is |
-| You removed a question | **Nothing.** The field stays. (A released survey does not let you remove a question that has answers.) |
+| You removed a question | **Nothing.** The field stays. The answers that you have stay in **Results**. |
 | You reworded a question | The field keeps its API name |
 
 <Note>
-  **A release only ever adds.** Every field in a release plan is either new or already on the
-  object — there is no third option, and nothing in the release path can delete a field or an
+  **A release never removes a field.** Every field in a release plan is either new or already on the
+  object, and nothing in the release path can delete a field or an
   object. A report you built last quarter keeps working after a survey is edited.
 </Note>
 
 <Warning>
-  **On a released survey, you cannot remove a question that has answers.** AutoSurvey refuses the
-  change and says *A question with answers cannot be removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from **Try it** do not count as answers. If a question was
-  collecting something you must not keep, removing the answers already collected is an ordinary
-  Salesforce admin task.
+  **You can remove a question that has answers.** It leaves the survey at the next release, and the answers that you
+  have stay in **Results**. If a question was collecting something you must not keep, removing the answers already
+  collected is an ordinary Salesforce admin task.
+
+  If an admin turned off **New survey editor**, AutoSurvey refuses the change: *A question with answers cannot be
+  removed, because its answers would lose their question. Keep the question, or make a new survey.* Test runs from
+  **Try it** do not count as answers.
 </Warning>
 
 <Warning>
-  **The response object's name is set when the survey is created and cannot change**, so responses
+  **You choose the name of the response object before a release makes the object. After that, it cannot change**, so responses
   already copied can't be orphaned by pointing the survey somewhere else.
 </Warning>
 
@@ -77,6 +80,12 @@ A completed survey writes to up to three places at once, and each is good at som
 | **Survey Answer** | One record per answer | Analysis across changing question sets, and drop-off |
 | **Your response object** | One record per response, one field per question | Ordinary reports, dashboards and roll-ups |
 
+AutoSurvey makes the record on the response object when a person starts the survey. So the object also
+holds records of responses that are not finished, and of test runs. On an anonymous survey, the record
+comes when AutoSurvey releases the response. Each record links to its Survey Submission and shows the
+**Status** and the **Data Quality** of that submission. To count only finished responses, filter the report:
+**Status** equals Submitted, and **Data Quality** is not Test and not Ignored.
+
 Every submission produces a Survey Submission and its Survey Answers. It is also copied to the
 response object while that object is on for the survey. See
 [Data & Reporting](/concepts/data-and-reporting).
@@ -92,7 +101,7 @@ You mostly won't touch these, but they're what you'll see in Setup:
 | **Publish Release** | A released version, and what was in it |
 | **Survey Submission** / **Survey Answer** | The responses |
 | **Survey Assignment** | Who has been asked to complete what |
-| **Survey Invitation** / **Survey Send Ledger** | Invitations sent, and their delivery record |
+| **Survey Invitation** / **Survey Delivery Event** | Invitations sent, and one record for each message to a person |
 | **Campaign Survey** | The link between a Salesforce Campaign and a survey |
 
 ## On your Contact, Lead, Case and Campaign records

@@ -54,7 +54,7 @@ For a Flow that sends texts, see [Text messages](/text-messages).
 | **AutoSurvey: Get Answer** | Reads the answer to one question in a response. |
 | **AutoSurvey: Get Score** | Returns a question's score and its band based on your low and high limits. |
 | **AutoSurvey: Evaluate Route** | Reads a score answer and returns one route label for a Flow **Decision**. |
-| **AutoSurvey: Submit Survey** | Checks for missing required answers and marks the response **Submitted** if the check passes. |
+| **AutoSurvey: Submit Survey** | Checks for missing required answers and for stored answers that break a validation rule. If the checks pass, it marks the response **Submitted**. If not, the response stays a draft. |
 | **Recalculate Submission Score** | Updates the primary score and band from the saved answer, for example after an import. |
 | **AutoSurvey: Shield Evaluate** | Checks a response against the Shield policy. If no policy applies, it returns **Allow**. |
 | **AutoSurvey: Shield Is Eligible** | Tells if a response counts for analytics and rewards under Shield. |
@@ -78,7 +78,10 @@ Some actions need one more permission:
   Invitations**. Without them, the action returns `NOT_AUTHORIZED` and sends nothing.
 - **AutoSurvey: Record Text Delivery** needs the custom permission **Send Text Invitations**.
 - **AutoSurvey: Record Text Opt-Out** can record an opt-in only for an internal user with deploy access,
-  and the Flow must give a reason.
+  and the Flow must give a reason. The action refuses an opt-in when the person stopped the texts of that
+  channel after the last opt-in. The person can send START, or an admin can remove the number on the
+  **Text Opt-outs** tab. A stop that an admin, an import or a Flow recorded does not block the opt-in.
+  If a STOP is not saved yet, the **Message** says so. Run the action again after 15 minutes.
 - **Recalculate Submission Score** needs Edit access to the response (Survey Submission).
 
 | Action | Apex class |
@@ -119,7 +122,11 @@ open the objects directly.
 
 - **An integration that reads one survey.** Assign the reporting permission set of that survey.
   AutoSurvey creates this permission set together with the response object of the survey. It gives
-  read access to that response object.
+  read access to that response object. More than one survey can use the same response object. Then a release of
+  one survey turns off **View All Records** on that object in the reporting permission sets of the other surveys.
+  The set that the release writes does not get it either. The users of these sets keep Read. Without other access,
+  they see only the records that they own or that sharing gives them. The release dialog does not name the change
+  to the sets of the other surveys.
 - **An integration that reads all surveys.** **AutoSurvey Reporting Permissions** grants read-only
   access, with View All Records, across the packaged reporting objects — Survey Submission and Survey
   Answer — so individual, unaggregated responses are queryable there with it alone.
@@ -140,7 +147,8 @@ open the objects directly.
 </Note>
 
 **AutoSurvey Raw Response Access** grants the **AutoSurvey: Raw Response Access** custom permission.
-This permission allows raw CSV and ZIP exports and controls access to report links on **Results**.
+This permission controls access to report links on **Results**. A raw CSV or ZIP export needs it too, and also the
+export class, which is in **AutoSurvey Admin**, **AutoSurvey Operator Permissions** and **AutoSurvey Support Permissions**.
 The permission set does not share the **AutoSurvey Raw Response Reports** folder.
 Share that folder separately with authorized users in Salesforce **Reports**.
 

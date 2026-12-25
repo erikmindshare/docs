@@ -11,8 +11,8 @@ page break. AutoSurvey reads **30** columns from it.
 
 <Note>
   **Order does not matter and extra columns are ignored.** AutoSurvey finds each column by its
-  header, so you can rearrange them, and your own working columns are left alone. Only three
-  columns are required.
+  header, so you can rearrange them. **Update from sheet** ignores your own working columns.
+  **Copy to sheet** can clear them. It shows the cells first. Only three columns are required.
 </Note>
 
 <Tip>
@@ -76,7 +76,7 @@ page break. AutoSurvey reads **30** columns from it.
 | Column | Required | What it does | Also accepted as |
 | --- | --- | --- | --- |
 | `Metric Type` | No | Marks this question as a scored metric: `NPS`, `CSAT`, `CES`, `Rating`, or `Not Scored`. Add `*` to make it the form's primary metric. | — |
-| `Inverse Score` | No | `TRUE` for a negatively-worded scored question, where a high answer means low sentiment. Inverts only its contribution to the combined score. | `InverseScore`, `Reverse Coded`, `Reverse Score`, `Reverse Scored` |
+| `Inverse Score` | No | `TRUE` for a negatively-worded scored question, where a high answer means low sentiment. It reverses the answer in the Combined Score. On the primary question, it also reverses the score band and the positive and negative marks. The Primary Score keeps the number that the person entered. | `InverseScore`, `Reverse Coded`, `Reverse Score`, `Reverse Scored` |
 
 ## Filled in for you
 

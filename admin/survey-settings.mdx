@@ -43,7 +43,7 @@ AutoSurvey copies the settings of the second line to the release. A live survey 
 | **Survey ID** | The name of the survey in its public link, with at most 40 characters. You can change it until the first release. |
 | **Keep a Salesforce record of each response** | Makes one record for each response, for reports and flows in Salesforce. AutoSurvey keeps every answer also when this is off. |
 
-You choose **Keep a Salesforce record of each response** and the name of the object in the window of the first release. See [Release & Share](/workflows/deploy-and-verify). After that release, you can turn the setting off or on here. You cannot change the name of the object.
+You choose **Keep a Salesforce record of each response** and the name of the object in the window of the first release. See [Release & Share](/workflows/deploy-and-verify). After that release, you can turn the setting off or on here. After a release makes the object, you cannot change its name.
 
 * **Off**: AutoSurvey does not copy new responses, and a release does not change the object. Nothing is deleted.
 * **On**: AutoSurvey makes or updates the object, its fields and its permission sets, and copies new responses. It does not copy the responses that came while the setting was off.
@@ -100,10 +100,11 @@ People who register on a public survey can be new to you. This setting decides i
 
 ### Create a Lead or a Contact
 
-1. Under **More settings**, set **Identify the person who answers** to **Optional, after the survey** or **Required, before the survey**. Then release the survey.
-2. In **Answers and people**, find **Self-registrations**.
-3. Select **Lead** or **Contact**.
-4. If you select **Contact**, choose the **Account for new Contacts**. AutoSurvey puts each new Contact on this Account.
+1. On the **Send** tab, set a **Close date**. Without one, AutoSurvey does not save the next step.
+2. Under **More settings**, set **Identify the person who answers** to **Optional, after the survey** or **Required, before the survey**. Then release the survey.
+3. In **Answers and people**, find **Self-registrations**.
+4. Select **Lead** or **Contact**.
+5. If you select **Contact**, choose the **Account for new Contacts**. AutoSurvey puts each new Contact on this Account.
 
 The choice applies at once.
 
@@ -145,7 +146,7 @@ This setting needs **Multi-language surveys** on in **Setup**, **Features**. Use
 | Setting | What it does |
 | --- | --- |
 | **New first view** | **On**: the opening sentence shows above the first question, and the person gets a receipt after they send the answers. **Off**: the page stays as it was. |
-| **Identify the person who answers** | **Off**: no registration step. **Optional, after the survey**: the step shows after the person finishes, and they can skip it. **Required, before the survey**: the person must register first. A registered response shows the person. The survey promises a results report, so set a close date or a report schedule first. |
+| **Identify the person who answers** | **Off**: no registration step. **Optional, after the survey**: the step shows after the person finishes, and they can skip it. **Required, before the survey**: the person must register first. A registered response shows the person. This step offers the person a results report by email, so set a close date first. AutoSurvey does not send the report. Send it yourself to the people who asked for it. |
 | **Skip the checks while you test** | In a test, you can leave required questions empty. People who answer outside a test must answer the required questions that they see. |
 | **Description in the survey list** | A note of up to 1,000 characters for the people who edit surveys. People who answer do not see it. |
 | **Send each response to a reviewer** | A person approves or rejects each response. See [below](#review). |

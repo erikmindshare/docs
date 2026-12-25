@@ -11,19 +11,22 @@ example Author and Reporting.
 
 | Assign this group | To | What the person can do | What the person cannot do |
 | --- | --- | --- | --- |
-| **AutoSurvey Full Admin** | The person who sets up and runs AutoSurvey | Open Setup and change org settings. Create, design and edit surveys. Release, publish, send, assign, pause, close and retire. Read results, answers and who answered. Export raw responses. | Reveal masked answers. Delete submissions. |
-| **AutoSurvey Author** | The person who writes surveys | Open the Workspace. Create, design and edit surveys. Save drafts, themes and translations. Generate questions with AI. | Release, publish or send. Read submissions or answers. Open Setup. |
-| **AutoSurvey Operator** | The person who runs surveys | Open the Workspace to read. Release, publish, send, assign, pause, close and retire. Mark data quality. Read the Results totals. | Edit a survey. Read individual answers. Open Setup. |
+| **AutoSurvey Full Admin** | The person who sets up and runs AutoSurvey | Open Setup and change org settings. Create, design and edit surveys. Release, publish, send, assign, pause, close and retire. Read results, answers and who answered. Export raw responses. | Reveal masked answers. Delete one submission in AutoSurvey. But this person can delete a survey, and that also deletes its submissions. |
+| **AutoSurvey Author** | The person who writes surveys | Open the **Surveys** tab. Create, design and edit surveys. Save drafts, themes and translations. Generate questions with AI. | Release, publish or send. Upload a logo, a header picture, a background or a favicon, or make one with AI. Read submissions or answers. Open Setup. |
+| **AutoSurvey Operator** | The person who runs surveys | Open the **Surveys** tab to read. Release, publish, send, assign, pause, close and retire. Mark data quality. Read the Results totals. | Edit a survey. Read individual answers. Open Setup. |
 | **AutoSurvey Support** | A support user who fixes survey data | Read and fix data in every survey. Reveal masked answers. Delete submissions. Export raw responses. Edit, release, publish, send, pause, close and retire surveys. | Open Setup. Change org settings. |
-| **AutoSurvey Reporting** | An analyst who reads results | Reports and list views in every survey, and CX Analytics. | Change a record. Open the Workspace. Open Setup. See who answered. |
-| **AutoSurvey Respondent** | Internal staff who answer surveys | See the **My Surveys** inbox. Open and submit a survey that is assigned to them. | Open the Workspace. Read results. Open Setup. |
+| **AutoSurvey Reporting** | An analyst who reads results | Reports and list views in every survey, and CX Analytics. | Change a record. Open the **Surveys** tab. Open Setup. See who answered. |
+| **AutoSurvey Respondent** | Internal staff who answer surveys | See the **My Surveys** inbox. Open and submit a survey that is assigned to them. | Open the **Surveys** tab. Read results. Open Setup. |
 
 - At least one person must hold **AutoSurvey Full Admin**.
 - **AutoSurvey Support** can read and delete every response. Give it to a small number of trusted users.
 - An operator who must also answer surveys needs **AutoSurvey Respondent** too. A System Administrator assigns it.
 - To show who answered to a reporting user, add **AutoSurvey Raw Response Access**.
-- To release, an operator also needs the System Administrator profile or the
-  `AutoSurvey_Admin_Salesforce_Permissions` set that your org makes. See
+- To let a reporting user read reports on the response object of a survey, also assign the permission
+  set that AutoSurvey made for that survey. Its API name is `AutoSurvey_<code>_Reporting`.
+- To release, each person in **AutoSurvey Full Admin**, **AutoSurvey Operator** or **AutoSurvey Support**
+  also needs the System Administrator profile or the `AutoSurvey_Admin_Salesforce_Permissions` set
+  that your org makes. See
   [Make the permission set for release](#make-the-permission-set-for-release). A Salesforce Platform
   user cannot release.
 
@@ -46,8 +49,9 @@ There are three exceptions. None of them gives you a role.
   guest user of the survey site. This is the site that AutoSurvey uses for public survey links.
 - **Grant sign-in access** on the **AutoSurvey Sign-In** row assigns **Self Org Access** to the user
   who clicks it.
-- A switch on a card in **Features** gives the set of the feature to the AutoSurvey admins. The
-  **Change with AI** switch gives its set to the authors too.
+- A switch on a card in **Features** gives the set of the feature to each active user who holds the
+  **Deploy Surveys** custom permission. The groups **AutoSurvey Full Admin**, **AutoSurvey Operator** and
+  **AutoSurvey Support** contain that permission. The **Change with AI** switch gives its set to the authors too.
 
 ## The AutoSurvey server connection
 
@@ -107,7 +111,7 @@ people whom you trust with that.
 | Who | Assign |
 | --- | --- |
 | Members who are signed in to your Experience site | **Member Runtime** |
-| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the survey site. **Complete Setup** gives it to that guest user. For another site that runs surveys, click **Give guest access** on the row of the site |
+| All people with the link, with no login | **AutoSurvey Guest Access**, on the guest user of the survey site. **Complete Setup** gives it to that guest user when you chose the survey site, or when only one site is active. For another site that runs surveys, click **Give guest access** on the row of the site |
 | People who open a booking link | **Slot Booking Guest Access**, on the guest user of the site, only when **Program Slot Booking** is on |
 | People who reply to a text message that goes through Twilio | **AutoSurvey Guest Text Webhook**, on the guest user of the site |
 | People who open a participant request link | **AutoSurvey Guest Request Center**, on the guest user of the site, only when **Participant Request Center** is on |
@@ -121,7 +125,7 @@ the permissions of the guest user first. The **Public link** row on the Send tab
 
 | Permission set | What it gives |
 | --- | --- |
-| **AutoSurvey Raw Response Access** | Each response with who answered, the raw-response reports, and raw CSV and ZIP exports. |
+| **AutoSurvey Raw Response Access** | Who answered each response, and the raw-response reports. This set does not let a person read the answer records. Assign it together with a role that reads answers, for example **AutoSurvey Reporting**. A raw CSV or ZIP export needs this set and also **AutoSurvey Admin**, **AutoSurvey Operator Permissions** or **AutoSurvey Support Permissions**. |
 | **AutoSurvey List View Access** | A user can make private list views on objects that the user can already see. |
 | **OpenAI BYOK Access** and **Anthropic BYOK Access** | Use of your own AI provider key. |
 | **GetFeedback API Access** | No access. Do not assign it. You can remove it from users who have it. |
@@ -132,7 +136,8 @@ the permissions of the guest user first. The **Public link** row on the Send tab
 Each optional feature has a card on the **Setup** tab, in **Features**. See
 [Features](/admin/setup#optional-capabilities).
 
-- The set in the column "The switch gives" goes to the AutoSurvey admins when you turn the feature on.
+- When you turn the feature on, the set in the column "The switch gives" goes to each active user in the
+  groups **AutoSurvey Full Admin**, **AutoSurvey Operator** and **AutoSurvey Support**.
   If you turn the feature off, AutoSurvey removes that set from every user. You can also assign
   **AutoSurvey Shield Admin** and **AutoSurvey Rewards Manager** to other people. Do not assign the
   other sets in this column by hand.
@@ -173,8 +178,8 @@ Each optional feature has a card on the **Setup** tab, in **Features**. See
 | **Close Survey**, **Pause Collection**, **Retire Survey** | Change the state of a survey. |
 | **Send Invitations**, **Assign Recipients** | Send a survey and choose who gets it. |
 | **Send Text Invitations** | Send a survey by text message. The person also needs **Send Invitations**. |
-| **Reminders Live** | Both the admin who enables reminder email and the person who schedules reminders need this permission. As an admin, [open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings). Open **Org / System**. Turn on **Send reminder email for real**. Otherwise, AutoSurvey logs dry runs and sends no reminder email. |
-| **Author Surveys** | Open the Workspace, and create and edit surveys. |
+| **Reminders Live** | The admin who enables reminder email and the owner of the hourly AutoSurvey job need this permission. A person who clicks **Send now** needs it too. As an admin, [open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings). Open **Org / System**. Turn on **Send reminder email for real**. Otherwise, AutoSurvey logs dry runs and sends no reminder email. |
+| **Author Surveys** | Open the **Surveys** tab, and create and edit surveys. |
 | **Copy Campaign Links** | Copy or export the personal survey links of campaign members. |
 | **Choose AI Models** | Choose the AI model for each step of one survey build. It does not change the tiers of the org. |
 | **Delete Submission** | Delete a response. |

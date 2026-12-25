@@ -13,8 +13,9 @@ whole survey on one screen.
 
 ## Where the sheet comes from
 
-* AutoSurvey can make a questions sheet when it creates a survey, and copy the survey to it. If AutoSurvey
-  cannot get a sheet, it creates the survey with no sheet. You can connect one later.
+* A new survey has no questions sheet. To make one, open the **⋯** menu of the survey and select
+  **Create a sheet…**. If an admin turned off **New survey editor**, AutoSurvey can make the sheet when it
+  creates the survey.
 * The start way **Bulk start in Google Sheet (advanced)** in **New Survey** creates the survey
   first, with a blank sheet. You name the Google accounts that can open it, comma-separated. Click
   **Create with a blank sheet**, then click **Open the sheet**.
@@ -23,8 +24,8 @@ whole survey on one screen.
   **Google Sheet URL or ID**, or click **Get New Sheet** for a new one. **Get New Sheet** copies the
   saved questions into the new sheet.
 
-The **Sheet** button in the survey header opens the sheet actions. The **Sheet** group of the **⋯**
-menu holds them: **Update from sheet…**, **Copy to sheet…**, **Borrow questions from a sheet…**,
+When a survey has a sheet, the icon beside the survey name opens it. The **Sheet** group of the **⋯**
+menu holds the sheet actions: **Create a sheet…** (or **Open sheet**), **Update from sheet…**, **Copy to sheet…**, **Borrow questions from a sheet…**,
 **Connect sheet…** (or **Change sheet…**) and **Disconnect sheet**. On the **Questions** tab, the
 sheet bar has **Open sheet**, **Update from sheet**, **Copy to sheet** and **Validate**. When the
 survey has no sheet, the bar has **Connect a Google Sheet**. The **Settings** tab card **The
@@ -34,6 +35,12 @@ questions sheet** shows the sheet, with **See who has access** and **Share the s
   Google opens the sheet only for an account it is shared with. If Google shows *You need access*,
   share the sheet with the Google account you use in that browser. You can give several accounts,
   comma-separated. Each account can edit the survey's questions in the sheet.
+</Note>
+
+<Note>
+  The link between your org and a sheet ends after 30 days. Then **Update from sheet** and **Copy to sheet** stop.
+  An AutoSurvey admin can renew the link: open **AutoSurvey Setup**, then **Required Checks**, and click
+  **Reconnect sheets**.
 </Note>
 
 ## The tabs
@@ -55,8 +62,8 @@ AutoSurvey reads six tabs:
 
 <Note>
   Only **three** columns on the Questions tab are required: `API Name`, `Question` and
-  `Display Type`. Everything else is optional, column order doesn't matter, and your own working
-  columns are ignored rather than rejected.
+  `Display Type`. Everything else is optional, column order doesn't matter, and **Update from sheet**
+  ignores your own working columns. **Copy to sheet** can clear them. It shows the cells first.
 </Note>
 
 ## The Config tab
@@ -91,7 +98,8 @@ sheet holds the present survey.
   </Step>
   <Step title="Update">
     In the survey, open **⋯** → **Sheet** → **Update from sheet…**. A review lists the changes in
-    the sheet. Tick the changes to bring into the survey. Click **Apply N changes**. A question
+    the sheet. After a **Copy to sheet**, a change that you made only in the sheet has a tick at the
+    start. Tick or clear each change. Click **Apply N changes**. A question
     that has no row in the sheet stays in the survey, unless you tick **Turn it off in the survey**.
     This is the stricter check — it sees the whole survey, not just the workbook, and it's where
     problems like an unreachable page or a rule pointing forward in time are caught. An error shows

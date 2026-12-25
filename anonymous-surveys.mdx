@@ -14,7 +14,7 @@ An anonymous answer has no name and no email. The survey does not ask for them, 
 
 ## Choose it in the editor
 
-**Refine** asks this question in the step **Named or anonymous**: **Do you need to know who gave each answer?** When both choices are possible, the survey cannot be released before you answer.
+**Refine** asks this question in the step **Named or anonymous**: **Do you need to know who gave each answer?** When both choices are possible, answer or skip this step before the first release. If you skip it, the survey stays **Named**.
 
 | Choice | What it does |
 | --- | --- |
@@ -59,6 +59,8 @@ Tell the people who answer about these limits when they matter for your survey.
 In AutoSurvey, the results of an anonymous survey stay closed until the survey closes. They then open only when at least the **Smallest group that shows results (optional)** of responses is released. Results show no group with fewer answers than this size. This makes it harder to find who answered, but it does not make it impossible. AutoSurvey deletes a finished response that waits more than 90 days because too few people answered. The minimum is 5, or the higher minimum cell that your disclosure policy sets. You can raise it in the setting **Named or anonymous**, up to the maximum that the setting shows.
 
 Salesforce reports can show released groups of responses before the survey closes, one row for each response. This is for people with the reporting permission set of the survey or with **AutoSurvey Reporting Permissions**, and for administrators who can see all records. AutoSurvey releases a group only when it has at least the minimum number of responses.
+
+A user cannot add a person, an Account or a record to a released anonymous response. Salesforce refuses the change and shows "This response is anonymous. It cannot be linked to a person, an Account or a record."
 
 AI does not read the answers of an anonymous survey for themes, translations, follow-up questions or the Shield review.
 

@@ -59,6 +59,7 @@ same rule to many questions, select them in the list and click **Add the same ru
 | `ISBLANK(x)` | x has no answer | `ISBLANK(Comments__c)` |
 | `ISNOTBLANK(x)` | x has an answer | `ISNOTBLANK(Email__c)` |
 | `<` `<=` `>` `>=` | numeric comparison | `Score__c >= 8` |
+| `CONTAINS(x, 'text')` | the text is a part of the answer. Small and capital letters are the same | `CONTAINS(Why__c, 'refund')` |
 
 A bare field name is shorthand for `= true` — handy for a checkbox: `Opted_In__c`.
 

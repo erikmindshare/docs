@@ -3,7 +3,7 @@ title: "Check the accessibility of a survey"
 description: "Accessible survey check in Salesforce: a contrast check against 4.5:1 and 3:1 (not a WCAG pass), and an image alt text check before release."
 ---
 
-Some respondents cannot read text that has a weak colour contrast, or a picture that has no description. AutoSurvey compares the colours of the design with a minimum ratio and shows the numbers. It can also list the images that have no alt text. You see the result on the **Design** tab and in the release dialog.
+Some respondents cannot read text that has a weak colour contrast, or a picture that has no description. AutoSurvey compares the colours of the design with a minimum ratio and shows the numbers. It can also list the images that have no alt text. You see the result on the **Design** tab. The release window also warns about weak colours.
 
 The check compares numbers. A pass does not say that the survey meets WCAG, or any law or standard.
 
@@ -44,14 +44,14 @@ The check reads the questions of the last import. For each question of the displ
 
 ## Check at release
 
-When you click **Release**, the dialog lists the problems of the question text and the answer text, and the images with no alt text. By default, the problems are warnings, and you can release.
+By default, a problem does not stop a release. The release window warns about each pair of colours that fails. It does not warn about an image with no alt text, so read the **Design** tab before you release.
 
-If **Stop a release that fails the accessibility check** is on, a problem stops the release. The message ends: "Correct them, or turn off "Stop a release that fails the accessibility check"."
+If **Stop a release that fails the accessibility check** is on, a problem stops the release. The dialog lists the problems of the question text and the answer text. If **Images need alt text** is on, it also lists the images with no alt text. The message ends: "Correct them, or turn off "Stop a release that fails the accessibility check"."
 
 ## What the check does not see
 
 - It compares colours. It does not look at a picture, so it does not check text over a background image.
-- The release dialog lists every pair, but only question text and answer text can stop a release.
+- The release window warns about each pair that fails, but only question text and answer text can stop a release.
 - For an `Image` row with no `altText`, a screen reader reads the question text. The check still reports the row as an issue.
 - It does not check the text label of a picture choice, a keyboard, a screen reader, the language or the reading level.
 - The alt text check reads only the questions that you imported. It checks nothing when the survey has no `Image` question.

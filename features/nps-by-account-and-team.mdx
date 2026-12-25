@@ -8,7 +8,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 ## Before you start
 
 - Open the **Setup** tab, open **Features**, and turn on the card **Account and team views**. It is off until an admin turns it on.
-- The switch gives the permission set **AutoSurvey Team Views** to the AutoSurvey admins. This set gives read access to survey responses and to the **Account** field of a response. Do not assign it by hand.
+- The switch gives the permission set **AutoSurvey Team Views** to each active user who holds the **Deploy Surveys** custom permission. The Full Admin, Operator and Support groups contain it. This set gives read access to survey responses and to the **Account** field of a response. Do not assign it by hand.
 - Each other user needs their own read access to survey responses and to Accounts. Salesforce sharing decides which records a user can read.
 - A response counts for an Account when AutoSurvey can link it to one. AutoSurvey takes the Account of the responder contact. If there is none, it takes the Account of the Case, then the Account the survey is about, then the Account of the contact the survey is about.
 - Questions need **Use this answer as a score** with NPS, CSAT or CES.
@@ -33,7 +33,7 @@ An account manager wants the survey score of one Account. A sales manager wants 
 
 1. Open the **CX Analytics** tab.
 2. Click **My team**. The tab **All results** shows the other view.
-3. Click **NPS**, **CSAT** or **CES**, and choose a **Date range**.
+3. Click **NPS**, **CSAT** or **CES**, and choose a **Period**.
 
 ## What you see
 

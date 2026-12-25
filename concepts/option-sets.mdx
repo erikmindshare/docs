@@ -90,7 +90,7 @@ they did.
 </Warning>
 
 <Note>
-  **If the cards are blank on a public survey, check your org's Content Security Policy.** A public
+  **If a picture choice shows "Image unavailable" on a public survey, check your org's Content Security Policy.** A public
   survey runs on an Experience Cloud site that you create and secure, and a site can be set to
   refuse images from hosts it does not trust. AutoSurvey ships trusted-site entries for Google
   hosts only, so an image on your own CDN may need one adding in **Setup → CSP Trusted Sites**.
@@ -106,7 +106,8 @@ they did.
   labels and keys.
 * Every option row needs both an `Option Set` name and a `Label`.
 * A label can be at most 251 characters; a set name at most 79 — validation blocks at 252 and 80.
-  Saved labels and keys are additionally trimmed to 250 characters, silently.
+  AutoSurvey saves only the first 250 characters of a label or a key. When you make a new survey, the Review screen
+  names a choice that it cuts.
 * A name in a question's `Option Set` column that has no rows on the Option Sets tab blocks the
   import with `MISSING_OPTION_SET_DEFINITION` — usually a rename or a trailing space.
 

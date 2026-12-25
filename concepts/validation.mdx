@@ -34,7 +34,7 @@ What it constrains depends on the question's [Display Type](/concepts/display-ty
 | Question type | `3..200` means |
 | --- | --- |
 | Number, Currency, Percent | The **value** must be between 3 and 200 |
-| Text, Text Area, Email, Phone, URL | The **length** must be between 3 and 200 characters |
+| Text, Text Area, Email, Phone, URL | The **length** must be between 3 and 200 characters. To limit the number that a person types in a **Text** question, write the label, for example `range: 3..200` |
 | Anything else, for example a choice, a date, NPS, Star or Slider | Not allowed. The import stops with `LENGTH_ON_INCOMPATIBLE_TYPE` |
 
 Leave either side off to set only one bound:

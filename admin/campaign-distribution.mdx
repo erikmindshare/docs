@@ -93,7 +93,7 @@ What happens:
 - One `Survey_Invitation__c` is created per eligible member, each with its own single-use token and a 14‑day expiration.
 - Members are **skipped** when they:
   - Have **no Contact or Lead** identity on the campaign member.
-  - Have **opted out of email** (`HasOptedOutOfEmail`), unless the campaign also sends texts.
+  - Have **opted out of email** (`HasOptedOutOfEmail`), unless the campaign also sends texts. The email also stops when another Contact or Lead with the same address opted out.
   - Already have an **active invitation for the same form from another campaign** (duplicate suppression).
 - Members who already have a link for this form are **reused**, never re-tokenized — existing links keep working. If a link expired before the member completed the survey, the member keeps the same link for 14 more days.
 - One generate or one send can reach at most 9,000 members. Split a larger campaign.
@@ -108,11 +108,13 @@ button does not show.
 
 ### How responses are attributed
 
-When a respondent opens their link and clicks **Start**, AutoSurvey:
+When a respondent opens the link and starts the survey, AutoSurvey:
 
 1. Resolves the token to the campaign member, campaign, and the form recorded on the invitation (the link cannot be swapped to a different form).
 2. Creates or resumes a single submission and links it to the invitation.
 3. Stamps the first-opened time and tracks status as **In Progress → Completed**.
+
+For a person who is not signed in, the first click, tap, key or scroll starts the survey. A mail scanner that only opens the survey link does not start it. An answer button in an email starts it at once.
 
 The moment a member completes the survey, the Campaign's **Total Completed**, **Completion Rate**, and **Last Sync At** rollups are recomputed automatically. A nightly sync acts as a backstop for anything that refresh misses, and also rolls each member's status, completion time, and latest invitation up to the **Campaign Member**.
 
@@ -126,7 +128,8 @@ The moment a member completes the survey, the Campaign's **Total Completed**, **
 
   The nightly sync is one of the optional jobs. They run by default. If an admin turns off **Run
   the optional jobs** on the **Scheduled Jobs** card of AutoSurvey Setup, the cached figures can stay
-  old. For an anonymous survey, the cached figures change only at the nightly run.
+  old. For an anonymous survey, only the nightly run updates the cached figures. It updates **Total Sent** and
+  **Last Sync At**. **Total Completed** and **Completion Rate** stay blank.
 </Note>
 
 ## Test the email and the link
@@ -149,7 +152,7 @@ AutoSurvey ships custom report types for distribution analysis:
 | --- | --- |
 | **Survey Invitations with Campaign and Form** | Invitation funnel: sent → opened → completed, by campaign and form. |
 | **Campaigns with Campaign Members and Survey Status** | Per-member status across a campaign. |
-| **Survey Submissions with Answers** | Detailed answer-level analysis, including drop-off by screen. |
+| **Survey Submissions with Answers** | One row per submission, including drop-off by screen. It does not hold the answers. |
 
 See [Data and Reporting](/concepts/data-and-reporting) for the underlying objects.
 
@@ -159,9 +162,9 @@ AutoSurvey sends campaign invitation emails directly from the **Survey Send** ca
 an external email tool or Salesforce List Email.
 
 <Note>
-  The campaign email has no **unsubscribe link** at first. To add one, type `%%UNSUBSCRIBE%%` in
-  the email body. An email that you send with **Choose people** on the **Send** tab has this link at
-  the end of the body by default. The page that the link opens asks the person to confirm, so a
+  Each campaign, list and Flow invitation email has an **unsubscribe link**. To choose its place,
+  type `%%UNSUBSCRIBE%%` in the email body. If the body does not have it, AutoSurvey adds the link
+  at the end. The page that the link opens asks the person to confirm, so a
   mail scanner that opens links cannot unsubscribe a person. Later sends skip a person who
   unsubscribed.
 
@@ -186,9 +189,12 @@ Before you send:
    be inserted (AutoSurvey appends the link if the placeholder is missing).
 4. Optionally turn on **Embed first question (one-touch)**, so the email shows the
    first question and a click records the answer. **Capture mode** sets how:
-   **Instant** submits the clicked answer at once; **Validated** asks the
-   respondent to confirm in the browser, so an email scanner that follows links
-   cannot record an answer. If the question or its choices changed after the email
+   **Instant** accepts the clicked answer about 5 seconds after the survey page opens.
+   If the survey has one question, AutoSurvey then submits it. **Validated** asks the
+   respondent to confirm in the browser when the survey has one question, so an email
+   scanner that only opens links cannot submit that answer. In a longer survey, the two
+   modes do the same: AutoSurvey accepts the clicked answer, and the person continues
+   with the other questions. If the question or its choices changed after the email
    went out, AutoSurvey does not record the click. The survey page opens and asks
    the question again. An anonymous survey never records the click.
 5. Pick a **From address**, then click **Save email**. **Set up email** helps you add a From address.

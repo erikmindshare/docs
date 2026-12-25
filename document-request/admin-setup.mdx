@@ -162,10 +162,11 @@ In a sandbox or a scratch org with email sending off, no email leaves the org. T
 - A reminder pass sends reminders to open requests that are due. It uses the same live-sending gate as other AutoSurvey reminders.
 - **Gate off (default):** the pass writes a dry-run log row and a "Reminder Skipped" event. No email leaves the org.
 - With the gate on, AutoSurvey sends one email per pass for each request due for a reminder. The user who runs the job needs **Reminders Live**. [Open the AutoSurvey settings](/concepts/the-autosurvey-app#open-the-autosurvey-settings). Open **Org / System**. Turn on **Send reminder email for real**. **Turn on email sending** in the **Code mail** panel changes the same switch.
-- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, No Email Address, Send Failed, Link Unavailable, Update Failed. Reminders pause while the request is Awaiting Review: no item waits for the client. **Opted Out** also applies when a different Contact or Lead with the same email address opted out.
+- A reminder stops for these reasons: Complete, Cancelled, Link Expired, Opted Out, Cap Reached, No Email Address, Send Failed, Link Unavailable, Update Failed. Reminders pause while the request is Awaiting Review: no item waits for the client. **Opted Out** also applies when a different Contact or Lead with the same email address opted out. After **Opted Out**, a change of the access email starts the reminders again, unless the new address or the person also opted out.
+- If Salesforce marks the address as bounced, AutoSurvey skips the reminder and records a "Reminder Skipped" event with the reason Address Bounced. The reminders do not stop: AutoSurvey checks the address again at the next reminder date. If AutoSurvey cannot read the bounce mark, it sends the reminder.
 - **Reissue link** and **Change expiry** restart reminders that stopped for Link Expired.
 
-The essential scheduled jobs run the reminder pass each hour and the renewal pass one time each day, at 06:00. The passes run only while **Participant Request Center** is on. See [Scheduled Jobs](/admin/setup#scheduled-jobs). No button runs the reminder pass.
+The essential scheduled jobs run the reminder pass each hour. They run the renewal pass one time each day, between 06:00 and 06:45 in the time zone of the org. The passes run only while **Participant Request Center** is on. See [Scheduled Jobs](/admin/setup#scheduled-jobs). No button runs the reminder pass.
 
 ## The review queue tab
 
@@ -195,7 +196,7 @@ After this step, a user with **Participant Requests User** sees the panel on a C
 
 <Note>
 - The panel is on the first tab of the page, **Survey History**, below the survey history list.
-- If your org already has its own Contact page as the org default, the procedure above replaces it. To keep your page, add the **Participant Request Center** component to it in Lightning App Builder instead. The component is available for Contact record pages.
+- If your org already has its own Contact page as the org default, the procedure above replaces it. To keep your page, add the **Participant Request Center** component to it in Lightning App Builder instead. You can add the component to any Lightning record page.
 - An app that assigns its own Contact page (an app default) uses that page, not the org default.
 </Note>
 

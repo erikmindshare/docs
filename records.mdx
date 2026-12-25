@@ -5,13 +5,13 @@ description: Use the answers of a survey to make a Lead or another Salesforce re
 
 Answers that stay in the survey do not help the person who works in the Case. AutoSurvey can write the answers to Salesforce records. You have two ways:
 
-- **Make a record.** Each finished response makes one new record, for example a Lead or a Case. Use it for a public form.
+- **Make a record.** A finished response makes one new record, for example a Lead or a Case. Some responses make no record, for example a test response or a response that Shield holds. Use it for a public form.
 - **Update a record.** The answers go to fields of the record that the survey is about, for example the Case.
 
 ## Before you start
 
 - To make records, the card **Intake to Record** is on in **Features** on the **Setup** tab.
-- To update records, the card **Record writes** is on there. The two cards are on in a new org.
+- To see the updates that failed and try them again, the card **Record writes** is on there. AutoSurvey updates the records also while this card is off. The two cards are on in a new org.
 - The survey is **Named**. An anonymous survey cannot make or update a record.
 
 ## Make a new record
@@ -31,7 +31,7 @@ The record is made shortly after the person finishes. For a new Lead or Contact,
 2. Click **Add mapping**, and choose the answer and the field.
 3. Save in the form. Release the survey.
 
-The invitation says which record the survey is about. If the user who sends the invitation cannot edit that record, AutoSurvey does not update it. The answers stay in the response. While the card **Record writes** is on, an AutoSurvey admin who can edit the record can click **Try again**.
+The invitation says which record the survey is about. A public link, a QR code or a send to a list of people names no record, so it updates nothing. To update a record, send the survey from a Flow or from the record page. If the user who sends the invitation cannot edit that record, AutoSurvey does not update it. The same is true for a staff member who answers the survey on a record page. The answers stay in the response. While the card **Record writes** is on, an AutoSurvey admin who can edit the record can click **Try again**.
 
 ## What Refine does
 

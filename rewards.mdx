@@ -44,10 +44,10 @@ Open the tab **Shield Settings** and go to **Rewards**. **Set up rewards** takes
 AutoSurvey does not store tax data.
 
 In **Email claim step**, you can select **Ask the respondent to confirm the email before the
-payment**. Then the respondent gets an email with a link, and the reward cannot be paid until the
-respondent clicks the link. Set the **Claim window in days** from 1 to 30. The default is 6. If
-nobody clicks the link in the claim window, AutoSurvey cancels the reward and the amount goes back
-to the budget. Set an organization-wide email address first, or the claim email can fail. The box
+payment**. Then the respondent gets an email with a link. The respondent must open the link and click
+**Claim my reward**. The reward cannot be paid until then. Set the **Claim window in days** from 1 to 30.
+The default is 6. If the respondent does not click **Claim my reward** in the claim window, AutoSurvey
+cancels the reward and the amount goes back to the budget. Set an organization-wide email address first, or the claim email can fail. The box
 is clear until you select it.
 
 ## 2. Add a budget
@@ -114,6 +114,9 @@ covers, and only the other rewards wait.
   An old copy can pay a person two times.
   A payment file holds names and email addresses, so delete your copy after you pay.
 </Warning>
+
+If staff mark a response **Test** or **Ignored**, its reward waits and shows **Response marked Ignored or Test**. The
+reward continues when staff remove the mark. If the reward is already in a payment file, the next download leaves it out.
 
 A reward can be in one open payment file only. AutoSurvey asks you to confirm that nobody paid a reward
 before it goes in a second file.

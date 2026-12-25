@@ -9,7 +9,7 @@ AutoSurvey sends no message to the person who answered.
 
 ## Before you start
 
-- The survey needs a score: an NPS, satisfaction (CSAT) or ease (CES) question that is the main score.
+- The survey needs an NPS, satisfaction (CSAT) or ease (CES) question that is the main score. If you choose **A low average score**, no main score is necessary: AutoSurvey reads all these questions.
 - The survey is **Named**. AutoSurvey makes no Task for a survey with anonymous answers.
 
 ## Set it up in Refine
@@ -35,6 +35,8 @@ You can also open the **Settings** tab, find **Low-score alert**, and choose **W
 | **CSAT** (1 to 5) | Dissatisfied, 1 to 2 |
 | **CES** (1 to 7) | High effort, 1 to 3 |
 
+If **A low number is good** is on for the question, AutoSurvey reverses the number before it uses this table.
+
 A plain rating that is not a score gives no mark. To use an average, choose **A low average score** on the line **Low-score alert** in **Settings**. See [Scoring and Alerts](/admin/scoring-and-alerts#set-the-low-score-alert).
 
 ## Who gets the Task
@@ -43,7 +45,7 @@ A plain rating that is not a score gives no mark. To use an average, choose **A 
 - If that person is not active, the Task goes to the owner of the survey.
 - When an answer says who gave it, the Task is on the record of that person.
 - The Task shows no score and no answer. It has a link to the response.
-- If the survey asks for permission to contact and the person does not give it, there is no Task.
+- If the survey asks for permission to contact and the person does not give it, there is no Task. This is also so when a rule hides that question from the person.
 - A test response makes no Task.
 
 ## A survey about a Case

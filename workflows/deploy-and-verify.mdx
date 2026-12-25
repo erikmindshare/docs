@@ -25,6 +25,8 @@ nothing to release, the button does not show. If the button says that something 
 the list.
 
 If you can edit a survey but not release it, the header says so. A person with the right to release must do it.
+That person also needs the System Administrator profile, or the Salesforce permissions of
+[the permission set for release](/admin/installation-and-permissions#make-the-permission-set-for-release).
 
 ## Step 1 — See what will change
 
@@ -61,10 +63,10 @@ releases nothing.
 ## Step 2 — The response object
 
 AutoSurvey always saves every answer. The **response object** is an extra copy for Salesforce
-reports: each completed survey creates a record on it, and each question gets an answer field.
+reports: each response gets a record on it, and each question gets an answer field.
 
 In the window of the first release, find **In Salesforce** and the switch **Keep a Salesforce record of each
-response**.
+response**. The switch is off for a new survey.
 
 * **On**: the release makes the object, its fields and its access. You can change the name of the object before
   this release. The name cannot change later.
@@ -82,14 +84,18 @@ admin gives a set to people.
 When the release changes your org, tick the **I approve …** box above the buttons. It names the changes that this
 release makes. Then click **Release version N**. The new version is live immediately.
 
+If the window shows **AutoSurvey Sign-In**, the release button is off. Complete that step, then click **Check
+again**. You can also tick **Release without the response object for now**. AutoSurvey then saves each answer, but
+reports do not show the answers until the sign-in works and you repair the response object.
+
 The window then says **Version N is live.** After the first release, it shows the link with **Copy**, and the
 next steps: **Send invitations** and **Try it as a respondent**. No invitation goes out by itself. If the survey
 is closed, the release still happens and the survey stays closed. Click **Reopen** to take answers again.
 
 <Note>
   **Going live never waits on the response object setup.** The release is live the moment you click the
-  release button; provisioning the new answer fields happens in the background afterwards,
-  usually within a minute. Respondents can start answering straight away.
+  release button; provisioning the new answer fields happens in the background afterwards.
+  This can take a few minutes. Respondents can start answering straight away.
 </Note>
 
 ### If the response object setup needs attention
@@ -156,8 +162,8 @@ days** opens the full schedule, with its days, its audience and its text. See [R
 <Warning>
   **Reminders don't actually send until the user the reminder job runs as has the Reminders Live
   permission.** Granting it to anyone else changes nothing — the check is on the scheduled job's
-  running user. Without it the schedule still works and **Send now** still runs — but it only writes
-  a dry-run record and emails nobody. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. If
+  running user. For **Send now**, the check is on the person who clicks. Without the permission, the
+  schedule and **Send now** still run, but they only write a dry-run record and email nobody. An admin must also turn on **Send reminder email for real** in AutoSurvey Settings. If
   reminders "aren't arriving", check the permission and this setting first. See
   [Installation & Permissions](/admin/installation-and-permissions).
 </Warning>
@@ -211,7 +217,7 @@ Click the version chip in the survey header and select **Close the survey…**. 
 
 <Note>
   Releasing again on a survey that already has responses is safe. Existing responses keep the fields
-  they were collected with; a release only ever adds answer fields, never removes them.
+  they were collected with; a release can add answer fields, and it never removes them.
 </Note>
 
 ## Related
