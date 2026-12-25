@@ -28,10 +28,10 @@ This page describes what the feature does. It is not a security review by an ind
 | **Reissue link** | A new link starts. The old link stops at once. |
 | Expire | The link stops at the end of its expiry date. |
 | Close the Case | A link for a Case ends after the Case closes. A job checks this each night. |
-| Cancel a request | The person cannot send more items for that request. Reminders stop. |
+| Cancel a request | The person cannot send more items for that request. An active hand-off ends. The shared receipts of the request stop. Reminders stop. |
 | Erase | The system deletes the invitation with the request. See [Erasure](#erasure). |
 
-A hand-off also ends when staff select **End hand-off**, **Reissue link** or **Revoke link**, or after 30 minutes.
+A hand-off also ends when staff select **End hand-off**, **Reissue link** or **Revoke link**, when staff cancel the request, or after 30 minutes.
 
 ## What the system records
 
@@ -61,7 +61,7 @@ A file check value is stored on the attempt. It is not printed inside the file.
 The Flow action **AutoSurvey: Erase Respondent Email** removes most personal data of a person from AutoSurvey data. Some links to the person can stay. An administrator with the **Delete Submission** permission runs it in a Flow. See [Erase the data of a person](/admin/erase-respondent-email). For document requests, it deletes these records:
 
 - the requests of a Contact or Lead with the email address, and the requests that a survey response of the person started,
-- the requests of a deleted Contact or Lead, when a client link that was not replaced has this email address, and no such link has another address. If the request has only a replaced link for this address, or also has a current link for another address, it stays. The result names each request that stays for these reasons. The action does not find a request when no client link has this address now,
+- the requests of a deleted Contact or Lead, when a client link that was not replaced has this email address, and no such link has another address. If the request has only a replaced link for this address, or also has a current link for another address, it stays. The result names each request that stays for these reasons. Open each of these requests. If it belongs to this person, delete the request and its files by hand. The action does not find a request when no client link has this address now,
 - their items, attempts and events,
 - the codes, the shared receipts and the requests to change contact details,
 - the invitation and the reminder log rows,
@@ -70,7 +70,7 @@ The Flow action **AutoSurvey: Erase Respondent Email** removes most personal dat
 
 The access log of the link stays, with no link to the person, so the event chain stays intact. For a long access log, a background job removes the person from the log and then deletes the access grant.
 
-The system scrubs a form submission made through a form item. It does not delete it. The erasure report holds counts only.
+The system scrubs a form submission made through a form item. It does not delete it. The erasure report holds counts. Its note also names the records that stay and need your check.
 
 <Note>
 AutoSurvey has no screen of its own to start an erasure. Make a Screen Flow for it. See [Make a Flow for erasure requests](/admin/erase-respondent-email#make-a-flow-for-erasure-requests).
