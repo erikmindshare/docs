@@ -99,7 +99,7 @@ In **Text rules**:
 | **Do not text people marked Do Not Call** | AutoSurvey sends no text to a mobile number when a Contact or Lead with that number has Do Not Call set. This can be another person with the same number. If AutoSurvey cannot finish this check, the text waits. The box is on in a new install. After an upgrade to 2.6, it is off: select it before you turn on **Text messages**. |
 | **Sending window (respondent's local time)** | The hours when a text can go out. The default is `Mon-Sat 0900-2000;Sun 1200-2000`. Set the window that your own rules require. Outside the window, a text waits until the window opens. If the survey link expires before that, AutoSurvey does not send the text. |
 | **When the respondent's time zone is unknown** | **Use the org time zone**, or hold the text until the window is open in Eastern, Central, Mountain and Pacific time. A send to people from the **Send** tab does not use this setting: it sends no text to a person whose time zone is unknown. |
-| **Default phone country (US or CA)** | The country for a number that has no `+`. |
+| **Default phone country (US or CA)** | The country for a number that has no `+`. Write each number of another country with `+` and its country code. If not, a number with 10 digits can become the US number of a stranger, and that person can get the survey link. |
 | **Default channel rule for sends** | **Email only**, **Text only**, **Email, else text** or **Text, else email**. |
 | **Brand name in texts** | The name that the text shows. 40 characters at most. |
 | **Ask to type the count above this many segments** | Above this size, the sender must type the number of texts to confirm the send. |
@@ -149,6 +149,17 @@ These limits apply:
 - The text of a campaign has 255 characters at most.
 - A number with an extension or with a wrong count of digits gets no text. The send says "The phone number is not valid." AutoSurvey knows the correct count for many countries, not for all.
 - When AutoSurvey has no sending number, the texts wait. A text that waits more than 24 hours does not go out after you save a number. Send it again.
+
+## When Twilio has a failure
+
+If Twilio gives no answer or a server error, a text gets the result **Unknown**. AutoSurvey then tries the next
+texts immediately, and each of them can get **Unknown** too. AutoSurvey does not send an **Unknown** text again by itself.
+
+1. Open **AutoSurvey Setup**, **Text Messaging**. Turn off the switch **Text messages** at the top. The other texts wait,
+   and STOP replies still count. Do not start a new send while the switch is off.
+2. When Twilio works again, turn the switch on. The waiting texts go out.
+3. For each **Unknown** text, open the survey and click the tab **Send**. Under **What got sent**, click **Respondents** and
+   then the person. Click **Retry**, then **Send again**. The person can get the text twice.
 
 ## Opt-outs
 
