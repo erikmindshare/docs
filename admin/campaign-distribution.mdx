@@ -82,11 +82,11 @@ Click **Link details and manual send** to open this section. The first send does
 | --- | --- |
 | **Experience Site Domain** | The public Experience Cloud site that hosts your survey page. Sites marked **Ready** have the **AutoSurvey Guest Access** permission set assigned to their guest user. |
 | **Survey Page Path** | The path to the Experience page that hosts the survey. The first value is `/survey`. Only an AutoSurvey admin can change it. |
-| **Save Settings** | Saves these values to the Campaign record. |
+| **Save Settings** | Saves the send settings to the Campaign record. It saves **Survey Page Path** for the site, so all campaigns use it. |
 
 <a id="survey-page-path"></a>
 
-If the URL of your survey site does not end in `survey`, set **Survey Page Path** before the first send. For example, type `/feedback` for a site with the ending `feedback`. Click **Save Settings**, then click **Generate Links**. With the wrong path, the page says "Survey send queued", but no email goes out. Each person then has the error UNTRUSTED_SITE. After you correct the path, click **Generate Links** and send again.
+If the URL of your survey site does not end in `survey`, set **Survey Page Path** before the first send. For example, type `/feedback` for a site with the ending `feedback`. Click **Save Settings**, then click **Generate Links**. With the wrong path, no email goes out. The page can show **Send emails failed** and say that members are missing survey links, also after you generate the links. If AutoSurvey makes the links in the background, the page can first say "Survey send queued". Correct the path, click **Generate Links** again and send again. Do this on each campaign.
 
 ## Generate invitation links
 

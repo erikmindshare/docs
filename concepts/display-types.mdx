@@ -150,6 +150,12 @@ Tune uploads with `multiple`, `maxSizeMb`, `maxFiles` and `accept` in Display Pr
   programs, scripts and web page files, whatever `accept` says.
 </Warning>
 
+<Warning>
+  **Make the question required if you need the file.** A person can select **Submit** while a file
+  uploads. If the upload then fails and the question is not required, the page shows the thank-you
+  text, but the response has no file. Nobody gets a message.
+</Warning>
+
 <Note>
   The answer field for a `FileUpload` question holds a **filename summary**, not the file. The
   files themselves are attached to the submission record like any other Salesforce file, and follow

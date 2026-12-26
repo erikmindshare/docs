@@ -28,7 +28,7 @@ When you click **Next**, AutoSurvey adds the questions that a Lead needs:
 - The contact fields, for example the email and the last name. By default, they show also to a person who does not give permission. They do not show to a person whose invitation names a Contact or a Lead.
 
 <Warning>
-The email, the phone number and the name that you add with **Contact details** start with **Collects personal data** on. Some questions can have it off: the questions from before the upgrade to 2.6, a name question that you write yourself, and a question from a Google Sheet. Before you release the survey, open each contact question and check it. Without it, [an erasure by email](/admin/erase-respondent-email) keeps the answer, and AI features can read a name in it.
+The email, the phone number and the name that you add with **Contact details** start with **Collects personal data** on. Other questions can have it off, for example a question from before the upgrade to 2.6, a name question that you type yourself, or a question from a Google Sheet. Before you release the survey, open each contact question and check it. Without it, [an erasure by email](/admin/erase-respondent-email) keeps the answer, and AI features can read a name in it.
 </Warning>
 
 A question that the survey has already is not added again. If your description asks for Leads, AutoSurvey still waits for your click, because the step adds questions.
@@ -46,6 +46,14 @@ Before the first release, **Refine** can show the step **What a No means**. It s
 For **No email of any kind**, you need the right to edit **Email Opt Out**. The question must then say that a No stops all email.
 
 A possible match does not change the record. If the person said No to all email, set **Email Opt Out** on that record yourself.
+
+<Warning>
+In these cases, AutoSurvey does not write the No to the record. Correct the record yourself before the next send:
+
+- Two records have the email address of the person. No record gets **Email Opt Out**.
+- A person who is in Salesforce already says No to texts. The box for text consent can stay ticked.
+- Shield holds the response, or a reviewer marks it a duplicate. If a reviewer approves an older Yes, that can also tick a box again that your staff cleared.
+</Warning>
 
 You can also use a box that asks for no email, and write it to **Email Opt Out**. The text of the box must be clear, for example "Please do not send me email". Words such as "No messages, please" do not set the field.
 

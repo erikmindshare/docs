@@ -24,6 +24,10 @@ Two values drive the rules:
 - **The main score** — the band of the question that is the main score.
 - **The average** — the mean of the NPS, CSAT and CES answers, as a percentage of their scales. A response with no NPS, CSAT or CES answer has no average.
 
+<Warning>
+**A change of the type or of the choice scores can give a wrong score.** For example, you change a question from NPS 0 to 10 to a rating of 1 to 5. The score can then still use 0 to 10. Delete the question and add a new rating question. Send a test response and check its score before you release the survey.
+</Warning>
+
 ## Set the low-score alert
 
 1. Open the survey's **Settings** tab, and find **Low-score alert** in the group **How it goes out**.
