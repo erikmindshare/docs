@@ -173,6 +173,13 @@ If you remove a number from the list, Twilio continues to block it. Only a START
 person removes the block at Twilio.
 </Note>
 
+<Warning>
+**After a change of the Twilio account, or after Remove Twilio, a STOP reply to the old account does not reach AutoSurvey.**
+The person can then get your next text. Keep the old account open for some time after the change. Before each send, look
+in its message log in Twilio for new STOP replies. Then add these numbers here with **Add to the list**, or with a CSV file
+under **Import a file**.
+</Warning>
+
 A user without **AutoSurvey Text Phone Viewer** sees only the last four digits of each number.
 
 ## Related
