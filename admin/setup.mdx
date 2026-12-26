@@ -259,9 +259,9 @@ To support guest respondents:
 
 1. Create or open your Experience Cloud site.
    1. Open **Setup → Digital Experiences → All Sites**.
-   2. If your site is in the list, go to step 2. To make a new site, click **New**.
+   2. If your site is in the list, go to step 2. If its URL does not end in `survey`, set the [Survey Page Path](/admin/campaign-distribution#survey-page-path) before you send a Campaign email. To make a new site, click **New**.
    3. Select the **Build Your Own (LWR)** template. Click **Get Started**.
-   4. Type a site name and a URL ending, for example `survey`. Click **Create**.
+   4. Type a site name. Use the URL ending `survey`. Click **Create**. With another ending, a Campaign email reaches nobody until an admin types the ending on the Campaign page. See [Survey Page Path](/admin/campaign-distribution#survey-page-path).
    5. In Experience Builder, drag the **Survey Runner (LWC)** component onto the Home page.
    6. If you send surveys by email, add a page with the URL `unsubscribe` to the site. Drag the **Survey Unsubscribe (LWC)** component onto that page. The unsubscribe link in an email opens this page. Some features need a page too. See [Site pages of the features](#site-pages).
    7. In Experience Builder, open **Settings → General**. Under **Public Access**, select **Guest users can see and interact with the site without logging in**.
