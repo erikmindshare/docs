@@ -61,9 +61,15 @@ To stop all survey email to one address, also with no record, add it to the [Ema
 You can also use a box that asks for no email, and write it to **Email Opt Out**. The text of the box must be clear, for example "Please do not send me email". Words such as "No messages, please" do not set the field.
 
 <Warning>
-AutoSurvey does not write a tick in this box for a person that you invited from a campaign or from a list. It also does not write it when it finds one Contact by the confirmed email address, or when two records have this address. For these people, use a permission question with **No email of any kind**. When two records have the address, set **Email Opt Out** by hand.
+AutoSurvey does not write a tick in this box for these people:
 
-If a Flow sends the survey to a Lead and you convert the Lead before the person answers, a No to email does not reach the Contact. Set **Email Opt Out** on the Contact by hand.
+- a person that you invited from a campaign or from a list
+- a Contact that AutoSurvey finds by the confirmed email address
+- a person whose address is on two or more records
+
+Use a permission question with **No email of any kind** instead. This does not help when two or more records have the address. Then read the answer in **Results** before each send, and set **Email Opt Out** by hand.
+
+If a Flow sends the survey to a Lead and you convert the Lead before the person answers, AutoSurvey writes a No to email or texts on the old Lead, and not on the Contact. The response can show no error. Read the answer in **Results**, and correct the Contact by hand.
 </Warning>
 
 If the question is about marketing, you cannot release the first version until you answer or skip the step. Without an answer, a No to a question that is clearly about marketing still makes the record.
