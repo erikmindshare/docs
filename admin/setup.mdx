@@ -454,7 +454,7 @@ Below the feature cards, AutoSurvey saves each change as you make it.
 
 The list is below the cards. AutoSurvey does not send survey emails to an address on the list. Each
 send and each reminder skips it. A person who clicks the unsubscribe link goes on the list. To add a
-person, enter the **Email address** and the **Reason**, and click **Add to opt-out list**.
+person, enter the **Email address** and the **Reason**, and click **Add to opt-out list**. You need the permission set **AutoSurvey Admin** for this.
 
 ## Question Library
 
@@ -508,7 +508,7 @@ As an AutoSurvey admin, [open the AutoSurvey settings](/concepts/the-autosurvey-
 | --- | --- |
 | **Send reminder email for real** | Off by default. While off, AutoSurvey logs dry runs and sends no reminder email. The switch also controls other emails to people: codes and notices of the Participant Request Center, document reminders, slot booking emails, **Email me a link** and answer copies. A Request Center code also needs the **Code mail** switch and a verified send-from address. See [The email code](/document-request/admin-setup#the-email-code). The admin who turns it on needs **Reminders Live**. The owner of the hourly AutoSurvey job, which sends the reminders, needs it too. |
 | **Hold slot booking notices** | Off by default. Turn it on to pause booking emails. When you turn it off, AutoSurvey processes waiting notices and skips reminders for appointments that have started. |
-| **Store AI prompt/response history** | On by default. AutoSurvey saves AI prompts and responses for the **History** tab. |
+| **Store AI prompt/response history** | On by default. AutoSurvey saves AI prompts and responses for the **History** tab. While off, AutoSurvey does not save the full prompts and the raw replies of an AI draft. It keeps the description that the author typed and the finished questions. |
 | **Style rules for proposed surveys** | The box starts empty. Enter up to 255 characters to guide how AI writes surveys for your org. |
 | **Log level** | Choose how much detail AutoSurvey logs. The default is **INFO**. |
 | **AI key** | Shows where AutoSurvey gets its AI key and whether it can use the key. To change the provider, open [AI Models & Tiers](#ai-models). |

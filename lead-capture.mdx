@@ -53,6 +53,9 @@ In these examples, AutoSurvey does not write the No to the record. Correct the r
 - Two records have the email address of the person. No record gets **Email Opt Out**.
 - A person who is in Salesforce already says No to texts. The box for text consent can stay ticked.
 - Shield holds the response, or a reviewer rejects it or marks it a duplicate. If a reviewer approves an older Yes, that can also tick a box again that your staff cleared.
+- A person who has no Lead and no Contact says No to contact and to all email. AutoSurvey makes no record, does not keep the No for later sends, and has no list of these people. Read the No answers in **Results** before each send.
+
+To stop all survey email to one address, also with no record, add it to the [Email opt-out list](/admin/setup#email-opt-out-list). You need the permission set **AutoSurvey Admin** for this.
 </Warning>
 
 You can also use a box that asks for no email, and write it to **Email Opt Out**. The text of the box must be clear, for example "Please do not send me email". Words such as "No messages, please" do not set the field.
